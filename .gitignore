@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+/backend/bin/
+/backend/tmp/
+/frontend/public/go-toolchain/
+*.wasm
+coverage/
