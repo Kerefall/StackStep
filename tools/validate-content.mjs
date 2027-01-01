@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Проверяет формат курсов и прогоняет эталонные решения.
-// node tools/validate-content.mjs [go|js|sql] [lesson-slug]
+// node tools/validate-content.mjs [папка-курса] [lesson-slug]
 import { readFileSync, existsSync, readdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { join, dirname, resolve, sep } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
@@ -78,7 +78,17 @@ function sameResult(a, b, ordered) {
   return x.every((v, i) => v === y[i])
 }
 
-function checkCode(w, lang, s, read) {
+// Остальные языки: tools/checkers/<language>.mjs, export async function check(ctx).
+const LANGS = ['go', 'js', 'sql', 'git', 'python', 'react', 'csharp']
+async function checkExternal(w, lang, s, read) {
+  const f = join(dirname(fileURLToPath(import.meta.url)), 'checkers', `${lang}.mjs`)
+  if (!existsSync(f)) return fail(w, `проверка ${lang} ещё не готова (${f})`)
+  const mod = await import(pathToFileURL(f).href)
+  await mod.check({ w, step: s, read, fail: m => fail(w, m), warn: m => warn(w, m), norm, tmp, harnessVerdict })
+}
+
+async function checkCode(w, lang, s, read) {
+  if (!['go', 'js', 'sql'].includes(lang)) return checkExternal(w, lang, s, read)
   const starter = read(s.starter), solution = read(s.solution), c = s.check
   if (starter == null || solution == null) return
   if (!c) return fail(w, 'нет check')
@@ -131,7 +141,7 @@ function readJSON(f) { try { return JSON.parse(readFileSync(f, 'utf8')) } catch 
 for (const dir of readdirSync(root).filter(d => existsSync(join(root, d, 'course.json')) && (!onlyCourse || d === onlyCourse))) {
   const base = join(root, dir), course = readJSON(join(base, 'course.json')); if (!course) continue
   for (const k of ['slug', 'title', 'description', 'language', 'level']) if (!course[k]) fail(dir, `нет ${k}`)
-  if (!['go', 'js', 'sql'].includes(course.language)) fail(dir, 'неизвестный language')
+  if (!LANGS.includes(course.language)) fail(dir, 'неизвестный language')
   const seen = new Set()
   for (const m of course.modules ?? []) {
     if (!SLUG.test(m.slug) || !m.title || !m.lessons?.length) fail(dir, `модуль ${m.slug} заполнен неверно`)
@@ -169,7 +179,7 @@ for (const dir of readdirSync(root).filter(d => existsSync(join(root, d, 'course
           if (!s.question || (s.options ?? []).length < 2) fail(w, 'нужны question и от двух вариантов')
           if (!ok || (!s.multiple && ok !== 1)) fail(w, 'неверное число правильных ответов')
           for (const o of s.options ?? []) if (!o.text || !o.explanation) fail(w, 'у варианта нужны text и explanation')
-        } else if (s.type === 'code') checkCode(w, course.language, s, read)
+        } else if (s.type === 'code') await checkCode(w, course.language, s, read)
         else if (s.type !== 'theory') fail(w, `неизвестный тип ${s.type}`)
       }
     }

@@ -1,6 +1,6 @@
 # StackStep — спецификация v1
 
-Бесплатная платформа курсов (Go, JavaScript, SQL) в духе Stepik. Интерфейс и материалы — на русском.
+Бесплатная платформа курсов (Go, JavaScript, SQL, Git, Python, React, C#) в духе Stepik. Интерфейс и материалы — на русском.
 Этот файл — контракт между бэкендом, фронтендом и контентом. Меняете контракт — меняйте файл.
 
 ## Структура
@@ -9,7 +9,7 @@
 |---|---|
 | `backend/` | Go 1.25, `net/http`, `pgx/v5`, PostgreSQL. Отдаёт API и собранный фронтенд |
 | `frontend/` | React + TypeScript + Vite |
-| `content/<go\|js\|sql>/` | Курсы в файлах, ими заполняется БД |
+| `content/<go\|js\|sql\|git\|python\|react\|csharp>/` | Курсы в файлах, ими заполняется БД |
 | `tools/validate-content.mjs` | Проверка формата и запуск всех эталонных решений |
 
 Прод: один Docker-контейнер на Render (free) + Neon PostgreSQL. Один origin, CORS не нужен.
@@ -21,7 +21,7 @@
 
 ```json
 {
-  "slug": "go", "title": "...", "description": "...", "language": "go|js|sql", "level": "...",
+  "slug": "go", "title": "...", "description": "...", "language": "go|js|sql|git|python|react|csharp", "level": "...",
   "modules": [{ "slug": "basics", "title": "...", "lessons": ["hello-world"] }]
 }
 ```
@@ -45,6 +45,8 @@
 Slug и key: `[a-z0-9-]+`. Slug урока уникален в курсе, key шага — в уроке. Slug урока = имя папки.
 Markdown — GFM без HTML и без картинок. Заголовок шага не повторяется в тексте, разделы начинаются с `##`.
 
+Языки `git`, `python`, `react`, `csharp` проверяют модули `tools/checkers/<language>.mjs`.
+
 ### `check` для задач
 
 1. **stdout** (go, js): запуск программы на каждый тест, сравнение stdout. Перед сравнением `\r\n`→`\n`, у каждой строки срезаются пробелы справа, срезаются пустые строки в конце.
@@ -55,6 +57,13 @@ Markdown — GFM без HTML и без картинок. Заголовок ша
    - Задача решена, если процесс завершился без ошибки, есть хотя бы один PASS и ни одного FAIL. Остальной stdout показывается как вывод программы.
 3. **sql** (SQLite): `{ "kind": "sql", "setup": "shop.sql", "ordered": false, "verify": "SELECT ..." }`.
    `setup` — путь к файлу относительно папки урока (разрешено `../../shared/x.sql`). На двух чистых БД выполняется setup и затем решение ученика / эталон. Сравнивается результат последнего запроса, вернувшего столбцы; если задан `verify` — результат `verify` после выполнения. Сравниваются число столбцов и строки (числа с точностью 1e-6); имена столбцов не сравниваются; порядок строк важен только при `ordered: true`.
+
+4. **python**: `stdout` (со `stdin`) и `harness`. Тестовый код выполняется после кода ученика в том же пространстве имён; доступны `test(name, fn)` (fn обычная или async), `assert_equal(actual, expected, msg="")` и обычный `assert`. Модуль ученика выполняется с `__name__ == "__main__"`, допустим `await` верхнего уровня. Доступна стандартная библиотека, кроме потоков, процессов, сети и `input()` без stdin.
+5. **csharp**: `stdout` (со `stdin`) и `harness`. Для `stdout` ученик пишет программу (top-level statements или `Main`). Для `harness` код ученика не содержит точки входа, а файл проверки — вторая единица компиляции с top-level statements и вызовами `await Check.Test("имя", () => {...})` (есть async-вариант), `Check.Equal(expected, actual)`, `Check.True(cond, msg)`, `Check.Throws<T>(...)`. Включены ImplicitUsings и Nullable. Только BCL: без NuGet, ASP.NET Core, сети, файлов и потоков (`Task` и `async` работают в одном потоке).
+6. **react**: только `harness`. Ученик пишет JSX-модуль; `import` разрешён из `react`, `react-dom`, остальное — по списку в `tools/checkers/README.md`; компонент объявляется на верхнем уровне и экспортируется по умолчанию. Тестовый файл — JSX с теми же именами в области видимости и помощниками `test`, `assert`, `assertEqual`, `render(<X/>)` → `{container, rerender, unmount}`, `screen.getByText/getByRole/getByLabelText/queryBy…`, `await click(el)`, `await type(el, "текст")`, `await waitFor(fn)`.
+7. **git**: `{ "kind": "git", "setup": "setup.sh", "verify": "verify.json" }`. `setup`, `starter` и `solution` — сценарии из строк-команд симулятора (git и простые `echo > >>`, `cat`, `ls`, `mkdir`, `rm`, `mv`). Ученик вводит команды в терминале; `verify` — массив условий о состоянии репозитория, формат описан в `tools/checkers/README.md`. Симулятор — один модуль для браузера и валидатора.
+
+Для python, csharp, react формат строк результата (`##PASS`/`##FAIL`) и правило успеха те же, что в harness выше. В API у `check` поле `setup` и `verify` для git содержат сам сценарий и сам массив.
 
 В БД и API пути к файлам заменены содержимым. Поля `data` шага:
 - theory: `{ markdown }`
@@ -129,6 +138,8 @@ JSON, camelCase. Ошибка: `{ "error": { "code": "...", "message": "по-р�
 Настоящие `cmd/compile` и `cmd/link`, собранные под `js/wasm`, плюс архивы пакетов. Ассеты не коммитятся, собираются скриптом `frontend/scripts/build-go-toolchain.sh` в `frontend/public/go-toolchain/<hash>/`, отдаются с `immutable` и gzip. Около 18 МБ сжатыми, грузятся только по первому запуску Go.
 
 Доступные пакеты: `fmt strings strconv errors sort math math/rand os bufio bytes time sync sync/atomic context unicode unicode/utf8 slices maps cmp encoding/json regexp io testing reflect container/heap container/list` и их зависимости. `net/http` в задачах недоступен, его можно объяснять в теории.
+
+Python: Pyodide в Worker. C#: .NET WASM + Roslyn в Worker. React: Sucrase + React с DOM-эмуляцией в Worker для проверок и песочница `iframe sandbox="allow-scripts"` (`/react-sandbox.html`, собственный CSP) для живого просмотра. Git: симулятор на TypeScript. Каждая среда грузится только по первому запуску и раздаётся с нашего домена.
 
 JavaScript: Web Worker, DOM нет. SQL: `sql.js` (SQLite в WASM).
 
