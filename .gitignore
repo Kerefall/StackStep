@@ -9,3 +9,4 @@ dist/
 /frontend/public/go-toolchain/
 *.wasm
 coverage/
+/frontend/public/runtimes/

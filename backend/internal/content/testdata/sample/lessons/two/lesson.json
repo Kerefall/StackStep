@@ -1,0 +1,3 @@
+{"title":"Второй","summary":"О втором","minutes":10,"steps":[
+ {"key":"task","type":"code","title":"Задача","file":"task.md","starter":"start.sql","solution":"solution.sql",
+  "hints":["Подсказка"],"check":{"kind":"sql","setup":"../../shared/t.sql","ordered":true}}]}

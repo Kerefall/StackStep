@@ -1,0 +1,2 @@
+{"title":"Коммит","summary":"","minutes":5,"steps":[{"key":"c","type":"code","title":"К","file":"t.md","starter":"start.sh","solution":"sol.sh",
+ "check":{"kind":"git","setup":"setup.sh","verify":"verify.json"}}]}

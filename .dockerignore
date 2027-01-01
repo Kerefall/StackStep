@@ -1,0 +1,16 @@
+.git
+.github
+.claude
+**/.DS_Store
+**/.env
+**/.env.*
+**/node_modules
+**/bin
+**/obj
+**/.build
+docs
+tools
+backend/tmp
+frontend/dist
+frontend/public/go-toolchain
+frontend/public/runtimes

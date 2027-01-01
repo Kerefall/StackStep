@@ -1,0 +1,2 @@
+{"slug":"sample","title":"Пример","description":"Описание","language":"sql","level":"Начальный",
+ "modules":[{"slug":"basics","title":"Основы","lessons":["one"]},{"slug":"more","title":"Дальше","lessons":["two"]}]}

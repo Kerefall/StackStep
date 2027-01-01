@@ -106,7 +106,7 @@ JSON, camelCase. Ошибка: `{ "error": { "code": "...", "message": "по-р�
 | `GET /api/courses/{course}/lessons/{lesson}` | `{course:{slug,title,language}, module:{slug,title}, lesson:{slug,title,summary,minutes,steps:[{key,type,title,data}]}, prev:{slug,title}\|null, next:{slug,title}\|null}` |
 | `GET /api/progress` | `{items:[{course,lesson,step,completed,code,updatedAt}]}` |
 | `PUT /api/progress/{course}/{lesson}/{step}` | `{completed?,code?}` → `{item}`; `completed` не сбрасывается из true в false; `code` ≤ 64 КБ |
-| `POST /api/progress/merge` | `{items:[{course,lesson,step,completed,code,updatedAt}]}` → `{items}` (весь прогресс); completed = OR, код новее побеждает; до 2000 элементов |
+| `POST /api/progress/merge` | `{items:[{course,lesson,step,completed,code,updatedAt}]}` → `{items}` (весь прогресс); completed = OR, код новее побеждает; до 6000 элементов и до 16 МБ тела на запрос (больше — 400/413), больший объём клиент делит на несколько запросов |
 
 Админ (`role=admin`, иначе 401/403):
 

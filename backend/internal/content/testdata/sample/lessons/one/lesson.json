@@ -1,0 +1,4 @@
+{"title":"Первый","summary":"О первом","minutes":5,"steps":[
+ {"key":"intro","type":"theory","title":"Введение","file":"intro.md"},
+ {"key":"check","type":"quiz","title":"Вопрос","question":"Да?","multiple":false,
+  "options":[{"text":"Да","correct":true,"explanation":"Верно"},{"text":"Нет","correct":false,"explanation":"Неверно"}]}]}
