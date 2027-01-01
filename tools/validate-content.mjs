@@ -154,6 +154,8 @@ for (const dir of readdirSync(root).filter(d => existsSync(join(root, d, 'course
       const l = readJSON(join(ld, 'lesson.json')); if (!l) continue
       count.lessons++
       if (!l.title || !l.summary || !(l.minutes > 0) || !l.steps?.length) fail(w0, 'нужны title, summary, minutes, steps')
+      if (l.minutes > 10) fail(w0, `minutes=${l.minutes}, максимум 10: разбейте урок`)
+      if (l.steps?.length > 6) fail(w0, `${l.steps.length} шагов, максимум 6: разбейте урок`)
       const keys = new Set()
       for (const s of l.steps ?? []) {
         const w = `${w0}/${s.key}`
@@ -171,6 +173,8 @@ for (const dir of readdirSync(root).filter(d => existsSync(join(root, d, 'course
           const md = read(s.file)
           if (md != null) {
             if (!md.trim()) fail(w, 'пустой текст')
+            const words = md.replace(/```[\s\S]*?```/g, '').split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x)).length
+            if (words > 250) fail(w, `${words} слов без учёта кода, максимум 250: разбейте шаг или урок`)
             if (/^# /m.test(md.replace(/```[\s\S]*?```/g, ''))) fail(w, 'заголовок первого уровня в тексте')
           }
         }
