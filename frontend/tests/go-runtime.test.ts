@@ -63,6 +63,8 @@ func main() {
   it('находит взаимную блокировку', async () => {
     const r = await run('package main\nimport "time"\nfunc main() {\n\ttime.Sleep(30*time.Millisecond)\n\tch := make(chan int)\n\tch <- 1\n}')
     expect(r.problem).toMatchObject({ title: 'Взаимная блокировка: все горутины ждут', line: 6 })
+    const bare = await run('package main\n\nfunc main() {\n\tch := make(chan int)\n\t<-ch\n}')
+    expect(bare.problem).toMatchObject({ title: 'Взаимная блокировка: все горутины ждут', line: 5 })
   })
   it('компилирует код вместе с проверкой', async () => {
     const check = 'package main\nimport "fmt"\nfunc main() { if sum(2, 3) == 5 { fmt.Println("##PASS a") } }'

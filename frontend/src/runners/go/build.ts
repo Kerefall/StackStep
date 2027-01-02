@@ -20,7 +20,11 @@ export type BuildResult = { ok: true; wasm: Uint8Array<ArrayBuffer> } | { ok: fa
 
 const WORK = '/work'
 
-export async function buildGo(tc: Toolchain, sources: SourceFile[]): Promise<BuildResult> {
+// os тянет за собой syscall/js. Без него среда выполнения вместо «deadlock» падает с nil pointer dereference.
+const SUPPORT: SourceFile = { name: 'zz_support.go', code: 'package main\n\nimport _ "os"\n' }
+
+export async function buildGo(tc: Toolchain, program: SourceFile[]): Promise<BuildResult> {
+  const sources = program.every(s => /^\s*package\s+main\b/m.test(s.code)) ? [...program, SUPPORT] : program
   const enc = new TextEncoder()
   const { index, public: allowed } = tc.manifest
   const files: Record<string, Uint8Array> = {}
