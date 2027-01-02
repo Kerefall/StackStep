@@ -803,7 +803,7 @@ function reword(x: Ctx, item: TodoItem): void {
 function stopForEdit(x: Ctx, seq: RebaseState, item: TodoItem): number {
   seq.stopped = { hash: item.hash!, item, amend: true }
   x.wt.sequence = seq
-  x.err(`Stopped at ${x.s.short(item.hash!)}...  ${x.s.subject(item.hash!)}\nYou can amend the commit now, with\n\n  git commit --amend \n\nOnce you are satisfied with your changes, run\n\n  git rebase --continue\n`)
+  x.err(`Stopped at ${x.s.short(item.hash!)}...  # ${x.s.subject(item.hash!)}\nYou can amend the commit now, with\n\n  git commit --amend \n\nOnce you are satisfied with your changes, run\n\n  git rebase --continue\n`)
   return 0
 }
 

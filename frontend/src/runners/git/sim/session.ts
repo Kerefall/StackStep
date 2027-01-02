@@ -8,7 +8,7 @@ import { Config, GitError, fatal, unsupported } from './repo.ts'
 import { DIFF_SPEC, LOG_SPEC, blameCommand, diffCommand, logCommand, showCommand } from './show.ts'
 import { EditorNeeded, HOME, START_DIR, State } from './state.ts'
 import { parseArgs } from './context.ts'
-import { basename, byteLength, dirname, globToRegExp, inside, posixRegExp } from './util.ts'
+import { basename, byteLength, dirname, globToRegExp, inside, posixRegExp, RegexError } from './util.ts'
 
 export interface Chunk { fd: 1 | 2; text: string }
 export interface EditorRequest { kind: 'message' | 'rebase' | 'file'; text: string; hint: string; title: string; command: string }
@@ -56,7 +56,9 @@ export class Session {
       if (e instanceof Exit) code = e.code
       else if (e instanceof EditorNeeded) {
         code = 1
-        const simple = node.t === 'simple' && !node.redirects.length
+        // Редактор открывается, если его ждёт последняя команда цепочки: heredoc из окна достанется именно ей.
+        const last = tail(node)
+        const simple = last === e.node && last.t === 'simple' && !last.redirects.length
         if (simple) editor = { kind: e.kind, text: e.text, hint: e.hint, title: e.kind === 'file' ? e.message : input, command: e.kind === 'file' ? `cat > ${quoteArg(e.message)}` : input }
         put(2)(e.kind === 'file' ? 'Редактор открывается только в терминале на странице. В сценарии используйте cat > файл <<\'EOF\'\n' : `${e.message}\n`)
       } else if (e instanceof RangeError) { code = 2; put(2)('sh: слишком глубокая вложенность команд\n') } else throw e
@@ -98,7 +100,13 @@ export class Session {
         const words = node.words.flatMap(w => this.expand(w, io))
         const assigns = node.assigns.map(([k, w]): [string, string] => [k, this.expand(w, io, false).join(' ')])
         if (!words.length) { for (const [k, v] of assigns) this.vars[k] = v; return this.redirected(node.redirects, io, () => 0) }
-        return this.redirected(node.redirects, { ...io, env: { ...io.env, ...Object.fromEntries(assigns) } }, i => this.command(words, i))
+        try {
+          return this.redirected(node.redirects, { ...io, env: { ...io.env, ...Object.fromEntries(assigns) } }, i => this.command(words, i))
+        } catch (e) {
+          // Внешняя команда перезаписывает внутреннюю (хук, alias с «!»).
+          if (e instanceof EditorNeeded) e.node = node
+          throw e
+        }
       }
     }
   }
@@ -176,6 +184,14 @@ export class Session {
   }
 
   private command(argv: string[], io: Io): number {
+    try { return this.dispatch(argv, io) } catch (e) {
+      if (!(e instanceof RegexError)) throw e
+      const name = argv[0]!
+      io.err(`${name === 'git' ? 'fatal' : name}: ${e.message}\n`)
+      return name === 'git' ? 128 : name === 'grep' ? 2 : 1
+    }
+  }
+  private dispatch(argv: string[], io: Io): number {
     const [name, ...args] = argv as [string, ...string[]]
     if (this.depth > 40) throw new RangeError('depth')
     if (name === 'git') {
@@ -332,6 +348,9 @@ export class Session {
       const o = flags(args)
       for (const a of o.rest) {
         const p = this.state.fs.resolve(a, this.cwd)
+        let parent = dirname(p)
+        while (!this.state.fs.exists(parent)) parent = dirname(parent)
+        if (this.state.fs.isFile(parent)) { io.err(`mkdir: ${a}: Not a directory\n`); return 1 }
         if (this.state.fs.exists(p) && !(o.flags.has('p') && this.state.fs.isDir(p))) { io.err(`mkdir: ${a}: File exists\n`); return 1 }
         if (!o.flags.has('p') && !this.state.fs.isDir(dirname(p))) { io.err(`mkdir: ${dirname(a) || a}: No such file or directory\n`); return 1 }
         this.state.fs.mkdirp(p)
@@ -399,16 +418,16 @@ export class Session {
       return this.sub(t, args, io)
     },
     bash: (args, io) => this.builtins['sh']!(args, io),
-    nano: args => this.edit(args),
-    vim: args => this.edit(args),
-    vi: args => this.edit(args),
-    code: args => this.edit(args),
+    nano: (args, io) => this.edit('nano', args, io),
+    vim: (args, io) => this.edit('vim', args, io),
+    vi: (args, io) => this.edit('vi', args, io),
+    code: (args, io) => this.edit('code', args, io),
   }
-  private edit(args: string[]): number {
+  private edit(name: string, args: string[], io: Io): number {
     const a = args.find(x => !x.startsWith('-'))
-    if (!a) throw new GitErrorAsShell('укажите файл: nano файл')
+    if (!a) { io.err(`${name}: укажите файл: ${name} файл\n`); return 1 }
     const p = this.state.fs.resolve(a, this.cwd), problem = this.cannotWrite(p)
-    if (problem) throw new GitErrorAsShell(`${a}: ${problem}`)
+    if (problem) { io.err(`${name}: ${a}: ${problem}\n`); return 1 }
     const e = new EditorNeeded('file', this.state.fs.read(p) ?? '', 'Измените файл и сохраните.')
     e.message = a
     throw e
@@ -534,7 +553,11 @@ export class Session {
     s.env = { ...this.vars, ...io.env }
     const shell: Io['shell'] = (source, params = [], dir = cwd, hook) => this.sub(source, params, hook ? { ...io, stdin: hook.stdin, out: io.err } : io, dir)
     const base = { ...io, cwd, s, shell, env: s.env }
-    const again = (a: string[], dir: string) => this.gitCommand(a, dir, io)
+    // Вложенные вызовы (clone и add внутри submodule) — та же команда ученика: часы не двигаются.
+    const again = (a: string[], dir: string) => {
+      const clock = s.clock
+      try { return this.gitCommand(a, dir, io) } finally { s.clock = clock }
+    }
     try {
       if (cmd === 'init') return this.init(args, cwd, io)
       if (cmd === 'clone') return clone(base, args, again)
@@ -588,8 +611,7 @@ export class Session {
   }
 }
 
-/** Ошибка встроенной команды: печатается как обычная ошибка терминала. */
-class GitErrorAsShell extends EditorNeeded { constructor(m: string) { super('message', '', ''); this.message = m } }
+const tail = (n: Node): Node => n.t === 'and' ? tail(n.b) : n.t === 'list' && n.items.length ? tail(n.items.at(-1)!) : n
 
 const unescape = (s: string) => s.replace(/\\(n|t|r|\\|")/g, (_, c: string) => ({ n: '\n', t: '\t', r: '\r', '\\': '\\', '"': '"' }[c]!))
 export const quoteArg = (a: string): string => /^[\w./=:@%+,~^{}-]+$/.test(a) ? a : `'${a.replace(/'/g, `'\\''`)}'`

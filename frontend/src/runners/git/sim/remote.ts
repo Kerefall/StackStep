@@ -132,7 +132,12 @@ export function pull(x: Ctx, argv: string[]): number {
     if (useRebase && !s.isAncestor(other, head) && diverged) {
       // Коммиты, которые раньше пришли с сервера и были там переписаны, заново не переносятся.
       const fork = oldUp && !s.isAncestor(oldUp, other) && s.isAncestor(oldUp, head) ? oldUp : null
-      return rebase(x, [...(auto ? ['--autostash'] : []), '--onto', other, fork ?? other])
+      // Записи reflog от этого переноса git подписывает командой pull, а не rebase.
+      const logs = () => [wt.log, ...(cur === null ? [] : [repo.logs.get(`refs/heads/${cur}`) ?? []])]
+      const before = logs().map(l => l.length)
+      const result = rebase(x, [...(auto ? ['--autostash'] : []), '--onto', other, fork ?? other])
+      logs().forEach((l, i) => { for (const e of l.slice(before[i])) e.message = e.message.replace(/^rebase (?=\()/, `${action} `) })
+      return result
     }
   }
   const spec = { ...p, opts: { ...p.opts }, has: (n: string) => p.has(n), val: (n: string) => p.val(n) } as Parsed
@@ -142,6 +147,8 @@ export function pull(x: Ctx, argv: string[]): number {
   return code
 }
 
+const noUpstream = (cur: string, remote: string) => fatal(`The current branch ${cur} has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream ${remote} ${cur}\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.\n`)
+
 export function push(x: Ctx, argv: string[]): number {
   const p = parseArgs('push', argv, 'u|set-upstream f|force force-with-lease=? force-if-includes tags follow-tags d|delete all|branches n|dry-run q|quiet v|verbose no-verify mirror prune atomic o|push-option=')
   const { s, repo, wt } = x
@@ -150,6 +157,10 @@ export function push(x: Ctx, argv: string[]): number {
   const remote = p.args[0] ?? s.config(repo, 'remote.pushDefault') ?? defaultRemote(x)
   if (!repo.remotes().includes(remote) && !s.locate(remote, wt.root || repo.gitDir)) {
     if (!p.args.length && !repo.remotes().length) throw fatal('No configured push destination.\nEither specify the URL from the command-line or configure a remote repository using\n\n    git remote add <name> <url>\n\nand then push using the remote name\n\n    git push <name>\n')
+    // Без единого настроенного remote git считает названный основным и сначала требует upstream.
+    const needsUpstream = p.args.length === 1 && !repo.remotes().length && cur !== null && !upstreamOf(s, repo, cur) &&
+      !p.has('set-upstream') && !s.configBool(repo, 'push.autoSetupRemote') && (s.config(repo, 'push.default') ?? 'simple') === 'simple'
+    if (needsUpstream) throw noUpstream(cur, remote)
     throw missing(urlOf(x, remote))
   }
   interface Ref { src: string | null; dst: string; force: boolean; label: string }
@@ -188,7 +199,7 @@ export function push(x: Ctx, argv: string[]): number {
       const up = upstreamOf(s, repo, cur)
       if (!up && !autoUp && mode !== 'current' && (p.args.length === 0 || mode === 'upstream') ) {
         if (s.configBool(repo, 'push.autoSetupRemote')) autoUp = true
-        else throw fatal(`The current branch ${cur} has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream ${remote} ${cur}\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.\n`)
+        else throw noUpstream(cur, remote)
       }
       const same = !up || up.remote !== remote || up.merge === `refs/heads/${cur}`
       if (!same && mode === 'simple') throw fatal(`The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push ${remote} HEAD:${up.merge.slice(11)}\n\nTo push to the branch of the same name on the remote, use\n\n    git push ${remote} HEAD\n\nTo choose either option permanently, see push.default in 'git help config'.\n\nTo avoid automatically configuring an upstream branch when its name\nwon't match the local branch, see option 'simple' of branch.autoSetupMerge\nin 'git help config'.\n`)

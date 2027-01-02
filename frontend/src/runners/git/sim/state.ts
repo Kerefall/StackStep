@@ -18,6 +18,8 @@ export class EditorNeeded extends Error {
   kind: 'message' | 'rebase' | 'file'
   text: string
   hint: string
+  /** Команда сценария, которой понадобился редактор. */
+  node?: object
   constructor(kind: 'message' | 'rebase' | 'file', text: string, hint: string) {
     super('Команда открывает редактор. В сценарии передайте текст через heredoc: git … <<\'EOF\'')
     this.kind = kind

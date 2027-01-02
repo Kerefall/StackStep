@@ -101,9 +101,16 @@ export function globToRegExp(glob: string, pathMode = true): RegExp {
 export const escapeRegExp = (s: string): string => s.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&')
 
 /** Регулярные выражения grep/sed (BRE и ERE) → JS. */
+/** Шаблон ученика не разбирается: текст ошибки как у настоящих grep и sed. */
+export class RegexError extends Error {
+  constructor(message: string) {
+    super(/Unterminated group/.test(message) ? 'Unmatched ( or \\(' : /character class/.test(message) ? 'Unmatched [, [^, [:, [., or [=' : 'Invalid regular expression')
+  }
+}
+
 export function posixRegExp(src: string, extended: boolean, flags = ''): RegExp {
   let s = src
   if (!extended) s = s.replace(/\\([(){}|+?])|([(){}|+?])/g, (_, esc: string | undefined, raw: string) => esc ?? `\\${raw}`)
   s = s.replace(/\[\[:(\w+):\]\]/g, (_, c: string) => `[${{ digit: '0-9', alpha: 'A-Za-zА-Яа-яЁё', alnum: '0-9A-Za-zА-Яа-яЁё', space: '\\s', upper: 'A-ZА-ЯЁ', lower: 'a-zа-яё' }[c] ?? ''}]`)
-  return new RegExp(s, flags)
+  try { return new RegExp(s, flags) } catch (e) { throw new RegexError((e as Error).message) }
 }
