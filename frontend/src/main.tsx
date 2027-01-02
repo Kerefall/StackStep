@@ -6,6 +6,7 @@ import '@fontsource-variable/jetbrains-mono'
 import './styles/base.css'
 import './styles/learn.css'
 import './styles/features.css'
+import { firstPaint } from './lib/firstPaint'
 import { rememberPage } from './lib/returnPath'
 import { router } from './router'
 import { watchErrors } from './api/report'
@@ -15,4 +16,5 @@ watchErrors()
 session.start()
 rememberPage(router.state.location)
 router.subscribe(s => { rememberPage(s.location) })
-createRoot(document.getElementById('root')!).render(<StrictMode><RouterProvider router={router} /></StrictMode>)
+const root = document.getElementById('root')!
+firstPaint(root, router, () => { createRoot(root).render(<StrictMode><RouterProvider router={router} /></StrictMode>) })

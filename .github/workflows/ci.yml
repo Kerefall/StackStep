@@ -1,0 +1,86 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      # Тесты сами поднимают PostgreSQL (internal/testdb), сервисный контейнер не нужен.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.embedded-postgres-go
+          key: embedded-postgres-${{ runner.os }}-${{ hashFiles('backend/go.sum') }}
+      - name: gofmt
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+      - run: go vet ./...
+      # По одному пакету: иначе первые запуски качают PostgreSQL одновременно.
+      - run: go test -p 1 ./...
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      # Тесты Go в браузере пропускаются: среды выполнения здесь не собираются.
+      - run: npm test
+      - run: npx vite build
+
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [go, js, sql, git, python, react, csharp]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      # Та же версия Go, что у компилятора в браузере (scripts/vercel-build.sh).
+      - if: matrix.course == 'go'
+        uses: actions/setup-go@v7
+        with:
+          go-version: 1.25.2
+          cache: false
+      - if: matrix.course == 'python'
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - if: matrix.course == 'csharp'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - if: matrix.course == 'react'
+        run: npm ci
+        working-directory: frontend
+      - run: node tools/validate-content.mjs ${{ matrix.course }}

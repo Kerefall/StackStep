@@ -84,7 +84,8 @@ func TestStatic(t *testing.T) {
 	io.WriteString(zw, "wasm-bytes")
 	zw.Close()
 	for name, data := range map[string]string{
-		"index.html": "<html>app</html>", "assets/app-1.js": big, "react-sandbox.html": "<html>s</html>", ".env": "secret",
+		"index.html": "<html>app</html>", "courses/js/hello/index.html": "<html>lesson</html>",
+		"assets/app-1.js": big, "react-sandbox.html": "<html>s</html>", ".env": "secret",
 		"go-toolchain/manifest.json": "{}", "go-toolchain/abc/compile.wasm": "wasm-bytes", "go-toolchain/abc/compile.wasm.gz": gz.String(),
 		"runtimes/python/manifest.json": "{}", "runtimes/python/abc/x/core.zip": "zip",
 	} {
@@ -114,6 +115,8 @@ func TestStatic(t *testing.T) {
 	}{
 		{"/", "no-cache", 200, "app"},
 		{"/courses/go", "no-cache", 200, "app"},
+		{"/courses/js/hello", "no-cache", 200, "lesson"},
+		{"/courses/js/hello/step", "no-cache", 200, "app"},
 		{"/reset?token=x", "no-cache", 200, "app"},
 		{"/assets/app-1.js", immutable, 200, "console"},
 		{"/assets/none.js", "no-store", 404, ""},

@@ -102,7 +102,7 @@
       "rewrites": [
         {
           "source": "/((?!assets/|go-toolchain/|runtimes/)[^.]*)",
-          "destination": "/index.html"
+          "destination": "/app.html"
         }
       ]
     },

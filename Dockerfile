@@ -20,6 +20,8 @@ WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
+# Из уроков сборка делает страницы для поисковиков.
+COPY content/ ../content/
 COPY --from=go-runtime /src/frontend/public/go-toolchain/ public/go-toolchain/
 COPY --from=csharp-runtime /src/frontend/public/runtimes/csharp/ public/runtimes/csharp/
 # Остальные среды (Python, React) собираются скриптами build-*.sh с доступом к node_modules.

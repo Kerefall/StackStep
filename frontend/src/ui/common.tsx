@@ -13,6 +13,7 @@ export function LoadError({ error, retry, notFound }: { error: unknown; retry: (
   const missing = error instanceof ApiError && error.status === 404
   return (
     <div className="page narrow" role="alert">
+      {missing && <meta name="robots" content="noindex" />}
       <h1>{missing ? notFound ?? 'Такой страницы нет' : 'Не удалось загрузить'}</h1>
       <p>{missing ? 'Возможно, материал переименовали или сняли с публикации.' : errorMessage(error)}</p>
       <p className="actions">

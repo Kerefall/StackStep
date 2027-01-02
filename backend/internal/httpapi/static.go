@@ -61,12 +61,13 @@ func (s *staticFiles) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if name == "" {
 		name = "index.html"
 	}
-	if s.serveFile(w, r, name) {
+	// Статические страницы курсов и уроков лежат в <адрес>/index.html.
+	if s.serveFile(w, r, name) || (!strings.Contains(path.Base(name), ".") && s.serveFile(w, r, name+"/index.html")) {
 		return
 	}
 	// Запрос за файлом не должен получить HTML: браузер примет его за скрипт или закэширует.
 	if hasPrefix(name, "assets/", "go-toolchain/", "runtimes/") || strings.Contains(path.Base(name), ".") ||
-		!s.serveFile(w, r, "index.html") {
+		(!s.serveFile(w, r, "app.html") && !s.serveFile(w, r, "index.html")) {
 		w.Header().Set("Cache-Control", "no-store")
 		http.Error(w, "404 not found", http.StatusNotFound)
 	}

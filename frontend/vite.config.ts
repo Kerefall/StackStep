@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { mockApi } from './mock/plugin'
+import { prerender } from './scripts/prerender.ts'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 
@@ -30,7 +31,7 @@ export default defineConfig(({ mode }) => {
   const mock = mode === 'mock'
   const proxy = mock ? undefined : { '/api': 'http://localhost:8080' }
   return {
-    plugins: [react(), jsPrelude(), ...(mock ? [mockApi()] : [])],
+    plugins: [react(), jsPrelude(), prerender(), ...(mock ? [mockApi()] : [])],
     server: { port: 5173, strictPort: true, proxy },
     preview: { port: 5174, strictPort: true, proxy },
     worker: { format: 'es' as const },

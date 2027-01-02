@@ -49,4 +49,11 @@ export function useResources<T>(items: { key: string; loader: () => Promise<T> }
 /** Загрузка закончилась ошибкой, и показать нечего. */
 export function failed(key: string): boolean { const e = entries.get(key); return !!e && !e.loading && !e.data }
 
+/** Ждёт конца загрузки, удачной или нет. */
+export const settled = (key: string) => new Promise<void>(done => {
+  const check = () => { if (entries.get(key)?.loading === false) { off(); done() } }
+  const off = subscribe(check)
+  check()
+})
+
 export function preload<T>(key: string, loader: () => Promise<T>) { if (missing(key)) load(key, loader) }
