@@ -188,6 +188,18 @@ dialog.drawer { margin: 0 0 0 auto; width: min(30rem, 100vw); max-width: 100vw; 
 .hljs-type, .hljs-attr, .hljs-attribute, .hljs-title.class_ { color: var(--syn-type) }
 .hljs-deletion { color: var(--error) }
 
+/* Ряд знаков под полем кода: на клавиатуре телефона их не найти. */
+.symbols { display: none }
+@media (pointer: coarse) {
+  /* Меньше 16px iOS увеличивает страницу при фокусе. */
+  :root { --editor-font: 16px }
+  input:not([type='checkbox'], [type='radio']), select, textarea, textarea.mono, .stdin textarea { font-size: max(16px, 1em) }
+  .wordmark { padding: 6px 0; margin: -6px 0 }
+  .symbols { display: flex; gap: .35rem; overflow-x: auto; padding: .4rem .6rem; border-top: 1px solid var(--line); background: var(--surface) }
+  .symbols button { flex: none; min-width: 40px; min-height: 40px; padding: 0 .5rem; font-family: var(--mono); font-variant-ligatures: none; font-size: 1rem; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; touch-action: manipulation }
+  .symbols button:disabled { opacity: .5 }
+}
+
 @media (max-width: 560px) {
   .register-link { display: none }
   .nav-link { padding: .55rem .4rem }

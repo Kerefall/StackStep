@@ -1,4 +1,4 @@
-import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
+import { defaultKeymap, history, historyKeymap, indentMore, indentWithTab, undo } from '@codemirror/commands'
 import { go } from '@codemirror/lang-go'
 import { javascript } from '@codemirror/lang-javascript'
 import { python } from '@codemirror/lang-python'
@@ -11,6 +11,7 @@ import { Decoration, type DecorationSet, drawSelection, EditorView, highlightAct
 import { tags as t } from '@lezer/highlight'
 import { useEffect, useRef } from 'react'
 import type { Language } from '../api/types'
+import { straighten } from '../lib/punct'
 
 const languages: Record<Language, () => Extension> = {
   go: () => [go(), indentUnit.of('\t')],
@@ -20,6 +21,17 @@ const languages: Record<Language, () => Extension> = {
   python: () => [python(), indentUnit.of('    ')],
   csharp: () => [StreamLanguage.define(csharp), indentUnit.of('    ')],
   git: () => [StreamLanguage.define(shell), indentUnit.of('  ')],
+}
+
+// На клавиатуре телефона нет Tab, а скобки и знаки спрятаны.
+const symbols: Record<Language, string> = {
+  go: '( ) { } [ ] := = " \' . , ! & | < > + - * / ;',
+  js: '( ) { } [ ] ; = " \' ` $ => . , ! + - * / < > & |',
+  react: '( ) { } [ ] < > / = => " \' ` $ ; . , ! & | ?',
+  sql: '( ) \' , * = < > ; . _ %',
+  python: '( ) [ ] : = " \' # _ { } . , + - * / < >',
+  csharp: '( ) { } [ ] ; = " \' . , ! & | < > + - * / =>',
+  git: '- -- " . / ~ | >',
 }
 
 const colors = HighlightStyle.define([
@@ -33,7 +45,7 @@ const colors = HighlightStyle.define([
 ])
 
 const theme = EditorView.theme({
-  '&': { backgroundColor: 'var(--code-bg)', color: 'var(--text)', fontSize: '15px', height: '100%' },
+  '&': { backgroundColor: 'var(--code-bg)', color: 'var(--text)', fontSize: 'var(--editor-font, 15px)', height: '100%' },
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': { fontFamily: 'var(--mono)', lineHeight: '1.6', fontVariantLigatures: 'none', minHeight: 'var(--editor-min, 16rem)' },
   '.cm-content': { padding: '12px 0', caretColor: 'var(--strong)' },
@@ -95,6 +107,12 @@ export default function Editor(props: Props) {
           keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
           languages[language](), syntaxHighlighting(colors), theme, errorLine,
           EditorView.contentAttributes.of({ 'aria-label': label, autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }),
+          EditorView.inputHandler.of((target, from, to, text) => {
+            const fixed = straighten(target.state.sliceDoc(from, to), text)
+            if (fixed === null || target.state.readOnly) return false
+            target.dispatch({ changes: { from, to, insert: fixed }, selection: { anchor: from + fixed.length }, userEvent: 'input.type', scrollIntoView: true })
+            return true
+          }),
           locked.current.of(EditorState.readOnly.of(latest.current.readOnly ?? false)),
           EditorView.updateListener.of(u => { if (u.docChanged) latest.current.onChange(u.state.doc.toString()) }),
         ],
@@ -111,5 +129,27 @@ export default function Editor(props: Props) {
   useEffect(() => { view.current?.dispatch({ effects: locked.current.reconfigure(EditorState.readOnly.of(readOnly)) }) }, [readOnly])
   useEffect(() => { view.current?.dispatch({ effects: setErrorLine.of(props.errorLine) }) }, [props.errorLine])
 
-  return <div ref={host} className="editor" />
+  const edit = (action: (v: EditorView) => void) => {
+    const v = view.current
+    if (!v || v.state.readOnly) return
+    action(v)
+    v.focus()
+  }
+  const type = (text: string) => edit(v => { v.dispatch(v.state.replaceSelection(text), { userEvent: 'input.type', scrollIntoView: true }) })
+  const indent = () => edit(v => {
+    if (v.state.selection.main.empty) v.dispatch(v.state.replaceSelection(v.state.facet(indentUnit)), { userEvent: 'input.type', scrollIntoView: true })
+    else indentMore(v)
+  })
+
+  return (
+    <>
+      <div ref={host} className="editor" />
+      {/* Отмена pointerdown и mousedown оставляет фокус в редакторе и не закрывает клавиатуру. */}
+      <div className="symbols" role="toolbar" aria-label="Символы для кода" onPointerDown={e => { e.preventDefault() }} onMouseDown={e => { e.preventDefault() }}>
+        <button type="button" aria-label="Вставить отступ" disabled={readOnly} onClick={indent}>Tab</button>
+        {symbols[language].split(' ').map(c => <button key={c} type="button" aria-label={`Вставить ${c}`} disabled={readOnly} onClick={() => { type(c) }}>{c}</button>)}
+        <button type="button" aria-label="Отменить" disabled={readOnly} onClick={() => { edit(undo) }}>↶</button>
+      </div>
+    </>
+  )
 }

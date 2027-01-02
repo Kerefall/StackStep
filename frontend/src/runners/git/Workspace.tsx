@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { straightenValue } from '../../lib/punct'
 import { Cancelled, RunnerUnavailable, type WorkspaceProps } from '../types'
 import { editorCommand, type Completion, type Entry, type View } from './engine'
 import { Host, Timeout } from './host'
@@ -7,6 +8,7 @@ import './workspace.css'
 
 const COMMAND_TIMEOUT = 5000
 const SHOWN = 200
+const SYMBOLS = ['-', '--', '"', '.', '/', '~', '|', '>']
 
 const join = (log: string, block: string) => log.trim() ? `${log.replace(/\n+$/, '')}\n${block}` : block
 const comments = (starter: string) => starter.split('\n').filter(l => l.startsWith('#')).map(l => l.replace(/^#\s?/, ''))
@@ -148,6 +150,16 @@ export default function Workspace({ task, code, onChange, disabled }: WorkspaceP
     else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); setLines([]) }
   }
 
+  const edited = (value: string) => { setInput(value); setOptions(''); cursor.current = null }
+  const type = (text: string) => {
+    const el = field.current
+    if (!el || disabled) return
+    el.setRangeText(text, el.selectionStart, el.selectionEnd, 'end')
+    edited(el.value)
+    el.focus()
+  }
+  const press = (action: () => void) => { action(); field.current?.focus() }
+
   const closeEditor = () => { refocus.current = true; setEditor(null) }
   const save = () => {
     if (!editor || busy || disabled) return
@@ -195,10 +207,24 @@ export default function Workspace({ task, code, onChange, disabled }: WorkspaceP
             <textarea
               id={`${id}i`} ref={field} value={input} rows={input.split('\n').length} readOnly={disabled} aria-busy={busy}
               spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" enterKeyHint="send" placeholder={lines.length ? '' : 'команда'}
-              onChange={e => { setInput(e.target.value); setOptions(''); cursor.current = null }}
+              onChange={e => {
+                const el = e.target
+                const kind = (e.nativeEvent as InputEvent).inputType
+                const fixed = kind === 'insertText' || kind === 'insertReplacementText' ? straightenValue(input, el.value) : null
+                if (fixed) { el.value = fixed.value; el.setSelectionRange(fixed.caret, fixed.caret) }
+                edited(el.value)
+              }}
               onKeyDown={onKeyDown}
             />
           </div>
+        </div>
+      )}
+      {!editor && (
+        <div className="symbols" role="toolbar" aria-label="Символы для кода" onPointerDown={e => { e.preventDefault() }} onMouseDown={e => { e.preventDefault() }}>
+          <button type="button" aria-label="Дополнить (Tab)" disabled={disabled} onClick={() => { press(() => { if (input.trim()) void complete() }) }}>Tab</button>
+          <button type="button" aria-label="Предыдущая команда" disabled={disabled} onClick={() => { press(() => { recall(-1) }) }}>↑</button>
+          <button type="button" aria-label="Следующая команда" disabled={disabled} onClick={() => { press(() => { recall(1) }) }}>↓</button>
+          {SYMBOLS.map(c => <button key={c} type="button" aria-label={`Вставить ${c}`} disabled={disabled} onClick={() => { type(c) }}>{c}</button>)}
         </div>
       )}
       {error && <p className="notice error" role="alert">{error}</p>}

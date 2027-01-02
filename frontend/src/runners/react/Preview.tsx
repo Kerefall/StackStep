@@ -99,8 +99,8 @@ export default function Preview({ code }: PreviewProps) {
   return (
     <section className={s.preview} aria-label="Просмотр">
       <header className={s.head}>
-        <span>Просмотр</span>
-        <button type="button" onClick={() => { setRestarts(n => n + 1) }}>Запустить заново</button>
+        <h3>Просмотр</h3>
+        <button type="button" className="button small quiet" onClick={() => { setRestarts(n => n + 1) }}>Запустить заново</button>
       </header>
       {job && src ? <Frame key={job.id} job={job} src={src} onLog={onLog} onTrouble={onTrouble} /> : !trouble && <p className={s.wait}>Загружаю React…</p>}
       <div role="status">

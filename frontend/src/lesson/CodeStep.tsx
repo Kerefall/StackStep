@@ -136,7 +136,7 @@ export function CodeStep({ data, draft, completed, onDraft, onPass }: Props) {
           </div>
           {!run.busy && !run.report && !run.error && completed && <p className="muted">Вы уже решили эту задачу.</p>}
         </div>
-        {Preview && <section className="preview" aria-label="Просмотр"><h3>Просмотр</h3><Suspense fallback={<p className="muted">Открываем просмотр…</p>}><Preview code={code} /></Suspense></section>}
+        {Preview && <div className="preview"><Suspense fallback={<p className="muted">Открываем просмотр…</p>}><Preview code={code} /></Suspense></div>}
       </div>
     </div>
   )

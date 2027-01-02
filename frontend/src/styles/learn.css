@@ -71,6 +71,8 @@
 .step-name { display: block; margin-top: .4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .step-title { font-size: 1.5rem; margin-bottom: 1rem }
 .step-footer { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem }
+.step-footer > span:empty { display: none }
+.step-footer > :last-child { margin-left: auto }
 
 .prose { font-size: 1.125rem; line-height: 1.7 }
 .prose > :last-child { margin-bottom: 0 }
@@ -170,9 +172,18 @@ summary.test-title { cursor: pointer }
 .progress-list .bar { max-width: 30rem; margin: .5rem 0 }
 .progress-list .button { border-color: var(--accent) }
 
+/* Высота нажатия не меньше 40px, отрицательные поля не дают сдвинуть вёрстку. */
+@media (pointer: coarse) {
+  .lesson-place a { padding: 8px 0; margin: -8px 0 }
+  summary.test-title { padding: 7px 0; margin: -7px 0 }
+  .git-repo summary { padding: 9px 0; margin: -3px 0 }
+}
+
 @media (max-width: 560px) {
   .lesson-module { display: none }
-  .lesson-place { flex: 1; justify-content: space-between }
+  .lesson-place { flex: 1; flex-wrap: nowrap; justify-content: space-between }
+  .lesson-place a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .lesson-place button { flex: none }
   .lesson-counts { width: 100% }
   .lesson-counts > span { flex: 1 }
   .step-name { font-size: .8125rem }
