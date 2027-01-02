@@ -1,0 +1,47 @@
+{
+  "title": "Практика: группировка чего угодно",
+  "summary": "Обобщённые функции для реальных данных.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "group-by",
+      "type": "code",
+      "title": "Сгруппировать по ключу",
+      "file": "group-by.md",
+      "starter": "group-by.start.go",
+      "solution": "group-by.solution.go",
+      "hints": [
+        "Группировка — тот же приём с `append`, что и раньше, только ключ вычисляет функция `key`.",
+        "В `reduce` заведите `acc := start` и обновляйте его в цикле: `acc = f(acc, it)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "group-by.test.go"
+      }
+    },
+    {
+      "key": "overuse",
+      "type": "quiz",
+      "title": "Нужен ли здесь обобщённый код",
+      "question": "Функция принимает значение и вызывает у него метод `Save() error`, больше ничего. Как объявить параметр?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Обычным интерфейсом: `func store(s Saver) error`",
+          "correct": true,
+          "explanation": "Нужен только вызов метода, интерфейс выражает это проще."
+        },
+        {
+          "text": "`func store[T Saver](s T) error`",
+          "correct": false,
+          "explanation": "Сработает, но параметр типа ничего не добавляет."
+        },
+        {
+          "text": "`func store(s any) error`",
+          "correct": false,
+          "explanation": "Компилятор не проверит, что метод `Save` есть."
+        }
+      ]
+    }
+  ]
+}

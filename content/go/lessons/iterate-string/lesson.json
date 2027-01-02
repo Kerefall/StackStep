@@ -1,0 +1,75 @@
+{
+  "title": "Перебрать символы строки",
+  "summary": "range по строке, сравнение рун и превращение цифры в число.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "range-string",
+      "type": "theory",
+      "title": "Перебор строки",
+      "file": "range-string.md"
+    },
+    {
+      "key": "rune-digit",
+      "type": "quiz",
+      "title": "Цифра и число",
+      "question": "В переменной `r` лежит руна `'5'`. Как получить число 5?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`int(r)`",
+          "correct": false,
+          "explanation": "Это номер символа в Unicode, для `'5'` он равен 53."
+        },
+        {
+          "text": "`int(r - '0')`",
+          "correct": true,
+          "explanation": "Цифры идут подряд, поэтому разность с `'0'` и есть значение."
+        },
+        {
+          "text": "`string(r)`",
+          "correct": false,
+          "explanation": "Получится строка `\"5\"`, а не число."
+        }
+      ]
+    },
+    {
+      "key": "vowels",
+      "type": "code",
+      "title": "Гласные и цифры",
+      "file": "vowels.md",
+      "starter": "vowels.start.go",
+      "solution": "vowels.solution.go",
+      "hints": [
+        "Чтобы не перечислять гласные дважды, переведите строку в нижний регистр через `strings.ToLower`.",
+        "Можно написать `switch r` с веткой `case 'а', 'е', 'ё', ...`. Или использовать `strings.ContainsRune(\"аеёиоуыэюя\", r)`.",
+        "Цифры удовлетворяют условию `r >= '0' && r <= '9'`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "Ёлка стоит 1200 рублей\n",
+            "expected": "6 4\n"
+          },
+          {
+            "name": "Только гласные в верхнем регистре",
+            "stdin": "АЕЁИОУЫЭЮЯ\n",
+            "expected": "10 0\n"
+          },
+          {
+            "name": "Латинские буквы не считаются",
+            "stdin": "Oak 7\n",
+            "expected": "0 1\n"
+          },
+          {
+            "name": "Ничего подходящего",
+            "stdin": "брр, тсс!\n",
+            "expected": "0 0\n"
+          }
+        ]
+      }
+    }
+  ]
+}

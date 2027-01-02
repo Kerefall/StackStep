@@ -1,0 +1,53 @@
+{
+  "title": "Сортируем и берём часть",
+  "summary": "Упорядочиваем по одному или нескольким признакам и берём первые элементы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "order",
+      "type": "theory",
+      "title": "OrderBy, ThenBy, Take",
+      "file": "order.md"
+    },
+    {
+      "key": "page",
+      "type": "quiz",
+      "title": "Страницы",
+      "question": "На странице 10 товаров. Как получить **вторую** страницу?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`items.Skip(2).Take(10)`",
+          "correct": false,
+          "explanation": "Пропущены только два товара, а не целая страница."
+        },
+        {
+          "text": "`items.Take(10).Skip(10)`",
+          "correct": false,
+          "explanation": "Взяли первые десять и все их пропустили, ничего не осталось."
+        },
+        {
+          "text": "`items.Skip(10).Take(10)`",
+          "correct": true,
+          "explanation": "Первая страница пропущена, взяты следующие десять."
+        }
+      ]
+    },
+    {
+      "key": "leaderboard",
+      "type": "code",
+      "title": "Таблица рекордов",
+      "file": "leaderboard.md",
+      "starter": "leaderboard.start.cs",
+      "solution": "leaderboard.solution.cs",
+      "hints": [
+        "Один `OrderByDescending` и два `ThenBy` подряд.",
+        "`Take` ставьте после сортировки, иначе возьмёте случайных игроков."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "leaderboard.test.cs"
+      }
+    }
+  ]
+}

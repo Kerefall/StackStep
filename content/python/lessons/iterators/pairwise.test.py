@@ -1,0 +1,6 @@
+test("По порядку", lambda: assert_equal(is_sorted([1, 2, 2, 5]), True))
+test("Нарушение в конце", lambda: assert_equal(is_sorted([1, 5, 4]), False))
+test("Итератор", lambda: assert_equal(is_sorted(iter([3, 1])), False))
+test("Пусто", lambda: assert_equal(is_sorted([]), True))
+test("Один элемент", lambda: assert_equal(is_sorted(iter([7])), True))
+test("Строка", lambda: assert_equal(is_sorted("абв"), True))

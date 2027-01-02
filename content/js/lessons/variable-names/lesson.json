@@ -1,0 +1,67 @@
+{
+  "title": "Давайте понятные имена",
+  "summary": "Правила имён и договорённости о стиле.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "names",
+      "type": "theory",
+      "title": "Какие имена допустимы",
+      "file": "names.md"
+    },
+    {
+      "key": "valid",
+      "type": "quiz",
+      "title": "Допустимые имена",
+      "question": "Какие имена допустимы?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`user2`",
+          "correct": true,
+          "explanation": "Цифра может стоять где угодно, кроме начала."
+        },
+        {
+          "text": "`2user`",
+          "correct": false,
+          "explanation": "Имя не может начинаться с цифры."
+        },
+        {
+          "text": "`_total`",
+          "correct": true,
+          "explanation": "Подчёркивание разрешено в любом месте."
+        },
+        {
+          "text": "`total-price`",
+          "correct": false,
+          "explanation": "Дефис движок прочитает как минус."
+        },
+        {
+          "text": "`class`",
+          "correct": false,
+          "explanation": "Это зарезервированное слово."
+        }
+      ]
+    },
+    {
+      "key": "rename",
+      "type": "code",
+      "title": "Имена в порядок",
+      "file": "rename.md",
+      "starter": "rename.start.js",
+      "solution": "rename.solution.js",
+      "hints": [
+        "Последняя строка подсказывает нужные имена."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Сумма напечатана",
+            "expected": "Итого: 840\n"
+          }
+        ]
+      }
+    }
+  ]
+}

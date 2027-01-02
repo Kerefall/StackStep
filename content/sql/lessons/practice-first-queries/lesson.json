@@ -1,0 +1,70 @@
+{
+  "title": "Практика: знакомимся с библиотекой",
+  "summary": "Первые запросы к новой базе без подсказок в теории.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "books-list",
+      "type": "code",
+      "title": "Каталог книг",
+      "file": "books-list.md",
+      "starter": "books-list.start.sql",
+      "solution": "books-list.solution.sql",
+      "hints": [
+        "Нужны три столбца: `title`, `year`, `pages`.",
+        "Запрос состоит из двух строк: `SELECT …` и `FROM books`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "loan-pairs",
+      "type": "code",
+      "title": "Кто что брал",
+      "file": "loan-pairs.md",
+      "starter": "loan-pairs.start.sql",
+      "solution": "loan-pairs.solution.sql",
+      "hints": [
+        "Перечислите оба столбца и уберите повторы пар.",
+        "Одного `DISTINCT` после `SELECT` достаточно: он действует на всю пару."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "find-error",
+      "type": "quiz",
+      "title": "Найдите ошибку",
+      "question": "Запрос завершается синтаксической ошибкой. В чём дело?\n\n```sql\nSELECT title, pages,\nFROM books;\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ключевые слова нужно писать строчными буквами.",
+          "correct": false,
+          "explanation": "Регистр ключевых слов не важен."
+        },
+        {
+          "text": "Таблицу нужно указать раньше столбцов.",
+          "correct": false,
+          "explanation": "Порядок верный: сначала `SELECT`, затем `FROM`."
+        },
+        {
+          "text": "После последнего столбца стоит лишняя запятая.",
+          "correct": true,
+          "explanation": "Верно: после запятой база ждёт ещё один столбец, а встречает `FROM`."
+        },
+        {
+          "text": "Запрос нельзя переносить на вторую строку.",
+          "correct": false,
+          "explanation": "Переносы строк на смысл не влияют."
+        }
+      ]
+    }
+  ]
+}

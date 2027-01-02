@@ -1,0 +1,75 @@
+{
+  "title": "Отложить действие до конца функции",
+  "summary": "defer, порядок отложенных вызовов и момент вычисления аргументов.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "defer-idea",
+      "type": "theory",
+      "title": "Отложенные вызовы",
+      "file": "defer-idea.md"
+    },
+    {
+      "key": "defer-order-theory",
+      "type": "theory",
+      "title": "Порядок и аргументы",
+      "file": "defer-order-theory.md"
+    },
+    {
+      "key": "defer-order",
+      "type": "quiz",
+      "title": "Порядок отложенных вызовов",
+      "question": "Что напечатает функция?\n\n```go\nfunc run() {\n\tfor i := range 3 {\n\t\tdefer fmt.Print(i, \" \")\n\t}\n\tfmt.Print(\"конец \")\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`0 1 2 конец `",
+          "correct": false,
+          "explanation": "Отложенные вызовы ждут завершения функции, а не итерации."
+        },
+        {
+          "text": "`конец 0 1 2 `",
+          "correct": false,
+          "explanation": "Порядок отложенных вызовов обратный."
+        },
+        {
+          "text": "`конец 2 2 2 `",
+          "correct": false,
+          "explanation": "Аргумент `i` вычислен в момент `defer`, на каждой итерации свой."
+        },
+        {
+          "text": "`конец 2 1 0 `",
+          "correct": true,
+          "explanation": "Сначала обычная печать, затем отложенные вызовы от последнего к первому."
+        }
+      ]
+    },
+    {
+      "key": "tags",
+      "type": "code",
+      "title": "Закрыть теги",
+      "file": "tags.md",
+      "starter": "tags.start.go",
+      "solution": "tags.solution.go",
+      "hints": [
+        "`defer` нужно поставить до первого возможного `return`.",
+        "Сразу после печати `<p>` напишите `defer fmt.Println(\"</p>\")` и уберите печать в конце."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пустой текст",
+            "stdin": "-\n",
+            "expected": "<p>\n</p>\n"
+          },
+          {
+            "name": "Есть текст",
+            "stdin": "Привет\n",
+            "expected": "<p>\nПривет\n</p>\n"
+          }
+        ]
+      }
+    }
+  ]
+}

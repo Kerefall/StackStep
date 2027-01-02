@@ -1,0 +1,53 @@
+{
+  "title": "Метод вызывает сам себя",
+  "summary": "Решаем задачу через такую же, но поменьше.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "rec",
+      "type": "theory",
+      "title": "Матрёшка из вызовов",
+      "file": "rec.md"
+    },
+    {
+      "key": "base",
+      "type": "quiz",
+      "title": "Какого случая не хватает",
+      "question": "Что не так с методом `int Sum(int n) => n + Sum(n - 1);`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Рекурсивный метод нельзя записать стрелкой",
+          "correct": false,
+          "explanation": "Можно, если это одно выражение."
+        },
+        {
+          "text": "Нужно вызывать `Sum(n + 1)`",
+          "correct": false,
+          "explanation": "Тогда задача растёт, а не уменьшается."
+        },
+        {
+          "text": "Нет простого случая, вызовы никогда не закончатся",
+          "correct": true,
+          "explanation": "Нужно условие вроде «для нуля верни 0»."
+        }
+      ]
+    },
+    {
+      "key": "digits",
+      "type": "code",
+      "title": "Сумма цифр",
+      "file": "digits.md",
+      "starter": "digits.start.cs",
+      "solution": "digits.solution.cs",
+      "hints": [
+        "Простой случай: у числа меньше 10 сумма цифр равна самому числу.",
+        "Шаг: последняя цифра плюс сумма цифр остального числа."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "digits.test.cs"
+      }
+    }
+  ]
+}

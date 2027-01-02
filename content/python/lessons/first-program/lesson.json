@@ -1,0 +1,63 @@
+{
+  "title": "Ваша первая программа",
+  "summary": "Запустите первую программу на Python и поймёте, в каком порядке выполняются строки.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "print-text",
+      "type": "theory",
+      "title": "Как вывести текст",
+      "file": "print-text.md"
+    },
+    {
+      "key": "quotes-matter",
+      "type": "quiz",
+      "title": "Кавычки меняют смысл",
+      "question": "Что напечатает программа?\n\n```python\nprint(\"2 + 3\")\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, будет ошибка",
+          "correct": false,
+          "explanation": "Запись верная: это строка из пяти символов."
+        },
+        {
+          "text": "`5`",
+          "correct": false,
+          "explanation": "Так было бы без кавычек: `print(2 + 3)`."
+        },
+        {
+          "text": "`\"2 + 3\"`",
+          "correct": false,
+          "explanation": "Кавычки только отмечают границы строки, на экран они не попадают."
+        },
+        {
+          "text": "`2 + 3`",
+          "correct": true,
+          "explanation": "Внутри кавычек обычный текст. Python выводит его как есть и ничего не считает."
+        }
+      ]
+    },
+    {
+      "key": "hello",
+      "type": "code",
+      "title": "Табличка на двери",
+      "file": "hello.md",
+      "starter": "hello.start.py",
+      "solution": "hello.solution.py",
+      "hints": [
+        "Каждая строка вывода — отдельная команда `print`.",
+        "Скопируйте текст из условия и возьмите его в двойные кавычки."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Две строки",
+            "expected": "Кофейня «Маяк»\nОткрыто: 8:00-22:00\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Отложите и повторите действие",
+  "summary": "setTimeout, setInterval и их отмена.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "timeout",
+      "type": "theory",
+      "title": "setTimeout",
+      "file": "timeout.md"
+    },
+    {
+      "key": "zero",
+      "type": "quiz",
+      "title": "Нулевая задержка",
+      "question": "Что напечатается раньше: `setTimeout(() => console.log('А'), 0); console.log('Б');`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`А`, ведь задержка нулевая",
+          "correct": false,
+          "explanation": "Функция всё равно ждёт, пока закончится текущий код."
+        },
+        {
+          "text": "`Б`",
+          "correct": true,
+          "explanation": "Колбэк таймера запускается только после завершения текущего кода."
+        },
+        {
+          "text": "Порядок случайный",
+          "correct": false,
+          "explanation": "Порядок здесь определён точно."
+        }
+      ]
+    },
+    {
+      "key": "interval",
+      "type": "theory",
+      "title": "setInterval",
+      "file": "interval.md"
+    },
+    {
+      "key": "debounce",
+      "type": "code",
+      "title": "Подождать, пока допишут",
+      "file": "debounce.md",
+      "starter": "debounce.start.js",
+      "solution": "debounce.solution.js",
+      "hints": [
+        "Номер таймера храните в замыкании и отменяйте перед новым запуском."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "debounce.test.js"
+      }
+    }
+  ]
+}

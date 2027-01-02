@@ -1,0 +1,41 @@
+{
+  "title": "Практика: динамика и рейтинги",
+  "summary": "Оконные функции поверх группировки.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "monthly-growth",
+      "type": "code",
+      "title": "Рост выручки",
+      "file": "monthly-growth.md",
+      "starter": "monthly-growth.start.sql",
+      "solution": "monthly-growth.solution.sql",
+      "hints": [
+        "Поместите запрос из заготовки в CTE.",
+        "Снаружи вычтите `LAG(revenue) OVER (ORDER BY month)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "popular-by-genre",
+      "type": "code",
+      "title": "Самое популярное в жанре",
+      "file": "popular-by-genre.md",
+      "starter": "popular-by-genre.start.sql",
+      "solution": "popular-by-genre.solution.sql",
+      "hints": [
+        "Три шага: посчитать просмотры, расставить места внутри жанра, оставить первые.",
+        "Чтобы сохранить ничьи, используйте `RANK`, а не `ROW_NUMBER`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

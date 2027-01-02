@@ -1,0 +1,64 @@
+{
+  "title": "Сохранить значение в переменной",
+  "summary": "Что такое переменная и почему у неё есть тип.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "what-is-variable",
+      "type": "theory",
+      "title": "Имя, тип, значение",
+      "file": "what-is-variable.md"
+    },
+    {
+      "key": "assignment",
+      "type": "quiz",
+      "title": "Читаем присваивание",
+      "question": "Чему равна `x` в конце?\n\n```go\nvar x int = 10\nx = x + 5\nx *= 2\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "20",
+          "correct": false,
+          "explanation": "Так было бы без второй строки."
+        },
+        {
+          "text": "30",
+          "correct": true,
+          "explanation": "Сначала 10 + 5 = 15, затем 15 · 2 = 30."
+        },
+        {
+          "text": "10",
+          "correct": false,
+          "explanation": "Присваивание меняет значение переменной, старое теряется."
+        },
+        {
+          "text": "Код не соберётся: `x` не может равняться `x + 5`",
+          "correct": false,
+          "explanation": "Знак `=` здесь означает «записать», а не «равно»."
+        }
+      ]
+    },
+    {
+      "key": "swap-ish",
+      "type": "code",
+      "title": "Счёт матча",
+      "file": "swap-ish.md",
+      "starter": "swap-ish.start.go",
+      "solution": "swap-ish.solution.go",
+      "hints": [
+        "Прибавить к переменной можно так: `score = score + 6` или `score += 6`.",
+        "Штраф вычитается: `score -= 1` или `score--`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Счёт",
+            "stdin": "",
+            "expected": "Итоговый счёт: 15\n"
+          }
+        ]
+      }
+    }
+  ]
+}

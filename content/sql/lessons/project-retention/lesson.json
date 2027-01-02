@@ -1,0 +1,59 @@
+{
+  "title": "Проект: возвращаются ли пользователи",
+  "summary": "Когортный анализ: кто остался через месяц.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "cohorts",
+      "type": "theory",
+      "title": "Что такое когорта",
+      "file": "cohorts.md"
+    },
+    {
+      "key": "cohort-size",
+      "type": "code",
+      "title": "Когорты и первый месяц",
+      "file": "cohort-size.md",
+      "starter": "cohort-size.start.sql",
+      "solution": "cohort-size.solution.sql",
+      "hints": [
+        "В CTE соедините `users LEFT JOIN views` и для каждого просмотра вычислите номер месяца, как в примере.",
+        "Пользователя нужно посчитать один раз: `COUNT(DISTINCT CASE WHEN month_no = 1 THEN id END)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "read-cohorts",
+      "type": "quiz",
+      "title": "Читаем результат",
+      "question": "У мартовской когорты в столбце «следующий месяц» стоит 0. Какой вывод верен?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Новые пользователи хуже прежних: никто не вернулся.",
+          "correct": false,
+          "explanation": "Данных за апрель нет, судить рано."
+        },
+        {
+          "text": "В запросе ошибка: должен быть `NULL`.",
+          "correct": false,
+          "explanation": "Запрос честно посчитал ноль строк. Но показать такой ноль в отчёте без пояснения — ввести читателя в заблуждение."
+        },
+        {
+          "text": "Вывод сделать нельзя: апреля в данных ещё нет.",
+          "correct": true,
+          "explanation": "Верно. В отчёте такую клетку лучше оставить пустой."
+        },
+        {
+          "text": "В апреле сервис не работал.",
+          "correct": false,
+          "explanation": "Из данных это не следует."
+        }
+      ]
+    }
+  ]
+}

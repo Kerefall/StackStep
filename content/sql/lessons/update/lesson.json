@@ -1,0 +1,84 @@
+{
+  "title": "Меняем строки: UPDATE",
+  "summary": "Обновление по условию и по данным другой таблицы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "update",
+      "type": "theory",
+      "title": "UPDATE",
+      "file": "update.md"
+    },
+    {
+      "key": "update-null",
+      "type": "quiz",
+      "title": "Проверка на NULL",
+      "question": "Нужно поставить вес 100 товарам, у которых он не указан. Что делает `UPDATE products SET weight_g = 100 WHERE weight_g = NULL`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Обновит все товары.",
+          "correct": false,
+          "explanation": "Условие ни для одной строки не истинно."
+        },
+        {
+          "text": "Обновит товары без веса.",
+          "correct": false,
+          "explanation": "Сравнение `= NULL` никогда не истинно, нужен `IS NULL`."
+        },
+        {
+          "text": "Не изменит ни одной строки.",
+          "correct": true,
+          "explanation": "Верно: нужен `WHERE weight_g IS NULL`."
+        },
+        {
+          "text": "Завершится ошибкой: в `SET` и `WHERE` один столбец.",
+          "correct": false,
+          "explanation": "Это разрешено и встречается часто."
+        }
+      ]
+    },
+    {
+      "key": "raise-prices",
+      "type": "code",
+      "title": "Подорожание",
+      "file": "raise-prices.md",
+      "starter": "raise-prices.start.sql",
+      "solution": "raise-prices.solution.sql",
+      "hints": [
+        "Без `WHERE` подорожают все товары.",
+        "`SET price = ROUND(price * 1.12)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT id, price FROM products ORDER BY id;"
+      }
+    },
+    {
+      "key": "update-from-query",
+      "type": "theory",
+      "title": "Значения из другой таблицы",
+      "file": "update-from-query.md"
+    },
+    {
+      "key": "write-off",
+      "type": "code",
+      "title": "Списать проданное",
+      "file": "write-off.md",
+      "starter": "write-off.start.sql",
+      "solution": "write-off.solution.sql",
+      "hints": [
+        "Вместо единицы нужно количество именно этого товара из заказа.",
+        "Подзапрос: `SELECT i.quantity FROM order_items AS i WHERE i.order_id = 117 AND i.product_id = products.id`. Условие `WHERE` из заготовки сохраните."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT id, stock FROM products ORDER BY id;"
+      }
+    }
+  ]
+}

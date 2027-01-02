@@ -1,0 +1,34 @@
+{
+  "title": "Выйдите из цикла досрочно",
+  "summary": "Инструкции break и continue.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "break",
+      "type": "theory",
+      "title": "break и continue",
+      "file": "break.md"
+    },
+    {
+      "key": "first-divisor",
+      "type": "code",
+      "title": "Первый делитель",
+      "file": "first-divisor.md",
+      "starter": "first-divisor.start.js",
+      "solution": "first-divisor.solution.js",
+      "hints": [
+        "Число `d` — делитель, если `n % d === 0`.",
+        "После печати поставьте `break`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Делитель числа 91",
+            "expected": "Делитель: 7\n"
+          }
+        ]
+      }
+    }
+  ]
+}

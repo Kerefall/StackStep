@@ -1,0 +1,53 @@
+{
+  "title": "Лямбда помнит окружение",
+  "summary": "Используем в лямбде внешние переменные и обходим связанную с этим ловушку.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "capture",
+      "type": "theory",
+      "title": "Захват переменной",
+      "file": "capture.md"
+    },
+    {
+      "key": "loop",
+      "type": "quiz",
+      "title": "Ловушка цикла",
+      "question": "Что напечатает код?\n\n```csharp\nList<Action> actions = [];\nfor (int i = 0; i < 3; i++)\n{\n    actions.Add(() => Console.Write(i));\n}\nforeach (Action a in actions)\n{\n    a();\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`012`",
+          "correct": false,
+          "explanation": "Так было бы с копией `int copy = i;` внутри цикла."
+        },
+        {
+          "text": "`333`",
+          "correct": true,
+          "explanation": "Все лямбды захватили одну переменную `i`, а к моменту вызова она равна 3."
+        },
+        {
+          "text": "`222`",
+          "correct": false,
+          "explanation": "Цикл закончился, когда `i` стала равна 3, а не 2."
+        }
+      ]
+    },
+    {
+      "key": "discount-maker",
+      "type": "code",
+      "title": "Фабрика наценок",
+      "file": "discount-maker.md",
+      "starter": "discount-maker.start.cs",
+      "solution": "discount-maker.solution.cs",
+      "hints": [
+        "Лямбда в `Markup` пользуется параметром `percent`, он будет захвачен.",
+        "В `Limited` счётчик объявите снаружи лямбды, иначе он обнулится при каждом вызове."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "discount-maker.test.cs"
+      }
+    }
+  ]
+}

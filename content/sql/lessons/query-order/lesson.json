@@ -1,0 +1,65 @@
+{
+  "title": "В каком порядке выполняется запрос",
+  "summary": "Одна схема, которая объясняет почти все правила.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "steps",
+      "type": "theory",
+      "title": "Логический порядок",
+      "file": "steps.md"
+    },
+    {
+      "key": "execution-order",
+      "type": "quiz",
+      "title": "Порядок шагов",
+      "question": "В каком порядке логически выполняются части запроса?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING`",
+          "correct": false,
+          "explanation": "Так запрос записывают, но `SELECT` вычисляется после группировки."
+        },
+        {
+          "text": "`FROM` → `GROUP BY` → `WHERE` → `HAVING` → `SELECT`",
+          "correct": false,
+          "explanation": "`WHERE` отбирает строки до группировки, а не после."
+        },
+        {
+          "text": "`FROM` → `WHERE` → `SELECT` → `GROUP BY` → `HAVING`",
+          "correct": false,
+          "explanation": "Агрегаты в `SELECT` считаются по группам, поэтому группы должны появиться раньше."
+        },
+        {
+          "text": "`FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT`",
+          "correct": true,
+          "explanation": "Верно. Дальше идут `ORDER BY` и `LIMIT`."
+        }
+      ]
+    },
+    {
+      "key": "trace",
+      "type": "theory",
+      "title": "Читаем запрос по шагам",
+      "file": "trace.md"
+    },
+    {
+      "key": "fix-query",
+      "type": "code",
+      "title": "Почините запрос",
+      "file": "fix-query.md",
+      "starter": "fix-query.start.sql",
+      "solution": "fix-query.solution.sql",
+      "hints": [
+        "Какое из трёх условий относится к группе, а не к отдельной книге?",
+        "Перенесите `COUNT(*) >= 2` в `HAVING` после `GROUP BY`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Подзапрос, который видит внешнюю строку",
+  "summary": "Коррелированные подзапросы: сравнение внутри своей группы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "correlated",
+      "type": "theory",
+      "title": "Свой ответ для каждой строки",
+      "file": "correlated.md"
+    },
+    {
+      "key": "correlated-alias",
+      "type": "quiz",
+      "title": "Забытый псевдоним",
+      "question": "Во внутреннем запросе вместо `x.department = e.department` написали `x.department = department`. Что получится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "То же самое.",
+          "correct": false,
+          "explanation": "Имя без псевдонима сначала ищется во внутреннем запросе."
+        },
+        {
+          "text": "Сравнение столбца с самим собой: среднее по всей компании.",
+          "correct": true,
+          "explanation": "Верно: `department` — это тоже столбец `x`. Ошибки нет, ответ неверен."
+        },
+        {
+          "text": "Ошибка: имя неоднозначно.",
+          "correct": false,
+          "explanation": "Неоднозначности нет: внутренняя область важнее внешней."
+        },
+        {
+          "text": "Ни одной строки.",
+          "correct": false,
+          "explanation": "Условие истинно почти для всех строк внутри, среднее посчитается."
+        }
+      ]
+    },
+    {
+      "key": "category-leaders",
+      "type": "code",
+      "title": "Дороже среднего в категории",
+      "file": "category-leaders.md",
+      "starter": "category-leaders.start.sql",
+      "solution": "category-leaders.solution.sql",
+      "hints": [
+        "Заготовка сравнивает со средним по всему магазину.",
+        "Дайте внутренней таблице псевдоним `x` и добавьте `WHERE x.category_id = p.category_id`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "last-order",
+      "type": "code",
+      "title": "Последний заказ",
+      "file": "last-order.md",
+      "starter": "last-order.start.sql",
+      "solution": "last-order.solution.sql",
+      "hints": [
+        "Свяжите подзапрос с внешней строкой.",
+        "Внутри нужно `WHERE o.customer_id = c.id`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

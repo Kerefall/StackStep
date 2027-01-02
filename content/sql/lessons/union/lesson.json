@@ -1,0 +1,65 @@
+{
+  "title": "Друг под другом: UNION",
+  "summary": "Объединяем результаты двух запросов.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "union-all",
+      "type": "theory",
+      "title": "UNION ALL",
+      "file": "union-all.md"
+    },
+    {
+      "key": "march-feed",
+      "type": "code",
+      "title": "Лента марта",
+      "file": "march-feed.md",
+      "starter": "march-feed.start.sql",
+      "solution": "march-feed.solution.sql",
+      "hints": [
+        "Второй запрос похож на первый, но отбирает и показывает `delivered_at`.",
+        "Дайте столбцам псевдонимы в первом запросе и используйте их в общем `ORDER BY`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "union",
+      "type": "theory",
+      "title": "UNION убирает повторы",
+      "file": "union.md"
+    },
+    {
+      "key": "union-all-check",
+      "type": "quiz",
+      "title": "Потерянная выручка",
+      "question": "Отчёт складывает `amount` из результата `SELECT amount FROM sales_web UNION SELECT amount FROM sales_store`. Итог меньше настоящего. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`UNION` берёт только строки, которые есть в обеих таблицах.",
+          "correct": false,
+          "explanation": "Это делает другая операция, пересечение."
+        },
+        {
+          "text": "`UNION` оставил по одной строке для одинаковых сумм.",
+          "correct": true,
+          "explanation": "Верно. Нужен `UNION ALL`."
+        },
+        {
+          "text": "`UNION` складывает столбцы, а не строки.",
+          "correct": false,
+          "explanation": "Столбцы приставляет `JOIN`."
+        },
+        {
+          "text": "В `UNION` нельзя использовать числа.",
+          "correct": false,
+          "explanation": "Тип может быть любым, важна совместимость."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Наследование: расширяем готовое",
+  "summary": "Научитесь строить один класс на основе другого.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "extend",
+      "type": "theory",
+      "title": "Родитель и наследник",
+      "file": "extend.md"
+    },
+    {
+      "key": "forgotten-super",
+      "type": "quiz",
+      "title": "Забыли super",
+      "question": "В `Manager.__init__` удалили строку с `super()`. Что будет при вызове `info()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Всё сработает",
+          "correct": false,
+          "explanation": "Имя и зарплата создаются только в родительском `__init__`."
+        },
+        {
+          "text": "Python вызовет родительский `__init__` сам",
+          "correct": false,
+          "explanation": "Он делает это, только если у наследника нет своего."
+        },
+        {
+          "text": "`AttributeError`: нет атрибута `name`",
+          "correct": true,
+          "explanation": "Родительский `__init__` не выполнился, и имя никто не записал."
+        },
+        {
+          "text": "Вместо имени будет `None`",
+          "correct": false,
+          "explanation": "Отсутствующий атрибут вызывает ошибку, а не `None`."
+        }
+      ]
+    },
+    {
+      "key": "delivery",
+      "type": "code",
+      "title": "Виды доставки",
+      "file": "delivery.md",
+      "starter": "delivery.start.py",
+      "solution": "delivery.solution.py",
+      "hints": [
+        "`Pickup` переопределяет только `price`, свой `__init__` ему не нужен.",
+        "В `Express` цену родителя даёт `super().price()`. Тогда при изменении тарифа править придётся в одном месте."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "delivery.test.py"
+      }
+    }
+  ]
+}

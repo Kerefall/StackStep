@@ -1,0 +1,74 @@
+{
+  "title": "Своя функция: действие с именем",
+  "summary": "Научитесь выносить повторяющийся код в функцию и возвращать результат.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "def-return",
+      "type": "theory",
+      "title": "def и return",
+      "file": "def-return.md"
+    },
+    {
+      "key": "print-vs-return",
+      "type": "quiz",
+      "title": "Забытый return",
+      "question": "Что напечатает программа?\n\n```python\ndef double(x):\n    x * 2\n\nprint(double(5))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`5`",
+          "correct": false,
+          "explanation": "Функция не возвращает аргумент сама по себе."
+        },
+        {
+          "text": "Ничего",
+          "correct": false,
+          "explanation": "`print` выведет то, что вернула функция, а это `None`."
+        },
+        {
+          "text": "`None`",
+          "correct": true,
+          "explanation": "Произведение посчитано, но не возвращено. Без `return` функция отдаёт `None`."
+        },
+        {
+          "text": "`10`",
+          "correct": false,
+          "explanation": "Для этого нужно написать `return x * 2`."
+        }
+      ]
+    },
+    {
+      "key": "area",
+      "type": "code",
+      "title": "Площадь комнаты",
+      "file": "area.md",
+      "starter": "area.start.py",
+      "solution": "area.solution.py",
+      "hints": [
+        "Заготовка печатает результат, а нужно его вернуть.",
+        "Замените `print(...)` на `return ...`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "area.test.py"
+      }
+    },
+    {
+      "key": "max-of-three",
+      "type": "code",
+      "title": "Самый дорогой из трёх",
+      "file": "max-of-three.md",
+      "starter": "max-of-three.start.py",
+      "solution": "max-of-three.solution.py",
+      "hints": [
+        "Считайте наибольшим `a`, затем по очереди сравните с остальными.",
+        "`return` поставьте один раз в конце."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "max-of-three.test.py"
+      }
+    }
+  ]
+}

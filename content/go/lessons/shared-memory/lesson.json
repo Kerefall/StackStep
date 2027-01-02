@@ -1,0 +1,64 @@
+{
+  "title": "Увидеть общую память срезов",
+  "summary": "Почему изменение одного среза меняет другой.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "sharing",
+      "type": "theory",
+      "title": "Описание копируется, элементы общие",
+      "file": "sharing.md"
+    },
+    {
+      "key": "append-trap",
+      "type": "theory",
+      "title": "Ловушка append",
+      "file": "append-trap.md"
+    },
+    {
+      "key": "aliasing",
+      "type": "quiz",
+      "title": "Общий массив",
+      "question": "Что напечатает код?\n\n```go\na := []int{1, 2, 3, 4}\nb := a[1:3]\nb = append(b, 50)\nb[0] = 20\nfmt.Println(a)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`[1 20 3 50]`",
+          "correct": true,
+          "explanation": "Ёмкость `b` равна 3, поэтому 50 записалось на место четвёрки, а `b[0]` — это `a[1]`."
+        },
+        {
+          "text": "`[1 2 3 4]`",
+          "correct": false,
+          "explanation": "Операция `a[1:3]` элементы не копирует."
+        },
+        {
+          "text": "`[1 20 3 4]`",
+          "correct": false,
+          "explanation": "У `b` оставалось одно свободное место в массиве, и `append` его использовал."
+        },
+        {
+          "text": "`[1 20 3 4 50]`",
+          "correct": false,
+          "explanation": "Длина самого `a` не меняется: её хранит отдельное описание."
+        }
+      ]
+    },
+    {
+      "key": "clamp",
+      "type": "code",
+      "title": "Ограничить на месте",
+      "file": "clamp.md",
+      "starter": "clamp.start.go",
+      "solution": "clamp.solution.go",
+      "hints": [
+        "`v` — копия элемента, её изменение ничего не даёт.",
+        "Пишите в элемент по номеру: `levels[i] = max`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "clamp.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "title": "Проходим по списку",
+  "summary": "Научитесь обрабатывать каждый элемент и получать его номер.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "for-and-enumerate",
+      "type": "theory",
+      "title": "Элемент и его номер",
+      "file": "for-and-enumerate.md"
+    },
+    {
+      "key": "skip-on-remove",
+      "type": "quiz",
+      "title": "Опасное удаление",
+      "question": "Что напечатает программа?\n\n```python\na = [2, 2, 5]\nfor x in a:\n    if x == 2:\n        a.remove(x)\nprint(a)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "В том и опасность: Python ничего не сообщит."
+        },
+        {
+          "text": "`[5]`",
+          "correct": false,
+          "explanation": "Именно этого обычно ждут, но перебор и удаление мешают друг другу."
+        },
+        {
+          "text": "`[2, 2, 5]`",
+          "correct": false,
+          "explanation": "Первая двойка всё-таки удаляется."
+        },
+        {
+          "text": "`[2, 5]`",
+          "correct": true,
+          "explanation": "После первого удаления вторая двойка сдвинулась на уже пройденное место, и цикл её пропустил."
+        }
+      ]
+    },
+    {
+      "key": "menu",
+      "type": "code",
+      "title": "Меню с номерами",
+      "file": "menu.md",
+      "starter": "menu.start.py",
+      "solution": "menu.solution.py",
+      "hints": [
+        "Номер вместе с элементом даёт `enumerate`.",
+        "Чтобы счёт начался с единицы, добавьте `start=1`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Три блюда",
+            "stdin": "3\nсуп\nплов\nкомпот\n",
+            "expected": "1) суп\n2) плов\n3) компот\n"
+          },
+          {
+            "name": "Одно блюдо",
+            "stdin": "1\nборщ\n",
+            "expected": "1) борщ\n"
+          }
+        ]
+      }
+    }
+  ]
+}

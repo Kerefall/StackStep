@@ -1,0 +1,82 @@
+{
+  "title": "Таблица соединяется с собой",
+  "summary": "Сотрудники и их руководители, пары похожих строк.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "roles",
+      "type": "theory",
+      "title": "Одна таблица в двух ролях",
+      "file": "roles.md"
+    },
+    {
+      "key": "roles-check",
+      "type": "quiz",
+      "title": "Кто есть кто",
+      "question": "Что покажет запрос?\n\n```sql\nSELECT a.name, b.name\nFROM employees AS a\nJOIN employees AS b ON a.id = b.manager_id;\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Первым — руководителя, вторым — его подчинённого.",
+          "correct": true,
+          "explanation": "Верно: `manager_id` берётся у `b`, значит, `b` — подчинённый."
+        },
+        {
+          "text": "Первым — сотрудника, вторым — его руководителя.",
+          "correct": false,
+          "explanation": "Так было бы при условии `b.id = a.manager_id`."
+        },
+        {
+          "text": "Все пары сотрудников одного отдела.",
+          "correct": false,
+          "explanation": "Отдел в условии не участвует."
+        },
+        {
+          "text": "Ошибку: таблицу нельзя соединить с самой собой.",
+          "correct": false,
+          "explanation": "Можно, нужны лишь разные псевдонимы."
+        }
+      ]
+    },
+    {
+      "key": "referrals",
+      "type": "code",
+      "title": "Кто кого пригласил",
+      "file": "referrals.md",
+      "starter": "referrals.start.sql",
+      "solution": "referrals.solution.sql",
+      "hints": [
+        "Присоедините `customers` второй раз: `r.id = c.referred_by`.",
+        "Чтобы не потерять пришедших самостоятельно, нужен `LEFT JOIN`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "pairs",
+      "type": "theory",
+      "title": "Пары без повторов",
+      "file": "pairs.md"
+    },
+    {
+      "key": "same-city",
+      "type": "code",
+      "title": "Соседи по городу",
+      "file": "same-city.md",
+      "starter": "same-city.start.sql",
+      "solution": "same-city.solution.sql",
+      "hints": [
+        "Заготовка соединяет покупателя и с самим собой.",
+        "Добавьте в `ON` условие `a.id < b.id`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

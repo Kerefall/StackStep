@@ -1,0 +1,62 @@
+{
+  "title": "Приводите типы явно",
+  "summary": "Number, String и Boolean.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "cast",
+      "type": "theory",
+      "title": "Явное приведение",
+      "file": "cast.md"
+    },
+    {
+      "key": "casts",
+      "type": "quiz",
+      "title": "Результаты приведения",
+      "question": "Какие выражения дают `NaN`?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`Number(undefined)`",
+          "correct": true,
+          "explanation": "У `undefined` нет числового значения."
+        },
+        {
+          "text": "`Number(null)`",
+          "correct": false,
+          "explanation": "`null` приводится к 0."
+        },
+        {
+          "text": "`Number('   ')`",
+          "correct": false,
+          "explanation": "После обрезки пробелов строка пуста, а пустая строка даёт 0."
+        },
+        {
+          "text": "`Number('1,5')`",
+          "correct": true,
+          "explanation": "Дробная часть отделяется точкой, с запятой строка не разбирается."
+        }
+      ]
+    },
+    {
+      "key": "flag",
+      "type": "code",
+      "title": "Число из флага",
+      "file": "flag.md",
+      "starter": "flag.start.js",
+      "solution": "flag.solution.js",
+      "hints": [
+        "`Number(true)` — это 1, `Number(false)` — 0."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Два согласия из трёх",
+            "expected": "Согласий: 2\n"
+          }
+        ]
+      }
+    }
+  ]
+}

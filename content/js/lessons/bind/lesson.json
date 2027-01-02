@@ -1,0 +1,52 @@
+{
+  "title": "Закрепите this навсегда",
+  "summary": "Метод bind и частичное применение.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "bind",
+      "type": "theory",
+      "title": "bind создаёт новую функцию",
+      "file": "bind.md"
+    },
+    {
+      "key": "bind-call",
+      "type": "quiz",
+      "title": "Что вернёт bind",
+      "question": "Чем отличается `show.bind(obj)` от `show.call(obj)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничем, это синонимы",
+          "correct": false,
+          "explanation": "`call` вызывает функцию немедленно."
+        },
+        {
+          "text": "`bind` возвращает новую функцию, а `call` — результат вызова",
+          "correct": true,
+          "explanation": "Связанную функцию можно вызвать позже и сколько угодно раз."
+        },
+        {
+          "text": "`bind` меняет саму функцию `show`",
+          "correct": false,
+          "explanation": "Исходная функция остаётся прежней."
+        }
+      ]
+    },
+    {
+      "key": "bind-all",
+      "type": "code",
+      "title": "Практика: отвяжите методы от точки",
+      "file": "bind-all.md",
+      "starter": "bind-all.start.js",
+      "solution": "bind-all.solution.js",
+      "hints": [
+        "Для каждого имени: `result[name] = obj[name].bind(obj)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "bind-all.test.js"
+      }
+    }
+  ]
+}

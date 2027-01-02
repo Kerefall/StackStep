@@ -1,0 +1,114 @@
+{
+  "title": "Практика: работа с текстом",
+  "summary": "Примените срезы, методы и f-строки в задачах на обработку текста.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "password-check",
+      "type": "code",
+      "title": "Надёжный пароль",
+      "file": "password-check.md",
+      "starter": "password-check.start.py",
+      "solution": "password-check.solution.py",
+      "hints": [
+        "Пройдите по символам и меняйте флаги, когда нашли нужное.",
+        "Итоговое условие проверяйте после цикла: длина и оба флага."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Подходит",
+            "stdin": "Kotofey2025\n",
+            "expected": "подходит\n"
+          },
+          {
+            "name": "Нет цифры",
+            "stdin": "Kotofeyka\n",
+            "expected": "слабый\n"
+          },
+          {
+            "name": "Коротко",
+            "stdin": "Kot2025\n",
+            "expected": "слабый\n"
+          },
+          {
+            "name": "Нет заглавной",
+            "stdin": "kotofey2025\n",
+            "expected": "слабый\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "caesar",
+      "type": "code",
+      "title": "Шифр сдвига",
+      "file": "caesar.md",
+      "starter": "caesar.start.py",
+      "solution": "caesar.solution.py",
+      "hints": [
+        "Номер буквы в алфавите даёт `alphabet.find(ch)`.",
+        "Новый номер может выйти за 25. Остаток от деления на 26 вернёт его к началу."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "С переходом через z",
+            "stdin": "xyz\n3\n",
+            "expected": "abc\n"
+          },
+          {
+            "name": "Обычное слово",
+            "stdin": "python\n1\n",
+            "expected": "qzuipo\n"
+          },
+          {
+            "name": "Нулевой сдвиг",
+            "stdin": "code\n0\n",
+            "expected": "code\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "compress",
+      "type": "code",
+      "title": "Сжатие повторов",
+      "file": "compress.md",
+      "starter": "compress.start.py",
+      "solution": "compress.solution.py",
+      "hints": [
+        "Храните текущую букву и длину её серии.",
+        "Если буква сменилась, допишите готовую серию к результату и начните новую с длины 1.",
+        "После цикла последняя серия ещё не записана, допишите её отдельно."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Разные серии",
+            "stdin": "aaabccd\n",
+            "expected": "a3b1c2d1\n"
+          },
+          {
+            "name": "Одна буква",
+            "stdin": "z\n",
+            "expected": "z1\n"
+          },
+          {
+            "name": "Одна серия",
+            "stdin": "kkkkk\n",
+            "expected": "k5\n"
+          },
+          {
+            "name": "Буква вернулась",
+            "stdin": "abba\n",
+            "expected": "a1b2a1\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Передать адрес вместо копии",
+  "summary": "Операторы & и *, nil и изменение переменной из функции.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "address",
+      "type": "theory",
+      "title": "Адрес и значение",
+      "file": "address.md"
+    },
+    {
+      "key": "deref",
+      "type": "quiz",
+      "title": "Следим за адресом",
+      "question": "Что напечатает код?\n\n```go\na, b := 1, 2\np := &a\n*p = 5\np = &b\n*p = 7\nfmt.Println(a, b)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`7 2`",
+          "correct": false,
+          "explanation": "После `p = &b` указатель смотрит на `b`, и 7 попадает туда."
+        },
+        {
+          "text": "`5 7`",
+          "correct": true,
+          "explanation": "`*p = ...` меняет значение по адресу, `p = ...` меняет сам адрес."
+        },
+        {
+          "text": "`1 2`",
+          "correct": false,
+          "explanation": "Запись через указатель меняет исходные переменные."
+        }
+      ]
+    },
+    {
+      "key": "swap-pointers",
+      "type": "code",
+      "title": "Обмен через указатели",
+      "file": "swap-pointers.md",
+      "starter": "swap-pointers.start.go",
+      "solution": "swap-pointers.solution.go",
+      "hints": [
+        "Заготовка меняет местами копии адресов, а не значения.",
+        "Значения по адресам: `*a, *b = *b, *a`. Перед этим проверьте `nil`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "swap-pointers.test.go"
+      }
+    }
+  ]
+}

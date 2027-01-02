@@ -1,0 +1,65 @@
+{
+  "title": "Читаем таблицу: SELECT и FROM",
+  "summary": "Первый запрос и правила записи SQL.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "select",
+      "type": "theory",
+      "title": "Первый запрос",
+      "file": "select.md"
+    },
+    {
+      "key": "customer-list",
+      "type": "code",
+      "title": "Список покупателей",
+      "file": "customer-list.md",
+      "starter": "customer-list.start.sql",
+      "solution": "customer-list.solution.sql",
+      "hints": [
+        "Названия столбцов пишут между `SELECT` и `FROM` через запятую.",
+        "Сначала `city`, затем `name`. После последнего столбца запятая не ставится."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "syntax",
+      "type": "theory",
+      "title": "Правила записи",
+      "file": "syntax.md"
+    },
+    {
+      "key": "declarative",
+      "type": "quiz",
+      "title": "Как работает запрос",
+      "question": "Таблица `products` содержит столбцы `id`, `name`, `category_id`, `price`, `stock`. Что вернёт запрос?\n\n```sql\nSELECT stock, name\nFROM products;\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Столбцы `name` и `stock`, потому что в таблице они идут именно так.",
+          "correct": false,
+          "explanation": "Порядок хранения не важен: столбцы в ответе идут так, как перечислены после `SELECT`."
+        },
+        {
+          "text": "Все столбцы таблицы, но `stock` и `name` окажутся первыми.",
+          "correct": false,
+          "explanation": "В ответ попадают только перечисленные столбцы."
+        },
+        {
+          "text": "Два столбца: сначала остаток, затем название — для каждого товара.",
+          "correct": true,
+          "explanation": "Да. Список после `SELECT` задаёт и состав столбцов, и их порядок."
+        },
+        {
+          "text": "Только те товары, у которых заполнен остаток.",
+          "correct": false,
+          "explanation": "`SELECT` без условий возвращает все строки таблицы. Отбирать их будем с помощью `WHERE`."
+        }
+      ]
+    }
+  ]
+}

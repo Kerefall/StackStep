@@ -1,0 +1,30 @@
+{
+  "title": "Практика: повторить при сбое",
+  "summary": "Пишем помощника, который повторяет ненадёжную операцию.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "backoff",
+      "type": "theory",
+      "title": "Пауза растёт",
+      "file": "backoff.md"
+    },
+    {
+      "key": "retry",
+      "type": "code",
+      "title": "Повторитель",
+      "file": "retry.md",
+      "starter": "retry.start.cs",
+      "solution": "retry.solution.cs",
+      "hints": [
+        "Поместите `return await action();` в `try` внутри цикла по номеру попытки.",
+        "Условие `catch (TimeoutException) when (attempt < attempts)` не поймает ошибку последней попытки, и она уйдёт наружу.",
+        "После паузы удвойте её: `pause *= 2;`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "retry.test.cs"
+      }
+    }
+  ]
+}

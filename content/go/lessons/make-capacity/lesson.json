@@ -1,0 +1,58 @@
+{
+  "title": "Подготовить место заранее",
+  "summary": "make, длина и ёмкость среза, рост при append.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "make-len-cap",
+      "type": "theory",
+      "title": "Длина и ёмкость",
+      "file": "make-len-cap.md"
+    },
+    {
+      "key": "make-append",
+      "type": "quiz",
+      "title": "make и append",
+      "question": "Что напечатает код?\n\n```go\ns := make([]int, 2)\ns = append(s, 5)\nfmt.Println(s, len(s))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`[5] 1`",
+          "correct": false,
+          "explanation": "Так было бы при `make([]int, 0, 2)`."
+        },
+        {
+          "text": "`[5 0] 2`",
+          "correct": false,
+          "explanation": "`append` не заполняет существующие элементы, а добавляет после них."
+        },
+        {
+          "text": "`[0 0 5] 3`",
+          "correct": true,
+          "explanation": "`make([]int, 2)` создаёт два нуля, пятёрка становится третьим элементом."
+        },
+        {
+          "text": "`[0 0] 2`",
+          "correct": false,
+          "explanation": "Результат `append` присвоен, новый элемент на месте."
+        }
+      ]
+    },
+    {
+      "key": "squares",
+      "type": "code",
+      "title": "Таблица квадратов",
+      "file": "squares.md",
+      "starter": "squares.start.go",
+      "solution": "squares.solution.go",
+      "hints": [
+        "Запустите заготовку: откуда в начале нули?",
+        "Либо `make([]int, 0, n)` и `append`, либо `make([]int, n)` и присваивание `result[i-1] = i*i`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "squares.test.go"
+      }
+    }
+  ]
+}

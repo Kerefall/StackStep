@@ -1,0 +1,66 @@
+{
+  "title": "Уникальность и проверки: UNIQUE и CHECK",
+  "summary": "Запрещаем повторы и бессмысленные значения.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "unique",
+      "type": "theory",
+      "title": "UNIQUE",
+      "file": "unique.md"
+    },
+    {
+      "key": "unique-null",
+      "type": "quiz",
+      "title": "Повторы и NULL",
+      "question": "Столбец `phone TEXT UNIQUE` необязательный. Сколько покупателей без телефона можно сохранить в PostgreSQL?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ни одного.",
+          "correct": false,
+          "explanation": "Столбец необязательный, `NULL` допустим."
+        },
+        {
+          "text": "Одного.",
+          "correct": false,
+          "explanation": "Так работает SQL Server. В PostgreSQL по умолчанию значения `NULL` не конфликтуют."
+        },
+        {
+          "text": "Сколько угодно.",
+          "correct": true,
+          "explanation": "Верно: уникальность проверяется только для известных значений."
+        },
+        {
+          "text": "Столько, сколько покупателей с телефоном.",
+          "correct": false,
+          "explanation": "Такой связи нет."
+        }
+      ]
+    },
+    {
+      "key": "check",
+      "type": "theory",
+      "title": "CHECK",
+      "file": "check.md"
+    },
+    {
+      "key": "promo-table",
+      "type": "code",
+      "title": "Таблица промокодов",
+      "file": "promo-table.md",
+      "starter": "promo-table.start.sql",
+      "solution": "promo-table.solution.sql",
+      "hints": [
+        "Ограничения пишут после типа, их может быть несколько: `TEXT NOT NULL UNIQUE`.",
+        "Для `max_uses` хватит `CHECK (max_uses > 0)`: при `NULL` условие «неизвестно», и строка пройдёт."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "INSERT OR IGNORE INTO promo_codes VALUES (1, 'A', 1, NULL);\nINSERT OR IGNORE INTO promo_codes VALUES (2, 'B', 90, 1);\nINSERT OR IGNORE INTO promo_codes VALUES (3, 'A', 10, 5);\nINSERT OR IGNORE INTO promo_codes VALUES (4, 'C', 0, 5);\nINSERT OR IGNORE INTO promo_codes VALUES (5, 'D', 91, 5);\nINSERT OR IGNORE INTO promo_codes VALUES (6, 'E', 10, 0);\nINSERT OR IGNORE INTO promo_codes VALUES (7, NULL, 10, 5);\nINSERT OR IGNORE INTO promo_codes VALUES (8, 'F', NULL, 5);\nSELECT id FROM promo_codes ORDER BY id;"
+      }
+    }
+  ]
+}

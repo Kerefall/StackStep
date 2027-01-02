@@ -1,0 +1,65 @@
+{
+  "title": "Оставляем нужные строки: WHERE",
+  "summary": "Условия и операторы сравнения.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "filtering",
+      "type": "theory",
+      "title": "Условие для строк",
+      "file": "filtering.md"
+    },
+    {
+      "key": "comparison",
+      "type": "theory",
+      "title": "Операторы сравнения",
+      "file": "comparison.md"
+    },
+    {
+      "key": "boundary",
+      "type": "quiz",
+      "title": "Граница условия",
+      "question": "Нужны товары, которые стоят 2490 рублей или дороже. Какое условие подходит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`WHERE price > 2490`",
+          "correct": false,
+          "explanation": "Товары ценой ровно 2490 сюда не попадут: нужен знак, который включает границу."
+        },
+        {
+          "text": "`WHERE price => 2490`",
+          "correct": false,
+          "explanation": "Такого оператора нет. Знак «равно» пишется вторым."
+        },
+        {
+          "text": "`WHERE price <> 2490`",
+          "correct": false,
+          "explanation": "Это «любая цена, кроме 2490», включая дешёвые товары."
+        },
+        {
+          "text": "`WHERE price >= 2490`",
+          "correct": true,
+          "explanation": "Верно: оператор `>=` включает саму границу."
+        }
+      ]
+    },
+    {
+      "key": "expensive",
+      "type": "code",
+      "title": "Товары от 2490 рублей",
+      "file": "expensive.md",
+      "starter": "expensive.start.sql",
+      "solution": "expensive.solution.sql",
+      "hints": [
+        "После `FROM products` нужно добавить `WHERE` с условием на `price`.",
+        "Товары ценой ровно 2490 тоже подходят, поэтому граница должна входить в условие."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

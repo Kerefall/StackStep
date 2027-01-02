@@ -1,0 +1,72 @@
+{
+  "title": "Практика: рисунок и рейтинг",
+  "summary": "Вложенные циклы и накопление в двух задачах.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "stairs",
+      "type": "code",
+      "title": "Лестница",
+      "file": "stairs.md",
+      "starter": "stairs.start.go",
+      "solution": "stairs.solution.go",
+      "hints": [
+        "В строке с номером `row` ровно `row` символов.",
+        "Символы печатайте через `fmt.Print`, а после внутреннего цикла один раз вызовите `fmt.Println()`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Три ступени",
+            "stdin": "3\n",
+            "expected": "#\n##\n###\n"
+          },
+          {
+            "name": "Одна",
+            "stdin": "1\n",
+            "expected": "#\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "streak",
+      "type": "code",
+      "title": "Самая длинная серия",
+      "file": "streak.md",
+      "starter": "streak.start.go",
+      "solution": "streak.solution.go",
+      "hints": [
+        "Нужны две переменные: длина текущей серии и лучшая длина.",
+        "На `-` текущая серия обнуляется, лучшая остаётся.",
+        "Сравнивайте текущую серию с лучшей на каждом дне, иначе пропустите серию в самом конце строки."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "++-+++-+\n",
+            "expected": "3\n"
+          },
+          {
+            "name": "Серия в конце",
+            "stdin": "-+-++++\n",
+            "expected": "4\n"
+          },
+          {
+            "name": "Одна отметка в конце",
+            "stdin": "---+\n",
+            "expected": "1\n"
+          },
+          {
+            "name": "Всё пропущено",
+            "stdin": "--\n",
+            "expected": "0\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Выберите одно из двух значений",
+  "summary": "Тернарный оператор.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "ternary",
+      "type": "theory",
+      "title": "Тернарный оператор",
+      "file": "ternary.md"
+    },
+    {
+      "key": "door",
+      "type": "code",
+      "title": "Вывеска магазина",
+      "file": "door.md",
+      "starter": "door.start.js",
+      "solution": "door.solution.js",
+      "hints": [
+        "Выражение внутри подстановки: `hour < 20 ? 'Открыто' : 'Закрыто'`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Ровно 20 часов",
+            "expected": "Сейчас 20:00. Закрыто\n"
+          }
+        ]
+      }
+    }
+  ]
+}

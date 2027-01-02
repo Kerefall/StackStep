@@ -1,0 +1,69 @@
+{
+  "title": "Достаём символы из строки",
+  "summary": "Научитесь узнавать длину строки и брать символ по его номеру.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "index",
+      "type": "theory",
+      "title": "Номера символов",
+      "file": "index.md"
+    },
+    {
+      "key": "last-char",
+      "type": "quiz",
+      "title": "Последний символ",
+      "question": "Дана непустая строка `s`. Какая запись вернёт её последний символ? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`s[-1]`",
+          "correct": true,
+          "explanation": "Самый короткий способ: отсчёт с конца."
+        },
+        {
+          "text": "`s[len(s)]`",
+          "correct": false,
+          "explanation": "Такого индекса нет, будет `IndexError`."
+        },
+        {
+          "text": "`s[len(s) - 1]`",
+          "correct": true,
+          "explanation": "Длинная, но верная запись: последний индекс на единицу меньше длины."
+        },
+        {
+          "text": "`s[0]`",
+          "correct": false,
+          "explanation": "Это первый символ."
+        }
+      ]
+    },
+    {
+      "key": "initials",
+      "type": "code",
+      "title": "Инициалы",
+      "file": "initials.md",
+      "starter": "initials.start.py",
+      "solution": "initials.solution.py",
+      "hints": [
+        "Первая буква — символ с индексом 0.",
+        "Чтобы не появились пробелы, склейте части знаком `+`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Анна Павлова",
+            "stdin": "Анна\nПавлова\n",
+            "expected": "А.П.\n"
+          },
+          {
+            "name": "Короткая фамилия",
+            "stdin": "Юрий\nЛи\n",
+            "expected": "Ю.Л.\n"
+          }
+        ]
+      }
+    }
+  ]
+}

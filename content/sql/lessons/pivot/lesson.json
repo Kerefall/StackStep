@@ -1,0 +1,59 @@
+{
+  "title": "Строки в столбцы: pivot",
+  "summary": "Строим сводную таблицу условными суммами.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "pivot",
+      "type": "theory",
+      "title": "Сводная таблица",
+      "file": "pivot.md"
+    },
+    {
+      "key": "dynamic-columns",
+      "type": "quiz",
+      "title": "Новый статус",
+      "question": "В сводной таблице по статусам столбцы заданы через `CASE`. В магазине появился статус `returned`. Что произойдёт с отчётом?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Появится новый столбец.",
+          "correct": false,
+          "explanation": "Число столбцов запроса фиксировано в его тексте."
+        },
+        {
+          "text": "Запрос завершится ошибкой.",
+          "correct": false,
+          "explanation": "Запрос выполнится, просто о новом статусе он не знает."
+        },
+        {
+          "text": "Такие заказы попадут в столбец `cancelled`.",
+          "correct": false,
+          "explanation": "Туда попадают только строки, где условие истинно."
+        },
+        {
+          "text": "Такие заказы не попадут ни в один столбец.",
+          "correct": true,
+          "explanation": "Верно. Чтобы заметить это, добавьте столбец с общим `COUNT(*)`."
+        }
+      ]
+    },
+    {
+      "key": "minutes-by-kind",
+      "type": "code",
+      "title": "Минуты по видам",
+      "file": "minutes-by-kind.md",
+      "starter": "minutes-by-kind.start.sql",
+      "solution": "minutes-by-kind.solution.sql",
+      "hints": [
+        "Группируйте только по месяцу, а вид перенесите внутрь сумм.",
+        "Внутри `CASE` после `THEN` стоит не 1, а `v.minutes`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Понять панику и восстановление",
+  "summary": "Что такое panic, как работает recover и почему это не замена ошибкам.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "panic",
+      "type": "theory",
+      "title": "Аварийная остановка",
+      "file": "panic.md"
+    },
+    {
+      "key": "when-panic",
+      "type": "theory",
+      "title": "Ошибка или паника",
+      "file": "when-panic.md"
+    },
+    {
+      "key": "panic-or-error",
+      "type": "quiz",
+      "title": "Что выбрать",
+      "question": "Пользователь ввёл в форму дату `32.13.2025`. Как должна ответить функция разбора?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вызвать `panic`",
+          "correct": false,
+          "explanation": "Неверный ввод — обычное дело, из-за него сервис падать не должен."
+        },
+        {
+          "text": "Вернуть ошибку",
+          "correct": true,
+          "explanation": "Вызвавший код покажет понятное сообщение."
+        },
+        {
+          "text": "Вернуть нулевую дату без ошибки",
+          "correct": false,
+          "explanation": "Тогда неверные данные тихо уйдут дальше."
+        }
+      ]
+    },
+    {
+      "key": "guard",
+      "type": "code",
+      "title": "Паника в ошибку",
+      "file": "guard.md",
+      "starter": "guard.start.go",
+      "solution": "guard.solution.go",
+      "hints": [
+        "Первой строкой поставьте `defer func() { ... }()` с вызовом `recover()` внутри.",
+        "Если `recover()` вернула не `nil`, присвойте `err = fmt.Errorf(\"паника: %v\", r)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "guard.test.go"
+      }
+    }
+  ]
+}

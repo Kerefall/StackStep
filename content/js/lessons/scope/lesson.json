@@ -1,0 +1,42 @@
+{
+  "title": "Узнайте, где видна переменная",
+  "summary": "Глобальная область, область функции и блока.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "where",
+      "type": "theory",
+      "title": "Где видна переменная",
+      "file": "where.md"
+    },
+    {
+      "key": "shadow",
+      "type": "quiz",
+      "title": "Чья это переменная",
+      "question": "Что выведет код?\n\n```js\nlet total = 10;\nfunction add(n) {\n  let total = 5;\n  total += n;\n  return total;\n}\nconsole.log(add(3), total);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`13 13`",
+          "correct": false,
+          "explanation": "Внутри функции есть своя `total`, поэтому внешняя не участвует в расчёте."
+        },
+        {
+          "text": "`8 8`",
+          "correct": false,
+          "explanation": "Функция изменила только свою внутреннюю переменную."
+        },
+        {
+          "text": "`8 10`",
+          "correct": true,
+          "explanation": "Внутренняя `total` затеняет внешнюю: 5 + 3 = 8, внешняя осталась 10."
+        },
+        {
+          "text": "Ошибка: имя `total` объявлено дважды",
+          "correct": false,
+          "explanation": "Области видимости разные, поэтому повтор имени допустим."
+        }
+      ]
+    }
+  ]
+}

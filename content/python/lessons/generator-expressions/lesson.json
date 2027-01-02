@@ -1,0 +1,53 @@
+{
+  "title": "Генераторные выражения",
+  "summary": "Научитесь обрабатывать большие данные без лишних списков.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "genexpr",
+      "type": "theory",
+      "title": "Круглые скобки вместо квадратных",
+      "file": "genexpr.md"
+    },
+    {
+      "key": "when-list",
+      "type": "quiz",
+      "title": "Где нужен именно список",
+      "question": "Отобранные заказы нужно сначала посчитать, затем отсортировать, затем вывести. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Без разницы",
+          "correct": false,
+          "explanation": "Разница видна уже при вызове `len`: для генератора это `TypeError`."
+        },
+        {
+          "text": "Списковое включение",
+          "correct": true,
+          "explanation": "Данные используются несколько раз, генератор опустел бы после первого."
+        },
+        {
+          "text": "Генераторное выражение",
+          "correct": false,
+          "explanation": "У него нет `len`, и пройти по нему можно лишь однажды."
+        }
+      ]
+    },
+    {
+      "key": "log-errors",
+      "type": "code",
+      "title": "Сколько символов в ошибках",
+      "file": "log-errors.md",
+      "starter": "log-errors.start.py",
+      "solution": "log-errors.solution.py",
+      "hints": [
+        "В заготовке не хватает отбора.",
+        "Условие `if line.startswith(\"ERROR\")` допишите в конец выражения."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "log-errors.test.py"
+      }
+    }
+  ]
+}

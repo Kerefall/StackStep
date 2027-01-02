@@ -1,0 +1,53 @@
+{
+  "title": "Класс и объекты",
+  "summary": "Описываем свой тип данных и создаём по нему объекты.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "class",
+      "type": "theory",
+      "title": "Чертёж и изделия",
+      "file": "class.md"
+    },
+    {
+      "key": "shared",
+      "type": "quiz",
+      "title": "Сколько объектов",
+      "question": "Что напечатает код?\n\n```csharp\nvar a = new Counter();\nvar b = a;\nb.Value = 7;\nConsole.WriteLine(a.Value);\n\nclass Counter { public int Value; }\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Так было бы, если бы `b` был отдельным объектом."
+        },
+        {
+          "text": "`7`",
+          "correct": true,
+          "explanation": "Слово `new` встречается один раз, значит, объект один, а `a` и `b` указывают на него."
+        },
+        {
+          "text": "Ошибка: `a` не меняли",
+          "correct": false,
+          "explanation": "`a` и `b` — две ссылки на один объект."
+        }
+      ]
+    },
+    {
+      "key": "phone",
+      "type": "code",
+      "title": "Заряд телефона",
+      "file": "phone.md",
+      "starter": "phone.start.cs",
+      "solution": "phone.solution.cs",
+      "hints": [
+        "Сначала уменьшите `Battery`, затем проверьте, не ушёл ли он ниже нуля.",
+        "`IsDead` можно записать стрелкой: `=> Battery == 0;`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "phone.test.cs"
+      }
+    }
+  ]
+}

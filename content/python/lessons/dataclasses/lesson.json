@@ -1,0 +1,54 @@
+{
+  "title": "Dataclass: класс без рутины",
+  "summary": "Научитесь описывать классы-записи в несколько строк.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "dataclass",
+      "type": "theory",
+      "title": "Меньше повторов",
+      "file": "dataclass.md"
+    },
+    {
+      "key": "frozen",
+      "type": "quiz",
+      "title": "Неизменяемая запись",
+      "question": "Координаты точки нужно использовать как ключ словаря. Какой вариант подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`@dataclass`",
+          "correct": false,
+          "explanation": "Обычный dataclass сравнивается по значению, но хеша не имеет: будет `TypeError`."
+        },
+        {
+          "text": "`@dataclass(order=True)`",
+          "correct": false,
+          "explanation": "Сравнения `<` и `>` ключу не помогут, хеша по-прежнему нет."
+        },
+        {
+          "text": "`@dataclass(frozen=True)`",
+          "correct": true,
+          "explanation": "Поля неизменяемы, поэтому dataclass создаст и `__hash__`."
+        }
+      ]
+    },
+    {
+      "key": "order-dataclass",
+      "type": "code",
+      "title": "Позиция заказа",
+      "file": "order-dataclass.md",
+      "starter": "order-dataclass.start.py",
+      "solution": "order-dataclass.solution.py",
+      "hints": [
+        "Поля перечисляют в нужном порядке, со значением по умолчанию — последним.",
+        "Проверку поместите в `__post_init__(self)`.",
+        "`total` — обычное свойство с `@property`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "order-dataclass.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Написать свою функцию",
+  "summary": "Параметры, результат и ранний выход.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "define",
+      "type": "theory",
+      "title": "Объявление и вызов",
+      "file": "define.md"
+    },
+    {
+      "key": "how-checked",
+      "type": "theory",
+      "title": "Как проверяются такие задачи",
+      "file": "how-checked.md"
+    },
+    {
+      "key": "fahrenheit",
+      "type": "code",
+      "title": "Перевод температуры",
+      "file": "fahrenheit.md",
+      "starter": "fahrenheit.start.go",
+      "solution": "fahrenheit.solution.go",
+      "hints": [
+        "Результат нужно вернуть через `return`, печатать его не надо.",
+        "`return c*9/5 + 32`. Тип `c` дробный, поэтому деление не целочисленное."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fahrenheit.test.go"
+      }
+    },
+    {
+      "key": "triangle",
+      "type": "code",
+      "title": "Вид треугольника",
+      "file": "triangle.md",
+      "starter": "triangle.start.go",
+      "solution": "triangle.solution.go",
+      "hints": [
+        "Используйте ранний выход: проверили случай, вернули результат, дальше о нём не думаете.",
+        "Сумму нужно проверить для всех трёх пар: `a+b <= c`, `a+c <= b`, `b+c <= a`.",
+        "Равносторонний проверяйте раньше равнобедренного, иначе он попадёт не в ту ветку."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "triangle.test.go"
+      }
+    }
+  ]
+}

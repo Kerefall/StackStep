@@ -1,0 +1,52 @@
+{
+  "title": "Обратитесь к своему объекту",
+  "summary": "this внутри метода.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "method",
+      "type": "theory",
+      "title": "this в методе",
+      "file": "method.md"
+    },
+    {
+      "key": "dot",
+      "type": "quiz",
+      "title": "Объект перед точкой",
+      "question": "Чему равен `this` внутри `show` при вызове `app.menu.show()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`app`",
+          "correct": false,
+          "explanation": "Важен объект непосредственно перед именем метода."
+        },
+        {
+          "text": "`app.menu`",
+          "correct": true,
+          "explanation": "Метод вызван у объекта `app.menu`."
+        },
+        {
+          "text": "`app.menu.show`",
+          "correct": false,
+          "explanation": "Сама функция не становится своим `this`."
+        }
+      ]
+    },
+    {
+      "key": "counter",
+      "type": "code",
+      "title": "Счётчик шагов",
+      "file": "counter.md",
+      "starter": "counter.start.js",
+      "solution": "counter.solution.js",
+      "hints": [
+        "Метод возвращает свой объект так: `return this;`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "counter.test.js"
+      }
+    }
+  ]
+}

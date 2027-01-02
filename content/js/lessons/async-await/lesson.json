@@ -1,0 +1,52 @@
+{
+  "title": "Пишите асинхронный код по порядку",
+  "summary": "async, await и обработка ошибок.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "await",
+      "type": "theory",
+      "title": "async и await",
+      "file": "await.md"
+    },
+    {
+      "key": "forgot",
+      "type": "quiz",
+      "title": "Забытый await",
+      "question": "Что окажется в `user` после `const user = load(1);` внутри `async`-функции?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Объект пользователя",
+          "correct": false,
+          "explanation": "Его пришлось бы дождаться через `await`."
+        },
+        {
+          "text": "Промис",
+          "correct": true,
+          "explanation": "Поэтому `user.name` даст `undefined`, и ошибки сразу не будет."
+        },
+        {
+          "text": "`undefined`",
+          "correct": false,
+          "explanation": "Функция вернула значение — промис."
+        }
+      ]
+    },
+    {
+      "key": "city-weather",
+      "type": "code",
+      "title": "Погода пользователя",
+      "file": "city-weather.md",
+      "starter": "city-weather.start.js",
+      "solution": "city-weather.solution.js",
+      "hints": [
+        "Два `await` подряд внутри одного `try`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "city-weather.test.js"
+      }
+    }
+  ]
+}

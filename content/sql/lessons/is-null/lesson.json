@@ -1,0 +1,65 @@
+{
+  "title": "Что такое NULL и как его найти",
+  "summary": "Почему «нет значения» проверяют особым оператором.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "what-is-null",
+      "type": "theory",
+      "title": "Отсутствие значения",
+      "file": "what-is-null.md"
+    },
+    {
+      "key": "is-null",
+      "type": "theory",
+      "title": "IS NULL",
+      "file": "is-null.md"
+    },
+    {
+      "key": "equals-null",
+      "type": "quiz",
+      "title": "Поиск пустых значений",
+      "question": "Запрос `SELECT id FROM orders WHERE delivered_at = NULL` вернул пустой результат, хотя недоставленные заказы в таблице есть. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В столбце хранятся пустые строки, и нужно писать `= ''`.",
+          "correct": false,
+          "explanation": "В этих строках действительно `NULL`. Сравнение с пустой строкой их не найдёт."
+        },
+        {
+          "text": "`NULL` нужно взять в кавычки: `= 'NULL'`.",
+          "correct": false,
+          "explanation": "Тогда запрос станет искать текст из четырёх букв."
+        },
+        {
+          "text": "Сравнение с `NULL` через `=` никогда не бывает истинным, нужен `IS NULL`.",
+          "correct": true,
+          "explanation": "Верно. Результат такого сравнения — «неизвестно», а `WHERE` пропускает только истину."
+        },
+        {
+          "text": "`WHERE` не умеет работать со столбцами, где есть пропуски.",
+          "correct": false,
+          "explanation": "Умеет, но для пропусков нужен отдельный оператор."
+        }
+      ]
+    },
+    {
+      "key": "unknown-weight",
+      "type": "code",
+      "title": "Товары без веса",
+      "file": "unknown-weight.md",
+      "starter": "unknown-weight.start.sql",
+      "solution": "unknown-weight.solution.sql",
+      "hints": [
+        "Запустите заготовку: ответ пуст. Вспомните, чем заканчивается любое сравнение с `NULL`.",
+        "Для проверки на отсутствие значения есть оператор `IS NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

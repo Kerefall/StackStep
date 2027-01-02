@@ -1,0 +1,53 @@
+{
+  "title": "Понять, когда тип можно не писать",
+  "summary": "Вывод параметров типа из аргументов и случаи, где он не помогает.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "inference",
+      "type": "theory",
+      "title": "Компилятор подбирает типы",
+      "file": "inference.md"
+    },
+    {
+      "key": "infer-quiz",
+      "type": "quiz",
+      "title": "Нужен ли явный тип",
+      "question": "Есть `func zero[T any]() T`. Какой вызов верный?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`var n int = zero()`",
+          "correct": false,
+          "explanation": "Тип результата в выводе не участвует: «cannot infer T»."
+        },
+        {
+          "text": "`n := zero[int]()`",
+          "correct": true,
+          "explanation": "Параметров нет, вывести `T` не из чего, поэтому он указан явно."
+        },
+        {
+          "text": "`n := zero(int)`",
+          "correct": false,
+          "explanation": "Тип передают в квадратных скобках, а не в круглых."
+        }
+      ]
+    },
+    {
+      "key": "map-func",
+      "type": "code",
+      "title": "Преобразовать каждый элемент",
+      "file": "map-func.md",
+      "starter": "map-func.start.go",
+      "solution": "map-func.solution.go",
+      "hints": [
+        "Тип результата — `[]R`, место можно выделить сразу: `make([]R, 0, len(items))`.",
+        "В цикле: `out = append(out, f(it))`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "map-func.test.go"
+      }
+    }
+  ]
+}

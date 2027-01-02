@@ -1,0 +1,52 @@
+{
+  "title": "Уберите повторы с помощью Set",
+  "summary": "Коллекция уникальных значений.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "set-theory",
+      "type": "theory",
+      "title": "Set: уникальные значения",
+      "file": "set-theory.md"
+    },
+    {
+      "key": "set-objects",
+      "type": "quiz",
+      "title": "Объекты в Set",
+      "question": "Сколько элементов в `new Set([{ id: 1 }, { id: 1 }])`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "1",
+          "correct": false,
+          "explanation": "Содержимое объектов `Set` не сравнивает."
+        },
+        {
+          "text": "2",
+          "correct": true,
+          "explanation": "Это два отдельных объекта, ссылки разные."
+        },
+        {
+          "text": "0",
+          "correct": false,
+          "explanation": "Оба объекта добавлены."
+        }
+      ]
+    },
+    {
+      "key": "unique-count",
+      "type": "code",
+      "title": "Уникальные посетители",
+      "file": "unique-count.md",
+      "starter": "unique-count.start.js",
+      "solution": "unique-count.solution.js",
+      "hints": [
+        "Сначала получите массив имён через `map`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "unique-count.test.js"
+      }
+    }
+  ]
+}

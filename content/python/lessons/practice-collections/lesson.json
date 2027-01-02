@@ -1,0 +1,100 @@
+{
+  "title": "Практика: словари и множества",
+  "summary": "Примените подсчёт, группировку и операции с множествами в связных задачах.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "anagrams",
+      "type": "code",
+      "title": "Анаграммы",
+      "file": "anagrams.md",
+      "starter": "anagrams.start.py",
+      "solution": "anagrams.solution.py",
+      "hints": [
+        "Множества теряют количество: для `кок` и `ко` они совпадут.",
+        "Сравните отсортированные буквы или словари счётчиков."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Анаграммы",
+            "stdin": "апельсин\nспаниель\n",
+            "expected": "да\n"
+          },
+          {
+            "name": "Одинаковый набор, разное количество",
+            "stdin": "ток\nкокот\n",
+            "expected": "нет\n"
+          },
+          {
+            "name": "Разные слова",
+            "stdin": "кот\nкит\n",
+            "expected": "нет\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "inverted",
+      "type": "code",
+      "title": "Кто что заказал",
+      "file": "inverted.md",
+      "starter": "inverted.start.py",
+      "solution": "inverted.solution.py",
+      "hints": [
+        "Ключ словаря — блюдо, значение — множество имён.",
+        "`who.setdefault(dish, set()).add(name)` создаст множество при первой встрече.",
+        "`sorted(who)` вернёт ключи по алфавиту."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Три гостя",
+            "stdin": "3\nЯн суп чай\nОля чай\nИра плов суп чай\n",
+            "expected": "плов: Ира\nсуп: Ира, Ян\nчай: Ира, Оля, Ян\n"
+          },
+          {
+            "name": "Повтор блюда",
+            "stdin": "1\nЛев чай чай\n",
+            "expected": "чай: Лев\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "missing-number",
+      "type": "code",
+      "title": "Пропавший билет",
+      "file": "missing-number.md",
+      "starter": "missing-number.start.py",
+      "solution": "missing-number.solution.py",
+      "hints": [
+        "Полный набор номеров: `set(range(1, n + 1))`.",
+        "Вычтите из него сданные и отсортируйте результат.",
+        "Перед `join` превратите числа в строки: `map(str, missing)`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Двух не хватает",
+            "stdin": "6\n1 3 4 6\n",
+            "expected": "2 5\n"
+          },
+          {
+            "name": "Все сданы",
+            "stdin": "3\n3 1 2\n",
+            "expected": "все на месте\n"
+          },
+          {
+            "name": "Ничего не сдали",
+            "stdin": "2\n\n",
+            "expected": "1 2\n"
+          }
+        ]
+      }
+    }
+  ]
+}

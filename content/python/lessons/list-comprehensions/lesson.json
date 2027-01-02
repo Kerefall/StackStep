@@ -1,0 +1,74 @@
+{
+  "title": "Список в одну строку",
+  "summary": "Научитесь создавать списки с помощью list comprehension и понимать, когда это уместно.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "comprehension",
+      "type": "theory",
+      "title": "Преобразовать и отобрать",
+      "file": "comprehension.md"
+    },
+    {
+      "key": "filter-or-map",
+      "type": "quiz",
+      "title": "Отбор или замена",
+      "question": "Что напечатает программа?\n\n```python\nprint([x * 10 for x in range(5) if x % 2])\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`[1, 3]`",
+          "correct": false,
+          "explanation": "Отбор верный, но каждый элемент ещё умножается на 10."
+        },
+        {
+          "text": "`[0, 10, 20, 30, 40]`",
+          "correct": false,
+          "explanation": "Условие в конце отбирает элементы, оно здесь есть."
+        },
+        {
+          "text": "`[10, 30]`",
+          "correct": true,
+          "explanation": "Остаток от деления на 2 равен 1 (истина) только у нечётных 1 и 3."
+        },
+        {
+          "text": "`[0, 20, 40]`",
+          "correct": false,
+          "explanation": "Это чётные, а условие `x % 2` верно для нечётных."
+        }
+      ]
+    },
+    {
+      "key": "clean-names",
+      "type": "code",
+      "title": "Очистить список имён",
+      "file": "clean-names.md",
+      "starter": "clean-names.start.py",
+      "solution": "clean-names.solution.py",
+      "hints": [
+        "Преобразование стоит в начале: `n.strip().capitalize()`.",
+        "Отбор в конце: строка из пробелов после `strip()` пуста, то есть ложна."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "clean-names.test.py"
+      }
+    },
+    {
+      "key": "flatten",
+      "type": "code",
+      "title": "Выпрямить таблицу",
+      "file": "flatten.md",
+      "starter": "flatten.start.py",
+      "solution": "flatten.solution.py",
+      "hints": [
+        "Нужны два `for` в одном включении.",
+        "Сначала внешний: `for row in table`, за ним внутренний: `for x in row`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "flatten.test.py"
+      }
+    }
+  ]
+}

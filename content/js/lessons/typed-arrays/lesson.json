@@ -1,0 +1,52 @@
+{
+  "title": "Работайте с двоичными данными",
+  "summary": "ArrayBuffer и типизированные массивы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "typed",
+      "type": "theory",
+      "title": "Массивы чисел одного размера",
+      "file": "typed.md"
+    },
+    {
+      "key": "overflow",
+      "type": "quiz",
+      "title": "Переполнение",
+      "question": "Что окажется в `a[0]` после `const a = new Uint8Array(1); a[0] = 256;`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`255`",
+          "correct": false,
+          "explanation": "Прижимает к границе `Uint8ClampedArray`."
+        },
+        {
+          "text": "`0`",
+          "correct": true,
+          "explanation": "256 % 256 = 0: сохраняются только младшие 8 бит."
+        },
+        {
+          "text": "`256`",
+          "correct": false,
+          "explanation": "В 8 бит помещаются числа от 0 до 255."
+        }
+      ]
+    },
+    {
+      "key": "brightness",
+      "type": "code",
+      "title": "Осветлите изображение",
+      "file": "brightness.md",
+      "starter": "brightness.start.js",
+      "solution": "brightness.solution.js",
+      "hints": [
+        "Ограничьте значение до записи: `Math.min(255, Math.max(0, x))`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "brightness.test.js"
+      }
+    }
+  ]
+}

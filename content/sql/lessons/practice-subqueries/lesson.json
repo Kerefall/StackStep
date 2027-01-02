@@ -1,0 +1,58 @@
+{
+  "title": "Практика: выбираем нужный подзапрос",
+  "summary": "Скаляр, список, таблица или EXISTS.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "no-spring-orders",
+      "type": "code",
+      "title": "Не пришли весной",
+      "file": "no-spring-orders.md",
+      "starter": "no-spring-orders.start.sql",
+      "solution": "no-spring-orders.solution.sql",
+      "hints": [
+        "«Нет ни одного» — это `NOT EXISTS`.",
+        "Внутри три условия: связь с покупателем, дата и статус."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "above-average-orders",
+      "type": "code",
+      "title": "Заказы крупнее среднего",
+      "file": "above-average-orders.md",
+      "starter": "above-average-orders.start.sql",
+      "solution": "above-average-orders.solution.sql",
+      "hints": [
+        "Среднее по суммам заказов — это агрегат от агрегата: нужен подзапрос в `FROM`.",
+        "Условие на сумму группы пишут в `HAVING`, и справа от `>` может стоять подзапрос."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "top-view-per-user",
+      "type": "code",
+      "title": "Самый долгий просмотр",
+      "file": "top-view-per-user.md",
+      "starter": "top-view-per-user.start.sql",
+      "solution": "top-view-per-user.solution.sql",
+      "hints": [
+        "Подойдёт коррелированный подзапрос с `MAX` или сравнение пары `(user_id, minutes)`.",
+        "`WHERE v.minutes = (SELECT MAX(x.minutes) FROM views AS x WHERE x.user_id = v.user_id)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

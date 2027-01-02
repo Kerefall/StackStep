@@ -1,0 +1,53 @@
+{
+  "title": "null: когда значения нет",
+  "summary": "Понимаем, откуда берётся самая частая ошибка, и как компилятор помогает её избежать.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "null",
+      "type": "theory",
+      "title": "Пустая ссылка",
+      "file": "null.md"
+    },
+    {
+      "key": "mark",
+      "type": "quiz",
+      "title": "Что значит вопросительный знак",
+      "question": "Метод объявлен как `User? Find(int id)`. Что это сообщает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Метод может выбросить ошибку",
+          "correct": false,
+          "explanation": "Об ошибках сигнатура метода в C# ничего не говорит."
+        },
+        {
+          "text": "Метод может вернуть `null`, результат нужно проверить",
+          "correct": true,
+          "explanation": "Знак `?` после типа означает «значения может не быть»."
+        },
+        {
+          "text": "Параметр `id` необязательный",
+          "correct": false,
+          "explanation": "Знак стоит у типа результата, а не у параметра."
+        }
+      ]
+    },
+    {
+      "key": "longest",
+      "type": "code",
+      "title": "Самое длинное слово",
+      "file": "longest.md",
+      "starter": "longest.start.cs",
+      "solution": "longest.solution.cs",
+      "hints": [
+        "Пустые элементы пропустите через `continue`.",
+        "Первое слово становится лучшим сразу: проверьте `best == null` раньше сравнения длин."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "longest.test.cs"
+      }
+    }
+  ]
+}

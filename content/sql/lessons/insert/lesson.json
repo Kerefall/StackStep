@@ -1,0 +1,55 @@
+{
+  "title": "Добавляем строки: INSERT",
+  "summary": "Одна строка, несколько и результат запроса.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "insert",
+      "type": "theory",
+      "title": "INSERT",
+      "file": "insert.md"
+    },
+    {
+      "key": "add-product",
+      "type": "code",
+      "title": "Новый товар",
+      "file": "add-product.md",
+      "starter": "add-product.start.sql",
+      "solution": "add-product.solution.sql",
+      "hints": [
+        "Заготовка падает: цена и остаток обязательны.",
+        "Вес можно не упоминать, он станет `NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT * FROM products WHERE id > 14;"
+      }
+    },
+    {
+      "key": "insert-select",
+      "type": "theory",
+      "title": "Вставка результата запроса",
+      "file": "insert-select.md"
+    },
+    {
+      "key": "clone-order",
+      "type": "code",
+      "title": "Повторить заказ",
+      "file": "clone-order.md",
+      "starter": "clone-order.start.sql",
+      "solution": "clone-order.solution.sql",
+      "hints": [
+        "Номер заказа — константа: `SELECT 200, …`.",
+        "Соедините `order_items` с `products`, чтобы взять `p.price` вместо `i.price`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT o.id, i.product_id, i.quantity, i.price FROM orders AS o LEFT JOIN order_items AS i ON i.order_id = o.id WHERE o.id = 200;"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Запрос, который повторяет себя",
+  "summary": "Рекурсивный CTE на простом счётчике.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "recursion",
+      "type": "theory",
+      "title": "Начало, шаг и остановка",
+      "file": "recursion.md"
+    },
+    {
+      "key": "recursion-stop",
+      "type": "quiz",
+      "title": "Сколько строк",
+      "question": "Сколько строк вернёт запрос?\n\n```sql\nWITH RECURSIVE t AS (\n  SELECT 10 AS n\n  UNION ALL\n  SELECT n - 3 FROM t WHERE n > 3\n)\nSELECT n FROM t;\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "Числа 10, 7, 4 — ещё не всё: для 4 условие `n > 3` истинно."
+        },
+        {
+          "text": "4",
+          "correct": true,
+          "explanation": "Верно: 10, 7, 4, 1. Для единицы условие ложно, и рекурсия останавливается."
+        },
+        {
+          "text": "2",
+          "correct": false,
+          "explanation": "Проверьте каждый шаг: 10 → 7 → 4 → …"
+        },
+        {
+          "text": "Бесконечно много",
+          "correct": false,
+          "explanation": "Остановка есть: `n > 3` когда-нибудь станет ложным."
+        }
+      ]
+    },
+    {
+      "key": "multiplication",
+      "type": "code",
+      "title": "Таблица умножения на 7",
+      "file": "multiplication.md",
+      "starter": "multiplication.start.sql",
+      "solution": "multiplication.solution.sql",
+      "hints": [
+        "Добавьте шаг через `UNION ALL`: следующее число на единицу больше.",
+        "Шаг: `SELECT n + 1 FROM numbers WHERE n < 10`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "calendar",
+      "type": "theory",
+      "title": "Календарь без пропусков",
+      "file": "calendar.md"
+    }
+  ]
+}

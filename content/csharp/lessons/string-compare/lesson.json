@@ -1,0 +1,53 @@
+{
+  "title": "Сравниваем строки правильно",
+  "summary": "Сравниваем текст без учёта регистра и независимо от настроек компьютера.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "comparison",
+      "type": "theory",
+      "title": "Равенство и порядок",
+      "file": "comparison.md"
+    },
+    {
+      "key": "which",
+      "type": "quiz",
+      "title": "Какой способ",
+      "question": "Сервер сравнивает расширение файла с `.jpg`, пользователь мог написать `.JPG`. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`ext == \".jpg\"`",
+          "correct": false,
+          "explanation": "Вариант `.JPG` не пройдёт."
+        },
+        {
+          "text": "`ext.Equals(\".jpg\", StringComparison.OrdinalIgnoreCase)`",
+          "correct": true,
+          "explanation": "Регистр не важен, а результат не зависит от настроек сервера."
+        },
+        {
+          "text": "`ext.CompareTo(\".jpg\") == 0`",
+          "correct": false,
+          "explanation": "Сравнивает по правилам языка и учитывает регистр."
+        }
+      ]
+    },
+    {
+      "key": "palindrome",
+      "type": "code",
+      "title": "Палиндром",
+      "file": "palindrome.md",
+      "starter": "palindrome.start.cs",
+      "solution": "palindrome.solution.cs",
+      "hints": [
+        "Сначала приведите строку к виду без пробелов и в нижнем регистре.",
+        "Сравнивайте символ `i` с символом `Length - 1 - i`. Достаточно дойти до середины."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "palindrome.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Узнайте границы чисел",
+  "summary": "Безопасные целые, Infinity, NaN и проверка чисел.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "limits",
+      "type": "theory",
+      "title": "Границы целых чисел",
+      "file": "limits.md"
+    },
+    {
+      "key": "special",
+      "type": "theory",
+      "title": "Infinity и NaN",
+      "file": "special.md"
+    },
+    {
+      "key": "nan",
+      "type": "quiz",
+      "title": "Проверка на NaN",
+      "question": "В `x` лежит `NaN`. Какая проверка даст `true`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`x === NaN`",
+          "correct": false,
+          "explanation": "`NaN` не равен ничему, даже самому себе."
+        },
+        {
+          "text": "`Number.isNaN(x)`",
+          "correct": true,
+          "explanation": "Для этой проверки и создана отдельная функция."
+        },
+        {
+          "text": "`x === 'NaN'`",
+          "correct": false,
+          "explanation": "`NaN` — значение типа `number`, а не строка."
+        }
+      ]
+    },
+    {
+      "key": "water",
+      "type": "code",
+      "title": "Практика: вода в поход",
+      "file": "water.md",
+      "starter": "water.start.js",
+      "solution": "water.solution.js",
+      "hints": [
+        "Сначала перемножьте людей, дни и норму.",
+        "Неполной бутылки не хватит, округляйте вверх: `Math.ceil`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Вода на поход",
+            "expected": "Литров: 37.5\nБутылок: 19\n"
+          }
+        ]
+      }
+    }
+  ]
+}

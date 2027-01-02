@@ -1,0 +1,29 @@
+{
+  "title": "Сравните содержимое объектов",
+  "summary": "Поверхностное сравнение по полям.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "content",
+      "type": "theory",
+      "title": "Равенство по содержимому",
+      "file": "content.md"
+    },
+    {
+      "key": "shallow",
+      "type": "code",
+      "title": "Поверхностное сравнение",
+      "file": "shallow.md",
+      "starter": "shallow.start.js",
+      "solution": "shallow.solution.js",
+      "hints": [
+        "Сначала сравните количество ключей.",
+        "Для каждого ключа первого объекта проверьте `Object.hasOwn(b, key)` и `Object.is(a[key], b[key])`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "shallow.test.js"
+      }
+    }
+  ]
+}

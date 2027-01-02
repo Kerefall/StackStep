@@ -1,0 +1,53 @@
+{
+  "title": "Перечисление: выбор из списка",
+  "summary": "Заменяем загадочные числа понятными именами.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "enum",
+      "type": "theory",
+      "title": "Имена вместо чисел",
+      "file": "enum.md"
+    },
+    {
+      "key": "default",
+      "type": "quiz",
+      "title": "Значение по умолчанию",
+      "question": "В классе есть поле `public OrderStatus Status;`, ему ничего не присвоили. Чему оно равно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничему, чтение вызовет ошибку",
+          "correct": false,
+          "explanation": "Поля всегда получают начальное значение."
+        },
+        {
+          "text": "Варианту с числом 0, то есть `New`",
+          "correct": true,
+          "explanation": "Перечисление — это число, а начальное значение числа — ноль. Поэтому первым ставят самый безобидный вариант."
+        },
+        {
+          "text": "Последнему варианту",
+          "correct": false,
+          "explanation": "Порядок тут ни при чём, важно число 0."
+        }
+      ]
+    },
+    {
+      "key": "traffic",
+      "type": "code",
+      "title": "Светофор",
+      "file": "traffic.md",
+      "starter": "traffic.start.cs",
+      "solution": "traffic.solution.cs",
+      "hints": [
+        "Подойдёт `switch`-выражение по `current`.",
+        "Для `CanGo` хватит одного сравнения."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "traffic.test.cs"
+      }
+    }
+  ]
+}

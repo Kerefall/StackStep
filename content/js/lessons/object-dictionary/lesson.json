@@ -1,0 +1,35 @@
+{
+  "title": "Считайте с помощью объекта",
+  "summary": "Объект как словарь и проверка наличия поля.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "has-own",
+      "type": "theory",
+      "title": "Есть ли поле",
+      "file": "has-own.md"
+    },
+    {
+      "key": "counting",
+      "type": "theory",
+      "title": "Объект как словарь",
+      "file": "counting.md"
+    },
+    {
+      "key": "words",
+      "type": "code",
+      "title": "Частота слов",
+      "file": "words.md",
+      "starter": "words.start.js",
+      "solution": "words.solution.js",
+      "hints": [
+        "`split(' ')` на нескольких пробелах подряд даёт пустые строки, их нужно пропустить.",
+        "Счёт: `counts[word] = (counts[word] ?? 0) + 1`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "words.test.js"
+      }
+    }
+  ]
+}

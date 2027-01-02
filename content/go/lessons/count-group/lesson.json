@@ -1,0 +1,54 @@
+{
+  "title": "Посчитать и сгруппировать",
+  "summary": "Счётчики, группы и множества на основе map.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "counting",
+      "type": "theory",
+      "title": "Три приёма",
+      "file": "counting.md"
+    },
+    {
+      "key": "group-append",
+      "type": "quiz",
+      "title": "Забытая запись",
+      "question": "Что не так с кодом `append(groups[key], item)` внутри цикла группировки?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Для нового ключа нужно сначала создать срез",
+          "correct": false,
+          "explanation": "Не нужно: `append` работает и с `nil`."
+        },
+        {
+          "text": "Результат не записан обратно в `groups[key]`",
+          "correct": true,
+          "explanation": "Компилятор не даст отбросить результат `append`. Правильно: `groups[key] = append(groups[key], item)`."
+        },
+        {
+          "text": "Срез не может быть значением `map`",
+          "correct": false,
+          "explanation": "Может. Он не может быть ключом."
+        }
+      ]
+    },
+    {
+      "key": "common-items",
+      "type": "code",
+      "title": "Общие подписки",
+      "file": "common-items.md",
+      "starter": "common-items.start.go",
+      "solution": "common-items.solution.go",
+      "hints": [
+        "Сначала соберите названия из `b` в множество `map[string]bool`.",
+        "Пройдите по `a` и проверяйте каждое название: порядок получится сам.",
+        "Чтобы не добавить название дважды, удаляйте найденное из множества."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "common-items.test.go"
+      }
+    }
+  ]
+}

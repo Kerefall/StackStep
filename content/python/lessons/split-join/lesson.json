@@ -1,0 +1,77 @@
+{
+  "title": "Строка в список и обратно",
+  "summary": "Научитесь разбирать строку на части и собирать её снова.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "split-and-join",
+      "type": "theory",
+      "title": "split и join",
+      "file": "split-and-join.md"
+    },
+    {
+      "key": "sum-line",
+      "type": "code",
+      "title": "Сумма чисел в строке",
+      "file": "sum-line.md",
+      "starter": "sum-line.start.py",
+      "solution": "sum-line.solution.py",
+      "hints": [
+        "После `split` в списке строки, складывать их как числа нельзя.",
+        "Переведите все сразу: `list(map(int, input().split()))`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Три числа",
+            "stdin": "12 7 30\n",
+            "expected": "3 49\n"
+          },
+          {
+            "name": "С отрицательными",
+            "stdin": "-5 5 1\n",
+            "expected": "3 1\n"
+          },
+          {
+            "name": "Одно число",
+            "stdin": "42\n",
+            "expected": "1 42\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "reverse-words",
+      "type": "code",
+      "title": "Слова наоборот",
+      "file": "reverse-words.md",
+      "starter": "reverse-words.start.py",
+      "solution": "reverse-words.solution.py",
+      "hints": [
+        "Срез с шагом `-1` работает и для списков.",
+        "Соберите строку через `\" \".join(...)`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Фраза",
+            "stdin": "мир труд май\n",
+            "expected": "май труд мир\n"
+          },
+          {
+            "name": "Лишние пробелы",
+            "stdin": "  кот   и   пёс\n",
+            "expected": "пёс и кот\n"
+          },
+          {
+            "name": "Одно слово",
+            "stdin": "привет\n",
+            "expected": "привет\n"
+          }
+        ]
+      }
+    }
+  ]
+}

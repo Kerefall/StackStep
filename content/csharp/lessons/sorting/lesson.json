@@ -1,0 +1,53 @@
+{
+  "title": "Как устроена сортировка",
+  "summary": "Разбираем сортировку слиянием и правильно сравниваем объекты.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "merge",
+      "type": "theory",
+      "title": "Разделить и слить",
+      "file": "merge.md"
+    },
+    {
+      "key": "stable",
+      "type": "quiz",
+      "title": "Равные элементы",
+      "question": "Список людей уже упорядочен по имени. Его нужно отсортировать по возрасту так, чтобы ровесники остались в порядке имён. Что надёжно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`people.Sort((x, y) => x.Age.CompareTo(y.Age))`",
+          "correct": false,
+          "explanation": "`List.Sort` не обещает сохранять порядок равных."
+        },
+        {
+          "text": "`people.OrderBy(p => p.Age)`",
+          "correct": true,
+          "explanation": "LINQ-сортировка устойчива: равные остаются в исходном порядке."
+        },
+        {
+          "text": "Никак, нужен только свой алгоритм",
+          "correct": false,
+          "explanation": "Устойчивая сортировка есть в LINQ."
+        }
+      ]
+    },
+    {
+      "key": "merge-sort",
+      "type": "code",
+      "title": "Сортировка слиянием",
+      "file": "merge-sort.md",
+      "starter": "merge-sort.start.cs",
+      "solution": "merge-sort.solution.cs",
+      "hints": [
+        "Простой случай: список из нуля или одного элемента уже отсортирован.",
+        "Половины: `items[..half]` и `items[half..]`. Отсортируйте каждую и передайте в `Merge`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "merge-sort.test.cs"
+      }
+    }
+  ]
+}

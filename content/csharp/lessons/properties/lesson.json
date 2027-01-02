@@ -1,0 +1,59 @@
+{
+  "title": "Свойства вместо полей",
+  "summary": "Даём доступ к данным и при этом управляем им.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "props",
+      "type": "theory",
+      "title": "get и set",
+      "file": "props.md"
+    },
+    {
+      "key": "init-required",
+      "type": "theory",
+      "title": "init, required и проверка в set",
+      "file": "init-required.md"
+    },
+    {
+      "key": "access",
+      "type": "quiz",
+      "title": "Кто может менять",
+      "question": "Свойство объявлено как `public int Level { get; private set; }`. Что верно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Никто не может изменить `Level`",
+          "correct": false,
+          "explanation": "Методы самого класса могут."
+        },
+        {
+          "text": "Его можно менять откуда угодно, раз оно `public`",
+          "correct": false,
+          "explanation": "`public` относится к чтению, у `set` своё ограничение."
+        },
+        {
+          "text": "Читать могут все, менять — только код внутри класса",
+          "correct": true,
+          "explanation": "`private set` закрывает запись снаружи."
+        }
+      ]
+    },
+    {
+      "key": "thermostat",
+      "type": "code",
+      "title": "Термостат",
+      "file": "thermostat.md",
+      "starter": "thermostat.start.cs",
+      "solution": "thermostat.solution.cs",
+      "hints": [
+        "Замените `set;` на `set => field = ...` и ограничьте `value`.",
+        "Начальное значение остаётся после закрывающей скобки свойства: `} = 20;`. Вариант с отдельным полем тоже годится."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "thermostat.test.cs"
+      }
+    }
+  ]
+}

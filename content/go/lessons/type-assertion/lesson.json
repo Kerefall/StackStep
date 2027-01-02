@@ -1,0 +1,59 @@
+{
+  "title": "Достать значение из any",
+  "summary": "Пустой интерфейс, утверждение типа и type switch.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "any-type",
+      "type": "theory",
+      "title": "any: значение любого типа",
+      "file": "any-type.md"
+    },
+    {
+      "key": "type-switch",
+      "type": "theory",
+      "title": "Выбор по типу",
+      "file": "type-switch.md"
+    },
+    {
+      "key": "assert-quiz",
+      "type": "quiz",
+      "title": "Опасное утверждение",
+      "question": "Что произойдёт при `var v any = 3.5` и `n := v.(int)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`n` станет 3",
+          "correct": false,
+          "explanation": "Утверждение типа не преобразует значение."
+        },
+        {
+          "text": "`n` станет 0",
+          "correct": false,
+          "explanation": "Так ведёт себя форма с `ok`: `n, ok := v.(int)`."
+        },
+        {
+          "text": "Программа остановится",
+          "correct": true,
+          "explanation": "Внутри `float64`, а не `int`, и форма без `ok` вызывает панику."
+        }
+      ]
+    },
+    {
+      "key": "sum-any",
+      "type": "code",
+      "title": "Сумма смешанных данных",
+      "file": "sum-any.md",
+      "starter": "sum-any.start.go",
+      "solution": "sum-any.solution.go",
+      "hints": [
+        "Замените `if` на `switch v := c.(type)` с ветками `int`, `string`, `bool`.",
+        "В ветке `string` переменная `v` уже строка: `strconv.Atoi(v)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "sum-any.test.go"
+      }
+    }
+  ]
+}

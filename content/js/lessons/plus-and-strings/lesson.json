@@ -1,0 +1,62 @@
+{
+  "title": "Складывайте и склеивайте",
+  "summary": "Как ведёт себя плюс с числами и строками.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "plus-rule",
+      "type": "theory",
+      "title": "Плюс складывает числа и склеивает строки",
+      "file": "plus-rule.md"
+    },
+    {
+      "key": "plus",
+      "type": "quiz",
+      "title": "Строка плюс число",
+      "question": "Что выведет код?\n\n```js\nconst a = '10';\nconst b = 5;\nconsole.log(a + b, a - b);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`15 5`",
+          "correct": false,
+          "explanation": "Слева от `+` стоит строка, поэтому сложения чисел не будет."
+        },
+        {
+          "text": "`105 105`",
+          "correct": false,
+          "explanation": "Склеивает только `+`. Минус для строк не определён и переводит `'10'` в число."
+        },
+        {
+          "text": "Ошибка: разные типы",
+          "correct": false,
+          "explanation": "JavaScript преобразует типы молча, ошибки не будет."
+        },
+        {
+          "text": "`105 5`",
+          "correct": true,
+          "explanation": "`+` склеил `'10'` и `'5'`, а `-` превратил `'10'` в число и вычел."
+        }
+      ]
+    },
+    {
+      "key": "badge",
+      "type": "code",
+      "title": "Бейдж участника",
+      "file": "badge.md",
+      "starter": "badge.start.js",
+      "solution": "badge.solution.js",
+      "hints": [
+        "Пробел — тоже строка: `' '`. Его можно включить и в первую часть: `'Участник '`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Строка склеена",
+            "expected": "Участник 17\n"
+          }
+        ]
+      }
+    }
+  ]
+}

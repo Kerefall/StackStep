@@ -1,0 +1,59 @@
+{
+  "title": "Заменяйте и выравнивайте текст",
+  "summary": "replace, repeat, padStart и итоговая практика по строкам.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "format",
+      "type": "theory",
+      "title": "Замена, повтор, дополнение",
+      "file": "format.md"
+    },
+    {
+      "key": "pad",
+      "type": "quiz",
+      "title": "Дополнение нулями",
+      "question": "Что даст `'5'.padStart(3, '0')`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`'0005'`",
+          "correct": false,
+          "explanation": "Первый аргумент — итоговая длина, а не число добавленных символов."
+        },
+        {
+          "text": "`'005'`",
+          "correct": true,
+          "explanation": "Строка дополнена слева до длины 3."
+        },
+        {
+          "text": "`'500'`",
+          "correct": false,
+          "explanation": "Справа дополняет `padEnd`."
+        }
+      ]
+    },
+    {
+      "key": "card",
+      "type": "code",
+      "title": "Чек с картой",
+      "file": "card.md",
+      "starter": "card.start.js",
+      "solution": "card.solution.js",
+      "hints": [
+        "Последние четыре символа: `card.slice(-4)`.",
+        "Звёздочки: `'*'.repeat(card.length - 4)`.",
+        "Для времени превратите число в строку и вызовите `padStart(2, '0')`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Карта скрыта, время дополнено",
+            "expected": "Карта: ************4821\nВремя: 09:05\n"
+          }
+        ]
+      }
+    }
+  ]
+}

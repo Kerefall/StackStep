@@ -1,0 +1,82 @@
+{
+  "title": "Вниз, вверх и остаток",
+  "summary": "FLOOR, CEILING и MOD, а также замена для SQLite.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "floor",
+      "type": "theory",
+      "title": "FLOOR и CEILING",
+      "file": "floor.md"
+    },
+    {
+      "key": "floor-negative",
+      "type": "quiz",
+      "title": "Вниз от нуля",
+      "question": "Чему равно `FLOOR(-0.5)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "-1",
+          "correct": true,
+          "explanation": "Верно: ближайшее целое, которое не больше -0.5."
+        },
+        {
+          "text": "0",
+          "correct": false,
+          "explanation": "Это округление вверх, `CEILING`."
+        },
+        {
+          "text": "-0.5",
+          "correct": false,
+          "explanation": "Функция возвращает целое значение."
+        },
+        {
+          "text": "1",
+          "correct": false,
+          "explanation": "Знак не меняется. Отбросить его могла бы `ABS`."
+        }
+      ]
+    },
+    {
+      "key": "boxes",
+      "type": "code",
+      "title": "Сколько коробок",
+      "file": "boxes.md",
+      "starter": "boxes.start.sql",
+      "solution": "boxes.solution.sql",
+      "hints": [
+        "Деление `stock / 12` отбрасывает неполную коробку.",
+        "Прибавьте перед делением 11, то есть размер коробки минус один."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "mod",
+      "type": "theory",
+      "title": "Остаток от деления",
+      "file": "mod.md"
+    },
+    {
+      "key": "movie-length",
+      "type": "code",
+      "title": "Часы и минуты",
+      "file": "movie-length.md",
+      "starter": "movie-length.start.sql",
+      "solution": "movie-length.solution.sql",
+      "hints": [
+        "Полные часы даёт целочисленное деление на 60.",
+        "Оставшиеся минуты — `duration_min % 60`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

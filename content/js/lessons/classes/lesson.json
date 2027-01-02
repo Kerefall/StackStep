@@ -1,0 +1,52 @@
+{
+  "title": "Создайте класс",
+  "summary": "Конструктор, методы и new.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "class",
+      "type": "theory",
+      "title": "Класс — шаблон объектов",
+      "file": "class.md"
+    },
+    {
+      "key": "new",
+      "type": "quiz",
+      "title": "Что делает new",
+      "question": "Где хранится метод `add` после создания ста плейлистов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В каждом объекте своя копия",
+          "correct": false,
+          "explanation": "В объекты записываются поля, а не методы."
+        },
+        {
+          "text": "В одном месте, в `Playlist.prototype`",
+          "correct": true,
+          "explanation": "Экземпляры находят его по цепочке прототипов."
+        },
+        {
+          "text": "В конструкторе",
+          "correct": false,
+          "explanation": "Конструктор только заполняет поля нового объекта."
+        }
+      ]
+    },
+    {
+      "key": "stack",
+      "type": "code",
+      "title": "Стопка тарелок",
+      "file": "stack.md",
+      "starter": "stack.start.js",
+      "solution": "stack.solution.js",
+      "hints": [
+        "Храните элементы в поле `items = []`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "stack.test.js"
+      }
+    }
+  ]
+}

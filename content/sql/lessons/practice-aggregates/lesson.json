@@ -1,0 +1,41 @@
+{
+  "title": "Практика: сводка для маркетолога",
+  "summary": "Счётчики, доли и средние в одной строке.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "promo-usage",
+      "type": "code",
+      "title": "Как используют промокоды",
+      "file": "promo-usage.md",
+      "starter": "promo-usage.start.sql",
+      "solution": "promo-usage.solution.sql",
+      "hints": [
+        "`COUNT(столбец)` пропускает `NULL`, поэтому заказы с промокодом можно посчитать без условия.",
+        "Доля — это `COUNT(promo_code) * 100.0 / COUNT(*)`. Число `100.0` нужно, чтобы деление было дробным."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "late-summary",
+      "type": "code",
+      "title": "Дисциплина читателей",
+      "file": "late-summary.md",
+      "starter": "late-summary.start.sql",
+      "solution": "late-summary.solution.sql",
+      "hints": [
+        "Отберите возвращённые книги через `WHERE returned_on IS NOT NULL`.",
+        "Опоздания считает `SUM(CASE WHEN returned_on > due_on THEN 1 ELSE 0 END)`, срок — `AVG` от разности `JULIANDAY`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

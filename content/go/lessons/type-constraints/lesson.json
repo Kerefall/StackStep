@@ -1,0 +1,53 @@
+{
+  "title": "Ограничить допустимые типы",
+  "summary": "comparable, cmp.Ordered и собственные ограничения.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "constraints",
+      "type": "theory",
+      "title": "Что можно делать с T",
+      "file": "constraints.md"
+    },
+    {
+      "key": "which-constraint",
+      "type": "quiz",
+      "title": "Подходящее ограничение",
+      "question": "Функция `contains[T ???](s []T, x T) bool` сравнивает элементы через `==`. Что поставить вместо вопросов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`any`",
+          "correct": false,
+          "explanation": "Для `any` оператор `==` с параметром типа не разрешён: код не скомпилируется."
+        },
+        {
+          "text": "`comparable`",
+          "correct": true,
+          "explanation": "Ровно то, что нужно: типы с `==`."
+        },
+        {
+          "text": "`cmp.Ordered`",
+          "correct": false,
+          "explanation": "Сработает, но зря отсечёт структуры и `bool`."
+        }
+      ]
+    },
+    {
+      "key": "unique",
+      "type": "code",
+      "title": "Без повторов",
+      "file": "unique.md",
+      "starter": "unique.start.go",
+      "solution": "unique.solution.go",
+      "hints": [
+        "`T` с ограничением `comparable` можно сделать ключом: `map[T]bool`.",
+        "Добавляйте элемент, только если его ещё нет в множестве."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "unique.test.go"
+      }
+    }
+  ]
+}

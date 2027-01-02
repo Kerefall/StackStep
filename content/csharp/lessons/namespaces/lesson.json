@@ -1,0 +1,61 @@
+{
+  "title": "Пространства имён и файлы проекта",
+  "summary": "Раскладываем код по файлам и избегаем совпадения имён.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "ns",
+      "type": "theory",
+      "title": "Фамилия для класса",
+      "file": "ns.md"
+    },
+    {
+      "key": "missing",
+      "type": "quiz",
+      "title": "Тип не найден",
+      "question": "Компилятор пишет: `The type or namespace name 'StringBuilder' could not be found`. Что делать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Переустановить .NET",
+          "correct": false,
+          "explanation": "Тип входит в стандартную поставку, просто его имя не подключено."
+        },
+        {
+          "text": "Добавить `using System.Text;`",
+          "correct": true,
+          "explanation": "Это пространство имён не входит в список подключаемых автоматически."
+        },
+        {
+          "text": "Объявить свой класс `StringBuilder`",
+          "correct": false,
+          "explanation": "Ошибка исчезнет, но нужных методов в вашем классе не будет."
+        }
+      ]
+    },
+    {
+      "key": "internal",
+      "type": "quiz",
+      "title": "Видимость класса",
+      "question": "В проекте-библиотеке класс объявлен как `class TaxTable { }`. Другой проект ссылается на библиотеку. Увидит ли он этот класс?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, классы видны всем",
+          "correct": false,
+          "explanation": "По умолчанию видимость ограничена своим проектом."
+        },
+        {
+          "text": "Нет, без `public` класс виден только внутри своего проекта",
+          "correct": true,
+          "explanation": "По умолчанию действует `internal`."
+        },
+        {
+          "text": "Увидит, если добавить `using`",
+          "correct": false,
+          "explanation": "`using` сокращает имя, но доступа не прибавляет."
+        }
+      ]
+    }
+  ]
+}

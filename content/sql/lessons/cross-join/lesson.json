@@ -1,0 +1,59 @@
+{
+  "title": "Все сочетания: CROSS JOIN",
+  "summary": "Декартово произведение: когда это ошибка, а когда инструмент.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "cross-join",
+      "type": "theory",
+      "title": "Каждый с каждым",
+      "file": "cross-join.md"
+    },
+    {
+      "key": "cross-size",
+      "type": "quiz",
+      "title": "Размер произведения",
+      "question": "В таблице `sizes` 5 строк, в `colors` — 4, в `materials` — 3. Сколько строк вернёт `sizes CROSS JOIN colors CROSS JOIN materials`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "12",
+          "correct": false,
+          "explanation": "Числа не складываются."
+        },
+        {
+          "text": "20",
+          "correct": false,
+          "explanation": "Третья таблица умножит результат ещё на три."
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "explanation": "Размер самой большой таблицы ни при чём."
+        },
+        {
+          "text": "60",
+          "correct": true,
+          "explanation": "Верно: 5 × 4 × 3."
+        }
+      ]
+    },
+    {
+      "key": "kind-genre-grid",
+      "type": "code",
+      "title": "Сетка видов и жанров",
+      "file": "kind-genre-grid.md",
+      "starter": "kind-genre-grid.start.sql",
+      "solution": "kind-genre-grid.solution.sql",
+      "hints": [
+        "Заготовка соединяет виды только с их собственными жанрами.",
+        "Замените `JOIN … ON` на `CROSS JOIN`, а во втором списке оставьте только `genre`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

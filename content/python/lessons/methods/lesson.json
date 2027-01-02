@@ -1,0 +1,53 @@
+{
+  "title": "Методы: что умеет объект",
+  "summary": "Научитесь добавлять классу действия, которые работают с его данными.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "instance-methods",
+      "type": "theory",
+      "title": "Действия объекта",
+      "file": "instance-methods.md"
+    },
+    {
+      "key": "lost-self",
+      "type": "quiz",
+      "title": "Исчезнувшее значение",
+      "question": "Что напечатает программа?\n\n```python\nclass Counter:\n    def __init__(self):\n        self.value = 0\n\n    def up(self):\n        value = self.value + 1\n\nc = Counter()\nc.up()\nprint(c.value)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`0`",
+          "correct": true,
+          "explanation": "Без `self.` результат попал в локальную переменную и пропал."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Создать локальную переменную можно, поэтому ошибки не видно."
+        },
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "Для этого нужно `self.value = self.value + 1`."
+        }
+      ]
+    },
+    {
+      "key": "thermostat",
+      "type": "code",
+      "title": "Термостат",
+      "file": "thermostat.md",
+      "starter": "thermostat.start.py",
+      "solution": "thermostat.solution.py",
+      "hints": [
+        "Перед изменением проверьте, не достигнута ли граница.",
+        "`is_max` может вернуть само сравнение, `if` для этого не нужен."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "thermostat.test.py"
+      }
+    }
+  ]
+}

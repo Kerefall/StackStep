@@ -1,0 +1,77 @@
+{
+  "title": "Функции и процедуры в базе",
+  "summary": "CREATE FUNCTION, CREATE PROCEDURE и когда они уместны.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "function",
+      "type": "theory",
+      "title": "Своя функция",
+      "file": "function.md"
+    },
+    {
+      "key": "procedure",
+      "type": "theory",
+      "title": "Хранимая процедура",
+      "file": "procedure.md"
+    },
+    {
+      "key": "function-or-procedure",
+      "type": "quiz",
+      "title": "Функция или процедура",
+      "question": "Нужно вычислять возраст заказа в днях прямо в `SELECT`. Что создать в PostgreSQL?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Функцию: она возвращает значение и вызывается внутри запроса.",
+          "correct": true,
+          "explanation": "Верно."
+        },
+        {
+          "text": "Процедуру: она быстрее.",
+          "correct": false,
+          "explanation": "Скорость тут ни при чём, а вызвать процедуру внутри `SELECT` нельзя."
+        },
+        {
+          "text": "Представление с параметром.",
+          "correct": false,
+          "explanation": "У представлений параметров нет."
+        },
+        {
+          "text": "Роль с правом `EXECUTE`.",
+          "correct": false,
+          "explanation": "Роль определяет доступ и ничего не вычисляет."
+        }
+      ]
+    },
+    {
+      "key": "logic-in-db",
+      "type": "quiz",
+      "title": "Что хранить в базе",
+      "question": "Какую логику разумно поручить самой базе? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "Запрет отрицательного остатка.",
+          "correct": true,
+          "explanation": "Правило о данных, ему место в `CHECK`."
+        },
+        {
+          "text": "Оформление письма покупателю.",
+          "correct": false,
+          "explanation": "Это задача приложения."
+        },
+        {
+          "text": "Автоматическую запись в журнал изменений цен.",
+          "correct": true,
+          "explanation": "Подойдёт триггер: он сработает для любой программы."
+        },
+        {
+          "text": "Выбор цвета кнопки в интерфейсе.",
+          "correct": false,
+          "explanation": "К данным это не относится."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Копия или ссылка",
+  "summary": "Понимаем, почему одни значения копируются, а другие делятся на двоих.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "two-kinds",
+      "type": "theory",
+      "title": "Записка и адрес",
+      "file": "two-kinds.md"
+    },
+    {
+      "key": "array-arg",
+      "type": "quiz",
+      "title": "Массив в методе",
+      "question": "Что напечатает код?\n\n```csharp\nint[] data = [1, 2];\nChange(data);\nConsole.WriteLine($\"{data[0]} {data.Length}\");\n\nvoid Change(int[] d)\n{\n    d[0] = 50;\n    d = [7, 7, 7];\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`50 2`",
+          "correct": true,
+          "explanation": "Первая команда изменила общий массив, вторая — только локальную переменную `d`."
+        },
+        {
+          "text": "`1 2`",
+          "correct": false,
+          "explanation": "Массив не копируется, запись в ячейку видна снаружи."
+        },
+        {
+          "text": "`7 3`",
+          "correct": false,
+          "explanation": "Новый массив попал лишь в локальную переменную."
+        }
+      ]
+    },
+    {
+      "key": "safe-sort",
+      "type": "code",
+      "title": "Не испортить чужое",
+      "file": "safe-sort.md",
+      "starter": "safe-sort.start.cs",
+      "solution": "safe-sort.solution.cs",
+      "hints": [
+        "Создайте копию: `List<int> copy = [.. source];`. Две точки означают «все элементы отсюда».",
+        "Сортируйте и возвращайте копию."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "safe-sort.test.cs"
+      }
+    }
+  ]
+}

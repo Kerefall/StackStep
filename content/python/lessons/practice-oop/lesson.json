@@ -1,0 +1,40 @@
+{
+  "title": "Практика: библиотека",
+  "summary": "Соберите небольшую систему из нескольких классов.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "library-book",
+      "type": "code",
+      "title": "Шаг 1. Книга",
+      "file": "library-book.md",
+      "starter": "library-book.start.py",
+      "solution": "library-book.solution.py",
+      "hints": [
+        "Поле с доступностью имеет значение по умолчанию `True`.",
+        "В каждом методе сначала проверка, затем изменение."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "library-book.test.py"
+      }
+    },
+    {
+      "key": "library-main",
+      "type": "code",
+      "title": "Шаг 2. Библиотека",
+      "file": "library-main.md",
+      "starter": "library-main.start.py",
+      "solution": "library-main.solution.py",
+      "hints": [
+        "`len(library)` требует метода `__len__`.",
+        "В `take` условие двойное: совпало название и книга доступна.",
+        "Строка с `raise` стоит после цикла: до неё доходят, только если книга не нашлась."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "library-main.test.py"
+      }
+    }
+  ]
+}

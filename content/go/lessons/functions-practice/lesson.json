@@ -1,0 +1,41 @@
+{
+  "title": "Практика: функции, которые строят функции",
+  "summary": "Соединяем замыкания и функции-параметры.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "compose",
+      "type": "code",
+      "title": "Конвейер из функций",
+      "file": "compose.md",
+      "starter": "compose.start.go",
+      "solution": "compose.solution.go",
+      "hints": [
+        "Обе функции должны вернуть анонимную функцию: `return func(x int) int { ... }`.",
+        "«Сначала `f`, потом `g`» записывается как `g(f(x))`.",
+        "В `repeat` заведите цикл внутри возвращаемой функции: `for range n { x = f(x) }`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "compose.test.go"
+      }
+    },
+    {
+      "key": "guess",
+      "type": "code",
+      "title": "Проверка пароля",
+      "file": "guess.md",
+      "starter": "guess.start.go",
+      "solution": "guess.solution.go",
+      "hints": [
+        "Символы считает `utf8.RuneCountInString(s)`.",
+        "Ошибку создаёт `errors.New(\"слишком коротко\")`.",
+        "Перед вызовом `next(s)` проверьте `next != nil`: вызов `nil`-функции останавливает программу."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "guess.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Ловим исключение",
+  "summary": "Научитесь обрабатывать ожидаемую ошибку, чтобы программа не падала.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "try-block",
+      "type": "theory",
+      "title": "try и except",
+      "file": "try-block.md"
+    },
+    {
+      "key": "flow",
+      "type": "quiz",
+      "title": "Что выполнится",
+      "question": "Что напечатает программа?\n\n```python\ntry:\n    print(\"A\", end=\" \")\n    x = [1, 2][5]\n    print(\"B\", end=\" \")\nexcept IndexError:\n    print(\"C\", end=\" \")\nprint(\"D\")\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`A C`",
+          "correct": false,
+          "explanation": "После обработки программа идёт дальше как обычно."
+        },
+        {
+          "text": "`A B C D`",
+          "correct": false,
+          "explanation": "После ошибки блок `try` не продолжается."
+        },
+        {
+          "text": "`C D`",
+          "correct": false,
+          "explanation": "`A` выведено до ошибки и никуда не исчезает."
+        },
+        {
+          "text": "`A C D`",
+          "correct": true,
+          "explanation": "Ошибка прервала `try` перед `B`, управление перешло в `except` и затем дальше."
+        }
+      ]
+    },
+    {
+      "key": "safe-int",
+      "type": "code",
+      "title": "Число или замена",
+      "file": "safe-int.md",
+      "starter": "safe-int.start.py",
+      "solution": "safe-int.solution.py",
+      "hints": [
+        "Поместите `int(text)` в `try`.",
+        "Нужен тип `ValueError`. В `except` верните `default`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "safe-int.test.py"
+      }
+    },
+    {
+      "key": "sum-valid",
+      "type": "code",
+      "title": "Сумма того, что похоже на число",
+      "file": "sum-valid.md",
+      "starter": "sum-valid.start.py",
+      "solution": "sum-valid.solution.py",
+      "hints": [
+        "`try` должен стоять **внутри** цикла, иначе первая ошибка остановит весь перебор.",
+        "В `except` просто переходите к следующему элементу."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "sum-valid.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "title": "Практика: циклы",
+  "summary": "Примените счётчики, поиск и выход из цикла в задачах из жизни.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "digits",
+      "type": "code",
+      "title": "Сколько цифр в числе",
+      "file": "digits.md",
+      "starter": "digits.start.py",
+      "solution": "digits.solution.py",
+      "hints": [
+        "`n //= 10` убирает последнюю цифру.",
+        "Остановитесь, когда `n` станет нулём."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пять цифр",
+            "stdin": "90210\n",
+            "expected": "5\n"
+          },
+          {
+            "name": "Одна цифра",
+            "stdin": "8\n",
+            "expected": "1\n"
+          },
+          {
+            "name": "Ровно тысяча",
+            "stdin": "1000\n",
+            "expected": "4\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "deposit",
+      "type": "code",
+      "title": "Когда накопим",
+      "file": "deposit.md",
+      "starter": "deposit.start.py",
+      "solution": "deposit.solution.py",
+      "hints": [
+        "Повторяйте, пока денег меньше цели.",
+        "Прибавка за год: `money * percent / 100`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Удвоить при 10%",
+            "stdin": "1000\n10\n2000\n",
+            "expected": "8\n"
+          },
+          {
+            "name": "Цель уже достигнута",
+            "stdin": "500\n5\n500\n",
+            "expected": "0\n"
+          },
+          {
+            "name": "Один год",
+            "stdin": "100\n50\n150\n",
+            "expected": "1\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "password",
+      "type": "code",
+      "title": "Три попытки",
+      "file": "password.md",
+      "starter": "password.start.py",
+      "solution": "password.solution.py",
+      "hints": [
+        "При успехе выходите через `break`.",
+        "Фраза «Доступ закрыт» нужна, только если `break` не сработал. Это делает `else` у цикла."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Со второй попытки",
+            "stdin": "java\npython\n",
+            "expected": "Неверно\nВход выполнен\n"
+          },
+          {
+            "name": "Три ошибки",
+            "stdin": "a\nb\nc\n",
+            "expected": "Неверно\nНеверно\nНеверно\nДоступ закрыт\n"
+          },
+          {
+            "name": "С третьей",
+            "stdin": "qwerty\nPython\npython\n",
+            "expected": "Неверно\nНеверно\nВход выполнен\n"
+          },
+          {
+            "name": "Сразу верно",
+            "stdin": "python\n",
+            "expected": "Вход выполнен\n"
+          }
+        ]
+      }
+    }
+  ]
+}

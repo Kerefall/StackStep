@@ -1,0 +1,53 @@
+{
+  "title": "Режем и склеиваем текст",
+  "summary": "Разбираем строку на части и собираем обратно.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "split",
+      "type": "theory",
+      "title": "Split и Join",
+      "file": "split.md"
+    },
+    {
+      "key": "parts",
+      "type": "quiz",
+      "title": "Сколько частей",
+      "question": "Что вернёт `\"a,,b\".Split(',').Length`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2`",
+          "correct": false,
+          "explanation": "Так будет с настройкой `RemoveEmptyEntries`."
+        },
+        {
+          "text": "`3`",
+          "correct": true,
+          "explanation": "Между двумя запятыми стоит пустая строка, она тоже считается частью."
+        },
+        {
+          "text": "`4`",
+          "correct": false,
+          "explanation": "Два разделителя делят строку на три части."
+        }
+      ]
+    },
+    {
+      "key": "initials",
+      "type": "code",
+      "title": "Фамилия с инициалами",
+      "file": "initials.md",
+      "starter": "initials.start.cs",
+      "solution": "initials.solution.cs",
+      "hints": [
+        "Первая буква имени — это `parts[1][0]`: вторая часть, её нулевой символ.",
+        "Лишние пробелы уберёт `StringSplitOptions.RemoveEmptyEntries`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "initials.test.cs"
+      }
+    }
+  ]
+}

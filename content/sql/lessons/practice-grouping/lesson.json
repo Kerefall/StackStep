@@ -1,0 +1,58 @@
+{
+  "title": "Практика: группы и условия",
+  "summary": "Отбор строк, группировка и отбор групп.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "busy-cities",
+      "type": "code",
+      "title": "Города с несколькими покупателями",
+      "file": "busy-cities.md",
+      "starter": "busy-cities.start.sql",
+      "solution": "busy-cities.solution.sql",
+      "hints": [
+        "Дата регистрации и наличие города — свойства строки, им место в `WHERE`.",
+        "Без проверки `city IS NOT NULL` в ответ попадёт группа покупателей без города: их тоже двое."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "late-readers",
+      "type": "code",
+      "title": "Кто задерживает книги",
+      "file": "late-readers.md",
+      "starter": "late-readers.start.sql",
+      "solution": "late-readers.solution.sql",
+      "hints": [
+        "Если отобрать опоздания в `WHERE`, вы потеряете остальные выдачи и общее число будет неверным. Считайте опоздания через `SUM(CASE …)`.",
+        "В `HAVING` допустимы `AND` и `OR`: одно условие на `COUNT(*)`, второе — на сумму опозданий."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "duplicate-names",
+      "type": "code",
+      "title": "Тёзки",
+      "file": "duplicate-names.md",
+      "starter": "duplicate-names.start.sql",
+      "solution": "duplicate-names.solution.sql",
+      "hints": [
+        "Повтор — это группа, в которой больше одной строки.",
+        "`HAVING COUNT(*) > 1`. Так ищут дубликаты в любых данных."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

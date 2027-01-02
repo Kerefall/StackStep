@@ -1,0 +1,74 @@
+{
+  "title": "Считаем: действия с целыми числами",
+  "summary": "Складываем, умножаем и делим нацело, узнаём остаток от деления.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "ops",
+      "type": "theory",
+      "title": "Деление бывает разным",
+      "file": "ops.md"
+    },
+    {
+      "key": "remainder",
+      "type": "quiz",
+      "title": "Что останется",
+      "question": "Что напечатает код?\n\n```csharp\nint x = 23;\nConsole.WriteLine($\"{x / 10} {x % 10}\");\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2 3`",
+          "correct": true,
+          "explanation": "Деление на 10 отбрасывает последнюю цифру, остаток её возвращает."
+        },
+        {
+          "text": "`2.3 3`",
+          "correct": false,
+          "explanation": "Оба числа целые, дробной части не будет."
+        },
+        {
+          "text": "`3 2`",
+          "correct": false,
+          "explanation": "Перепутаны местами: `/` даёт целую часть, `%` — остаток."
+        },
+        {
+          "text": "`2 0`",
+          "correct": false,
+          "explanation": "Остаток от деления 23 на 10 равен 3."
+        }
+      ]
+    },
+    {
+      "key": "film",
+      "type": "code",
+      "title": "Длина фильма",
+      "file": "film.md",
+      "starter": "film.start.cs",
+      "solution": "film.solution.cs",
+      "hints": [
+        "Сколько раз по 60 минут помещается в общей длине? Это целочисленное деление.",
+        "Минуты сверх полных часов — остаток: `total % 60`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "пример",
+            "stdin": "135\n",
+            "expected": "2 ч 15 мин\n"
+          },
+          {
+            "name": "ровно час",
+            "stdin": "60\n",
+            "expected": "1 ч 0 мин\n"
+          },
+          {
+            "name": "короткометражка",
+            "stdin": "12\n",
+            "expected": "0 ч 12 мин\n"
+          }
+        ]
+      }
+    }
+  ]
+}

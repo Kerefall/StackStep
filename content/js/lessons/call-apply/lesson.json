@@ -1,0 +1,57 @@
+{
+  "title": "Одолжите чужой метод",
+  "summary": "Явная привязка через call и apply.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "borrow",
+      "type": "theory",
+      "title": "call и apply",
+      "file": "borrow.md"
+    },
+    {
+      "key": "call-apply-diff",
+      "type": "quiz",
+      "title": "call или apply",
+      "question": "Аргументы уже лежат в массиве `args`. Какие вызовы функции `f` с `this`, равным `obj`, правильны?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`f.apply(obj, args)`",
+          "correct": true,
+          "explanation": "`apply` и рассчитан на массив аргументов."
+        },
+        {
+          "text": "`f.call(obj, ...args)`",
+          "correct": true,
+          "explanation": "Spread раскладывает массив в отдельные аргументы."
+        },
+        {
+          "text": "`f.call(obj, args)`",
+          "correct": false,
+          "explanation": "Функция получит весь массив одним первым аргументом."
+        },
+        {
+          "text": "`f(obj, args)`",
+          "correct": false,
+          "explanation": "Это обычный вызов: `obj` станет первым параметром, а не `this`."
+        }
+      ]
+    },
+    {
+      "key": "borrow-method",
+      "type": "code",
+      "title": "Метод из другого объекта",
+      "file": "borrow-method.md",
+      "starter": "borrow-method.start.js",
+      "solution": "borrow-method.solution.js",
+      "hints": [
+        "`this` должен стать товаром: `printer.label.call(item, '₽')`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "borrow-method.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Функция, которая помнит: замыкания",
+  "summary": "Научитесь создавать функции внутри функций и сохранять в них данные.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "closure",
+      "type": "theory",
+      "title": "Вложенная функция",
+      "file": "closure.md"
+    },
+    {
+      "key": "late-binding",
+      "type": "quiz",
+      "title": "Цикл и lambda",
+      "question": "Что напечатает программа?\n\n```python\nfs = [lambda: i for i in range(3)]\nprint([f() for f in fs])\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`[0, 1, 2]`",
+          "correct": false,
+          "explanation": "Чтобы запомнить значение, его передают по умолчанию: `lambda i=i: i`."
+        },
+        {
+          "text": "`[2, 2, 2]`",
+          "correct": true,
+          "explanation": "Все три функции помнят одну переменную `i`, а к моменту вызова в ней 2."
+        },
+        {
+          "text": "`[0, 0, 0]`",
+          "correct": false,
+          "explanation": "Переменная прошла все значения, в ней осталось последнее."
+        }
+      ]
+    },
+    {
+      "key": "limiter",
+      "type": "code",
+      "title": "Ограничитель попыток",
+      "file": "limiter.md",
+      "starter": "limiter.start.py",
+      "solution": "limiter.solution.py",
+      "hints": [
+        "Счётчик использованных попыток заведите во внешней функции.",
+        "Чтобы менять его внутри, объявите `nonlocal used`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "limiter.test.py"
+      }
+    }
+  ]
+}

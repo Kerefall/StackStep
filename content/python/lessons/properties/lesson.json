@@ -1,0 +1,58 @@
+{
+  "title": "Свойства: проверка при обращении",
+  "summary": "Научитесь превращать метод в атрибут и проверять новые значения.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "property",
+      "type": "theory",
+      "title": "Декоратор @property",
+      "file": "property.md"
+    },
+    {
+      "key": "no-setter",
+      "type": "quiz",
+      "title": "Запись без сеттера",
+      "question": "Что произойдёт при `r.area = 10` в примере выше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Изменится ширина",
+          "correct": false,
+          "explanation": "Python не знает, как площадь связана со сторонами."
+        },
+        {
+          "text": "Ошибка `AttributeError`",
+          "correct": true,
+          "explanation": "У свойства `area` есть только чтение, записать нельзя."
+        },
+        {
+          "text": "Ничего, присваивание молча пропустится",
+          "correct": false,
+          "explanation": "Python сообщит об ошибке."
+        },
+        {
+          "text": "Площадь станет равна 10",
+          "correct": false,
+          "explanation": "Сеттера нет, сохранить значение некуда."
+        }
+      ]
+    },
+    {
+      "key": "temperature",
+      "type": "code",
+      "title": "Две шкалы",
+      "file": "temperature.md",
+      "starter": "temperature.start.py",
+      "solution": "temperature.solution.py",
+      "hints": [
+        "Храните значение в `self._celsius`.",
+        "Присваивание в `__init__` тоже пройдёт через сеттер, отдельная проверка там не нужна."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "temperature.test.py"
+      }
+    }
+  ]
+}

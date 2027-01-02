@@ -1,0 +1,65 @@
+{
+  "title": "Списки и диапазоны: IN и BETWEEN",
+  "summary": "Короткая запись для частых условий.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "in-list",
+      "type": "theory",
+      "title": "Одно из списка",
+      "file": "in-list.md"
+    },
+    {
+      "key": "between",
+      "type": "theory",
+      "title": "Диапазон",
+      "file": "between.md"
+    },
+    {
+      "key": "between-bounds",
+      "type": "quiz",
+      "title": "Границы BETWEEN",
+      "question": "Какие цены пройдут условие `price BETWEEN 450 AND 990`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только больше 450 и меньше 990.",
+          "correct": false,
+          "explanation": "Границы тоже входят в диапазон."
+        },
+        {
+          "text": "От 450 включительно до 990, не включая 990.",
+          "correct": false,
+          "explanation": "Так работает полуоткрытый интервал `>=` и `<`, а `BETWEEN` включает обе границы."
+        },
+        {
+          "text": "Только ровно 450 и ровно 990.",
+          "correct": false,
+          "explanation": "Это условие `IN (450, 990)`."
+        },
+        {
+          "text": "От 450 до 990, включая обе границы.",
+          "correct": true,
+          "explanation": "Верно."
+        }
+      ]
+    },
+    {
+      "key": "spring-orders",
+      "type": "code",
+      "title": "Весенние заказы с промокодом",
+      "file": "spring-orders.md",
+      "starter": "spring-orders.start.sql",
+      "solution": "spring-orders.solution.sql",
+      "hints": [
+        "Нужны два условия, связанные через `AND`: на дату и на промокод.",
+        "Список промокодов удобно проверить через `IN (…)`. Если используете `OR`, возьмите его в скобки."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

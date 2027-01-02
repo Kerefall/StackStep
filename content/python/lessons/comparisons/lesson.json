@@ -1,0 +1,84 @@
+{
+  "title": "Сравнения: правда или ложь",
+  "summary": "Научитесь задавать вопросы о значениях и получать ответ True или False.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "compare",
+      "type": "theory",
+      "title": "Операторы сравнения",
+      "file": "compare.md"
+    },
+    {
+      "key": "equals-signs",
+      "type": "quiz",
+      "title": "Один знак или два",
+      "question": "Что напечатает программа?\n\n```python\ncode = \"42\"\nprint(code == 42)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`False`",
+          "correct": true,
+          "explanation": "Слева строка, справа число. Они не равны, хотя выглядят похоже."
+        },
+        {
+          "text": "`42`",
+          "correct": false,
+          "explanation": "Результат сравнения — `True` или `False`, а не само значение."
+        },
+        {
+          "text": "`True`",
+          "correct": false,
+          "explanation": "Python не переводит строку в число сам."
+        },
+        {
+          "text": "Будет ошибка `TypeError`",
+          "correct": false,
+          "explanation": "Проверка на равенство разрешена для любых типов. Ошибку дало бы `code < 42`."
+        }
+      ]
+    },
+    {
+      "key": "in-range",
+      "type": "code",
+      "title": "Проверка температуры",
+      "file": "in-range.md",
+      "starter": "in-range.start.py",
+      "solution": "in-range.solution.py",
+      "hints": [
+        "Границы входят, значит нужны знаки с «или равно».",
+        "Запишите условие цепочкой: `2 <= t <= 6`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Внутри",
+            "stdin": "4\n",
+            "expected": "True\n"
+          },
+          {
+            "name": "Нижняя граница",
+            "stdin": "2\n",
+            "expected": "True\n"
+          },
+          {
+            "name": "Верхняя граница",
+            "stdin": "6\n",
+            "expected": "True\n"
+          },
+          {
+            "name": "Слишком тепло",
+            "stdin": "7\n",
+            "expected": "False\n"
+          },
+          {
+            "name": "Мороз",
+            "stdin": "-1\n",
+            "expected": "False\n"
+          }
+        ]
+      }
+    }
+  ]
+}

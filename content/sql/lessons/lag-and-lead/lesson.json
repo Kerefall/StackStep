@@ -1,0 +1,59 @@
+{
+  "title": "Соседние строки: LAG и LEAD",
+  "summary": "Сравниваем с предыдущим и следующим значением.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "lag-lead",
+      "type": "theory",
+      "title": "Предыдущая и следующая",
+      "file": "lag-lead.md"
+    },
+    {
+      "key": "days-between-orders",
+      "type": "code",
+      "title": "Пауза между заказами",
+      "file": "days-between-orders.md",
+      "starter": "days-between-orders.start.sql",
+      "solution": "days-between-orders.solution.sql",
+      "hints": [
+        "Дату прошлого заказа даёт `LAG(created_at) OVER (PARTITION BY customer_id ORDER BY created_at, id)`.",
+        "Разность дат считайте через `JULIANDAY`, результат приведите `CAST(… AS INTEGER)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "lag-first",
+      "type": "quiz",
+      "title": "Рост к прошлому месяцу",
+      "question": "Рост считают как `revenue - LAG(revenue, 1, 0) OVER (ORDER BY month)`. Что не так с первым месяцем?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Запрос завершится ошибкой.",
+          "correct": false,
+          "explanation": "Третий аргумент как раз избавляет от `NULL`."
+        },
+        {
+          "text": "Рост окажется равен всей выручке месяца, будто раньше продаж не было.",
+          "correct": true,
+          "explanation": "Верно. Если прошлый месяц неизвестен, честнее оставить `NULL`."
+        },
+        {
+          "text": "Рост окажется нулём.",
+          "correct": false,
+          "explanation": "Вычитается ноль, а не сама выручка."
+        },
+        {
+          "text": "Значение возьмётся из последнего месяца.",
+          "correct": false,
+          "explanation": "`LAG` не переходит на другой конец окна."
+        }
+      ]
+    }
+  ]
+}

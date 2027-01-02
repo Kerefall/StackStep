@@ -1,0 +1,37 @@
+{
+  "title": "Запретите изменения",
+  "summary": "Object.freeze и его границы.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "freeze-theory",
+      "type": "theory",
+      "title": "Заморозка",
+      "file": "freeze-theory.md"
+    },
+    {
+      "key": "freeze-deep",
+      "type": "quiz",
+      "title": "Границы заморозки",
+      "question": "`const list = Object.freeze([{ done: false }]);`. Что можно сделать без ошибки даже в строгом режиме?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`list.push({})`",
+          "correct": false,
+          "explanation": "Добавить элемент в замороженный массив нельзя, будет `TypeError`."
+        },
+        {
+          "text": "`list[0].done = true`",
+          "correct": true,
+          "explanation": "Заморожен только сам массив, объекты внутри изменяемы."
+        },
+        {
+          "text": "`list[0] = null`",
+          "correct": false,
+          "explanation": "Заменить элемент замороженного массива нельзя."
+        }
+      ]
+    }
+  ]
+}

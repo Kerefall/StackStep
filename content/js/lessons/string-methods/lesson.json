@@ -1,0 +1,57 @@
+{
+  "title": "Меняйте регистр и убирайте пробелы",
+  "summary": "Методы trim, toUpperCase и неизменяемость строк.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "immutable-text",
+      "type": "theory",
+      "title": "Методы возвращают новую строку",
+      "file": "immutable-text.md"
+    },
+    {
+      "key": "immutable",
+      "type": "quiz",
+      "title": "Что стало со строкой",
+      "question": "Что выведет код?\n\n```js\nconst word = 'привет';\nword.toUpperCase();\nconsole.log(word);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`привет`",
+          "correct": true,
+          "explanation": "`toUpperCase` вернул новую строку, но её никто не сохранил. Исходная не изменилась."
+        },
+        {
+          "text": "`ПРИВЕТ`",
+          "correct": false,
+          "explanation": "Методы строк не меняют строку, у которой вызваны."
+        },
+        {
+          "text": "Ошибка, потому что `word` объявлена через `const`",
+          "correct": false,
+          "explanation": "`const` запрещает присваивание, а его здесь нет. Вызывать методы можно."
+        }
+      ]
+    },
+    {
+      "key": "city",
+      "type": "code",
+      "title": "Название города",
+      "file": "city.md",
+      "starter": "city.start.js",
+      "solution": "city.solution.js",
+      "hints": [
+        "Методы можно вызвать цепочкой прямо внутри `${...}`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Название очищено",
+            "expected": "[САМАРА]\n"
+          }
+        ]
+      }
+    }
+  ]
+}

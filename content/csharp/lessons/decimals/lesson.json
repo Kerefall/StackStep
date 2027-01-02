@@ -1,0 +1,75 @@
+{
+  "title": "Дробные числа: double и decimal",
+  "summary": "Выбираем тип для измерений и для денег и печатаем нужное число знаков.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "two-types",
+      "type": "theory",
+      "title": "Измерения и деньги",
+      "file": "two-types.md"
+    },
+    {
+      "key": "format",
+      "type": "theory",
+      "title": "Сколько знаков показать",
+      "file": "format.md"
+    },
+    {
+      "key": "average",
+      "type": "quiz",
+      "title": "Среднее",
+      "question": "`int sum = 7; int count = 2;` Какое выражение даст 3.5?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`sum / count`",
+          "correct": false,
+          "explanation": "Целое на целое даёт целое: 3."
+        },
+        {
+          "text": "`(double)(sum / count)`",
+          "correct": false,
+          "explanation": "Сначала в скобках получится 3, и только потом 3 станет дробным числом 3.0."
+        },
+        {
+          "text": "`(double)sum / count`",
+          "correct": true,
+          "explanation": "`sum` становится `double` до деления, и деление выполняется как дробное."
+        }
+      ]
+    },
+    {
+      "key": "bill",
+      "type": "code",
+      "title": "Счёт на компанию",
+      "file": "bill.md",
+      "starter": "bill.start.cs",
+      "solution": "bill.solution.cs",
+      "hints": [
+        "Сумма вместе с чаевыми — это `bill * 1.1m`. Без буквы `m` компилятор не даст смешать `decimal` и `double`.",
+        "`decimal` делится на `int` без приведения, результат останется `decimal`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "пример",
+            "stdin": "2500.50\n4\n",
+            "expected": "687.64\n"
+          },
+          {
+            "name": "один гость",
+            "stdin": "100\n1\n",
+            "expected": "110.00\n"
+          },
+          {
+            "name": "трое",
+            "stdin": "1000\n3\n",
+            "expected": "366.67\n"
+          }
+        ]
+      }
+    }
+  ]
+}

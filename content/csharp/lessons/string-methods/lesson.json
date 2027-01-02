@@ -1,0 +1,53 @@
+{
+  "title": "Меняем и проверяем текст",
+  "summary": "Пользуемся готовыми методами строк и помним, что сама строка не меняется.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "immutable",
+      "type": "theory",
+      "title": "Метод возвращает новую строку",
+      "file": "immutable.md"
+    },
+    {
+      "key": "lost",
+      "type": "quiz",
+      "title": "Потерянный результат",
+      "question": "Что напечатает код?\n\n```csharp\nstring tag = \"новинка\";\ntag.ToUpperInvariant();\nConsole.WriteLine(tag);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`НОВИНКА`",
+          "correct": false,
+          "explanation": "Для этого нужно `tag = tag.ToUpperInvariant();`."
+        },
+        {
+          "text": "`новинка`",
+          "correct": true,
+          "explanation": "Метод вернул новую строку, но её никуда не записали."
+        },
+        {
+          "text": "Пустую строку",
+          "correct": false,
+          "explanation": "Исходная переменная не тронута."
+        }
+      ]
+    },
+    {
+      "key": "nick",
+      "type": "code",
+      "title": "Чистим никнейм",
+      "file": "nick.md",
+      "starter": "nick.start.cs",
+      "solution": "nick.solution.cs",
+      "hints": [
+        "Методы можно соединить в цепочку: `raw.Trim().ToLowerInvariant()...`.",
+        "`Trim` вызывайте раньше `Replace`, иначе крайние пробелы превратятся в подчёркивания."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "nick.test.cs"
+      }
+    }
+  ]
+}

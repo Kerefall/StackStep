@@ -1,0 +1,53 @@
+{
+  "title": "Общее для всех: static и ToString",
+  "summary": "Отличаем данные класса от данных объекта и учим объект печатать себя.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "static",
+      "type": "theory",
+      "title": "Одно на всех",
+      "file": "static.md"
+    },
+    {
+      "key": "access",
+      "type": "quiz",
+      "title": "К чему обратиться",
+      "question": "В статическом методе класса `Ticket` написали `return show;`, где `show` — обычное поле. Что произойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вернётся поле последнего объекта",
+          "correct": false,
+          "explanation": "Статический метод ничего не знает об объектах."
+        },
+        {
+          "text": "Ошибка компиляции",
+          "correct": true,
+          "explanation": "Статический метод вызывают без объекта, поэтому непонятно, чьё поле имеется в виду."
+        },
+        {
+          "text": "Вернётся пустая строка",
+          "correct": false,
+          "explanation": "Компилятор не пропустит такой код."
+        }
+      ]
+    },
+    {
+      "key": "fraction",
+      "type": "code",
+      "title": "Обыкновенная дробь",
+      "file": "fraction.md",
+      "starter": "fraction.start.cs",
+      "solution": "fraction.solution.cs",
+      "hints": [
+        "Свойству `{ get; }` можно присвоить значение в конструкторе.",
+        "Верните `new Fraction(...)` с перемноженными верхами и низами."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fraction.test.cs"
+      }
+    }
+  ]
+}

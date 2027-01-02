@@ -1,0 +1,2 @@
+function getArea(width, length) {
+}

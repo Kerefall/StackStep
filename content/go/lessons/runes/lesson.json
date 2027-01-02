@@ -1,0 +1,57 @@
+{
+  "title": "Достать букву по номеру",
+  "summary": "Индексы, срез рун и части строки.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "index",
+      "type": "theory",
+      "title": "Индексы и руны",
+      "file": "index.md"
+    },
+    {
+      "key": "substring",
+      "type": "theory",
+      "title": "Части строки",
+      "file": "substring.md"
+    },
+    {
+      "key": "initials",
+      "type": "code",
+      "title": "Инициалы",
+      "file": "initials.md",
+      "starter": "initials.start.go",
+      "solution": "initials.solution.go",
+      "hints": [
+        "Русская буква занимает два байта, поэтому `first[:1]` отрезает половину буквы.",
+        "Преобразуйте строку в руны: `f := []rune(first)`. Тогда `f[0]` — первая буква.",
+        "Руна превращается в строку через `string(f[0])`, после этого её можно склеивать через `+`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Кириллица",
+            "stdin": "мария Склодовская\n",
+            "expected": "М.С.\n"
+          },
+          {
+            "name": "Латиница",
+            "stdin": "ada lovelace\n",
+            "expected": "A.L.\n"
+          },
+          {
+            "name": "Буква ё",
+            "stdin": "Ёжи штур\n",
+            "expected": "Ё.Ш.\n"
+          },
+          {
+            "name": "Разные алфавиты",
+            "stdin": "Ян kowalski\n",
+            "expected": "Я.K.\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Поймите подъём объявлений",
+  "summary": "Почему функцию можно вызвать раньше и что такое мёртвая зона.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "lift",
+      "type": "theory",
+      "title": "Что такое подъём",
+      "file": "lift.md"
+    },
+    {
+      "key": "before",
+      "type": "quiz",
+      "title": "До объявления",
+      "question": "Что произойдёт?\n\n```js\nconsole.log(getName());\nconst getName = () => 'Рим';\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Напечатается `Рим`",
+          "correct": false,
+          "explanation": "Готовыми с начала доступны только объявления вида `function getName() {}`."
+        },
+        {
+          "text": "Напечатается `undefined`",
+          "correct": false,
+          "explanation": "Так ведёт себя чтение `var` до присваивания."
+        },
+        {
+          "text": "Ошибка `ReferenceError`",
+          "correct": true,
+          "explanation": "Имя занято `const`, но до своей строки недоступно."
+        }
+      ]
+    },
+    {
+      "key": "tdz",
+      "type": "theory",
+      "title": "Временная мёртвая зона",
+      "file": "tdz.md"
+    },
+    {
+      "key": "inner",
+      "type": "quiz",
+      "title": "Внутреннее имя",
+      "question": "Почему в примере `show()` функция не возьмёт внешнюю переменную `title`, даже если она есть?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Внутри функции имя `title` уже занято внутренним объявлением",
+          "correct": true,
+          "explanation": "Движок находит имя в ближайшей области и дальше не ищет, хотя пользоваться им ещё рано."
+        },
+        {
+          "text": "Функции не видят внешних переменных",
+          "correct": false,
+          "explanation": "Видят, если внутри нет переменной с тем же именем."
+        },
+        {
+          "text": "Внешняя переменная удаляется при вызове",
+          "correct": false,
+          "explanation": "С ней ничего не происходит, её просто затеняет внутренняя."
+        }
+      ]
+    }
+  ]
+}

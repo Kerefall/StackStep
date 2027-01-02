@@ -1,0 +1,53 @@
+{
+  "title": "Кортеж: вернуть сразу несколько значений",
+  "summary": "Возвращаем из метода пару или тройку значений без нового класса.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "tuple",
+      "type": "theory",
+      "title": "Несколько значений в скобках",
+      "file": "tuple.md"
+    },
+    {
+      "key": "swap",
+      "type": "quiz",
+      "title": "Обмен значениями",
+      "question": "Что напечатает код?\n\n```csharp\nint a = 1, b = 2, c = 3;\n(a, b, c) = (c, a, b);\nConsole.WriteLine($\"{a}{b}{c}\");\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`333`",
+          "correct": false,
+          "explanation": "Правая часть вычисляется целиком до присваивания, старые значения не теряются."
+        },
+        {
+          "text": "`312`",
+          "correct": true,
+          "explanation": "Сначала собраны старые значения 3, 1, 2, затем они разложены по переменным."
+        },
+        {
+          "text": "`123`",
+          "correct": false,
+          "explanation": "Переменные действительно меняются."
+        }
+      ]
+    },
+    {
+      "key": "split-bill",
+      "type": "code",
+      "title": "Сдача рублями и копейками",
+      "file": "split-bill.md",
+      "starter": "split-bill.start.cs",
+      "solution": "split-bill.solution.cs",
+      "hints": [
+        "Рубли — деление на 100, копейки — остаток.",
+        "Верните обе части в скобках через запятую."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "split-bill.test.cs"
+      }
+    }
+  ]
+}

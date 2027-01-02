@@ -1,0 +1,53 @@
+{
+  "title": "Таблица: массив с двумя индексами",
+  "summary": "Храним поле, карту или зал в двумерном массиве.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "two-d",
+      "type": "theory",
+      "title": "Строка и столбец",
+      "file": "two-d.md"
+    },
+    {
+      "key": "length",
+      "type": "quiz",
+      "title": "Размеры",
+      "question": "Массив создан так: `new int[3, 5]`. Чему равны `GetLength(1)` и `Length`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "3 и 8",
+          "correct": false,
+          "explanation": "`GetLength(1)` — второй размер, а размеры перемножаются."
+        },
+        {
+          "text": "5 и 5",
+          "correct": false,
+          "explanation": "`Length` считает все ячейки."
+        },
+        {
+          "text": "5 и 15",
+          "correct": true,
+          "explanation": "Столбцов 5, всего ячеек 3 × 5."
+        }
+      ]
+    },
+    {
+      "key": "free-row",
+      "type": "code",
+      "title": "Свободный ряд",
+      "file": "free-row.md",
+      "starter": "free-row.start.cs",
+      "solution": "free-row.solution.cs",
+      "hints": [
+        "Для каждого ряда заведите `bool free = true` и сбрасывайте его, встретив единицу.",
+        "Решение о ряде принимайте после внутреннего цикла."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "free-row.test.cs"
+      }
+    }
+  ]
+}

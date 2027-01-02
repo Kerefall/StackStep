@@ -1,0 +1,69 @@
+{
+  "title": "Пусто — значит ложь",
+  "summary": "Поймёте, как Python решает, истинно ли значение, если сравнения нет.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "falsy",
+      "type": "theory",
+      "title": "Условие без сравнения",
+      "file": "falsy.md"
+    },
+    {
+      "key": "space-string",
+      "type": "quiz",
+      "title": "Пробел — это пусто?",
+      "question": "Что напечатает программа?\n\n```python\nif \" \":\n    print(\"да\")\nelse:\n    print(\"нет\")\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`да`",
+          "correct": true,
+          "explanation": "В строке есть символ, пусть и невидимый. Пустая строка — только `\"\"`."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "В условие можно поставить любое значение."
+        },
+        {
+          "text": "`нет`",
+          "correct": false,
+          "explanation": "Ложной была бы строка без символов вообще."
+        }
+      ]
+    },
+    {
+      "key": "nickname",
+      "type": "code",
+      "title": "Имя по умолчанию",
+      "file": "nickname.md",
+      "starter": "nickname.start.py",
+      "solution": "nickname.solution.py",
+      "hints": [
+        "Проверьте, пуста ли строка: `if nick:`.",
+        "В ветке `else` выведите текст про гостя."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Ник введён",
+            "stdin": "sova\n",
+            "expected": "Привет, sova\n"
+          },
+          {
+            "name": "Ник — ноль",
+            "stdin": "0\n",
+            "expected": "Привет, 0\n"
+          },
+          {
+            "name": "Пустая строка",
+            "stdin": "\n",
+            "expected": "Привет, гость\n"
+          }
+        ]
+      }
+    }
+  ]
+}

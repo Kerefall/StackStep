@@ -1,0 +1,1 @@
+В классе `Resilient` напишите `GetAsync(Func<Task<string>> main, Func<Task<string>> backup)`. Если `main` завершился с `TimeoutException`, верните результат `backup`. Любые другие ошибки должны дойти до вызывающего.

@@ -1,0 +1,57 @@
+{
+  "title": "Найдите или проверьте",
+  "summary": "find, findIndex, some и every.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "find",
+      "type": "theory",
+      "title": "Поиск и проверки",
+      "file": "find.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Какой метод выбрать",
+      "question": "Нужно узнать, есть ли среди заказов хотя бы один дороже 10 000. Массив `sums` содержит суммы. Какой вариант точнее всего выражает задачу?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`sums.filter((s) => s > 10000)`",
+          "correct": false,
+          "explanation": "Вернётся массив, а он истинен даже пустой. Понадобится проверка длины, к тому же просматриваются все элементы."
+        },
+        {
+          "text": "`sums.map((s) => s > 10000)`",
+          "correct": false,
+          "explanation": "Получится массив логических значений, а не один ответ."
+        },
+        {
+          "text": "`sums.every((s) => s > 10000)`",
+          "correct": false,
+          "explanation": "Это проверка, что дороже 10 000 **все** заказы."
+        },
+        {
+          "text": "`sums.some((s) => s > 10000)`",
+          "correct": true,
+          "explanation": "Возвращает `true` или `false` и останавливается на первом подходящем."
+        }
+      ]
+    },
+    {
+      "key": "password",
+      "type": "code",
+      "title": "Надёжный набор",
+      "file": "password.md",
+      "starter": "password.start.js",
+      "solution": "password.solution.js",
+      "hints": [
+        "«Каждый» — это `every`, «первый подходящий» — `find`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "password.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Выбирайте, что делать",
+  "summary": "Ветвление if, else if и else.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "branches",
+      "type": "theory",
+      "title": "if, else if, else",
+      "file": "branches.md"
+    },
+    {
+      "key": "water-state",
+      "type": "code",
+      "title": "Состояние воды",
+      "file": "water-state.md",
+      "starter": "water-state.start.js",
+      "solution": "water-state.solution.js",
+      "hints": [
+        "Проверяйте по порядку: сначала `temperature < 0`, затем `temperature < 100`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Температура 100",
+            "expected": "пар\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "branch-order",
+      "type": "quiz",
+      "title": "Порядок веток",
+      "question": "Что напечатает код при `score = 95`?\n\n```js\nconst score = 95;\nif (score > 50) {\n  console.log('зачёт');\n} else if (score > 90) {\n  console.log('отлично');\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`зачёт`",
+          "correct": true,
+          "explanation": "Выполняется первая подходящая ветка, до второй дело не дойдёт."
+        },
+        {
+          "text": "`отлично`",
+          "correct": false,
+          "explanation": "Условие верное, но проверка остановилась раньше."
+        },
+        {
+          "text": "`зачёт` и `отлично`",
+          "correct": false,
+          "explanation": "Из цепочки `else if` выполняется не больше одной ветки."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "SQL-инъекция и параметры",
+  "summary": "Почему нельзя склеивать запрос из строк.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "injection",
+      "type": "theory",
+      "title": "Как данные становятся командой",
+      "file": "injection.md"
+    },
+    {
+      "key": "parameters",
+      "type": "theory",
+      "title": "Параметры",
+      "file": "parameters.md"
+    },
+    {
+      "key": "fix-injection",
+      "type": "quiz",
+      "title": "Исправить уязвимость",
+      "question": "Какой вариант защищает поиск по имени от инъекции?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Запретить в поле ввода слово `DROP`.",
+          "correct": false,
+          "explanation": "Инъекции обходятся без него, а чёрные списки легко обмануть."
+        },
+        {
+          "text": "Проверять ввод в браузере.",
+          "correct": false,
+          "explanation": "Запрос к серверу можно отправить и без браузера."
+        },
+        {
+          "text": "Передавать имя параметром: `WHERE name = ?`.",
+          "correct": true,
+          "explanation": "Верно: значение никогда не станет частью запроса."
+        },
+        {
+          "text": "Взять значение в двойные кавычки вместо одинарных.",
+          "correct": false,
+          "explanation": "Ввод сможет закрыть и двойные."
+        }
+      ]
+    },
+    {
+      "key": "dangerous-input",
+      "type": "code",
+      "title": "Найдите опасный ввод",
+      "file": "dangerous-input.md",
+      "starter": "dangerous-input.start.sql",
+      "solution": "dangerous-input.solution.sql",
+      "hints": [
+        "Шаблон для дефисов — `'%--%'`.",
+        "Шаблон для кавычки — `'%''%'`. Заметьте: в ответ попал и безобидный д'Артаньян, поэтому запрещать кавычки — плохая защита."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

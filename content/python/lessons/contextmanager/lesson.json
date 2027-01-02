@@ -1,0 +1,58 @@
+{
+  "title": "Контекстный менеджер из функции",
+  "summary": "Научитесь писать менеджер в несколько строк с помощью yield.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "generator-based",
+      "type": "theory",
+      "title": "Декоратор contextmanager",
+      "file": "generator-based.md"
+    },
+    {
+      "key": "no-finally",
+      "type": "quiz",
+      "title": "Без finally",
+      "question": "В менеджере на основе `yield` убрали `try ... finally`. Когда уборка не выполнится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только если забыть `as`",
+          "correct": false,
+          "explanation": "Переменная после `as` на уборку не влияет."
+        },
+        {
+          "text": "Когда внутри блока `with` возникнет исключение",
+          "correct": true,
+          "explanation": "Оно прервёт функцию на строке `yield`, и код ниже не запустится."
+        },
+        {
+          "text": "Никогда",
+          "correct": false,
+          "explanation": "При исключении внутри блока строки после `yield` пропускаются."
+        },
+        {
+          "text": "Всегда",
+          "correct": false,
+          "explanation": "Без ошибок код после `yield` выполняется как обычно."
+        }
+      ]
+    },
+    {
+      "key": "collect-log",
+      "type": "code",
+      "title": "Временный сборник",
+      "file": "collect-log.md",
+      "starter": "collect-log.start.py",
+      "solution": "collect-log.solution.py",
+      "hints": [
+        "Код выхода пишут после `yield`.",
+        "Чтобы он сработал и при ошибке, поместите `yield` в `try`, а запись — в `finally`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "collect-log.test.py"
+      }
+    }
+  ]
+}

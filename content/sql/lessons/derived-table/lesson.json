@@ -1,0 +1,53 @@
+{
+  "title": "Запрос вместо таблицы",
+  "summary": "Табличный подзапрос в FROM: агрегат от агрегата.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "table",
+      "type": "theory",
+      "title": "Подзапрос в FROM",
+      "file": "table.md"
+    },
+    {
+      "key": "average-loans",
+      "type": "code",
+      "title": "Сколько читает читатель",
+      "file": "average-loans.md",
+      "starter": "average-loans.start.sql",
+      "solution": "average-loans.solution.sql",
+      "hints": [
+        "Запрос из заготовки возьмите в скобки и поставьте в `FROM`.",
+        "Дайте ему псевдоним `t` и посчитайте `AVG(t.loans_count)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "aggregate-then-join",
+      "type": "theory",
+      "title": "Сначала посчитать, потом соединить",
+      "file": "aggregate-then-join.md"
+    },
+    {
+      "key": "money-and-minutes",
+      "type": "code",
+      "title": "Деньги и минуты",
+      "file": "money-and-minutes.md",
+      "starter": "money-and-minutes.start.sql",
+      "solution": "money-and-minutes.solution.sql",
+      "hints": [
+        "В заготовке каждый просмотр умножается на каждый платёж. Сверните обе таблицы по отдельности.",
+        "Два подзапроса с `GROUP BY user_id`, оба присоединены через `LEFT JOIN`. Внешняя группировка больше не нужна."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

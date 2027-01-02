@@ -1,0 +1,59 @@
+{
+  "title": "Наборы символов и повторы",
+  "summary": "Научитесь описывать, какие символы допустимы и сколько их может быть.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "classes-quantifiers",
+      "type": "theory",
+      "title": "Что и сколько",
+      "file": "classes-quantifiers.md"
+    },
+    {
+      "key": "dot-escape",
+      "type": "quiz",
+      "title": "Точка в шаблоне",
+      "question": "Какие строки целиком подходят под шаблон `a.c`? Отметьте все.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`a.c`",
+          "correct": true,
+          "explanation": "Сама точка — тоже «любой символ»."
+        },
+        {
+          "text": "`abc`",
+          "correct": true,
+          "explanation": "Точка заменяет любой символ, в том числе `b`."
+        },
+        {
+          "text": "`ac`",
+          "correct": false,
+          "explanation": "Точка требует ровно один символ, а здесь его нет."
+        },
+        {
+          "text": "`abbc`",
+          "correct": false,
+          "explanation": "Между `a` и `c` два символа, а точка одна."
+        }
+      ]
+    },
+    {
+      "key": "extract-prices",
+      "type": "code",
+      "title": "Цены из объявления",
+      "file": "extract-prices.md",
+      "starter": "extract-prices.start.py",
+      "solution": "extract-prices.solution.py",
+      "hints": [
+        "Шаблон суммы: цифры, затем `\\s*`, затем `руб`.",
+        "Получив `1500 руб`, выделите из него число вторым поиском.",
+        "Здесь `search` точно что-то найдёт, потому что цифры в совпадении есть."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "extract-prices.test.py"
+      }
+    }
+  ]
+}

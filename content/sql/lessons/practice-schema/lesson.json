@@ -1,0 +1,54 @@
+{
+  "title": "Практика: таблица для купонов",
+  "summary": "Создаём таблицу, наполняем запросом, дополняем.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "coupons",
+      "type": "code",
+      "title": "Купоны покупателям",
+      "file": "coupons.md",
+      "starter": "coupons.start.sql",
+      "solution": "coupons.solution.sql",
+      "hints": [
+        "Во втором шаге вместо `VALUES` нужен `SELECT id, 300 FROM customers …`.",
+        "Не упоминайте `issued_on` в списке столбцов `INSERT`, и сработает значение по умолчанию."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "INSERT OR IGNORE INTO coupons (customer_id, amount) VALUES (2, NULL);\nSELECT customer_id, amount, issued_on, note FROM coupons ORDER BY customer_id;"
+      }
+    },
+    {
+      "key": "structure-check",
+      "type": "quiz",
+      "title": "Проверьте себя",
+      "question": "Вам нужно полностью убрать таблицу старых логов, которая больше не используется. На неё никто не ссылается. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`DELETE FROM logs`",
+          "correct": false,
+          "explanation": "Строки удалятся, но пустая таблица останется."
+        },
+        {
+          "text": "`TRUNCATE TABLE logs`",
+          "correct": false,
+          "explanation": "Тоже оставит пустую таблицу."
+        },
+        {
+          "text": "`DROP TABLE logs`, убедившись, что есть резервная копия.",
+          "correct": true,
+          "explanation": "Верно."
+        },
+        {
+          "text": "`ALTER TABLE logs RENAME TO old_logs`",
+          "correct": false,
+          "explanation": "Переименование ничего не удаляет, хотя бывает полезным промежуточным шагом."
+        }
+      ]
+    }
+  ]
+}

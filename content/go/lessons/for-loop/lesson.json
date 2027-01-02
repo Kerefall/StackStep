@@ -1,0 +1,75 @@
+{
+  "title": "Повторить действие нужное число раз",
+  "summary": "Цикл со счётчиком и короткая форма range по числу.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "counter",
+      "type": "theory",
+      "title": "Цикл со счётчиком",
+      "file": "counter.md"
+    },
+    {
+      "key": "iterations",
+      "type": "quiz",
+      "title": "Сколько раз",
+      "question": "Сколько раз напечатается слово?\n\n```go\nfor i := 2; i < 10; i += 3 {\n\tfmt.Println(\"Go\")\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "2",
+          "correct": false,
+          "explanation": "`i` принимает значения 2, 5 и 8, все они меньше 10."
+        },
+        {
+          "text": "3",
+          "correct": true,
+          "explanation": "При `i` = 2, 5 и 8 условие истинно, при 11 цикл завершается."
+        },
+        {
+          "text": "4",
+          "correct": false,
+          "explanation": "При `i` = 11 условие `i < 10` ложно, четвёртой итерации нет."
+        },
+        {
+          "text": "8",
+          "correct": false,
+          "explanation": "Столько было бы при шаге 1."
+        }
+      ]
+    },
+    {
+      "key": "range-int",
+      "type": "theory",
+      "title": "Перебор чисел",
+      "file": "range-int.md"
+    },
+    {
+      "key": "countdown",
+      "type": "code",
+      "title": "Обратный отсчёт",
+      "file": "countdown.md",
+      "starter": "countdown.start.go",
+      "solution": "countdown.solution.go",
+      "hints": [
+        "Счётчик может уменьшаться: `i--`.",
+        "Начните с `n` и продолжайте, пока `i >= 1`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Три",
+            "stdin": "3\n",
+            "expected": "3\n2\n1\nПуск\n"
+          },
+          {
+            "name": "Один",
+            "stdin": "1\n",
+            "expected": "1\nПуск\n"
+          }
+        ]
+      }
+    }
+  ]
+}

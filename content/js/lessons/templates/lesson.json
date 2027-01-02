@@ -1,0 +1,57 @@
+{
+  "title": "Вставляйте значения в текст",
+  "summary": "Кавычки и шаблонные строки.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "quotes",
+      "type": "theory",
+      "title": "Три вида кавычек",
+      "file": "quotes.md"
+    },
+    {
+      "key": "greeting",
+      "type": "code",
+      "title": "Сообщение о доставке",
+      "file": "greeting.md",
+      "starter": "greeting.start.js",
+      "solution": "greeting.solution.js",
+      "hints": [
+        "Подстановка работает только в обратных кавычках."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Сообщение собрано",
+            "expected": "Игорь, ваш заказ на 1350 руб. в пути\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "newline",
+      "type": "quiz",
+      "title": "Перенос строки",
+      "question": "Как напечатать два слова на разных строках одной инструкцией?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`console.log('Раз\\nДва')`",
+          "correct": true,
+          "explanation": "`\\n` внутри строки означает перенос."
+        },
+        {
+          "text": "`console.log('Раз/nДва')`",
+          "correct": false,
+          "explanation": "Нужна обратная косая черта: `\\n`. Иначе это просто два символа."
+        },
+        {
+          "text": "`console.log('Раз', 'Два')`",
+          "correct": false,
+          "explanation": "Значения через запятую печатаются в одной строке через пробел."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "title": "Печатать по шаблону",
+  "summary": "Printf, подстановки и пометки об ошибках в шаблоне.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "template",
+      "type": "theory",
+      "title": "Шаблон вывода",
+      "file": "template.md"
+    },
+    {
+      "key": "printf-newline",
+      "type": "quiz",
+      "title": "Две печати подряд",
+      "question": "Что напечатает код?\n\n```go\nfmt.Printf(\"Стол %d\", 5)\nfmt.Printf(\"Стол %d\", 6)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Две строки: `Стол 5` и `Стол 6`",
+          "correct": false,
+          "explanation": "`Printf` не переводит строку сам, нужен `\\n` в шаблоне."
+        },
+        {
+          "text": "Одну строку `Стол 5Стол 6`",
+          "correct": true,
+          "explanation": "Перевода строки в шаблоне нет, поэтому второй вывод продолжает первый."
+        },
+        {
+          "text": "`Стол %d5Стол %d6`",
+          "correct": false,
+          "explanation": "`%d` заменяется значением."
+        }
+      ]
+    },
+    {
+      "key": "temperature",
+      "type": "code",
+      "title": "Прогноз погоды",
+      "file": "temperature.md",
+      "starter": "temperature.start.go",
+      "solution": "temperature.solution.go",
+      "hints": [
+        "Для строки нужен `%s`, для температуры `%.1f`, для влажности `%d`.",
+        "Знак процента в шаблоне удваивают: `%%`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "Томск -12.25 80\n",
+            "expected": "Томск: -12.2°C, влажность 80%\n"
+          },
+          {
+            "name": "Целая температура",
+            "stdin": "Сочи 24 65\n",
+            "expected": "Сочи: 24.0°C, влажность 65%\n"
+          },
+          {
+            "name": "Округление вверх",
+            "stdin": "Псков 7.68 100\n",
+            "expected": "Псков: 7.7°C, влажность 100%\n"
+          }
+        ]
+      }
+    }
+  ]
+}

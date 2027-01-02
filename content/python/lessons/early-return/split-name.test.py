@@ -1,0 +1,5 @@
+test("Два слова", lambda: assert_equal(split_name("Анна Павлова"), ("Анна", "Павлова")))
+test("Лишние пробелы", lambda: assert_equal(split_name("  Ян   Ким "), ("Ян", "Ким")))
+test("Одно слово", lambda: assert_equal(split_name("Мадонна"), None))
+test("Три слова", lambda: assert_equal(split_name("Анна Мария Павлова"), None))
+test("Пустая строка", lambda: assert_equal(split_name(""), None))

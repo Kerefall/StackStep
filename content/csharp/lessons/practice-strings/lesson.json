@@ -1,0 +1,63 @@
+{
+  "title": "Практика: разбираем текст",
+  "summary": "Решаем две жизненные задачи на обработку строк.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "recap",
+      "type": "quiz",
+      "title": "Цепочка методов",
+      "question": "Что вернёт `\" a-b \".Trim().Replace(\"-\", \"\").Length`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`5`",
+          "correct": false,
+          "explanation": "Это длина исходной строки."
+        },
+        {
+          "text": "`3`",
+          "correct": false,
+          "explanation": "Столько символов после `Trim`, но дефис ещё удалят."
+        },
+        {
+          "text": "`2`",
+          "correct": true,
+          "explanation": "После `Trim` остаётся `a-b`, после `Replace` — `ab`."
+        }
+      ]
+    },
+    {
+      "key": "mask",
+      "type": "code",
+      "title": "Прячем номер карты",
+      "file": "mask.md",
+      "starter": "mask.start.cs",
+      "solution": "mask.solution.cs",
+      "hints": [
+        "Последние четыре символа — это `digits[^4..]`.",
+        "Звёздочек нужно `digits.Length - 4`. Короткие номера обработайте отдельно."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mask.test.cs"
+      }
+    },
+    {
+      "key": "query",
+      "type": "code",
+      "title": "Параметр из ссылки",
+      "file": "query.md",
+      "starter": "query.start.cs",
+      "solution": "query.solution.cs",
+      "hints": [
+        "Переберите пары через `foreach` и каждую разрежьте по `=`.",
+        "Сравнивайте имя целиком: `parts[0] == name`, а не через `Contains`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "query.test.cs"
+      }
+    }
+  ]
+}

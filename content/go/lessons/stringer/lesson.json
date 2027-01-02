@@ -1,0 +1,53 @@
+{
+  "title": "Научить тип печатать себя",
+  "summary": "Интерфейс fmt.Stringer и разница получателей.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "string-method",
+      "type": "theory",
+      "title": "Метод String",
+      "file": "string-method.md"
+    },
+    {
+      "key": "method-set",
+      "type": "quiz",
+      "title": "Кто подходит",
+      "question": "Метод объявлен так: `func (d *Dog) Speak() string`. Какое значение можно присвоить переменной типа `interface { Speak() string }`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Dog{}`",
+          "correct": false,
+          "explanation": "У обычного значения такого метода в наборе нет, компилятор откажет."
+        },
+        {
+          "text": "`&Dog{}`",
+          "correct": true,
+          "explanation": "Метод с получателем-указателем принадлежит типу `*Dog`."
+        },
+        {
+          "text": "Оба",
+          "correct": false,
+          "explanation": "Оба подошли бы при получателе `(d Dog)`."
+        }
+      ]
+    },
+    {
+      "key": "order-status",
+      "type": "code",
+      "title": "Статус заказа",
+      "file": "order-status.md",
+      "starter": "order-status.start.go",
+      "solution": "order-status.solution.go",
+      "hints": [
+        "Метод объявляется так: `func (s Status) String() string`.",
+        "Для неизвестных значений используйте `fmt.Sprintf(\"статус(%d)\", int(s))`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "order-status.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Сравниваем сразу несколько столбцов",
+  "summary": "Строковые подзапросы и пары значений.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "row",
+      "type": "theory",
+      "title": "Строка как значение",
+      "file": "row.md"
+    },
+    {
+      "key": "pair-check",
+      "type": "quiz",
+      "title": "Пары или столбцы",
+      "question": "Подзапрос вернул пары (1, 10) и (2, 20). Какая строка пройдёт условие `a IN (1, 2) AND b IN (10, 20)`, но не пройдёт `(a, b) IN (…)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "a = 1, b = 10",
+          "correct": false,
+          "explanation": "Такая пара есть в подзапросе, она пройдёт оба условия."
+        },
+        {
+          "text": "a = 1, b = 20",
+          "correct": true,
+          "explanation": "Верно: оба значения встречаются, но не вместе."
+        },
+        {
+          "text": "a = 3, b = 10",
+          "correct": false,
+          "explanation": "Здесь не пройдёт и первое условие: тройки в списке нет."
+        },
+        {
+          "text": "a = 2, b = 20",
+          "correct": false,
+          "explanation": "Это вторая пара подзапроса."
+        }
+      ]
+    },
+    {
+      "key": "longest-in-genre",
+      "type": "code",
+      "title": "Самые длинные в жанре",
+      "file": "longest-in-genre.md",
+      "starter": "longest-in-genre.start.sql",
+      "solution": "longest-in-genre.solution.sql",
+      "hints": [
+        "Подзапрос должен вернуть пары: жанр и наибольшее число страниц в нём.",
+        "Сравните пару `(genre, pages)` с этими парами. Книги без жанра отсеются сами: `NULL` ничему не равен."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

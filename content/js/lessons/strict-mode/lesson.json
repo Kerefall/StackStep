@@ -1,0 +1,52 @@
+{
+  "title": "Включите строгий режим",
+  "summary": "Что запрещает 'use strict' и где он включён сам.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "strict",
+      "type": "theory",
+      "title": "Строгий режим",
+      "file": "strict.md"
+    },
+    {
+      "key": "typo",
+      "type": "quiz",
+      "title": "Опечатка без строгого режима",
+      "question": "Что произойдёт в обычном (нестрогом) режиме при выполнении `coutn = 1;`, если такой переменной нет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Появится глобальная переменная `coutn`",
+          "correct": true,
+          "explanation": "Поэтому опечатку так трудно заметить, и нужен строгий режим."
+        },
+        {
+          "text": "Ошибка `ReferenceError`",
+          "correct": false,
+          "explanation": "Она возникнет в строгом режиме. Чтение неизвестного имени вызовет её в любом режиме."
+        },
+        {
+          "text": "Ничего, инструкция пропустится",
+          "correct": false,
+          "explanation": "Присваивание выполнится, но не туда, куда вы хотели."
+        }
+      ]
+    },
+    {
+      "key": "strict-freeze",
+      "type": "code",
+      "title": "Тихая потеря данных",
+      "file": "strict-freeze.md",
+      "starter": "strict-freeze.start.js",
+      "solution": "strict-freeze.solution.js",
+      "hints": [
+        "Строка `'use strict';` должна быть первой в теле функции."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "strict-freeze.test.js"
+      }
+    }
+  ]
+}

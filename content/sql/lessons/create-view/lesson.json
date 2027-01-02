@@ -1,0 +1,66 @@
+{
+  "title": "Сохраняем запрос: CREATE VIEW",
+  "summary": "Представление — имя для запроса, которое хранится в базе.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "create-view",
+      "type": "theory",
+      "title": "CREATE VIEW",
+      "file": "create-view.md"
+    },
+    {
+      "key": "view-active-loans",
+      "type": "code",
+      "title": "Книги на руках",
+      "file": "view-active-loans.md",
+      "starter": "view-active-loans.start.sql",
+      "solution": "view-active-loans.solution.sql",
+      "hints": [
+        "Сначала напишите и проверьте обычный `SELECT`, потом добавьте перед ним `CREATE VIEW active_loans AS`.",
+        "Имя столбца `reader` задаёт псевдоним: `r.name AS reader`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false,
+        "verify": "SELECT reader, title, due_on FROM active_loans ORDER BY due_on;"
+      }
+    },
+    {
+      "key": "view-uses",
+      "type": "theory",
+      "title": "Зачем нужны представления",
+      "file": "view-uses.md"
+    },
+    {
+      "key": "view-freshness",
+      "type": "quiz",
+      "title": "Свежесть данных",
+      "question": "Обычное представление показывает сумму заказов. В таблицу добавили новый заказ. Что увидит следующий запрос к представлению?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сумму вместе с новым заказом: запрос выполнится заново.",
+          "correct": true,
+          "explanation": "Верно. Данные в обычном представлении не хранятся."
+        },
+        {
+          "text": "Старую сумму, пока представление не пересоздадут.",
+          "correct": false,
+          "explanation": "Пересоздавать его нужно только при изменении самого запроса."
+        },
+        {
+          "text": "Старую сумму до команды `REFRESH`.",
+          "correct": false,
+          "explanation": "Так ведёт себя материализованное представление."
+        },
+        {
+          "text": "Ошибку: таблица изменилась.",
+          "correct": false,
+          "explanation": "Изменение данных представлению не мешает. Помешать может удаление столбца."
+        }
+      ]
+    }
+  ]
+}

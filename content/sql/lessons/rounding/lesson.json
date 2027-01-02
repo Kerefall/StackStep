@@ -1,0 +1,65 @@
+{
+  "title": "Округление и типы чисел",
+  "summary": "ROUND, ABS и CAST.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "rounding",
+      "type": "theory",
+      "title": "ROUND и ABS",
+      "file": "rounding.md"
+    },
+    {
+      "key": "sale-price",
+      "type": "code",
+      "title": "Цена со скидкой 7,5%",
+      "file": "sale-price.md",
+      "starter": "sale-price.start.sql",
+      "solution": "sale-price.solution.sql",
+      "hints": [
+        "Второй аргумент `ROUND` — число знаков после запятой.",
+        "`ROUND(price * 0.925, 1)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "cast",
+      "type": "theory",
+      "title": "CAST",
+      "file": "cast.md"
+    },
+    {
+      "key": "round-once",
+      "type": "quiz",
+      "title": "Когда округлять",
+      "question": "Нужно сложить 1000 позиций, у каждой цена с копейками после скидки. Где округлить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Каждую позицию до целого, затем сложить.",
+          "correct": false,
+          "explanation": "Ошибка каждой позиции — до половины рубля, на тысяче строк она накопится."
+        },
+        {
+          "text": "И позиции, и сумму.",
+          "correct": false,
+          "explanation": "Первое округление уже испортило данные, второе этого не исправит."
+        },
+        {
+          "text": "Нигде: `SUM` округляет сама.",
+          "correct": false,
+          "explanation": "`SUM` складывает значения как есть."
+        },
+        {
+          "text": "Один раз, готовую сумму.",
+          "correct": true,
+          "explanation": "Верно. Исключение — правила учёта, по которым округляют каждую строку чека."
+        }
+      ]
+    }
+  ]
+}

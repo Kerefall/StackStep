@@ -1,0 +1,30 @@
+{
+  "title": "Переберите массив",
+  "summary": "for...of и цикл по индексам.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "iterate",
+      "type": "theory",
+      "title": "Перебор",
+      "file": "iterate.md"
+    },
+    {
+      "key": "warmest",
+      "type": "code",
+      "title": "Самый тёплый день",
+      "file": "warmest.md",
+      "starter": "warmest.start.js",
+      "solution": "warmest.solution.js",
+      "hints": [
+        "Храните индекс лучшего дня, а не саму температуру.",
+        "Сравнивайте `temps[i] > temps[best]`. Строгое «больше» сохранит первый из равных.",
+        "Не начинайте с температуры 0: зимой все значения могут быть меньше."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "warmest.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Практика: мини-библиотека",
+  "summary": "Структуры, указатели и отображения вместе.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "library-add",
+      "type": "code",
+      "title": "Книги на руках",
+      "file": "library-add.md",
+      "starter": "library-add.start.go",
+      "solution": "library-add.solution.go",
+      "hints": [
+        "В `lend` прочитайте книгу в форме `b, ok := books[id]` и по очереди проверьте оба отказа.",
+        "Раз в отображении указатели, `b.Reader = reader` изменит саму книгу.",
+        "В `onHands` порядок обхода случаен, поэтому перед возвратом вызовите `slices.Sort(titles)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "library-add.test.go"
+      }
+    },
+    {
+      "key": "why-pointers",
+      "type": "quiz",
+      "title": "Зачем указатели",
+      "question": "Что изменится в задаче, если хранить `map[int]Book` без указателей?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, код останется тем же",
+          "correct": false,
+          "explanation": "`b.Reader = reader` изменит копию."
+        },
+        {
+          "text": "После изменения книгу придётся записать обратно: `books[id] = b`",
+          "correct": true,
+          "explanation": "Чтение из отображения возвращает копию значения."
+        },
+        {
+          "text": "Структуры нельзя хранить в отображении",
+          "correct": false,
+          "explanation": "Значением может быть любой тип."
+        }
+      ]
+    }
+  ]
+}

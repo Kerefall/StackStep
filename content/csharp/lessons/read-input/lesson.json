@@ -1,0 +1,75 @@
+{
+  "title": "Читаем ввод пользователя",
+  "summary": "Получаем от пользователя строку и превращаем её в число.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "readline",
+      "type": "theory",
+      "title": "Спросить и запомнить",
+      "file": "readline.md"
+    },
+    {
+      "key": "parse",
+      "type": "theory",
+      "title": "Из текста в число",
+      "file": "parse.md"
+    },
+    {
+      "key": "glue",
+      "type": "quiz",
+      "title": "Плюс со строкой",
+      "question": "Что напечатает код?\n\n```csharp\nstring a = \"3\";\nstring b = \"4\";\nConsole.WriteLine(a + b);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`7`",
+          "correct": false,
+          "explanation": "Обе переменные — строки, сложения чисел здесь нет."
+        },
+        {
+          "text": "`34`",
+          "correct": true,
+          "explanation": "`+` склеивает две строки."
+        },
+        {
+          "text": "Программа не скомпилируется",
+          "correct": false,
+          "explanation": "Складывать строки можно, это склеивание."
+        }
+      ]
+    },
+    {
+      "key": "next-year",
+      "type": "code",
+      "title": "Сколько стоит подписка",
+      "file": "next-year.md",
+      "starter": "next-year.start.cs",
+      "solution": "next-year.solution.cs",
+      "hints": [
+        "Цену прочитайте второй командой: `int price = int.Parse(Console.ReadLine()!);`.",
+        "Прибавить 50 можно внутри фигурных скобок."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "пример",
+            "stdin": "Музыка\n199\n",
+            "expected": "Музыка: 249 руб.\n"
+          },
+          {
+            "name": "бесплатный сервис",
+            "stdin": "Почта\n0\n",
+            "expected": "Почта: 50 руб.\n"
+          },
+          {
+            "name": "название из двух слов",
+            "stdin": "Кино дома\n1200\n",
+            "expected": "Кино дома: 1250 руб.\n"
+          }
+        ]
+      }
+    }
+  ]
+}

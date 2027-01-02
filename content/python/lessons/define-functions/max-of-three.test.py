@@ -1,0 +1,5 @@
+test("Наибольшее в середине", lambda: assert_equal(biggest(3, 9, 4), 9))
+test("Наибольшее в начале", lambda: assert_equal(biggest(8, 1, 2), 8))
+test("Наибольшее в конце", lambda: assert_equal(biggest(1, 2, 3), 3))
+test("Отрицательные", lambda: assert_equal(biggest(-1, -5, -3), -1))
+test("Одинаковые", lambda: assert_equal(biggest(4, 4, 4), 4))

@@ -1,0 +1,46 @@
+{
+  "title": "Соберите остальное",
+  "summary": "Rest в образцах и объект без лишних полей.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "rest-theory",
+      "type": "theory",
+      "title": "Три точки собирают остаток",
+      "file": "rest-theory.md"
+    },
+    {
+      "key": "card",
+      "type": "code",
+      "title": "Карточка сотрудника",
+      "file": "card.md",
+      "starter": "card.start.js",
+      "solution": "card.solution.js",
+      "hints": [
+        "Запасные значения пишутся прямо в образце: `{ name, position = 'стажёр', contacts = [] }`.",
+        "Массив разбирается так: `const [main, ...others] = contacts;`. Для пустого массива `main` будет `undefined`, ему тоже можно задать запасное значение."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "card.test.js"
+      }
+    },
+    {
+      "key": "omit",
+      "type": "code",
+      "title": "Объект без лишних полей",
+      "file": "omit.md",
+      "starter": "omit.start.js",
+      "solution": "omit.solution.js",
+      "hints": [
+        "Параметр `...keys` соберёт все имена полей в массив.",
+        "Путь через пары: `Object.entries`, затем `filter`, затем `Object.fromEntries`.",
+        "Другой путь: сделать копию `{ ...source }` и удалить лишнее из неё через `delete copy[key]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "omit.test.js"
+      }
+    }
+  ]
+}

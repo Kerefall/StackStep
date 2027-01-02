@@ -1,0 +1,74 @@
+{
+  "title": "Короткая запись: += и другие",
+  "summary": "Научитесь обновлять переменную короче и одним взглядом читать такие строки.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "augmented",
+      "type": "theory",
+      "title": "Изменить то, что уже есть",
+      "file": "augmented.md"
+    },
+    {
+      "key": "order-of-aug",
+      "type": "quiz",
+      "title": "Справа — целиком",
+      "question": "Что напечатает программа?\n\n```python\nx = 10\nx -= 2 + 3\nprint(x)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`11`",
+          "correct": false,
+          "explanation": "Так было бы при `x = x - 2 + 3`, но правая часть вычисляется целиком."
+        },
+        {
+          "text": "`8`",
+          "correct": false,
+          "explanation": "Потерялось `+ 3`."
+        },
+        {
+          "text": "`-5`",
+          "correct": false,
+          "explanation": "Вычитают из старого значения `x`, а не наоборот."
+        },
+        {
+          "text": "`5`",
+          "correct": true,
+          "explanation": "Сначала считается правая часть: 2 + 3 = 5, затем 10 − 5."
+        }
+      ]
+    },
+    {
+      "key": "bank",
+      "type": "code",
+      "title": "Копилка",
+      "file": "bank.md",
+      "starter": "bank.start.py",
+      "solution": "bank.solution.py",
+      "hints": [
+        "Сначала прибавьте: `money += added`.",
+        "Потраченная половина — это деление нацело на 2, есть короткая запись `//=`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Положили 300",
+            "stdin": "300\n",
+            "expected": "400\n"
+          },
+          {
+            "name": "Нечётная сумма",
+            "stdin": "101\n",
+            "expected": "300\n"
+          },
+          {
+            "name": "Ничего не положили",
+            "stdin": "0\n",
+            "expected": "250\n"
+          }
+        ]
+      }
+    }
+  ]
+}

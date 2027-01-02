@@ -1,0 +1,57 @@
+{
+  "title": "Обращайтесь к полю по переменной",
+  "summary": "Квадратные скобки и вычисляемые ключи.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "brackets",
+      "type": "theory",
+      "title": "Квадратные скобки",
+      "file": "brackets.md"
+    },
+    {
+      "key": "access",
+      "type": "quiz",
+      "title": "Доступ по переменной",
+      "question": "Дан код:\n\n```js\nconst rates = { usd: 90, eur: 98 };\nconst currency = 'eur';\n```\n\nКакое выражение вернёт 98?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`rates.currency`",
+          "correct": false,
+          "explanation": "Ищется поле с именем `currency`, его нет. Результат — `undefined`."
+        },
+        {
+          "text": "`rates[currency]`",
+          "correct": true,
+          "explanation": "Скобки вычисляют выражение: получается `rates['eur']`."
+        },
+        {
+          "text": "`rates['currency']`",
+          "correct": false,
+          "explanation": "В кавычках — буквальное имя поля, а не значение переменной."
+        },
+        {
+          "text": "`rates.[currency]`",
+          "correct": false,
+          "explanation": "Такая запись без `?` — синтаксическая ошибка."
+        }
+      ]
+    },
+    {
+      "key": "translate",
+      "type": "code",
+      "title": "Мини-переводчик",
+      "file": "translate.md",
+      "starter": "translate.start.js",
+      "solution": "translate.solution.js",
+      "hints": [
+        "Имя поля лежит в переменной `word`, поэтому нужны скобки."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "translate.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Места с ничьими: RANK и DENSE_RANK",
+  "summary": "Что делать, когда значения совпали.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "rank",
+      "type": "theory",
+      "title": "Три способа расставить места",
+      "file": "rank.md"
+    },
+    {
+      "key": "rank-values",
+      "type": "quiz",
+      "title": "Какие места",
+      "question": "Баллы участников: 90, 80, 80, 80, 70. Какое место у последнего по `RANK` и по `DENSE_RANK`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "3 и 3",
+          "correct": false,
+          "explanation": "`RANK` учитывает, что перед ним четверо."
+        },
+        {
+          "text": "5 и 3",
+          "correct": true,
+          "explanation": "Верно: `RANK` пропустил третье и четвёртое места, `DENSE_RANK` — нет."
+        },
+        {
+          "text": "5 и 5",
+          "correct": false,
+          "explanation": "`DENSE_RANK` считает разные значения: 90, 80, 70."
+        },
+        {
+          "text": "3 и 5",
+          "correct": false,
+          "explanation": "Функции перепутаны местами."
+        }
+      ]
+    },
+    {
+      "key": "price-rank",
+      "type": "code",
+      "title": "Рейтинг цен",
+      "file": "price-rank.md",
+      "starter": "price-rank.start.sql",
+      "solution": "price-rank.solution.sql",
+      "hints": [
+        "Посмотрите, какое место в заготовке идёт после товаров по 2490 рублей.",
+        "Без пропусков нумерует `DENSE_RANK`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

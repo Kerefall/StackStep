@@ -1,0 +1,155 @@
+{
+  "slug": "python",
+  "title": "Python с нуля",
+  "description": "От первой команды print до классов, алгоритмов, тестов, asyncio и выбора веб-фреймворка. Короткие уроки: одна мысль, пример и сразу практика в браузере. Опыт программирования не нужен.",
+  "language": "python",
+  "level": "С нуля до уверенного среднего",
+  "modules": [
+    {
+      "slug": "first-steps",
+      "title": "Первые шаги",
+      "lessons": [
+        "first-program",
+        "comments-and-print",
+        "variables",
+        "data-types",
+        "read-input",
+        "type-casting",
+        "practice-first-steps"
+      ]
+    },
+    {
+      "slug": "numbers-and-logic",
+      "title": "Числа и логика",
+      "lessons": [
+        "arithmetic",
+        "float-precision",
+        "comparisons",
+        "logic-operators",
+        "assignment-operators",
+        "practice-numbers"
+      ]
+    },
+    {
+      "slug": "conditions",
+      "title": "Условия",
+      "lessons": [
+        "if-else",
+        "elif-chain",
+        "truthiness",
+        "ternary-and-nested",
+        "match-case",
+        "practice-conditions"
+      ]
+    },
+    {
+      "slug": "loops",
+      "title": "Циклы",
+      "lessons": [
+        "while-loop",
+        "for-range",
+        "accumulate",
+        "break-continue",
+        "loop-else",
+        "nested-loops",
+        "practice-loops"
+      ]
+    },
+    {
+      "slug": "strings",
+      "title": "Строки",
+      "lessons": [
+        "string-index",
+        "string-slices",
+        "string-methods",
+        "f-strings",
+        "string-loop",
+        "escape-and-multiline",
+        "practice-strings"
+      ]
+    },
+    {
+      "slug": "lists-and-tuples",
+      "title": "Списки и кортежи",
+      "lessons": [
+        "list-basics",
+        "list-methods",
+        "list-loops",
+        "split-join",
+        "list-copy",
+        "tuples",
+        "list-sorting",
+        "practice-lists"
+      ]
+    },
+    {
+      "slug": "dicts-and-sets",
+      "title": "Словари и множества",
+      "lessons": [
+        "dict-basics",
+        "dict-loops",
+        "dict-counting",
+        "set-basics",
+        "set-operations",
+        "nested-data",
+        "choose-collection",
+        "practice-collections"
+      ]
+    },
+    {
+      "slug": "functions",
+      "title": "Функции",
+      "lessons": [
+        "define-functions",
+        "early-return",
+        "function-arguments",
+        "args-kwargs",
+        "variable-scope",
+        "builtin-functions",
+        "lambda-and-key",
+        "docstrings",
+        "practice-functions"
+      ]
+    },
+    {
+      "slug": "errors",
+      "title": "Ошибки и исключения",
+      "lessons": [
+        "read-traceback",
+        "try-except",
+        "else-finally",
+        "raise-errors",
+        "custom-exceptions",
+        "practice-errors"
+      ]
+    },
+    {
+      "slug": "modules-and-files",
+      "title": "Модули и файлы",
+      "lessons": [
+        "import-modules",
+        "own-modules",
+        "stdlib-collections",
+        "dates",
+        "read-files",
+        "write-files",
+        "paths-and-glob",
+        "json-and-csv",
+        "practice-files"
+      ]
+    },
+    {
+      "slug": "iteration",
+      "title": "Включения, итераторы, генераторы",
+      "lessons": [
+        "list-comprehensions",
+        "dict-set-comprehensions",
+        "iterators",
+        "generators",
+        "generator-expressions",
+        "itertools",
+        "practice-iteration"
+      ]
+    }
+  ]
+}

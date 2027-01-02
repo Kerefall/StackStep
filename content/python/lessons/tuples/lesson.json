@@ -1,0 +1,64 @@
+{
+  "title": "Кортежи и распаковка",
+  "summary": "Узнаете, зачем нужен неизменяемый список, и научитесь раскладывать значения по переменным.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "tuple-basics",
+      "type": "theory",
+      "title": "Набор, который не меняется",
+      "file": "tuple-basics.md"
+    },
+    {
+      "key": "one-tuple",
+      "type": "quiz",
+      "title": "Запятая решает",
+      "question": "Что напечатает программа?\n\n```python\nt = (5)\nprint(type(t) is int)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`False`",
+          "correct": false,
+          "explanation": "Кортежем было бы `(5,)`."
+        },
+        {
+          "text": "`True`",
+          "correct": true,
+          "explanation": "Скобки без запятой ничего не создают, это обычное число 5."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Лишние скобки вокруг числа разрешены."
+        }
+      ]
+    },
+    {
+      "key": "swap-min",
+      "type": "code",
+      "title": "Имя и очки",
+      "file": "swap-min.md",
+      "starter": "swap-min.start.py",
+      "solution": "swap-min.solution.py",
+      "hints": [
+        "`name, *points = line` положит имя отдельно, а очки — в список строк.",
+        "Переводите очки в числа при сложении."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Обычный игрок",
+            "stdin": "Ким 10 25 5\n",
+            "expected": "Ким: 40\n"
+          },
+          {
+            "name": "Нулевой раунд",
+            "stdin": "Лев 0 0 7\n",
+            "expected": "Лев: 7\n"
+          }
+        ]
+      }
+    }
+  ]
+}

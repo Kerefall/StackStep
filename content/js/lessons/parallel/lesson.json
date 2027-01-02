@@ -1,0 +1,52 @@
+{
+  "title": "Запустите операции вместе",
+  "summary": "Promise.all, allSettled, race и any.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "all",
+      "type": "theory",
+      "title": "Последовательно или параллельно",
+      "file": "all.md"
+    },
+    {
+      "key": "which",
+      "type": "quiz",
+      "title": "Независимые блоки страницы",
+      "question": "Страница показывает новости, погоду и курс валют. Сбой одного блока не должен скрывать остальные. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Promise.all`",
+          "correct": false,
+          "explanation": "Один отказ отклонит общий промис, и остальные результаты пропадут."
+        },
+        {
+          "text": "`Promise.allSettled`",
+          "correct": true,
+          "explanation": "Вернёт исход каждого запроса, успешные блоки можно показать."
+        },
+        {
+          "text": "`Promise.race`",
+          "correct": false,
+          "explanation": "Учтёт только самый быстрый запрос."
+        }
+      ]
+    },
+    {
+      "key": "load-all",
+      "type": "code",
+      "title": "Что удалось загрузить",
+      "file": "load-all.md",
+      "starter": "load-all.start.js",
+      "solution": "load-all.solution.js",
+      "hints": [
+        "`allSettled` сохраняет порядок, поэтому `results[i]` соответствует `ids[i]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "load-all.test.js"
+      }
+    }
+  ]
+}

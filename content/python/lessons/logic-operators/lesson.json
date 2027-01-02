@@ -1,0 +1,74 @@
+{
+  "title": "Соединяем условия: and, or, not",
+  "summary": "Научитесь собирать сложный вопрос из нескольких простых.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "and-or-not",
+      "type": "theory",
+      "title": "Три логических слова",
+      "file": "and-or-not.md"
+    },
+    {
+      "key": "precedence",
+      "type": "quiz",
+      "title": "Что выполнится раньше",
+      "question": "Что напечатает программа?\n\n```python\nprint(True or False and False)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`True`",
+          "correct": true,
+          "explanation": "Сначала `False and False` даёт `False`, затем `True or False` даёт `True`."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Запись верная, просто читать её неудобно."
+        },
+        {
+          "text": "`False`",
+          "correct": false,
+          "explanation": "Так вышло бы со скобками: `(True or False) and False`."
+        }
+      ]
+    },
+    {
+      "key": "free-delivery",
+      "type": "code",
+      "title": "Бесплатная доставка",
+      "file": "free-delivery.md",
+      "starter": "free-delivery.start.py",
+      "solution": "free-delivery.solution.py",
+      "hints": [
+        "Подписку проверяет сравнение `subscription == \"да\"`.",
+        "Достаточно одного из двух условий, значит нужно `or`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Мало, но есть подписка",
+            "stdin": "500\nда\n",
+            "expected": "True\n"
+          },
+          {
+            "name": "Ровно 2000",
+            "stdin": "2000\nнет\n",
+            "expected": "True\n"
+          },
+          {
+            "name": "Мало и нет подписки",
+            "stdin": "1999\nнет\n",
+            "expected": "False\n"
+          },
+          {
+            "name": "И то и другое",
+            "stdin": "5000\nда\n",
+            "expected": "True\n"
+          }
+        ]
+      }
+    }
+  ]
+}

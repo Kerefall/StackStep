@@ -1,0 +1,58 @@
+{
+  "title": "Перехватите ошибку",
+  "summary": "Конструкция try, catch и finally.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "try",
+      "type": "theory",
+      "title": "Программа не обязана падать",
+      "file": "try.md"
+    },
+    {
+      "key": "safe-parse",
+      "type": "code",
+      "title": "Безопасное чтение JSON",
+      "file": "safe-parse.md",
+      "starter": "safe-parse.start.js",
+      "solution": "safe-parse.solution.js",
+      "hints": [
+        "Верните `JSON.parse(text)` внутри `try`, а `fallback` — внутри `catch`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "safe-parse.test.js"
+      }
+    },
+    {
+      "key": "finally",
+      "type": "theory",
+      "title": "Блок finally",
+      "file": "finally.md"
+    },
+    {
+      "key": "finally-order",
+      "type": "quiz",
+      "title": "Когда выполнится finally",
+      "question": "В `try` выполнился `return 1`. Что будет с кодом в `finally`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он пропустится, функция уже завершилась",
+          "correct": false,
+          "explanation": "`finally` выполняется всегда, в том числе после `return`."
+        },
+        {
+          "text": "Он выполнится, а потом функция вернёт 1",
+          "correct": true,
+          "explanation": "Возвращаемое значение уже вычислено и ждёт окончания `finally`."
+        },
+        {
+          "text": "Он выполнится вместо возврата",
+          "correct": false,
+          "explanation": "Результат сохранится, если в `finally` нет своего `return`."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "slug": "go",
+  "title": "Go с нуля",
+  "description": "От первой программы до конкурентной обработки данных и устройства HTTP-сервиса. Теория с разобранными примерами, вопросы на понимание и задачи, которые проверяются прямо в браузере. Опыт программирования не нужен.",
+  "language": "go",
+  "level": "С нуля до уверенного среднего",
+  "modules": [
+    {
+      "slug": "start",
+      "title": "Первые шаги",
+      "lessons": [
+        "why-go",
+        "hello-world",
+        "print-values",
+        "compile-errors",
+        "install-go"
+      ]
+    },
+    {
+      "slug": "variables",
+      "title": "Переменные и константы",
+      "lessons": [
+        "variables",
+        "short-declaration",
+        "zero-values",
+        "constants",
+        "receipt-practice"
+      ]
+    },
+    {
+      "slug": "input-output",
+      "title": "Ввод и вывод",
+      "lessons": [
+        "read-input",
+        "read-line",
+        "printf",
+        "align-output"
+      ]
+    },
+    {
+      "slug": "numbers",
+      "title": "Числа",
+      "lessons": [
+        "integer-division",
+        "integer-types",
+        "floats",
+        "type-conversion",
+        "bool-complex",
+        "numbers-practice"
+      ]
+    },
+    {
+      "slug": "strings",
+      "title": "Строки и символы",
+      "lessons": [
+        "string-bytes",
+        "runes",
+        "string-literals",
+        "strings-package",
+        "numbers-to-text",
+        "strings-practice"
+      ]
+    },
+    {
+      "slug": "conditions",
+      "title": "Условия",
+      "lessons": [
+        "if-else",
+        "logical-operators",
+        "scope-shadowing",
+        "switch",
+        "conditions-practice"
+      ]
+    },
+    {
+      "slug": "loops",
+      "title": "Циклы",
+      "lessons": [
+        "for-loop",
+        "accumulate",
+        "while-loop",
+        "iterate-string",
+        "break-continue",
+        "loops-practice"
+      ]
+    },
+    {
+      "slug": "functions",
+      "title": "Функции",
+      "lessons": [
+        "define-function",
+        "call-by-value",
+        "multiple-returns",
+        "first-errors",
+        "recursion",
+        "function-values",
+        "closures",
+        "defer",
+        "functions-practice"
+      ]
+    },
+    {
+      "slug": "slices",
+      "title": "Массивы и срезы",
+      "lessons": [
+        "slice-basics",
+        "range-slice",
+        "arrays",
+        "make-capacity",
+        "shared-memory",
+        "copy-delete",
+        "variadic",
+        "slices-practice"
+      ]
+    },
+    {
+      "slug": "maps",
+      "title": "Отображения",
+      "lessons": [
+        "map-basics",
+        "comma-ok",
+        "iterate-map",
+        "count-group",
+        "maps-practice"
+      ]
+    },
+    {
+      "slug": "structs-pointers",
+      "title": "Структуры и указатели",
+      "lessons": [
+        "structs",
+        "struct-copies",
+        "pointers",
+        "pointer-structs",
+        "reference-types",
+        "memory-gc",
+        "structs-practice"
+      ]
+    },
+    {
+      "slug": "methods-interfaces",
+      "title": "Методы и интерфейсы",
+      "lessons": [
+        "methods",
+        "pointer-receivers",
+        "struct-embedding",
+        "interfaces",
+        "stringer",
+        "type-assertion",
+        "interface-composition",
+        "nil-interface",
+        "interfaces-practice"
+      ]
+    },
+    {
+      "slug": "errors",
+      "title": "Ошибки",
+      "lessons": [
+        "error-interface",
+        "sentinel-wrapping",
+        "errors-as",
+        "panic-recover",
+        "stack-trace",
+        "errors-practice"
+      ]
+    },
+    {
+      "slug": "generics",
+      "title": "Обобщённый код",
+      "lessons": [
+        "why-generics",
+        "type-constraints",
+        "type-inference",
+        "generic-types",
+        "generics-practice"
+      ]
+    }
+  ]
+}

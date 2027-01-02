@@ -1,0 +1,41 @@
+{
+  "title": "Практика: цепочки методов",
+  "summary": "Обработайте теги и оценки.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "tags",
+      "type": "code",
+      "title": "Обработка тегов",
+      "file": "tags.md",
+      "starter": "tags.start.js",
+      "solution": "tags.solution.js",
+      "hints": [
+        "Идите по пунктам условия: `map`, затем `filter`, затем удаление повторов, затем `toSorted`.",
+        "Колбэк `filter` третьим аргументом получает весь массив. Элемент встречается впервые, если `all.indexOf(tag) === i`.",
+        "Повторы можно убрать и циклом: добавлять тег в новый массив, если `includes` говорит, что его там ещё нет."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "tags.test.js"
+      }
+    },
+    {
+      "key": "stats",
+      "type": "code",
+      "title": "Средний балл без крайностей",
+      "file": "stats.md",
+      "starter": "stats.start.js",
+      "solution": "stats.solution.js",
+      "hints": [
+        "Отсортируйте копию как числа: `scores.toSorted((a, b) => a - b)`.",
+        "`slice(1, -1)` берёт всё, кроме первого и последнего элемента.",
+        "Округление до десятых: `Math.round(x * 10) / 10`. `toFixed` вернул бы строку."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "stats.test.js"
+      }
+    }
+  ]
+}

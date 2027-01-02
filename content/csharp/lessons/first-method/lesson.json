@@ -1,0 +1,59 @@
+{
+  "title": "Свой метод: одно имя для нескольких команд",
+  "summary": "Выносим повторяющиеся команды в метод и вызываем их по имени.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "define",
+      "type": "theory",
+      "title": "Написать один раз",
+      "file": "define.md"
+    },
+    {
+      "key": "call",
+      "type": "quiz",
+      "title": "Что напечатается",
+      "question": "```csharp\nSay(\"раз\");\nSay(\"два\");\n\nvoid Say(string word)\n{\n    Console.Write(word + \"!\");\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`два!`",
+          "correct": false,
+          "explanation": "Метод вызван дважды, и каждый вызов печатает своё слово."
+        },
+        {
+          "text": "Ничего, потому что метод описан после вызова",
+          "correct": false,
+          "explanation": "Порядок описания роли не играет."
+        },
+        {
+          "text": "`раз!два!`",
+          "correct": true,
+          "explanation": "Два вызова, у каждого свой аргумент."
+        }
+      ]
+    },
+    {
+      "key": "frame",
+      "type": "code",
+      "title": "Табличка на двери",
+      "file": "frame.md",
+      "starter": "frame.start.cs",
+      "solution": "frame.solution.cs",
+      "hints": [
+        "Черту рисует цикл, который `width` раз вызывает `Console.Write(\"-\")`.",
+        "Черта нужна дважды. Вынесите её в отдельный метод `PrintDashes(int count)`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "две таблички",
+            "stdin": "",
+            "expected": "----\nБар\n----\n------\nКухня\n------\n"
+          }
+        ]
+      }
+    }
+  ]
+}

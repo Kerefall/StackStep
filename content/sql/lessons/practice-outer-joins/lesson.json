@@ -1,0 +1,58 @@
+{
+  "title": "Практика: ничего не потерять",
+  "summary": "LEFT JOIN, самосоединение и нули в отчётах.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "author-productivity",
+      "type": "code",
+      "title": "Авторы и их книги",
+      "file": "author-productivity.md",
+      "starter": "author-productivity.start.sql",
+      "solution": "author-productivity.solution.sql",
+      "hints": [
+        "Нужны два `LEFT JOIN` подряд.",
+        "Считайте `COUNT(b.id)`, а сумму страниц оберните в `COALESCE`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "overpaid",
+      "type": "code",
+      "title": "Больше начальника",
+      "file": "overpaid.md",
+      "starter": "overpaid.start.sql",
+      "solution": "overpaid.solution.sql",
+      "hints": [
+        "`WHERE` видит одну строку, поэтому зарплату руководителя нужно присоединить.",
+        "Соедините таблицу с собой: `m.id = e.manager_id`, затем сравните `e.salary > m.salary`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "team-size",
+      "type": "code",
+      "title": "Размер команды",
+      "file": "team-size.md",
+      "starter": "team-size.start.sql",
+      "solution": "team-size.solution.sql",
+      "hints": [
+        "Группа — это один руководитель, строки в ней — его подчинённые.",
+        "Имя берите из копии `m`, среднюю зарплату — по копии `e`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

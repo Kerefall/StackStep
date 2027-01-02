@@ -1,0 +1,65 @@
+{
+  "title": "Условие для групп: HAVING",
+  "summary": "Отбираем готовые группы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "having",
+      "type": "theory",
+      "title": "HAVING",
+      "file": "having.md"
+    },
+    {
+      "key": "big-orders",
+      "type": "code",
+      "title": "Крупные заказы",
+      "file": "big-orders.md",
+      "starter": "big-orders.start.sql",
+      "solution": "big-orders.solution.sql",
+      "hints": [
+        "Сумма относится к группе строк, поэтому условие на неё пишут в `HAVING`.",
+        "`HAVING` ставится после `GROUP BY` и до `ORDER BY`. Повторите в нём агрегат целиком."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "where-and-having",
+      "type": "theory",
+      "title": "WHERE и HAVING вместе",
+      "file": "where-and-having.md"
+    },
+    {
+      "key": "where-or-having",
+      "type": "quiz",
+      "title": "Куда поставить условие",
+      "question": "Нужны категории, в которых средняя цена товаров **в наличии** больше 2000 рублей. Куда поставить условия?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`stock > 0` — в `WHERE`, `AVG(price) > 2000` — в `HAVING`",
+          "correct": true,
+          "explanation": "Верно: наличие — свойство отдельного товара, а средняя цена — свойство группы."
+        },
+        {
+          "text": "Оба условия — в `HAVING`",
+          "correct": false,
+          "explanation": "После группировки отдельного `stock` уже нет, есть только группа."
+        },
+        {
+          "text": "Оба условия — в `WHERE`",
+          "correct": false,
+          "explanation": "В `WHERE` агрегатов быть не может: группы ещё не собраны."
+        },
+        {
+          "text": "`AVG(price) > 2000` — в `WHERE`, `stock > 0` — в `HAVING`",
+          "correct": false,
+          "explanation": "Наоборот. Строки отбирает `WHERE`, группы — `HAVING`."
+        }
+      ]
+    }
+  ]
+}

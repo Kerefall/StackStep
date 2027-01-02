@@ -1,0 +1,69 @@
+{
+  "title": "Границы чисел",
+  "summary": "Узнаём, сколько помещается в int, и что происходит при переполнении.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "overflow",
+      "type": "theory",
+      "title": "Когда число не помещается",
+      "file": "overflow.md"
+    },
+    {
+      "key": "product",
+      "type": "quiz",
+      "title": "Большое произведение",
+      "question": "`int a = 100000; int b = 100000;` Как правильно получить 10 миллиардов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`long r = a * b;`",
+          "correct": false,
+          "explanation": "Умножение пройдёт в `int` и переполнится, а в `long` попадёт уже испорченное число."
+        },
+        {
+          "text": "`long r = (long)a * b;`",
+          "correct": true,
+          "explanation": "Один множитель уже `long`, поэтому всё умножение идёт в `long`."
+        },
+        {
+          "text": "`int r = (int)((long)a * b);`",
+          "correct": false,
+          "explanation": "Умножение верное, но результат снова втиснут в `int`."
+        }
+      ]
+    },
+    {
+      "key": "seconds",
+      "type": "code",
+      "title": "Возраст в секундах",
+      "file": "seconds.md",
+      "starter": "seconds.start.cs",
+      "solution": "seconds.solution.cs",
+      "hints": [
+        "Поменять тип `seconds` недостаточно: умножение справа всё ещё выполняется в `int`.",
+        "Превратите в `long` первый множитель: `(long)years * 365 * ...`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "восемьдесят лет",
+            "stdin": "80\n",
+            "expected": "2522880000\n"
+          },
+          {
+            "name": "один год",
+            "stdin": "1\n",
+            "expected": "31536000\n"
+          },
+          {
+            "name": "младенец",
+            "stdin": "0\n",
+            "expected": "0\n"
+          }
+        ]
+      }
+    }
+  ]
+}

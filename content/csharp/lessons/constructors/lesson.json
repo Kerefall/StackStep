@@ -1,0 +1,53 @@
+{
+  "title": "Конструктор: объект сразу готов",
+  "summary": "Требуем нужные данные в момент создания объекта.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "ctor",
+      "type": "theory",
+      "title": "Метод, который вызывает new",
+      "file": "ctor.md"
+    },
+    {
+      "key": "no-args",
+      "type": "quiz",
+      "title": "Можно ли без аргументов",
+      "question": "В классе объявлен только конструктор `public User(string name)`. Что будет при `new User()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Объект создастся с пустым именем",
+          "correct": false,
+          "explanation": "Конструктор требует имя, подставить его некому."
+        },
+        {
+          "text": "Ошибка компиляции",
+          "correct": true,
+          "explanation": "Свой конструктор отменяет автоматический пустой."
+        },
+        {
+          "text": "Программа упадёт при запуске",
+          "correct": false,
+          "explanation": "Ошибку найдёт компилятор, до запуска дело не дойдёт."
+        }
+      ]
+    },
+    {
+      "key": "room",
+      "type": "code",
+      "title": "Комната",
+      "file": "room.md",
+      "starter": "room.start.cs",
+      "solution": "room.solution.cs",
+      "hints": [
+        "Сохраните параметры конструктора в полях, чтобы ими мог пользоваться `Area`. Поля могут быть `public`.",
+        "Внутри `FitsIn` сравните `Area()` и `other.Area()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "room.test.cs"
+      }
+    }
+  ]
+}

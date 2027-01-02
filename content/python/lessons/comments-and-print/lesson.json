@@ -1,0 +1,69 @@
+{
+  "title": "Комментарии и настройка вывода",
+  "summary": "Научитесь оставлять пометки в коде и управлять тем, как print соединяет значения.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "comments",
+      "type": "theory",
+      "title": "Пометки для людей",
+      "file": "comments.md"
+    },
+    {
+      "key": "print-options",
+      "type": "theory",
+      "title": "Несколько значений в одном print",
+      "file": "print-options.md"
+    },
+    {
+      "key": "sep-or-end",
+      "type": "quiz",
+      "title": "Куда попадёт дефис",
+      "question": "Что напечатает программа?\n\n```python\nprint(\"a\", \"b\", sep=\"-\")\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`a b-`",
+          "correct": false,
+          "explanation": "Так вышло бы с `end=\"-\"` и обычным `sep`."
+        },
+        {
+          "text": "`a-b-`",
+          "correct": false,
+          "explanation": "После последнего значения ставится `end`, а не `sep`."
+        },
+        {
+          "text": "`a-b`",
+          "correct": true,
+          "explanation": "`sep` ставится между значениями, а после последнего — обычный переход на новую строку."
+        },
+        {
+          "text": "`-a-b`",
+          "correct": false,
+          "explanation": "Перед первым значением ничего не добавляется."
+        }
+      ]
+    },
+    {
+      "key": "phone",
+      "type": "code",
+      "title": "Номер телефона",
+      "file": "phone.md",
+      "starter": "phone.start.py",
+      "solution": "phone.solution.py",
+      "hints": [
+        "Между частями сейчас пробел, а нужен дефис.",
+        "Последним в скобках допишите `sep=\"-\"`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Номер с дефисами",
+            "expected": "8-800-555-35-35\n"
+          }
+        ]
+      }
+    }
+  ]
+}

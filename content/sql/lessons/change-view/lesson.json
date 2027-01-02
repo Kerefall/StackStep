@@ -1,0 +1,66 @@
+{
+  "title": "Меняем и удаляем представление",
+  "summary": "CREATE OR REPLACE, DROP VIEW и IF EXISTS.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "modify",
+      "type": "theory",
+      "title": "Изменить запрос",
+      "file": "modify.md"
+    },
+    {
+      "key": "drop",
+      "type": "theory",
+      "title": "Удалить представление",
+      "file": "drop.md"
+    },
+    {
+      "key": "drop-effect",
+      "type": "quiz",
+      "title": "Что исчезнет",
+      "question": "В базе выполнили `DROP VIEW order_totals`. Что произошло с заказами?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Удалены те заказы, которые показывало представление.",
+          "correct": false,
+          "explanation": "Представление не хранит строк, удалять нечего."
+        },
+        {
+          "text": "Удалены все заказы.",
+          "correct": false,
+          "explanation": "Для этого нужны команды над таблицей, а не над представлением."
+        },
+        {
+          "text": "Ничего: удалён только сохранённый запрос.",
+          "correct": true,
+          "explanation": "Верно."
+        },
+        {
+          "text": "Заказы остались, но таблица доступна только для чтения.",
+          "correct": false,
+          "explanation": "На таблицы удаление представления не влияет."
+        }
+      ]
+    },
+    {
+      "key": "redefine-view",
+      "type": "code",
+      "title": "Новая версия представления",
+      "file": "redefine-view.md",
+      "starter": "redefine-view.start.sql",
+      "solution": "redefine-view.solution.sql",
+      "hints": [
+        "Заготовка падает с ошибкой, если представления нет.",
+        "Две команды разделяются точкой с запятой: `DROP VIEW IF EXISTS …;` и `CREATE VIEW … AS …;`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT id, name, stock FROM stock_alerts;"
+      }
+    }
+  ]
+}

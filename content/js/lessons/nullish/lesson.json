@@ -1,0 +1,62 @@
+{
+  "title": "Задайте запасное значение",
+  "summary": "Операторы",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "fallback",
+      "type": "theory",
+      "title": "Операторы возвращают значение",
+      "file": "fallback.md"
+    },
+    {
+      "key": "default",
+      "type": "quiz",
+      "title": "Значение по умолчанию",
+      "question": "Число попыток `attempts` может быть любым, включая 0. Если оно не задано (`undefined`), нужно взять 3. Какая запись верна?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`attempts || 3`",
+          "correct": false,
+          "explanation": "При `attempts`, равном 0, получится 3: ноль — ложное значение."
+        },
+        {
+          "text": "`attempts && 3`",
+          "correct": false,
+          "explanation": "Для любого ненулевого числа результатом станет 3, а для `undefined` — `undefined`."
+        },
+        {
+          "text": "`attempts ?? 3`",
+          "correct": true,
+          "explanation": "Правая часть берётся только для `null` и `undefined`, ноль сохраняется."
+        },
+        {
+          "text": "`attempts === 0 ? 3 : attempts`",
+          "correct": false,
+          "explanation": "Ноль заменится на 3, а `undefined` останется как есть — всё наоборот."
+        }
+      ]
+    },
+    {
+      "key": "settings",
+      "type": "code",
+      "title": "Громкость и имя",
+      "file": "settings.md",
+      "starter": "settings.start.js",
+      "solution": "settings.solution.js",
+      "hints": [
+        "`??` заменяет только `null` и `undefined`, а `||` — любое ложное значение."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Запасные значения выбраны верно",
+            "expected": "Громкость: 0\nИмя: Гость\nЯзык: ru\n"
+          }
+        ]
+      }
+    }
+  ]
+}

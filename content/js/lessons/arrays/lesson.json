@@ -1,0 +1,57 @@
+{
+  "title": "Соберите данные в список",
+  "summary": "Создание массива, индексы и длина.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "create",
+      "type": "theory",
+      "title": "Создание и доступ к элементам",
+      "file": "create.md"
+    },
+    {
+      "key": "fix-list",
+      "type": "code",
+      "title": "Список покупок",
+      "file": "fix-list.md",
+      "starter": "fix-list.start.js",
+      "solution": "fix-list.solution.js",
+      "hints": [
+        "Последний индекс на единицу меньше длины."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Последний элемент заменён",
+            "expected": "хлеб, молоко, сыр\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "const-array",
+      "type": "quiz",
+      "title": "const и массив",
+      "question": "Массив объявлен так: `const ids = [1, 2];`. Какая инструкция вызовет ошибку?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`ids[0] = 9;`",
+          "correct": false,
+          "explanation": "Содержимое массива менять можно."
+        },
+        {
+          "text": "`ids = [9, 2];`",
+          "correct": true,
+          "explanation": "Это попытка связать имя `ids` с другим массивом, `const` её запрещает."
+        },
+        {
+          "text": "`ids[5] = 7;`",
+          "correct": false,
+          "explanation": "Ошибки не будет, но между элементами появятся пустые места. Так лучше не делать."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Где видна переменная",
+  "summary": "Разберётесь с локальными и глобальными именами и ошибкой UnboundLocalError.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "scope-rules",
+      "type": "theory",
+      "title": "Своё внутри, чужое снаружи",
+      "file": "scope-rules.md"
+    },
+    {
+      "key": "local-copy",
+      "type": "quiz",
+      "title": "Две переменные с одним именем",
+      "question": "Что напечатает программа?\n\n```python\ntotal = 10\n\ndef add():\n    total = 5\n    total += 1\n    return total\n\nadd()\nprint(total)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`10`",
+          "correct": true,
+          "explanation": "Внутри функции работает своя локальная `total`, глобальная не меняется."
+        },
+        {
+          "text": "Будет `UnboundLocalError`",
+          "correct": false,
+          "explanation": "Ошибки нет: локальной `total` сначала присвоили 5."
+        },
+        {
+          "text": "`16`",
+          "correct": false,
+          "explanation": "Локальная и глобальная переменные не складываются."
+        },
+        {
+          "text": "`6`",
+          "correct": false,
+          "explanation": "Это значение вернула функция, но результат никто не сохранил."
+        }
+      ]
+    },
+    {
+      "key": "no-global",
+      "type": "code",
+      "title": "Счётчик без global",
+      "file": "no-global.md",
+      "starter": "no-global.start.py",
+      "solution": "no-global.solution.py",
+      "hints": [
+        "Всё, что нужно функции, пусть приходит через параметры.",
+        "Ограничить сверху помогает `min(значение, 100)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "no-global.test.py"
+      }
+    }
+  ]
+}

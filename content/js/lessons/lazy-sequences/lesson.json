@@ -1,0 +1,43 @@
+{
+  "title": "Практика: бесконечные последовательности",
+  "summary": "Ленивые вычисления с генераторами.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "lazy",
+      "type": "theory",
+      "title": "Считать только то, что нужно",
+      "file": "lazy.md"
+    },
+    {
+      "key": "take",
+      "type": "code",
+      "title": "Первые несколько",
+      "file": "take.md",
+      "starter": "take.start.js",
+      "solution": "take.solution.js",
+      "hints": [
+        "Считайте выданные значения и завершайте генератор через `return` сразу после последнего."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "take.test.js"
+      }
+    },
+    {
+      "key": "unique-ids",
+      "type": "code",
+      "title": "Номера без повторов",
+      "file": "unique-ids.md",
+      "starter": "unique-ids.start.js",
+      "solution": "unique-ids.solution.js",
+      "hints": [
+        "Понадобится бесконечный цикл и `yield` с условием."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "unique-ids.test.js"
+      }
+    }
+  ]
+}

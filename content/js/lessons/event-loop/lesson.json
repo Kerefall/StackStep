@@ -1,0 +1,57 @@
+{
+  "title": "Предскажите порядок выполнения",
+  "summary": "Цикл событий, задачи и микрозадачи.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "loop",
+      "type": "theory",
+      "title": "Цикл событий",
+      "file": "loop.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Порядок вывода",
+      "question": "Что напечатает код?\n\n```js\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nqueueMicrotask(() => {\n  console.log('3');\n  queueMicrotask(() => console.log('4'));\n});\nconsole.log('5');\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1 2 3 4 5`",
+          "correct": false,
+          "explanation": "Код не выполняется просто сверху вниз: таймер и микрозадачи ждут."
+        },
+        {
+          "text": "`1 5 3 2 4`",
+          "correct": false,
+          "explanation": "Микрозадача, добавленная другой микрозадачей, выполнится до следующего таймера."
+        },
+        {
+          "text": "`1 5 3 4 2`",
+          "correct": true,
+          "explanation": "Сначала текущий код, затем все микрозадачи, включая новые, и только потом таймер."
+        },
+        {
+          "text": "`1 5 2 3 4`",
+          "correct": false,
+          "explanation": "Микрозадачи всегда раньше следующей задачи таймера."
+        }
+      ]
+    },
+    {
+      "key": "in-chunks",
+      "type": "code",
+      "title": "Не блокируйте поток",
+      "file": "in-chunks.md",
+      "starter": "in-chunks.start.js",
+      "solution": "in-chunks.solution.js",
+      "hints": [
+        "Сделайте внутреннюю функцию `next`: она обрабатывает порцию и планирует сама себя."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "in-chunks.test.js"
+      }
+    }
+  ]
+}

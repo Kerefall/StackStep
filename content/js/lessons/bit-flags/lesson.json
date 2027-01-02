@@ -1,0 +1,62 @@
+{
+  "title": "Уместите несколько флагов в одном числе",
+  "summary": "Включение, выключение и проверка битов.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "flags",
+      "type": "theory",
+      "title": "Флаги",
+      "file": "flags.md"
+    },
+    {
+      "key": "flags-check",
+      "type": "quiz",
+      "title": "Проверка флага",
+      "question": "`flags` — число с битовыми признаками, `HIDDEN = 8`. Какое выражение проверяет, что признак включён?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`flags === HIDDEN`",
+          "correct": false,
+          "explanation": "Сработает, только если других признаков нет."
+        },
+        {
+          "text": "`flags | HIDDEN`",
+          "correct": false,
+          "explanation": "Это включает признак: результат не бывает нулём."
+        },
+        {
+          "text": "`flags & HIDDEN !== 0`",
+          "correct": false,
+          "explanation": "Сначала выполнится `HIDDEN !== 0`, и `flags` соединится через `&` с `true`, то есть с 1."
+        },
+        {
+          "text": "`(flags & HIDDEN) !== 0`",
+          "correct": true,
+          "explanation": "Остаётся только нужный бит, и он сравнивается с нулём."
+        }
+      ]
+    },
+    {
+      "key": "rights",
+      "type": "code",
+      "title": "Права сотрудника",
+      "file": "rights.md",
+      "starter": "rights.start.js",
+      "solution": "rights.solution.js",
+      "hints": [
+        "Выключить бит: `rights &= ~2`. Включить: `rights |= 4`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Права изменены",
+            "expected": "1011\n13\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Вырезайте части массива",
+  "summary": "slice, splice и мутирующие методы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "slice-splice-theory",
+      "type": "theory",
+      "title": "slice и splice",
+      "file": "slice-splice-theory.md"
+    },
+    {
+      "key": "slice-splice",
+      "type": "quiz",
+      "title": "slice или splice",
+      "question": "Дан массив `const a = [10, 20, 30, 40];`. После какой инструкции в `a` останется `[10, 40]`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`a.slice(1, 3);`",
+          "correct": false,
+          "explanation": "`slice` вернёт `[20, 30]`, но сам массив не изменит."
+        },
+        {
+          "text": "`a.splice(1, 2);`",
+          "correct": true,
+          "explanation": "Удаляет два элемента начиная с индекса 1, то есть 20 и 30."
+        },
+        {
+          "text": "`a.splice(1, 3);`",
+          "correct": false,
+          "explanation": "Второй аргумент — количество, а не конечный индекс. Удалятся три элемента, останется `[10]`."
+        },
+        {
+          "text": "`a.pop(2);`",
+          "correct": false,
+          "explanation": "`pop` не принимает аргументов и удаляет только последний элемент."
+        }
+      ]
+    },
+    {
+      "key": "top",
+      "type": "code",
+      "title": "Первые и последние",
+      "file": "top.md",
+      "starter": "top.start.js",
+      "solution": "top.solution.js",
+      "hints": [
+        "Начало — `list.slice(0, 2)`, конец — `list.slice(-2)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "top.test.js"
+      }
+    }
+  ]
+}

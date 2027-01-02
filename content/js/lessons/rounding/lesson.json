@@ -1,0 +1,63 @@
+{
+  "title": "Округляйте как нужно",
+  "summary": "Math.floor, ceil, round и trunc.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "math",
+      "type": "theory",
+      "title": "Округление и объект Math",
+      "file": "math.md"
+    },
+    {
+      "key": "boxes",
+      "type": "quiz",
+      "title": "Полные коробки",
+      "question": "Конфеты раскладывают по коробкам, в коробке 12 штук. Сколько **полных** коробок получится из `n` конфет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`n % 12`",
+          "correct": false,
+          "explanation": "Это число конфет, которые останутся без коробки."
+        },
+        {
+          "text": "`Math.floor(n / 12)`",
+          "correct": true,
+          "explanation": "Деление показывает, сколько коробок выходит, а `floor` отбрасывает неполную."
+        },
+        {
+          "text": "`Math.round(n / 12)`",
+          "correct": false,
+          "explanation": "Для 20 конфет получится 2, хотя полная коробка только одна."
+        },
+        {
+          "text": "`Math.ceil(n / 12)`",
+          "correct": false,
+          "explanation": "Так считают, сколько коробок нужно, чтобы поместились все конфеты, включая неполную."
+        }
+      ]
+    },
+    {
+      "key": "time",
+      "type": "code",
+      "title": "Время в пути",
+      "file": "time.md",
+      "starter": "time.start.js",
+      "solution": "time.solution.js",
+      "hints": [
+        "В часе 3600 секунд, в минуте 60.",
+        "`totalSeconds % 3600` — секунды, которые остались после полных часов. Из них получите полные минуты."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "10000 секунд",
+            "expected": "Часов: 2\nМинут: 46\nСекунд: 40\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Опишите предмет полями",
+  "summary": "Создание объекта, чтение и запись полей.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "fields",
+      "type": "theory",
+      "title": "Поля объекта",
+      "file": "fields.md"
+    },
+    {
+      "key": "movie",
+      "type": "code",
+      "title": "Карточка фильма",
+      "file": "movie.md",
+      "starter": "movie.start.js",
+      "solution": "movie.solution.js",
+      "hints": [
+        "Поля перечисляют через запятую: `{ title: 'Сталкер', year: 1979 }`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Карточка заполнена",
+            "expected": "Сталкер (1979), просмотрен: true\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "missing",
+      "type": "quiz",
+      "title": "Нет такого поля",
+      "question": "Что вернёт `movie.director`, если такого поля нет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ошибку `ReferenceError`",
+          "correct": false,
+          "explanation": "Она возникает для неизвестных переменных, а не полей."
+        },
+        {
+          "text": "`null`",
+          "correct": false,
+          "explanation": "`null` нужно записать явно."
+        },
+        {
+          "text": "`undefined`",
+          "correct": true,
+          "explanation": "Из-за этого опечатка в имени поля не вызывает ошибку сразу."
+        }
+      ]
+    }
+  ]
+}

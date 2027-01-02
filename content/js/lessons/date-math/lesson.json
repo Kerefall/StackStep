@@ -1,0 +1,54 @@
+{
+  "title": "Посчитайте дни",
+  "summary": "Разность дат, сдвиг и итоговая практика.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "date-diff",
+      "type": "theory",
+      "title": "Расчёты с датами",
+      "file": "date-diff.md"
+    },
+    {
+      "key": "date-equal",
+      "type": "quiz",
+      "title": "Равенство дат",
+      "question": "Почему `new Date('2026-01-01') === new Date('2026-01-01')` ложно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Даты созданы в разное время",
+          "correct": false,
+          "explanation": "Важно не время создания, а то, что это два объекта."
+        },
+        {
+          "text": "`===` сравнивает ссылки, а объекта два",
+          "correct": true,
+          "explanation": "Сравнивайте `getTime()`."
+        },
+        {
+          "text": "Строка читается случайным образом",
+          "correct": false,
+          "explanation": "Формат стандартный, момент у обеих дат один."
+        }
+      ]
+    },
+    {
+      "key": "deadline",
+      "type": "code",
+      "title": "Срок возврата книги",
+      "file": "deadline.md",
+      "starter": "deadline.start.js",
+      "solution": "deadline.solution.js",
+      "hints": [
+        "Строка без времени читается как полночь UTC, поэтому `new Date(takenOn)` подходит.",
+        "Сдвиг: `due.setUTCDate(due.getUTCDate() + days)`.",
+        "Просрочка — разность дат, делённая на число миллисекунд в сутках, но не меньше нуля."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "deadline.test.js"
+      }
+    }
+  ]
+}

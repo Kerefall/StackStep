@@ -1,0 +1,63 @@
+{
+  "title": "Кавычки внутри кавычек и длинный текст",
+  "summary": "Научитесь записывать спецсимволы, пути и текст в несколько строк.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "escapes",
+      "type": "theory",
+      "title": "Обратная черта и тройные кавычки",
+      "file": "escapes.md"
+    },
+    {
+      "key": "count-escape",
+      "type": "quiz",
+      "title": "Длина строки",
+      "question": "Что напечатает программа?\n\n```python\nprint(len(\"a\\tb\"))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2`",
+          "correct": false,
+          "explanation": "Табуляция — тоже символ, она входит в длину."
+        },
+        {
+          "text": "`3`",
+          "correct": true,
+          "explanation": "`\\t` — это один символ табуляции, хотя в коде он записан двумя."
+        },
+        {
+          "text": "`10`",
+          "correct": false,
+          "explanation": "Ширина отступа на экране к длине строки не относится."
+        },
+        {
+          "text": "`4`",
+          "correct": false,
+          "explanation": "Столько символов в записи на экране, но Python видит `\\t` как один."
+        }
+      ]
+    },
+    {
+      "key": "quote",
+      "type": "code",
+      "title": "Цитата",
+      "file": "quote.md",
+      "starter": "quote.start.py",
+      "solution": "quote.solution.py",
+      "hints": [
+        "Строку с двойными кавычками удобно взять в одинарные.",
+        "В обычной строке `\\t` превратится в табуляцию. Удвойте черту или поставьте `r` перед кавычкой."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Три строки",
+            "expected": "Он сказал: \"привет\"\nПапка: C:\\temp\nКонец\n"
+          }
+        ]
+      }
+    }
+  ]
+}

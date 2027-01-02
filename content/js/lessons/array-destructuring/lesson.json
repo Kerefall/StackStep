@@ -1,0 +1,52 @@
+{
+  "title": "Разберите массив по позициям",
+  "summary": "Пропуск элементов, обмен и перебор пар.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "array-pattern",
+      "type": "theory",
+      "title": "Деструктуризация массивов",
+      "file": "array-pattern.md"
+    },
+    {
+      "key": "skip",
+      "type": "quiz",
+      "title": "Пропуск элемента",
+      "question": "Что попадёт в `b` после `const [a, , b] = [10, 20, 30];`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`20`",
+          "correct": false,
+          "explanation": "Пустое место между запятыми пропускает второй элемент."
+        },
+        {
+          "text": "`30`",
+          "correct": true,
+          "explanation": "`a` получает первый, второй пропущен, `b` — третий."
+        },
+        {
+          "text": "`undefined`",
+          "correct": false,
+          "explanation": "Элементов хватает на все позиции."
+        }
+      ]
+    },
+    {
+      "key": "date-parts",
+      "type": "code",
+      "title": "Переверните дату",
+      "file": "date-parts.md",
+      "starter": "date-parts.start.js",
+      "solution": "date-parts.solution.js",
+      "hints": [
+        "`iso.split('-')` даёт массив из трёх строк."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "date-parts.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Практика: схема школы",
+  "summary": "Проектируем связанные таблицы с правилами.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "school",
+      "type": "code",
+      "title": "Курсы и записи",
+      "file": "school.md",
+      "starter": "school.start.sql",
+      "solution": "school.solution.sql",
+      "hints": [
+        "Связь «многие ко многим» хранит `enrollments`, её ключ — пара столбцов.",
+        "`ON DELETE CASCADE` нужен только у `student_id`. У `course_id` оставьте поведение по умолчанию."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "INSERT INTO students VALUES (1, 'a'), (2, 'b');\nINSERT OR IGNORE INTO students VALUES (3, 'a');\nINSERT INTO courses VALUES (1, 'SQL', 10), (2, 'Go', 5);\nINSERT OR IGNORE INTO courses VALUES (3, 'JS', 0);\nINSERT OR IGNORE INTO courses VALUES (4, NULL, 3);\nINSERT INTO enrollments (student_id, course_id, grade) VALUES (1, 1, 5), (2, 1, NULL), (2, 2, 1);\nINSERT OR IGNORE INTO enrollments (student_id, course_id, grade) VALUES (1, 1, 4);\nINSERT OR IGNORE INTO enrollments (student_id, course_id, grade) VALUES (1, 2, 6);\nDELETE FROM students WHERE id = 1;\nSELECT 's', id, email, '' FROM students\nUNION ALL SELECT 'c', id, title, seats FROM courses\nUNION ALL SELECT 'e', student_id, course_id, grade FROM enrollments\nUNION ALL SELECT 'fk', lower(\"table\"), lower(\"from\"), CASE WHEN on_delete = 'CASCADE' THEN 'cascade' ELSE 'keep' END FROM pragma_foreign_key_list('enrollments');"
+      }
+    },
+    {
+      "key": "where-to-check",
+      "type": "quiz",
+      "title": "Где проверять данные",
+      "question": "Форма на сайте уже проверяет, что цена положительна. Нужен ли `CHECK (price > 0)` в базе?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет: двойная проверка замедлит работу.",
+          "correct": false,
+          "explanation": "Проверка одной строки почти ничего не стоит."
+        },
+        {
+          "text": "Нет: правила должны жить только в приложении.",
+          "correct": false,
+          "explanation": "В базу пишут и скрипты, и другие сервисы, и люди вручную."
+        },
+        {
+          "text": "Да: база защитит данные от любого источника, а форма даст понятное сообщение.",
+          "correct": true,
+          "explanation": "Верно, у этих проверок разные задачи."
+        },
+        {
+          "text": "Да, а проверку в форме тогда можно убрать.",
+          "correct": false,
+          "explanation": "Без неё пользователь увидит малопонятную ошибку базы."
+        }
+      ]
+    }
+  ]
+}

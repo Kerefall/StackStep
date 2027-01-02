@@ -1,0 +1,53 @@
+{
+  "title": "Убираем за собой: using",
+  "summary": "Гарантированно освобождаем ресурсы, даже если случилась ошибка.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "finally",
+      "type": "theory",
+      "title": "Выполнить в любом случае",
+      "file": "finally.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Порядок закрытия",
+      "question": "В методе подряд объявлены `using var a = ...;` и `using var b = ...;`. В каком порядке они закроются?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сначала `a`, потом `b`",
+          "correct": false,
+          "explanation": "Порядок обратный, ведь `b` могла зависеть от `a`."
+        },
+        {
+          "text": "Сначала `b`, потом `a`",
+          "correct": true,
+          "explanation": "Последний открытый закрывается первым, как в стопке."
+        },
+        {
+          "text": "Одновременно",
+          "correct": false,
+          "explanation": "Код выполняется по шагам, `Dispose` вызываются по очереди."
+        }
+      ]
+    },
+    {
+      "key": "log-scope",
+      "type": "code",
+      "title": "Отступы в журнале",
+      "file": "log-scope.md",
+      "starter": "log-scope.start.cs",
+      "solution": "log-scope.solution.cs",
+      "hints": [
+        "Увеличивайте `indent` после записи заголовка: сам заголовок пишется со старым отступом.",
+        "Вложенный класс видит закрытые поля внешнего, поэтому в `Dispose` можно написать `log.indent -= 2;`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "log-scope.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Принять любое число аргументов",
+  "summary": "Параметр с многоточием и передача готового среза.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "dots",
+      "type": "theory",
+      "title": "Многоточие в параметрах",
+      "file": "dots.md"
+    },
+    {
+      "key": "spread",
+      "type": "quiz",
+      "title": "Передать срез",
+      "question": "Есть `func max3(nums ...int) int` и `s := []int{4, 9}`. Какой вызов верный?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`max3(s)`",
+          "correct": false,
+          "explanation": "Тип `[]int` не подходит там, где ожидается `int`."
+        },
+        {
+          "text": "`max3(s...)`",
+          "correct": true,
+          "explanation": "Многоточие раскрывает срез в аргументы."
+        },
+        {
+          "text": "`max3(...s)`",
+          "correct": false,
+          "explanation": "Так пишут в JavaScript, в Go многоточие ставится после."
+        }
+      ]
+    },
+    {
+      "key": "longest",
+      "type": "code",
+      "title": "Самое длинное слово",
+      "file": "longest.md",
+      "starter": "longest.start.go",
+      "solution": "longest.solution.go",
+      "hints": [
+        "Внутри функции `words` — обычный срез строк.",
+        "Длину в символах даёт `utf8.RuneCountInString`. Строгое сравнение `>` оставит первое из равных."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "longest.test.go"
+      }
+    }
+  ]
+}

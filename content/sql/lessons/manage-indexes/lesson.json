@@ -1,0 +1,60 @@
+{
+  "title": "Создаём и удаляем индексы",
+  "summary": "CREATE INDEX, уникальный индекс, DROP INDEX.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "create-index",
+      "type": "theory",
+      "title": "Команды для индексов",
+      "file": "create-index.md"
+    },
+    {
+      "key": "create-indexes",
+      "type": "code",
+      "title": "Индексы для библиотеки",
+      "file": "create-indexes.md",
+      "starter": "create-indexes.start.sql",
+      "solution": "create-indexes.solution.sql",
+      "hints": [
+        "В скобках указывают индексируемый столбец.",
+        "Третий индекс создаёт `CREATE UNIQUE INDEX … ON readers (email)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false,
+        "verify": "SELECT l.name, l.\"unique\", i.name FROM pragma_index_list('loans') AS l, pragma_index_info(l.name) AS i WHERE l.origin = 'c'\nUNION ALL\nSELECT l.name, l.\"unique\", i.name FROM pragma_index_list('readers') AS l, pragma_index_info(l.name) AS i WHERE l.origin = 'c';"
+      }
+    },
+    {
+      "key": "unique-index-fail",
+      "type": "quiz",
+      "title": "Не создаётся",
+      "question": "`CREATE UNIQUE INDEX` по столбцу `phone` завершился ошибкой, хотя имя индекса свободно. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Уникальный индекс разрешён только для чисел.",
+          "correct": false,
+          "explanation": "Тип столбца может быть любым."
+        },
+        {
+          "text": "Сначала нужно удалить обычный индекс.",
+          "correct": false,
+          "explanation": "Индексов на одном столбце может быть несколько."
+        },
+        {
+          "text": "В столбце уже есть повторы.",
+          "correct": true,
+          "explanation": "Верно. Сначала найдите их через `GROUP BY phone HAVING COUNT(*) > 1`."
+        },
+        {
+          "text": "Таблица не пуста.",
+          "correct": false,
+          "explanation": "Индекс можно построить и по заполненной таблице."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Соберите новое из старого",
+  "summary": "Spread для массивов и объектов.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "spread-theory",
+      "type": "theory",
+      "title": "Три точки раскладывают содержимое",
+      "file": "spread-theory.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Порядок в spread",
+      "question": "Функция получает `options` от пользователя. Какой вариант верно накладывает их поверх `defaults`, не меняя ни один из объектов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`{ ...options, ...defaults }`",
+          "correct": false,
+          "explanation": "При совпадении ключей побеждает последний, и настройки пользователя будут затёрты."
+        },
+        {
+          "text": "`Object.assign(defaults, options)`",
+          "correct": false,
+          "explanation": "`Object.assign` записывает поля в первый объект, то есть портит `defaults`."
+        },
+        {
+          "text": "`{ defaults, options }`",
+          "correct": false,
+          "explanation": "Получится объект с двумя вложенными полями `defaults` и `options`."
+        },
+        {
+          "text": "`{ ...defaults, ...options }`",
+          "correct": true,
+          "explanation": "Создаётся новый объект, значения пользователя идут последними и побеждают."
+        }
+      ]
+    },
+    {
+      "key": "merge",
+      "type": "code",
+      "title": "Настройки плеера",
+      "file": "merge.md",
+      "starter": "merge.start.js",
+      "solution": "merge.solution.js",
+      "hints": [
+        "Разложите `options` в конце литерала, после значений по умолчанию."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "merge.test.js"
+      }
+    }
+  ]
+}

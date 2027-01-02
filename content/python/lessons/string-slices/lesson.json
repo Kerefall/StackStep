@@ -1,0 +1,101 @@
+{
+  "title": "Срезы: берём кусок строки",
+  "summary": "Научитесь вырезать часть строки и переворачивать её.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "slices",
+      "type": "theory",
+      "title": "От и до",
+      "file": "slices.md"
+    },
+    {
+      "key": "slice-result",
+      "type": "quiz",
+      "title": "Где границы",
+      "question": "Что напечатает программа?\n\n```python\nprint(\"клавиатура\"[2:5])\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`авиа`",
+          "correct": false,
+          "explanation": "Символ с индексом 5 в срез не входит."
+        },
+        {
+          "text": "`лав`",
+          "correct": false,
+          "explanation": "Отсчёт идёт с нуля, поэтому индекс 2 — это третья буква."
+        },
+        {
+          "text": "`ла`",
+          "correct": false,
+          "explanation": "Это был бы срез `[1:3]`."
+        },
+        {
+          "text": "`ави`",
+          "correct": true,
+          "explanation": "Индексы 2, 3 и 4: а, в, и."
+        }
+      ]
+    },
+    {
+      "key": "hide-card",
+      "type": "code",
+      "title": "Спрятать номер карты",
+      "file": "hide-card.md",
+      "starter": "hide-card.start.py",
+      "solution": "hide-card.solution.py",
+      "hints": [
+        "Последние четыре символа: отрицательное начало, конец не указан.",
+        "Склейте `\"****\"` и срез знаком `+`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Обычная карта",
+            "stdin": "2200123456789010\n",
+            "expected": "****9010\n"
+          },
+          {
+            "name": "Только четыре цифры",
+            "stdin": "1234\n",
+            "expected": "****1234\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "palindrome",
+      "type": "code",
+      "title": "Палиндром",
+      "file": "palindrome.md",
+      "starter": "palindrome.start.py",
+      "solution": "palindrome.solution.py",
+      "hints": [
+        "Перевёрнутая строка — это срез с шагом `-1`.",
+        "Сравните её с исходной."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Палиндром",
+            "stdin": "шалаш\n",
+            "expected": "да\n"
+          },
+          {
+            "name": "Обычное слово",
+            "stdin": "школа\n",
+            "expected": "нет\n"
+          },
+          {
+            "name": "Одна буква",
+            "stdin": "я\n",
+            "expected": "да\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Меняйте значение переменной",
+  "summary": "Присваивание на основе старого значения и краткая запись.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "update",
+      "type": "theory",
+      "title": "Изменение на основе старого значения",
+      "file": "update.md"
+    },
+    {
+      "key": "battery",
+      "type": "code",
+      "title": "Заряд телефона",
+      "file": "battery.md",
+      "starter": "battery.start.js",
+      "solution": "battery.solution.js",
+      "hints": [
+        "Расход: `battery -= 25;`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Заряд посчитан",
+            "expected": "Заряд: 75\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "swap",
+      "type": "code",
+      "title": "Обмен значениями",
+      "file": "swap.md",
+      "starter": "swap.start.js",
+      "solution": "swap.solution.js",
+      "hints": [
+        "Если сразу написать `cashA = cashB`, старое значение `cashA` пропадёт. Сначала сохраните его.",
+        "Заведите третью переменную: `const saved = cashA;`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Значения поменялись",
+            "expected": "Касса A: 3700\nКасса B: 1800\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Переменные: даём значениям имена",
+  "summary": "Научитесь сохранять значения под именами и менять их по ходу программы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "assign",
+      "type": "theory",
+      "title": "Имя для значения",
+      "file": "assign.md"
+    },
+    {
+      "key": "reassign",
+      "type": "quiz",
+      "title": "Что хранит переменная",
+      "question": "Что напечатает программа?\n\n```python\nx = 5\ny = x\nx = 10\nprint(y)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`5`",
+          "correct": true,
+          "explanation": "`y` получил значение, которое было у `x` в тот момент. Новое присваивание `x` на `y` не влияет."
+        },
+        {
+          "text": "`15`",
+          "correct": false,
+          "explanation": "Сложения здесь нет."
+        },
+        {
+          "text": "`10`",
+          "correct": false,
+          "explanation": "Имена `x` и `y` не связаны навсегда: меняется только то, чему присваивают."
+        },
+        {
+          "text": "`x`",
+          "correct": false,
+          "explanation": "Имя без кавычек заменяется значением, а не выводится буквой."
+        }
+      ]
+    },
+    {
+      "key": "swap-tickets",
+      "type": "code",
+      "title": "Билеты в кино",
+      "file": "swap-tickets.md",
+      "starter": "swap-tickets.start.py",
+      "solution": "swap-tickets.solution.py",
+      "hints": [
+        "Умножение записывают знаком `*`.",
+        "В `print` передайте три значения через запятую: текст, `total`, текст."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Четыре билета",
+            "expected": "К оплате: 1400 руб.\n"
+          }
+        ]
+      }
+    }
+  ]
+}

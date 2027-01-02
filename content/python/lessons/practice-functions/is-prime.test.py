@@ -1,0 +1,7 @@
+test("Семь", lambda: assert_equal(is_prime(7), True))
+test("Девять", lambda: assert_equal(is_prime(9), False))
+test("Единица", lambda: assert_equal(is_prime(1), False))
+test("Двойка", lambda: assert_equal(is_prime(2), True))
+test("До 12", lambda: assert_equal(primes_up_to(12), [2, 3, 5, 7, 11]))
+test("Граница входит", lambda: assert_equal(primes_up_to(13), [2, 3, 5, 7, 11, 13]))
+test("До единицы", lambda: assert_equal(primes_up_to(1), []))

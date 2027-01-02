@@ -1,0 +1,53 @@
+{
+  "title": "Проверяем тип: is и as",
+  "summary": "Узнаём настоящий тип объекта и безопасно им пользуемся.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "is-as",
+      "type": "theory",
+      "title": "Что там на самом деле",
+      "file": "is-as.md"
+    },
+    {
+      "key": "cast",
+      "type": "quiz",
+      "title": "Неудачное приведение",
+      "question": "`object o = \"42\";` Что сделает `int n = (int)o;`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Запишет 42",
+          "correct": false,
+          "explanation": "Приведение не разбирает текст, для этого есть `int.Parse`."
+        },
+        {
+          "text": "Запишет 0",
+          "correct": false,
+          "explanation": "Приведение не подставляет значения по умолчанию."
+        },
+        {
+          "text": "Остановит программу с ошибкой",
+          "correct": true,
+          "explanation": "В переменной строка, а не `int`, возникнет `InvalidCastException`."
+        }
+      ]
+    },
+    {
+      "key": "sum-numbers",
+      "type": "code",
+      "title": "Сложить только числа",
+      "file": "sum-numbers.md",
+      "starter": "sum-numbers.start.cs",
+      "solution": "sum-numbers.solution.cs",
+      "hints": [
+        "Первая ветка: `item is int number`.",
+        "Вторую проверку можно соединить через `&&`: сначала `item is string text`, затем `int.TryParse(text, ...)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "sum-numbers.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Нумеруем строки: ROW_NUMBER",
+  "summary": "Номер строки внутри группы и выбор одной из многих.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "row-number",
+      "type": "theory",
+      "title": "Порядковый номер",
+      "file": "row-number.md"
+    },
+    {
+      "key": "number-views",
+      "type": "code",
+      "title": "Который по счёту просмотр",
+      "file": "number-views.md",
+      "starter": "number-views.start.sql",
+      "solution": "number-views.solution.sql",
+      "hints": [
+        "Заготовка нумерует все просмотры подряд. Чтобы счёт начинался заново у каждого пользователя, разделите строки на окна.",
+        "`PARTITION BY user_id ORDER BY watched_on, id`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "one-per-group",
+      "type": "theory",
+      "title": "Одна строка из группы",
+      "file": "one-per-group.md"
+    },
+    {
+      "key": "first-view",
+      "type": "code",
+      "title": "Первое впечатление",
+      "file": "first-view.md",
+      "starter": "first-view.start.sql",
+      "solution": "first-view.solution.sql",
+      "hints": [
+        "Пронумеруйте просмотры в CTE, затем оставьте строки с номером 1.",
+        "Шоу присоедините уже к пронумерованным строкам."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

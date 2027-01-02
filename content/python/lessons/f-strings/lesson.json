@@ -1,0 +1,101 @@
+{
+  "title": "Подставляем значения: f-строки",
+  "summary": "Научитесь собирать текст с данными и красиво выводить числа.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "f-basics",
+      "type": "theory",
+      "title": "Текст с окошками",
+      "file": "f-basics.md"
+    },
+    {
+      "key": "forgot-f",
+      "type": "quiz",
+      "title": "Чего не хватает",
+      "question": "Что напечатает программа?\n\n```python\nn = 5\nprint(\"Осталось {n}\")\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Запись верная, просто результат не тот, что хотели."
+        },
+        {
+          "text": "`Осталось 5`",
+          "correct": false,
+          "explanation": "Так было бы с `f` перед кавычкой."
+        },
+        {
+          "text": "`Осталось n`",
+          "correct": false,
+          "explanation": "Скобки сами не исчезают."
+        },
+        {
+          "text": "`Осталось {n}`",
+          "correct": true,
+          "explanation": "Без буквы `f` это обычная строка, скобки ничего не значат."
+        }
+      ]
+    },
+    {
+      "key": "clock",
+      "type": "code",
+      "title": "Электронные часы",
+      "file": "clock.md",
+      "starter": "clock.start.py",
+      "solution": "clock.solution.py",
+      "hints": [
+        "Часы и минуты уже посчитаны, не хватает формата.",
+        "После выражения внутри скобок допишите `:02`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Утро",
+            "stdin": "425\n",
+            "expected": "07:05\n"
+          },
+          {
+            "name": "Полночь",
+            "stdin": "0\n",
+            "expected": "00:00\n"
+          },
+          {
+            "name": "Конец суток",
+            "stdin": "1439\n",
+            "expected": "23:59\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "price-tag",
+      "type": "code",
+      "title": "Ценник",
+      "file": "price-tag.md",
+      "starter": "price-tag.start.py",
+      "solution": "price-tag.solution.py",
+      "hints": [
+        "Новая цена: `price * (100 - discount) / 100`.",
+        "Формат `:.2f` всегда оставляет два знака, даже если это нули."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Скидка 15%",
+            "stdin": "Плед\n1990\n15\n",
+            "expected": "Плед: 1691.50 руб. (-15%)\n"
+          },
+          {
+            "name": "Без скидки",
+            "stdin": "Чай\n250.5\n0\n",
+            "expected": "Чай: 250.50 руб. (-0%)\n"
+          }
+        ]
+      }
+    }
+  ]
+}

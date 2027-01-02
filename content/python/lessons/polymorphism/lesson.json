@@ -1,0 +1,59 @@
+{
+  "title": "Один вызов — разное поведение",
+  "summary": "Поймёте полиморфизм и научитесь требовать нужные методы от наследников.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "duck-typing",
+      "type": "theory",
+      "title": "Утиная типизация и абстрактные классы",
+      "file": "duck-typing.md"
+    },
+    {
+      "key": "replace-if",
+      "type": "quiz",
+      "title": "Что улучшить",
+      "question": "Функция расчёта скидки содержит цепочку: `if type(c) is Student ... elif type(c) is Pensioner ...`. Каждый месяц добавляют новый вид клиента. Что лучше сделать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Добавлять новые `elif`",
+          "correct": false,
+          "explanation": "Функция будет расти, и про неё легко забыть."
+        },
+        {
+          "text": "Завести отдельную функцию расчёта на каждого клиента",
+          "correct": false,
+          "explanation": "Всё равно придётся выбирать, какую вызвать."
+        },
+        {
+          "text": "Дать каждому классу метод `discount()` и вызывать его",
+          "correct": true,
+          "explanation": "Новый вид клиента — это новый класс, а функция расчёта не меняется."
+        },
+        {
+          "text": "Сравнивать имена классов строками",
+          "correct": false,
+          "explanation": "Это та же цепочка, только ещё более хрупкая."
+        }
+      ]
+    },
+    {
+      "key": "notifiers",
+      "type": "code",
+      "title": "Рассылка",
+      "file": "notifiers.md",
+      "starter": "notifiers.start.py",
+      "solution": "notifiers.solution.py",
+      "hints": [
+        "Пометьте `send` декоратором `@abstractmethod`.",
+        "Обрезать строку поможет срез `text[:10]`.",
+        "В `notify_all` не нужно проверять тип: просто вызовите `send` у каждого."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "notifiers.test.py"
+      }
+    }
+  ]
+}

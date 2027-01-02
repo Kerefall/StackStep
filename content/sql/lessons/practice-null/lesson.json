@@ -1,0 +1,70 @@
+{
+  "title": "Практика: аккуратно с пустыми",
+  "summary": "Задачи, где легко потерять строки.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "undelivered",
+      "type": "code",
+      "title": "Ещё не доставлены",
+      "file": "undelivered.md",
+      "starter": "undelivered.start.sql",
+      "solution": "undelivered.solution.sql",
+      "hints": [
+        "Отсутствие даты проверяет `IS NULL`.",
+        "Статус всегда заполнен, поэтому для него достаточно `<>`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "not-moscow-card",
+      "type": "code",
+      "title": "Не из Москвы",
+      "file": "not-moscow-card.md",
+      "starter": "not-moscow-card.start.sql",
+      "solution": "not-moscow-card.solution.sql",
+      "hints": [
+        "`COALESCE` в `SELECT` меняет только вид ответа. Строки нужно ещё и не потерять в `WHERE`.",
+        "Подойдёт `city <> 'Москва' OR city IS NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "null-facts",
+      "type": "quiz",
+      "title": "Проверьте себя",
+      "question": "Какие утверждения верны? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`NULL = NULL` — истина.",
+          "correct": false,
+          "explanation": "Сравнение двух неизвестных даёт «неизвестно»."
+        },
+        {
+          "text": "`NULL IS NULL` — истина.",
+          "correct": true,
+          "explanation": "Верно: `IS NULL` всегда отвечает истиной или ложью."
+        },
+        {
+          "text": "Пустая строка и `NULL` — одно и то же.",
+          "correct": false,
+          "explanation": "В SQLite и PostgreSQL это разные значения. Отождествляет их Oracle."
+        },
+        {
+          "text": "`5 + NULL` даёт `NULL`.",
+          "correct": true,
+          "explanation": "Верно: сумма с неизвестным неизвестна."
+        }
+      ]
+    }
+  ]
+}

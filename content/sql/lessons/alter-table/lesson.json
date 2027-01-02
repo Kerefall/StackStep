@@ -1,0 +1,66 @@
+{
+  "title": "Меняем структуру: ALTER TABLE",
+  "summary": "Добавить, переименовать и удалить столбец.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "alter",
+      "type": "theory",
+      "title": "ALTER TABLE",
+      "file": "alter.md"
+    },
+    {
+      "key": "add-phone",
+      "type": "code",
+      "title": "Телефон и скидка",
+      "file": "add-phone.md",
+      "starter": "add-phone.start.sql",
+      "solution": "add-phone.solution.sql",
+      "hints": [
+        "На каждый столбец нужна своя команда `ALTER TABLE`.",
+        "Третий шаг меняет данные, а не структуру, поэтому это `UPDATE`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT id, phone, discount FROM customers ORDER BY id;"
+      }
+    },
+    {
+      "key": "alter-pg",
+      "type": "theory",
+      "title": "Другие изменения и осторожность",
+      "file": "alter-pg.md"
+    },
+    {
+      "key": "alter-not-null",
+      "type": "quiz",
+      "title": "Обязательный столбец",
+      "question": "В таблице 1000 строк. Команда `ALTER TABLE orders ADD COLUMN source TEXT NOT NULL` завершилась ошибкой. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Столбец с таким именем нельзя добавить к `orders`.",
+          "correct": false,
+          "explanation": "Имя `source` допустимо."
+        },
+        {
+          "text": "`ALTER TABLE` не работает с непустыми таблицами.",
+          "correct": false,
+          "explanation": "Работает, в этом его смысл."
+        },
+        {
+          "text": "Для существующих строк нет значения, а `NULL` запрещён.",
+          "correct": true,
+          "explanation": "Верно. Поможет `DEFAULT` или три шага: добавить, заполнить, сделать обязательным."
+        },
+        {
+          "text": "Тип `TEXT` нельзя сделать обязательным.",
+          "correct": false,
+          "explanation": "Обязательным может быть столбец любого типа."
+        }
+      ]
+    }
+  ]
+}

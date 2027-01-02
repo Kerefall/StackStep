@@ -1,0 +1,63 @@
+{
+  "title": "Не потеряйте данные в JSON",
+  "summary": "Что исчезает при сериализации и как это восстановить.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "losses",
+      "type": "theory",
+      "title": "Что теряется",
+      "file": "losses.md"
+    },
+    {
+      "key": "lost",
+      "type": "quiz",
+      "title": "Что сохранится в JSON",
+      "question": "Какие поля объекта сохранятся после `JSON.parse(JSON.stringify(obj))` с **тем же значением и типом**?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`created: new Date()`",
+          "correct": false,
+          "explanation": "Дата станет строкой и сама обратно не превратится."
+        },
+        {
+          "text": "`tags: ['a', 'b']`",
+          "correct": true,
+          "explanation": "Массивы строк передаются без потерь."
+        },
+        {
+          "text": "`draft: undefined`",
+          "correct": false,
+          "explanation": "Поле со значением `undefined` исчезнет."
+        },
+        {
+          "text": "`parent: null`",
+          "correct": true,
+          "explanation": "`null` — полноправное значение JSON."
+        },
+        {
+          "text": "`scores: new Map([['a', 1]])`",
+          "correct": false,
+          "explanation": "`Map` превратится в пустой объект `{}`."
+        }
+      ]
+    },
+    {
+      "key": "storage",
+      "type": "code",
+      "title": "Сохранение настроек",
+      "file": "storage.md",
+      "starter": "storage.start.js",
+      "solution": "storage.solution.js",
+      "hints": [
+        "`Set` превращается в массив через `[...settings.hidden]`, обратно — `new Set(array)`.",
+        "Дата сама станет строкой ISO. После `parse` передайте эту строку в `new Date(...)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "storage.test.js"
+      }
+    }
+  ]
+}

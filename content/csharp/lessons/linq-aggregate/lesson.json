@@ -1,0 +1,53 @@
+{
+  "title": "Один ответ из многих: сумма, максимум, есть ли",
+  "summary": "Считаем итоги и задаём списку вопросы «есть ли» и «все ли».",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "aggregate",
+      "type": "theory",
+      "title": "Методы, которые дают одно значение",
+      "file": "aggregate.md"
+    },
+    {
+      "key": "empty",
+      "type": "quiz",
+      "title": "Пустой список",
+      "question": "`List<int> list = [];` Что вернёт `list.All(x => x > 0)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`false`",
+          "correct": false,
+          "explanation": "Чтобы получить `false`, нужен хотя бы один неподходящий элемент."
+        },
+        {
+          "text": "`true`",
+          "correct": true,
+          "explanation": "Нет ни одного элемента, нарушающего условие. Это стоит помнить при проверках."
+        },
+        {
+          "text": "Возникнет ошибка",
+          "correct": false,
+          "explanation": "`All` спокойно работает с пустым набором."
+        }
+      ]
+    },
+    {
+      "key": "orders",
+      "type": "code",
+      "title": "Итоги дня",
+      "file": "orders.md",
+      "starter": "orders.start.cs",
+      "solution": "orders.solution.cs",
+      "hints": [
+        "`Sum` умеет принимать лямбду: `.Sum(o => o.Sum)`.",
+        "`MaxBy` на пустом списке записей вернёт `null`, поэтому дальше идёт `?.Buyer`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "orders.test.cs"
+      }
+    }
+  ]
+}

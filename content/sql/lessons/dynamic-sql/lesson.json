@@ -1,0 +1,65 @@
+{
+  "title": "Запрос, который строит запрос",
+  "summary": "Динамический SQL и безопасная подстановка имён.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "dynamic",
+      "type": "theory",
+      "title": "Динамический SQL",
+      "file": "dynamic.md"
+    },
+    {
+      "key": "dynamic-need",
+      "type": "quiz",
+      "title": "Нужен ли динамический SQL",
+      "question": "В каком случае без динамического SQL не обойтись?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Пользователь вводит минимальную цену.",
+          "correct": false,
+          "explanation": "Это значение, хватит параметра."
+        },
+        {
+          "text": "Статус может быть не задан.",
+          "correct": false,
+          "explanation": "Подойдёт условие `p_status IS NULL OR status = p_status`."
+        },
+        {
+          "text": "Имя таблицы приходит как аргумент функции.",
+          "correct": true,
+          "explanation": "Верно: имя нельзя передать параметром."
+        },
+        {
+          "text": "Нужны заказы за произвольный период.",
+          "correct": false,
+          "explanation": "Две даты — это два параметра."
+        }
+      ]
+    },
+    {
+      "key": "generate",
+      "type": "theory",
+      "title": "Запросы из каталога",
+      "file": "generate.md"
+    },
+    {
+      "key": "generate-counts",
+      "type": "code",
+      "title": "Сгенерируйте подсчёт",
+      "file": "generate-counts.md",
+      "starter": "generate-counts.start.sql",
+      "solution": "generate-counts.solution.sql",
+      "hints": [
+        "Начало строки: `'SELECT '''`. Последняя кавычка закрывает строку, две перед ней дают одну кавычку в тексте.",
+        "Склейте пять частей: начало, имя, `''' AS name, COUNT(*) FROM \"'`, снова имя, `'\";'`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

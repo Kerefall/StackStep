@@ -1,0 +1,66 @@
+{
+  "title": "Всё или ничего: BEGIN, COMMIT, ROLLBACK",
+  "summary": "Объединяем команды в неделимую операцию.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "transaction",
+      "type": "theory",
+      "title": "Неделимая операция",
+      "file": "transaction.md"
+    },
+    {
+      "key": "rollback",
+      "type": "theory",
+      "title": "ROLLBACK",
+      "file": "rollback.md"
+    },
+    {
+      "key": "transfer-stock",
+      "type": "code",
+      "title": "Уценка без потерь",
+      "file": "transfer-stock.md",
+      "starter": "transfer-stock.start.sql",
+      "solution": "transfer-stock.solution.sql",
+      "hints": [
+        "Заготовка отменяет изменение. Чем заканчивают транзакцию, чтобы сохранить его?",
+        "Добавьте `INSERT` и замените `ROLLBACK` на `COMMIT`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT id, name, category_id, price, stock FROM products WHERE id IN (9, 15) ORDER BY id;"
+      }
+    },
+    {
+      "key": "lost-connection",
+      "type": "quiz",
+      "title": "Обрыв соединения",
+      "question": "Программа выполнила `BEGIN`, затем `UPDATE`, и соединение с базой оборвалось. Что с изменением?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Оно отменено: `COMMIT` не было.",
+          "correct": true,
+          "explanation": "Верно, незавершённая транзакция откатывается."
+        },
+        {
+          "text": "Оно сохранено: `UPDATE` успел выполниться.",
+          "correct": false,
+          "explanation": "Выполненная команда внутри транзакции ещё не сохранена."
+        },
+        {
+          "text": "Оно сохранено наполовину.",
+          "correct": false,
+          "explanation": "Транзакция не бывает выполненной частично."
+        },
+        {
+          "text": "Оно ждёт, пока программа подключится снова.",
+          "correct": false,
+          "explanation": "Новое подключение не продолжает старую транзакцию."
+        }
+      ]
+    }
+  ]
+}

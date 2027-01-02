@@ -1,0 +1,53 @@
+{
+  "title": "Отмените лишнюю работу",
+  "summary": "AbortController и ограничение по времени.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "controller",
+      "type": "theory",
+      "title": "Сигнал отмены",
+      "file": "controller.md"
+    },
+    {
+      "key": "abort-who",
+      "type": "quiz",
+      "title": "Роли",
+      "question": "Что передают в операцию, чтобы её можно было отменить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Весь `AbortController`",
+          "correct": false,
+          "explanation": "Тогда отменять смогла бы и сама операция, а это право вызывающего кода."
+        },
+        {
+          "text": "Только `controller.signal`",
+          "correct": true,
+          "explanation": "Сигнал позволяет узнать об отмене, но не вызвать её."
+        },
+        {
+          "text": "Функцию `abort`",
+          "correct": false,
+          "explanation": "Операции нужно узнать об отмене, а не запускать её."
+        }
+      ]
+    },
+    {
+      "key": "delay-abort",
+      "type": "code",
+      "title": "Пауза с отменой",
+      "file": "delay-abort.md",
+      "starter": "delay-abort.start.js",
+      "solution": "delay-abort.solution.js",
+      "hints": [
+        "Обработчик отмены делает два действия: `clearTimeout(timer)` и `reject(signal.reason)`.",
+        "`signal` может быть `undefined`, поэтому обращайтесь к нему через `?.`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "delay-abort.test.js"
+      }
+    }
+  ]
+}

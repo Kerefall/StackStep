@@ -1,0 +1,85 @@
+{
+  "title": "Выбрать из многих вариантов",
+  "summary": "switch со значением и без него.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "switch-value",
+      "type": "theory",
+      "title": "Выбор через switch",
+      "file": "switch-value.md"
+    },
+    {
+      "key": "switch-bare",
+      "type": "theory",
+      "title": "switch без значения",
+      "file": "switch-bare.md"
+    },
+    {
+      "key": "switch-break",
+      "type": "quiz",
+      "title": "После ветки",
+      "question": "Что происходит, когда тело подошедшей ветки `case` закончилось?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Выполняется следующая ветка, пока не встретится `break`",
+          "correct": false,
+          "explanation": "Так устроены C и JavaScript. В Go для этого нужно явное `fallthrough`."
+        },
+        {
+          "text": "Программа выходит из `switch`",
+          "correct": true,
+          "explanation": "`break` писать не нужно."
+        },
+        {
+          "text": "Проверяются остальные ветки, и может сработать ещё одна",
+          "correct": false,
+          "explanation": "Срабатывает только первая подходящая."
+        }
+      ]
+    },
+    {
+      "key": "season",
+      "type": "code",
+      "title": "Время года",
+      "file": "season.md",
+      "starter": "season.start.go",
+      "solution": "season.solution.go",
+      "hints": [
+        "В одном `case` перечисляют несколько значений через запятую.",
+        "Для неподходящих чисел есть ветка `default`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Весна",
+            "stdin": "4\n",
+            "expected": "весна\n"
+          },
+          {
+            "name": "Декабрь",
+            "stdin": "12\n",
+            "expected": "зима\n"
+          },
+          {
+            "name": "Лето",
+            "stdin": "8\n",
+            "expected": "лето\n"
+          },
+          {
+            "name": "Осень",
+            "stdin": "9\n",
+            "expected": "осень\n"
+          },
+          {
+            "name": "Нет такого месяца",
+            "stdin": "13\n",
+            "expected": "ошибка\n"
+          }
+        ]
+      }
+    }
+  ]
+}

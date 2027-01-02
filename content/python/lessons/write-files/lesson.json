@@ -1,0 +1,53 @@
+{
+  "title": "Записываем в файл",
+  "summary": "Научитесь сохранять данные и не стирать файл случайно.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "modes",
+      "type": "theory",
+      "title": "Режимы записи",
+      "file": "modes.md"
+    },
+    {
+      "key": "mode-w",
+      "type": "quiz",
+      "title": "Осторожно, w",
+      "question": "Файл `data.txt` содержит сто строк. Программа открыла его в режиме `\"w\"` и тут же упала, ничего не записав. Что в файле?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Файл пуст",
+          "correct": true,
+          "explanation": "Режим `\"w\"` очищает файл уже при открытии."
+        },
+        {
+          "text": "Сто прежних строк",
+          "correct": false,
+          "explanation": "Они исчезли ещё до первого `write`."
+        },
+        {
+          "text": "Файл удалён",
+          "correct": false,
+          "explanation": "Он остаётся на месте, только без содержимого."
+        }
+      ]
+    },
+    {
+      "key": "save-report",
+      "type": "code",
+      "title": "Сохранить отчёт",
+      "file": "save-report.md",
+      "starter": "save-report.start.py",
+      "solution": "save-report.solution.py",
+      "hints": [
+        "`sorted(scores)` вернёт имена по алфавиту.",
+        "Не забудьте `\\n` в конце каждой строки."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "save-report.test.py"
+      }
+    }
+  ]
+}

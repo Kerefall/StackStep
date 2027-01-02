@@ -1,0 +1,53 @@
+{
+  "title": "Очередь и стопка",
+  "summary": "Обрабатываем элементы в порядке прихода или в обратном.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "qs",
+      "type": "theory",
+      "title": "Кто первый",
+      "file": "qs.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Что подойдёт",
+      "question": "Редактор должен отменять действия, начиная с последнего. Какую коллекцию взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Queue<T>`",
+          "correct": false,
+          "explanation": "Она вернёт самое **первое** действие."
+        },
+        {
+          "text": "`Stack<T>`",
+          "correct": true,
+          "explanation": "Последнее действие окажется сверху, и `Pop` вернёт его первым."
+        },
+        {
+          "text": "`HashSet<T>`",
+          "correct": false,
+          "explanation": "Множество не хранит порядок и теряет повторяющиеся действия."
+        }
+      ]
+    },
+    {
+      "key": "brackets",
+      "type": "code",
+      "title": "Скобки на месте",
+      "file": "brackets.md",
+      "starter": "brackets.start.cs",
+      "solution": "brackets.solution.cs",
+      "hints": [
+        "Встретив закрывающую, снимите верхнюю открывающую через `Pop` и сравните вид.",
+        "Перед `Pop` проверьте, что стопка не пуста."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "brackets.test.cs"
+      }
+    }
+  ]
+}

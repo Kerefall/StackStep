@@ -1,0 +1,3 @@
+CREATE TABLE reviews (
+  id INTEGER PRIMARY KEY
+);

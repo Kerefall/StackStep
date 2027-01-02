@@ -1,0 +1,78 @@
+{
+  "title": "Практика: привести текст в порядок",
+  "summary": "Маскировка номера карты и исправление заголовков.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "mask-card",
+      "type": "code",
+      "title": "Скрытый номер",
+      "file": "mask-card.md",
+      "starter": "mask-card.start.go",
+      "solution": "mask-card.solution.go",
+      "hints": [
+        "В строке только латиница и цифры, значит, один символ занимает один байт и можно пользоваться `len` и `number[a:b]`.",
+        "Скрыть нужно `len(number) - 4` символов.",
+        "Повторяет строку функция `strings.Repeat(\"*\", n)`, не забудьте импортировать `strings`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Шестнадцать цифр",
+            "stdin": "4000123412341234\n",
+            "expected": "************1234\n"
+          },
+          {
+            "name": "Ровно четыре символа",
+            "stdin": "7788\n",
+            "expected": "7788\n"
+          },
+          {
+            "name": "Буквы и цифры",
+            "stdin": "AB12345\n",
+            "expected": "***2345\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "clean-title",
+      "type": "code",
+      "title": "Заголовок для каталога",
+      "file": "clean-title.md",
+      "starter": "clean-title.start.go",
+      "solution": "clean-title.solution.go",
+      "hints": [
+        "Сначала уберите пробелы по краям через `strings.TrimSpace` и переведите всё в нижний регистр.",
+        "Разделите срез рун на первую букву `letters[:1]` и остаток `letters[1:]`. Обе части превращаются в строку через `string(...)`.",
+        "Число символов — это `len(letters)`, а не `len(title)`: вторая считает байты."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "   чАЙ С мятой  \n",
+            "expected": "Чай с мятой (11)\n"
+          },
+          {
+            "name": "Одна буква",
+            "stdin": "я\n",
+            "expected": "Я (1)\n"
+          },
+          {
+            "name": "Латиница с цифрами",
+            "stdin": " USB-кабель 2М\n",
+            "expected": "Usb-кабель 2м (13)\n"
+          },
+          {
+            "name": "Уже в порядке",
+            "stdin": "Лампа\n",
+            "expected": "Лампа (5)\n"
+          }
+        ]
+      }
+    }
+  ]
+}

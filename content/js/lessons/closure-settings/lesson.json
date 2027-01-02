@@ -1,0 +1,58 @@
+{
+  "title": "Настройте функцию заранее",
+  "summary": "Замыкания для параметров и замыкания в цикле.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "factory",
+      "type": "theory",
+      "title": "Функция, которая создаёт функции",
+      "file": "factory.md"
+    },
+    {
+      "key": "min-length",
+      "type": "code",
+      "title": "Проверка длины",
+      "file": "min-length.md",
+      "starter": "min-length.start.js",
+      "solution": "min-length.solution.js",
+      "hints": [
+        "Верните стрелочную функцию от `text`. Переменная `limit` будет ей доступна."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "min-length.test.js"
+      }
+    },
+    {
+      "key": "loop",
+      "type": "theory",
+      "title": "Замыкания в цикле",
+      "file": "loop.md"
+    },
+    {
+      "key": "loop-var",
+      "type": "quiz",
+      "title": "Сколько переменных",
+      "question": "Почему с `let` функции из цикла запоминают разные числа?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Замыкание копирует значение при создании",
+          "correct": false,
+          "explanation": "Замыкание хранит саму переменную, а не копию."
+        },
+        {
+          "text": "Каждая итерация получает собственную переменную `i`",
+          "correct": true,
+          "explanation": "Поэтому каждая функция связана со своей."
+        },
+        {
+          "text": "`let` запрещает менять значение",
+          "correct": false,
+          "explanation": "Запрещает `const`, а `let` менять можно."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Методы-расширения: добавляем к чужому типу",
+  "summary": "Учим строки и списки новым действиям, не меняя их исходный код.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "extension",
+      "type": "theory",
+      "title": "this перед параметром",
+      "file": "extension.md"
+    },
+    {
+      "key": "extension-block",
+      "type": "theory",
+      "title": "Блок extension",
+      "file": "extension-block.md"
+    },
+    {
+      "key": "hidden",
+      "type": "quiz",
+      "title": "Одинаковые имена",
+      "question": "У класса уже есть метод `Save()`. Вы написали расширение с тем же именем и параметрами. Какой метод вызовет `obj.Save()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Собственный метод класса",
+          "correct": true,
+          "explanation": "Он всегда имеет преимущество, расширение просто не используется."
+        },
+        {
+          "text": "Расширение",
+          "correct": false,
+          "explanation": "Расширением нельзя подменить готовый метод."
+        },
+        {
+          "text": "Возникнет ошибка компиляции",
+          "correct": false,
+          "explanation": "Ошибки нет, и это коварно: расширение молча игнорируется."
+        }
+      ]
+    },
+    {
+      "key": "list-ext",
+      "type": "code",
+      "title": "Удобства для коллекций",
+      "file": "list-ext.md",
+      "starter": "list-ext.start.cs",
+      "solution": "list-ext.solution.cs",
+      "hints": [
+        "Тела методов совсем короткие: `string.Join` и тернарная операция.",
+        "Второй элемент имеет индекс 1, он есть при `Count > 1`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "list-ext.test.cs"
+      }
+    }
+  ]
+}

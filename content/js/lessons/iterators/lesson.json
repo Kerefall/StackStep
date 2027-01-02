@@ -1,0 +1,52 @@
+{
+  "title": "Сделайте объект перебираемым",
+  "summary": "Протокол итерации и метод next.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "protocol",
+      "type": "theory",
+      "title": "Как работает for...of",
+      "file": "protocol.md"
+    },
+    {
+      "key": "done",
+      "type": "quiz",
+      "title": "Ответ next",
+      "question": "Что вернёт четвёртый вызов `next()` у итератора массива из трёх элементов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`null`",
+          "correct": false,
+          "explanation": "`next` всегда возвращает объект."
+        },
+        {
+          "text": "`{ value: undefined, done: true }`",
+          "correct": true,
+          "explanation": "`done: true` сообщает, что значений больше нет."
+        },
+        {
+          "text": "Ошибку",
+          "correct": false,
+          "explanation": "Дальнейшие вызовы безопасны, ответ будет тем же."
+        }
+      ]
+    },
+    {
+      "key": "playlist-iter",
+      "type": "code",
+      "title": "Перебор плейлиста",
+      "file": "playlist-iter.md",
+      "starter": "playlist-iter.start.js",
+      "solution": "playlist-iter.solution.js",
+      "hints": [
+        "Вызовите метод массива: `this.#songs[Symbol.iterator]()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "playlist-iter.test.js"
+      }
+    }
+  ]
+}

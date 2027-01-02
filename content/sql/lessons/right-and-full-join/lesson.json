@@ -1,0 +1,65 @@
+{
+  "title": "RIGHT JOIN и FULL JOIN",
+  "summary": "Сохраняем правую таблицу или обе сразу.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "right-join",
+      "type": "theory",
+      "title": "RIGHT JOIN",
+      "file": "right-join.md"
+    },
+    {
+      "key": "right-to-left",
+      "type": "quiz",
+      "title": "Переписать иначе",
+      "question": "Чем заменить `a RIGHT JOIN b ON a.x = b.x`, чтобы сохранились те же строки?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`a LEFT JOIN b ON a.x = b.x`",
+          "correct": false,
+          "explanation": "Здесь сохраняются все строки `a`, а нужны все строки `b`."
+        },
+        {
+          "text": "`b LEFT JOIN a ON a.x = b.x`",
+          "correct": true,
+          "explanation": "Верно: таблица, которую нужно сохранить, теперь слева."
+        },
+        {
+          "text": "`a JOIN b ON a.x = b.x`",
+          "correct": false,
+          "explanation": "Внутреннее соединение потеряет строки `b` без пары."
+        },
+        {
+          "text": "`b RIGHT JOIN a ON a.x = b.x`",
+          "correct": false,
+          "explanation": "Теперь правой стала `a`, и сохранится она."
+        }
+      ]
+    },
+    {
+      "key": "full-join",
+      "type": "theory",
+      "title": "FULL OUTER JOIN",
+      "file": "full-join.md"
+    },
+    {
+      "key": "january-catalog",
+      "type": "code",
+      "title": "Каталог и январь",
+      "file": "january-catalog.md",
+      "starter": "january-catalog.start.sql",
+      "solution": "january-catalog.solution.sql",
+      "hints": [
+        "Сохранить нужно `shows`, а она справа.",
+        "Условие на дату просмотра поставьте в `ON`, иначе шоу без январских просмотров исчезнут."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

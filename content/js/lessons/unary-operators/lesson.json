@@ -1,0 +1,37 @@
+{
+  "title": "Используйте ++ и -- без сюрпризов",
+  "summary": "Унарные операторы и две формы инкремента.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "unary",
+      "type": "theory",
+      "title": "Операторы с одним операндом",
+      "file": "unary.md"
+    },
+    {
+      "key": "increment",
+      "type": "quiz",
+      "title": "Форма инкремента",
+      "question": "Что выведет код?\n\n```js\nlet i = 3;\nconst x = i++ + 10;\nconsole.log(x, i);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`13 4`",
+          "correct": true,
+          "explanation": "`i++` вернул старое значение 3, а `i` стала равна 4."
+        },
+        {
+          "text": "`14 4`",
+          "correct": false,
+          "explanation": "Так было бы с `++i`."
+        },
+        {
+          "text": "`13 3`",
+          "correct": false,
+          "explanation": "Переменная всё равно увеличивается, разница только в возвращаемом значении."
+        }
+      ]
+    }
+  ]
+}

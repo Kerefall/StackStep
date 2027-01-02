@@ -1,0 +1,52 @@
+{
+  "title": "Прочитайте код с XMLHttpRequest",
+  "summary": "Старый способ делать запросы и его отличия от fetch.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "xhr",
+      "type": "theory",
+      "title": "До появления fetch",
+      "file": "xhr.md"
+    },
+    {
+      "key": "xhr-404",
+      "type": "quiz",
+      "title": "Событие при 404",
+      "question": "Какое событие получит `XMLHttpRequest`, если сервер ответил 404?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`load`",
+          "correct": true,
+          "explanation": "Ответ получен, а его код нужно проверить через `status`."
+        },
+        {
+          "text": "`error`",
+          "correct": false,
+          "explanation": "Оно означает, что ответа нет, например из-за обрыва сети."
+        },
+        {
+          "text": "Никакого",
+          "correct": false,
+          "explanation": "Завершение запроса всегда сопровождается событием."
+        }
+      ]
+    },
+    {
+      "key": "xhr-promise",
+      "type": "code",
+      "title": "XHR как промис",
+      "file": "xhr-promise.md",
+      "starter": "xhr-promise.start.js",
+      "solution": "xhr-promise.solution.js",
+      "hints": [
+        "Обработчики назначьте до `send()`: в примере ответ приходит прямо во время этого вызова."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "xhr-promise.test.js"
+      }
+    }
+  ]
+}

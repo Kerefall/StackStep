@@ -1,0 +1,53 @@
+{
+  "title": "Интерфейс: договор о возможностях",
+  "summary": "Описываем, что объект умеет, не говоря, как он устроен.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "interface",
+      "type": "theory",
+      "title": "Список обещаний",
+      "file": "interface.md"
+    },
+    {
+      "key": "why",
+      "type": "quiz",
+      "title": "Зачем параметр-интерфейс",
+      "question": "Почему метод `Notify` принимает `ISender`, а не `EmailSender`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Так программа работает быстрее",
+          "correct": false,
+          "explanation": "На скорость это почти не влияет."
+        },
+        {
+          "text": "Можно передать любую реализацию, в том числе заглушку для проверки",
+          "correct": true,
+          "explanation": "Метод зависит от возможности, а не от конкретного класса."
+        },
+        {
+          "text": "Иначе код не скомпилируется",
+          "correct": false,
+          "explanation": "Скомпилируется, но будет привязан к одному способу отправки."
+        }
+      ]
+    },
+    {
+      "key": "discounts",
+      "type": "code",
+      "title": "Взаимозаменяемые скидки",
+      "file": "discounts.md",
+      "starter": "discounts.start.cs",
+      "solution": "discounts.solution.cs",
+      "hints": [
+        "Отрицательную цену отсечёт `Math.Max(0, price - sum)`.",
+        "В `Pay` передавайте результат одной скидки следующей: `price = discount.Apply(price);`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "discounts.test.cs"
+      }
+    }
+  ]
+}

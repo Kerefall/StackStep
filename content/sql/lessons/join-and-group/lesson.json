@@ -1,0 +1,59 @@
+{
+  "title": "Соединение и группировка",
+  "summary": "Итоги по данным из двух таблиц.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "join-group",
+      "type": "theory",
+      "title": "Сначала JOIN, потом GROUP BY",
+      "file": "join-group.md"
+    },
+    {
+      "key": "wrong-count",
+      "type": "quiz",
+      "title": "Подозрительный итог",
+      "question": "Запрос должен показать число заказов каждого покупателя:\n\n```sql\nSELECT o.customer_id, COUNT(*)\nFROM orders AS o\nJOIN order_items AS i ON i.order_id = o.id\nGROUP BY o.customer_id;\n```\n\nЧисла оказались больше ожидаемых. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Группировать нужно было по `o.id`.",
+          "correct": false,
+          "explanation": "Тогда вышло бы по строке на заказ, а не на покупателя."
+        },
+        {
+          "text": "`JOIN` добавил заказы других покупателей.",
+          "correct": false,
+          "explanation": "Позиции соединяются только со своим заказом."
+        },
+        {
+          "text": "`COUNT(*)` считает и строки с `NULL`.",
+          "correct": false,
+          "explanation": "Это так, но завышение здесь вызвано другим."
+        },
+        {
+          "text": "После соединения одна строка — позиция, а не заказ.",
+          "correct": true,
+          "explanation": "Верно. Лучше всего убрать лишнее соединение."
+        }
+      ]
+    },
+    {
+      "key": "average-check",
+      "type": "code",
+      "title": "Средний чек",
+      "file": "average-check.md",
+      "starter": "average-check.start.sql",
+      "solution": "average-check.solution.sql",
+      "hints": [
+        "После соединения строка — это позиция. Заказы считайте через `COUNT(DISTINCT o.id)`.",
+        "`AVG(i.quantity * i.price)` даст среднюю стоимость позиции. Делите сумму на число заказов, не забыв `* 1.0`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

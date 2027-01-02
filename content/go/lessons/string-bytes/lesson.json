@@ -1,0 +1,74 @@
+{
+  "title": "Понять, из чего состоит строка",
+  "summary": "Почему len(\"Привет\") равно 12 и как посчитать буквы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "bytes",
+      "type": "theory",
+      "title": "Байты и символы",
+      "file": "bytes.md"
+    },
+    {
+      "key": "len-quiz",
+      "type": "quiz",
+      "title": "Длина строки",
+      "question": "Что напечатает `fmt.Println(len(\"Go и я\"))`? Между словами обычные пробелы.",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`6`",
+          "correct": false,
+          "explanation": "Столько здесь символов, но `len` считает байты."
+        },
+        {
+          "text": "`8`",
+          "correct": true,
+          "explanation": "Две латинские буквы и два пробела занимают по одному байту, русские «и» и «я» — по два: 4 + 4 = 8."
+        },
+        {
+          "text": "`12`",
+          "correct": false,
+          "explanation": "Так было бы, если бы каждый символ занимал два байта, но латиница и пробелы занимают по одному."
+        },
+        {
+          "text": "`3`",
+          "correct": false,
+          "explanation": "Это число слов, его `len` не считает."
+        }
+      ]
+    },
+    {
+      "key": "sms",
+      "type": "code",
+      "title": "Хватит ли одного СМС",
+      "file": "sms.md",
+      "starter": "sms.start.go",
+      "solution": "sms.solution.go",
+      "hints": [
+        "`len` уже даёт число байтов, оно стоит вторым.",
+        "Символы считает `utf8.RuneCountInString`, пакет называется `unicode/utf8`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Кириллица со знаком",
+            "stdin": "Привет!\n",
+            "expected": "7 13\n"
+          },
+          {
+            "name": "Латиница",
+            "stdin": "Hello\n",
+            "expected": "5 5\n"
+          },
+          {
+            "name": "Иероглифы",
+            "stdin": "日本\n",
+            "expected": "2 6\n"
+          }
+        ]
+      }
+    }
+  ]
+}

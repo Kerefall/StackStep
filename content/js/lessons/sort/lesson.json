@@ -1,0 +1,57 @@
+{
+  "title": "Отсортируйте массив",
+  "summary": "sort, toSorted и функция сравнения.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "sorting",
+      "type": "theory",
+      "title": "Сортировка",
+      "file": "sorting.md"
+    },
+    {
+      "key": "sort-numbers",
+      "type": "quiz",
+      "title": "Сортировка чисел",
+      "question": "Что выведет `console.log([5, 25, 100].toSorted().join(' '))`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`100 25 5`",
+          "correct": true,
+          "explanation": "Без функции сравнения элементы сравниваются как строки: `'100'` < `'25'` < `'5'`."
+        },
+        {
+          "text": "`5 25 100`",
+          "correct": false,
+          "explanation": "Так будет с функцией сравнения `(a, b) => a - b`."
+        },
+        {
+          "text": "`100 25 5`, потому что `toSorted` сортирует по убыванию",
+          "correct": false,
+          "explanation": "Результат совпал случайно. Порядок возрастающий, но строковый."
+        },
+        {
+          "text": "Ошибка: не передана функция сравнения",
+          "correct": false,
+          "explanation": "Функция не обязательна, без неё используется строковое сравнение."
+        }
+      ]
+    },
+    {
+      "key": "by-length",
+      "type": "code",
+      "title": "От большего к меньшему",
+      "file": "by-length.md",
+      "starter": "by-length.start.js",
+      "solution": "by-length.solution.js",
+      "hints": [
+        "Убывание: `(a, b) => b - a`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "by-length.test.js"
+      }
+    }
+  ]
+}

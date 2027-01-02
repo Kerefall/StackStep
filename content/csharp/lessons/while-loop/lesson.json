@@ -1,0 +1,69 @@
+{
+  "title": "Повторяем, пока нужно: while",
+  "summary": "Повторяем команды, пока условие остаётся истинным.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "while",
+      "type": "theory",
+      "title": "Цикл с условием",
+      "file": "while.md"
+    },
+    {
+      "key": "count",
+      "type": "quiz",
+      "title": "Сколько повторов",
+      "question": "Сколько раз выполнится блок?\n\n```csharp\nint n = 5;\nint times = 0;\nwhile (n > 5)\n{\n    n--;\n    times++;\n}\nConsole.WriteLine(times);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ни разу",
+          "correct": true,
+          "explanation": "Условие `5 > 5` ложно уже при первой проверке."
+        },
+        {
+          "text": "Один раз",
+          "correct": false,
+          "explanation": "`while` проверяет условие до первого повтора, а не после."
+        },
+        {
+          "text": "Бесконечно",
+          "correct": false,
+          "explanation": "Цикл даже не начнётся."
+        }
+      ]
+    },
+    {
+      "key": "savings",
+      "type": "code",
+      "title": "Копилка",
+      "file": "savings.md",
+      "starter": "savings.start.cs",
+      "solution": "savings.solution.cs",
+      "hints": [
+        "Условие цикла: накопленного меньше, чем нужно.",
+        "Внутри блока увеличивайте и `saved`, и `weeks`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "пример",
+            "stdin": "1000\n300\n",
+            "expected": "4\n"
+          },
+          {
+            "name": "ровно",
+            "stdin": "900\n300\n",
+            "expected": "3\n"
+          },
+          {
+            "name": "цель уже достигнута",
+            "stdin": "0\n50\n",
+            "expected": "0\n"
+          }
+        ]
+      }
+    }
+  ]
+}

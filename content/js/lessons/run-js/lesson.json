@@ -1,0 +1,67 @@
+{
+  "title": "Запустите код где угодно",
+  "summary": "Консоль браузера, тег script, Node.js и тренажёр курса.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "browser",
+      "type": "theory",
+      "title": "JavaScript в браузере",
+      "file": "browser.md"
+    },
+    {
+      "key": "defer",
+      "type": "quiz",
+      "title": "Подключение файла",
+      "question": "Зачем нужен атрибут `defer`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Чтобы скрипт выполнялся только по щелчку",
+          "correct": false,
+          "explanation": "Щелчки обрабатывает сам код, `defer` управляет моментом загрузки."
+        },
+        {
+          "text": "Чтобы скрипт не задерживал разбор страницы и выполнился после него",
+          "correct": true,
+          "explanation": "Загрузка идёт параллельно, а к моменту запуска вся разметка уже разобрана."
+        },
+        {
+          "text": "Чтобы код выполнялся на сервере",
+          "correct": false,
+          "explanation": "Тег `script` подключает код в браузере."
+        }
+      ]
+    },
+    {
+      "key": "outside",
+      "type": "theory",
+      "title": "Вне браузера и в этом курсе",
+      "file": "outside.md"
+    },
+    {
+      "key": "env",
+      "type": "quiz",
+      "title": "Что даёт окружение",
+      "question": "Код `document.title = 'Привет'` работает в консоли браузера, но в Node.js вызывает `ReferenceError`. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`document` даёт браузер, в сам язык он не входит",
+          "correct": true,
+          "explanation": "В Node.js нет страницы, поэтому нет и этого объекта."
+        },
+        {
+          "text": "Node.js использует другой язык",
+          "correct": false,
+          "explanation": "Язык тот же, в Node.js работает движок V8, как в Chrome."
+        },
+        {
+          "text": "В Node.js запрещено присваивание через точку",
+          "correct": false,
+          "explanation": "Поля меняются одинаково везде. Здесь не существует сам `document`."
+        }
+      ]
+    }
+  ]
+}

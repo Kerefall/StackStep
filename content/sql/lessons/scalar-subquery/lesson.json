@@ -1,0 +1,65 @@
+{
+  "title": "Запрос вместо числа",
+  "summary": "Скалярный подзапрос возвращает одно значение.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "scalar",
+      "type": "theory",
+      "title": "Скалярный подзапрос",
+      "file": "scalar.md"
+    },
+    {
+      "key": "above-average-salary",
+      "type": "code",
+      "title": "Выше среднего",
+      "file": "above-average-salary.md",
+      "starter": "above-average-salary.start.sql",
+      "solution": "above-average-salary.solution.sql",
+      "hints": [
+        "Среднюю зарплату посчитает отдельный запрос в скобках.",
+        "`WHERE salary > (SELECT AVG(salary) FROM employees)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "scalar-in-select",
+      "type": "theory",
+      "title": "Подзапрос в SELECT",
+      "file": "scalar-in-select.md"
+    },
+    {
+      "key": "scalar-rows",
+      "type": "quiz",
+      "title": "Слишком много строк",
+      "question": "Что произойдёт в PostgreSQL с условием `price > (SELECT price FROM products WHERE category_id = 2)`, если в категории четыре товара?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Цена сравнится с каждой из четырёх, и хватит одного совпадения.",
+          "correct": false,
+          "explanation": "Так работает `> ANY (…)`, а не простое сравнение."
+        },
+        {
+          "text": "Возьмётся наибольшая цена.",
+          "correct": false,
+          "explanation": "Для этого в подзапросе нужен `MAX(price)`."
+        },
+        {
+          "text": "Запрос завершится ошибкой: подзапрос вернул больше одной строки.",
+          "correct": true,
+          "explanation": "Верно. SQLite взял бы первую попавшуюся, и это опаснее."
+        },
+        {
+          "text": "Возьмётся среднее значение.",
+          "correct": false,
+          "explanation": "Агрегат сам собой не появляется."
+        }
+      ]
+    }
+  ]
+}

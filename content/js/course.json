@@ -1,0 +1,324 @@
+{
+  "slug": "js",
+  "title": "JavaScript с нуля",
+  "description": "От первой строки кода до асинхронности, классов и работы с браузером. Короткие уроки: одна мысль, понятный пример и сразу практика. Код выполняется прямо в браузере, опыт программирования не нужен.",
+  "language": "js",
+  "level": "С нуля до уверенного среднего",
+  "modules": [
+    {
+      "slug": "start",
+      "title": "Первые шаги",
+      "lessons": [
+        "hello-world",
+        "comments",
+        "read-errors",
+        "js-history",
+        "run-js"
+      ]
+    },
+    {
+      "slug": "variables",
+      "title": "Переменные и типы",
+      "lessons": [
+        "variables",
+        "update-variables",
+        "variable-names",
+        "types",
+        "plus-and-strings",
+        "to-number"
+      ]
+    },
+    {
+      "slug": "numbers",
+      "title": "Числа",
+      "lessons": [
+        "arithmetic",
+        "remainder",
+        "rounding",
+        "float-precision",
+        "money",
+        "number-limits"
+      ]
+    },
+    {
+      "slug": "strings",
+      "title": "Строки",
+      "lessons": [
+        "templates",
+        "string-index",
+        "string-methods",
+        "string-search",
+        "string-slice",
+        "string-format"
+      ]
+    },
+    {
+      "slug": "conditions",
+      "title": "Условия",
+      "lessons": [
+        "comparisons",
+        "if-else",
+        "ternary",
+        "logic",
+        "truthy",
+        "nullish",
+        "switch",
+        "conditions-practice"
+      ]
+    },
+    {
+      "slug": "loops",
+      "title": "Циклы",
+      "lessons": [
+        "for-loop",
+        "accumulate",
+        "while-loop",
+        "break-continue",
+        "for-of-string",
+        "nested-loops",
+        "loops-practice"
+      ]
+    },
+    {
+      "slug": "operators",
+      "title": "Преобразования и операторы",
+      "lessons": [
+        "explicit-cast",
+        "parse-numbers",
+        "implicit-cast",
+        "unary-operators",
+        "logical-assignment",
+        "bitwise",
+        "bit-flags",
+        "precedence"
+      ]
+    },
+    {
+      "slug": "functions",
+      "title": "Функции",
+      "lessons": [
+        "first-function",
+        "return-value",
+        "early-return",
+        "default-params",
+        "arrow-functions",
+        "function-as-value",
+        "function-expressions",
+        "rest-and-arguments",
+        "functions-practice"
+      ]
+    },
+    {
+      "slug": "scope",
+      "title": "Области видимости и замыкания",
+      "lessons": [
+        "scope",
+        "hoisting",
+        "var-and-global",
+        "closures",
+        "closure-settings",
+        "call-stack",
+        "recursion",
+        "closures-practice"
+      ]
+    },
+    {
+      "slug": "arrays",
+      "title": "Массивы",
+      "lessons": [
+        "arrays",
+        "array-add-remove",
+        "array-loop",
+        "array-search",
+        "slice-splice",
+        "split-join",
+        "shared-array",
+        "arrays-practice"
+      ]
+    },
+    {
+      "slug": "array-methods",
+      "title": "Методы массивов",
+      "lessons": [
+        "map-filter",
+        "find-some-every",
+        "for-each",
+        "reduce",
+        "sort",
+        "flat",
+        "array-methods-practice"
+      ]
+    },
+    {
+      "slug": "objects",
+      "title": "Объекты",
+      "lessons": [
+        "objects",
+        "bracket-access",
+        "object-shorthand",
+        "optional-chaining",
+        "iterate-object",
+        "object-dictionary",
+        "array-of-objects",
+        "objects-practice"
+      ]
+    },
+    {
+      "slug": "copying",
+      "title": "Деструктуризация и копирование",
+      "lessons": [
+        "destructuring",
+        "array-destructuring",
+        "named-params",
+        "spread",
+        "rest-pattern",
+        "references",
+        "shallow-deep-copy",
+        "immutable-update",
+        "freeze",
+        "copying-practice"
+      ]
+    },
+    {
+      "slug": "collections",
+      "title": "Map, Set и равенство",
+      "lessons": [
+        "map",
+        "map-iterate",
+        "set",
+        "set-operations",
+        "loose-strict-equality",
+        "object-is",
+        "compare-objects",
+        "collections-practice"
+      ]
+    },
+    {
+      "slug": "json-dates",
+      "title": "JSON и даты",
+      "lessons": [
+        "json",
+        "json-losses",
+        "dates",
+        "utc",
+        "date-math"
+      ]
+    },
+    {
+      "slug": "errors",
+      "title": "Ошибки и строгий режим",
+      "lessons": [
+        "try-catch",
+        "throw-errors",
+        "rethrow",
+        "strict-mode"
+      ]
+    },
+    {
+      "slug": "this",
+      "title": "Ключевое слово this",
+      "lessons": [
+        "this-method",
+        "this-lost",
+        "this-arrow",
+        "call-apply",
+        "bind"
+      ]
+    },
+    {
+      "slug": "classes",
+      "title": "Прототипы и классы",
+      "lessons": [
+        "prototypes",
+        "classes",
+        "getters-static",
+        "private-fields",
+        "inheritance",
+        "custom-errors"
+      ]
+    },
+    {
+      "slug": "iterators",
+      "title": "Символы, итераторы и генераторы",
+      "lessons": [
+        "symbols",
+        "iterators",
+        "generators",
+        "lazy-sequences"
+      ]
+    },
+    {
+      "slug": "special-data",
+      "title": "Особые данные и встроенные возможности",
+      "lessons": [
+        "builtins",
+        "regexp",
+        "bigint",
+        "typed-arrays"
+      ]
+    },
+    {
+      "slug": "modules",
+      "title": "Модули",
+      "lessons": [
+        "es-modules",
+        "module-behavior",
+        "commonjs"
+      ]
+    },
+    {
+      "slug": "async",
+      "title": "Асинхронность",
+      "lessons": [
+        "callbacks",
+        "timers",
+        "callback-hell",
+        "event-loop"
+      ]
+    },
+    {
+      "slug": "promises",
+      "title": "Промисы и async/await",
+      "lessons": [
+        "promises",
+        "promise-errors",
+        "create-promise",
+        "async-await",
+        "parallel",
+        "abort",
+        "async-practice"
+      ]
+    },
+    {
+      "slug": "browser",
+      "title": "Сеть и страница",
+      "lessons": [
+        "fetch",
+        "fetch-options",
+        "xhr",
+        "dom",
+        "dom-events"
+      ]
+    },
+    {
+      "slug": "quality",
+      "title": "Память и инструменты разработчика",
+      "lessons": [
+        "memory",
+        "weak-collections",
+        "memory-leaks",
+        "debugging",
+        "performance"
+      ]
+    },
+    {
+      "slug": "project",
+      "title": "Итоговый проект: учёт расходов",
+      "lessons": [
+        "project-parse",
+        "project-report",
+        "project-sync"
+      ]
+    }
+  ]
+}

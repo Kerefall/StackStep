@@ -1,0 +1,65 @@
+{
+  "title": "Итог рядом со строкой: OVER",
+  "summary": "Чем оконная функция отличается от GROUP BY.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "over",
+      "type": "theory",
+      "title": "Строки остаются на месте",
+      "file": "over.md"
+    },
+    {
+      "key": "window-rows",
+      "type": "quiz",
+      "title": "Сколько строк",
+      "question": "В таблице 10 сотрудников и 4 отдела. Сколько строк вернёт `SELECT name, AVG(salary) OVER (PARTITION BY department) FROM employees`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "4",
+          "correct": false,
+          "explanation": "Столько было бы с `GROUP BY department`."
+        },
+        {
+          "text": "1",
+          "correct": false,
+          "explanation": "Одну строку дал бы агрегат без `OVER`."
+        },
+        {
+          "text": "14",
+          "correct": false,
+          "explanation": "Оконная функция строк не добавляет."
+        },
+        {
+          "text": "10",
+          "correct": true,
+          "explanation": "Верно: у каждого сотрудника рядом стоит среднее по его отделу."
+        }
+      ]
+    },
+    {
+      "key": "dept-share",
+      "type": "code",
+      "title": "Доля в фонде отдела",
+      "file": "dept-share.md",
+      "starter": "dept-share.start.sql",
+      "solution": "dept-share.solution.sql",
+      "hints": [
+        "Сумму по отделу рядом с каждой строкой даёт `SUM(salary) OVER (PARTITION BY department)`.",
+        "Разделите на неё `salary * 100.0` и округлите всё выражение."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "window-order",
+      "type": "theory",
+      "title": "Когда вычисляется окно",
+      "file": "window-order.md"
+    }
+  ]
+}

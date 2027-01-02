@@ -1,0 +1,65 @@
+{
+  "title": "Деление целых чисел",
+  "summary": "Почему 30 / 100 даёт ноль и как поделить безопасно.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "integer-division",
+      "type": "theory",
+      "title": "Дробная часть пропадает",
+      "file": "integer-division.md"
+    },
+    {
+      "key": "percent",
+      "type": "quiz",
+      "title": "Доля в процентах",
+      "question": "Продано 3 товара из 8. Нужна доля в процентах, 37.5. Какое выражение даст её и в SQLite, и в PostgreSQL?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`3 / 8 * 100`",
+          "correct": false,
+          "explanation": "Все числа целые. Сначала `3 / 8` даёт 0, и итог равен 0."
+        },
+        {
+          "text": "`3 / 8 * 100.0`",
+          "correct": false,
+          "explanation": "Деление выполняется первым и остаётся целочисленным: 0, умноженный на 100.0, — всё ещё 0."
+        },
+        {
+          "text": "`3 * 100.0 / 8`",
+          "correct": true,
+          "explanation": "Верно. После умножения на дробное число слева стоит 300.0, и деление будет дробным."
+        },
+        {
+          "text": "`(3 * 100) / 8`",
+          "correct": false,
+          "explanation": "Здесь 300 делится на 8 нацело, получится 37."
+        }
+      ]
+    },
+    {
+      "key": "nullif",
+      "type": "theory",
+      "title": "Деление на ноль",
+      "file": "nullif.md"
+    },
+    {
+      "key": "price-per-kg",
+      "type": "code",
+      "title": "Цена за килограмм",
+      "file": "price-per-kg.md",
+      "starter": "price-per-kg.start.sql",
+      "solution": "price-per-kg.solution.sql",
+      "hints": [
+        "Запустите заготовку: все числа целые, хотя должны быть дробными.",
+        "Достаточно одного дробного числа в выражении: `1000.0`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

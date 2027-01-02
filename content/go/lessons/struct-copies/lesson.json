@@ -1,0 +1,53 @@
+{
+  "title": "Копировать и сравнивать структуры",
+  "summary": "Структура как значение, вложенные структуры и ключи map.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "struct-value",
+      "type": "theory",
+      "title": "Структура — это значение",
+      "file": "struct-value.md"
+    },
+    {
+      "key": "range-struct",
+      "type": "quiz",
+      "title": "Скидка на всё",
+      "question": "Цены в `items` не изменились. Почему?\n\n```go\nfor _, it := range items {\n\tit.Price = it.Price * 90 / 100\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Поля структур нельзя менять в цикле",
+          "correct": false,
+          "explanation": "Можно, но здесь меняется не тот объект."
+        },
+        {
+          "text": "`it` — копия элемента",
+          "correct": true,
+          "explanation": "Нужно обращаться по номеру: `items[i].Price = ...`."
+        },
+        {
+          "text": "Целочисленное деление дало 0",
+          "correct": false,
+          "explanation": "Умножение выполняется раньше деления, результат осмысленный."
+        }
+      ]
+    },
+    {
+      "key": "crossings",
+      "type": "code",
+      "title": "Повторные посещения",
+      "file": "crossings.md",
+      "starter": "crossings.start.go",
+      "solution": "crossings.solution.go",
+      "hints": [
+        "Заведите `seen := map[Point]bool{}` и сразу отметьте начальную точку.",
+        "После каждой команды измените `p`, проверьте `seen[p]` и отметьте точку."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "crossings.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "DATE, TIME и TIMESTAMP",
+  "summary": "Какие типы времени бывают и что вместо них в SQLite.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "types",
+      "type": "theory",
+      "title": "Три типа",
+      "file": "types.md"
+    },
+    {
+      "key": "pick-type",
+      "type": "quiz",
+      "title": "Какой тип выбрать",
+      "question": "Сервис хранит момент оплаты. Пользователи живут в разных часовых поясах. Какой тип PostgreSQL подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`DATE`",
+          "correct": false,
+          "explanation": "Время оплаты потеряется."
+        },
+        {
+          "text": "`TIME`",
+          "correct": false,
+          "explanation": "Потеряется дата."
+        },
+        {
+          "text": "`TIMESTAMP` без часового пояса",
+          "correct": false,
+          "explanation": "Неясно, по чьим часам записано время: сравнить платежи из разных городов не получится."
+        },
+        {
+          "text": "`TIMESTAMP WITH TIME ZONE`",
+          "correct": true,
+          "explanation": "Верно: он обозначает момент, одинаковый для всех."
+        }
+      ]
+    },
+    {
+      "key": "sqlite-dates",
+      "type": "theory",
+      "title": "Даты в SQLite",
+      "file": "sqlite-dates.md"
+    },
+    {
+      "key": "now-utc",
+      "type": "quiz",
+      "title": "Текущая дата",
+      "question": "Сервер и пользователь находятся в Москве (UTC+3), на часах 01:00 9 марта. Что вернёт `DATE('now')` в SQLite?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "9 марта: функция берёт дату с часов сервера.",
+          "correct": false,
+          "explanation": "SQLite по умолчанию считает по UTC, часы сервера сначала переводятся."
+        },
+        {
+          "text": "8 марта: функция возвращает дату по UTC.",
+          "correct": true,
+          "explanation": "Верно: в UTC ещё 22:00 предыдущего дня. Местную дату даст `DATE('now', 'localtime')`."
+        },
+        {
+          "text": "`NULL`: слово `now` нужно заменить датой.",
+          "correct": false,
+          "explanation": "`'now'` — допустимое значение, текущий момент."
+        },
+        {
+          "text": "10 марта: прибавится смещение пояса.",
+          "correct": false,
+          "explanation": "Московское время опережает UTC, поэтому дата по UTC может быть только меньше."
+        }
+      ]
+    }
+  ]
+}

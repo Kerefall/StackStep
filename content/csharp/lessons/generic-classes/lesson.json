@@ -1,0 +1,53 @@
+{
+  "title": "Обобщённый класс и ограничения",
+  "summary": "Делаем контейнер для любого типа и требуем от типа нужных умений.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "constraints",
+      "type": "theory",
+      "title": "Что можно делать с T",
+      "file": "constraints.md"
+    },
+    {
+      "key": "constraint",
+      "type": "quiz",
+      "title": "Нужно ли ограничение",
+      "question": "Класс `Box<T>` просто хранит значение и возвращает его. Какое ограничение нужно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`where T : class`",
+          "correct": false,
+          "explanation": "Тогда в коробку нельзя будет положить число без всякой причины."
+        },
+        {
+          "text": "`where T : IComparable<T>`",
+          "correct": false,
+          "explanation": "Сравнивать ничего не требуется."
+        },
+        {
+          "text": "Никакое",
+          "correct": true,
+          "explanation": "Хранить и возвращать можно значение любого типа."
+        }
+      ]
+    },
+    {
+      "key": "history",
+      "type": "code",
+      "title": "Последние N значений",
+      "file": "history.md",
+      "starter": "history.start.cs",
+      "solution": "history.solution.cs",
+      "hints": [
+        "Сначала добавьте значение, потом проверьте размер.",
+        "Самое старое значение лежит в начале: `items.RemoveAt(0)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "history.test.cs"
+      }
+    }
+  ]
+}

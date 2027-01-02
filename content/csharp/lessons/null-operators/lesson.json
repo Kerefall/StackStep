@@ -1,0 +1,53 @@
+{
+  "title": "Короткие проверки на null",
+  "summary": "Осваиваем операторы ?. и ?? вместо длинных if.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "operators",
+      "type": "theory",
+      "title": "Три оператора",
+      "file": "operators.md"
+    },
+    {
+      "key": "chain",
+      "type": "quiz",
+      "title": "Результат цепочки",
+      "question": "`string? s = null;` Чему равно `s?.Trim().Length ?? -1`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "0",
+          "correct": false,
+          "explanation": "Пустой строки здесь нет, есть отсутствие строки."
+        },
+        {
+          "text": "Возникнет `NullReferenceException`",
+          "correct": false,
+          "explanation": "После `?.` вся остальная цепочка пропускается целиком."
+        },
+        {
+          "text": "-1",
+          "correct": true,
+          "explanation": "Слева получился `null`, поэтому взято значение после `??`."
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "type": "code",
+      "title": "Как обратиться",
+      "file": "contact.md",
+      "starter": "contact.start.cs",
+      "solution": "contact.solution.cs",
+      "hints": [
+        "Операторы `??` можно поставить подряд: сначала ник, потом имя, потом запасной текст.",
+        "Домен: `p?.Email?.Split('@')[1]`. Если почты нет, до `Split` дело не дойдёт."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "contact.test.cs"
+      }
+    }
+  ]
+}

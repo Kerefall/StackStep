@@ -1,0 +1,65 @@
+{
+  "title": "Переменные: даём имя значению",
+  "summary": "Сохраняем значения под именем, меняем их и выбираем тип.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "declare",
+      "type": "theory",
+      "title": "Имя, тип, значение",
+      "file": "declare.md"
+    },
+    {
+      "key": "var",
+      "type": "theory",
+      "title": "Когда тип виден и так",
+      "file": "var.md"
+    },
+    {
+      "key": "reassign",
+      "type": "quiz",
+      "title": "Новое значение",
+      "question": "Какая строка **не** скомпилируется после `var count = 10;`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`count = 25;`",
+          "correct": false,
+          "explanation": "Это обычное присваивание другого целого числа."
+        },
+        {
+          "text": "`count = count;`",
+          "correct": false,
+          "explanation": "Бесполезно, но допустимо: компилятор лишь предупредит."
+        },
+        {
+          "text": "`count = \"десять\";`",
+          "correct": true,
+          "explanation": "`var` вывел тип `int`, строку в такую переменную положить нельзя."
+        }
+      ]
+    },
+    {
+      "key": "swap-status",
+      "type": "code",
+      "title": "Статус заказа",
+      "file": "swap-status.md",
+      "starter": "swap-status.start.cs",
+      "solution": "swap-status.solution.cs",
+      "hints": [
+        "Печатая переменную, пишите её имя без кавычек: `Console.WriteLine(status);`.",
+        "При изменении значения тип не повторяют: `status = \"в пути\";`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "две строки",
+            "stdin": "",
+            "expected": "принят\nв пути\n"
+          }
+        ]
+      }
+    }
+  ]
+}

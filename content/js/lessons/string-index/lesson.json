@@ -1,0 +1,57 @@
+{
+  "title": "Доставайте символы по номеру",
+  "summary": "Длина строки, индексы и метод at.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "index",
+      "type": "theory",
+      "title": "Длина и отдельные символы",
+      "file": "index.md"
+    },
+    {
+      "key": "last",
+      "type": "quiz",
+      "title": "Последний символ",
+      "question": "Как получить последний символ строки `word`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`word[word.length]`",
+          "correct": false,
+          "explanation": "Индексы начинаются с нуля, последний равен `length - 1`. Здесь получится `undefined`."
+        },
+        {
+          "text": "`word.at(-1)`",
+          "correct": true,
+          "explanation": "Отрицательный индекс отсчитывается с конца."
+        },
+        {
+          "text": "`word[-1]`",
+          "correct": false,
+          "explanation": "Квадратные скобки отрицательных индексов не понимают, результат — `undefined`."
+        }
+      ]
+    },
+    {
+      "key": "initials",
+      "type": "code",
+      "title": "Инициалы",
+      "file": "initials.md",
+      "starter": "initials.start.js",
+      "solution": "initials.solution.js",
+      "hints": [
+        "Первая буква — `firstName[0]`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Инициалы",
+            "expected": "А.П.\n"
+          }
+        ]
+      }
+    }
+  ]
+}

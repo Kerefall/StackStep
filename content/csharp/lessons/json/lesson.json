@@ -1,0 +1,61 @@
+{
+  "title": "JSON: объект в текст и обратно",
+  "summary": "Превращаем объекты в JSON, язык обмена данными между программами.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "serializer",
+      "type": "theory",
+      "title": "System.Text.Json",
+      "file": "serializer.md"
+    },
+    {
+      "key": "missing",
+      "type": "quiz",
+      "title": "Пропущенное поле",
+      "question": "Из `{\"name\":\"Desk\"}` читают `record Product(string Name, int Price, string? Color)` с настройками по умолчанию. Чему равно `Price`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Возникнет исключение",
+          "correct": false,
+          "explanation": "По умолчанию пропуски допускаются."
+        },
+        {
+          "text": "`null`",
+          "correct": false,
+          "explanation": "Тип `int` не бывает `null`."
+        },
+        {
+          "text": "0",
+          "correct": true,
+          "explanation": "Отсутствующее поле получает значение по умолчанию своего типа, поэтому данные после чтения нужно проверять."
+        }
+      ]
+    },
+    {
+      "key": "case",
+      "type": "quiz",
+      "title": "Регистр имён",
+      "question": "JSON содержит `\"price\"`, а свойство называется `Price`. Что сделает `Deserialize` **без** настроек `Web`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Прочитает значение как обычно",
+          "correct": false,
+          "explanation": "По умолчанию имена сравниваются с учётом регистра."
+        },
+        {
+          "text": "Не найдёт соответствия и оставит значение по умолчанию",
+          "correct": true,
+          "explanation": "Без `JsonSerializerDefaults.Web` регистр важен, и ошибки при этом не будет."
+        },
+        {
+          "text": "Бросит `JsonException`",
+          "correct": false,
+          "explanation": "Незнакомые поля молча пропускаются."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Опишите dataclass `Book` с полями `title: str`, `author: str` и `available: bool = True`. Добавьте методы `take()` и `give_back()`. Если книгу берут, когда её нет, или возвращают, когда она на месте, вызывайте `RuntimeError`.

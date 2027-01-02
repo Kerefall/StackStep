@@ -1,0 +1,58 @@
+{
+  "title": "Класс: свой тип данных",
+  "summary": "Научитесь описывать объекты с собственными данными.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "class-and-object",
+      "type": "theory",
+      "title": "Чертёж и изделие",
+      "file": "class-and-object.md"
+    },
+    {
+      "key": "self-meaning",
+      "type": "quiz",
+      "title": "Что такое self",
+      "question": "Чем является `self` внутри метода?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Самим классом",
+          "correct": false,
+          "explanation": "Класс один, а `self` у каждого объекта свой."
+        },
+        {
+          "text": "Копией объекта",
+          "correct": false,
+          "explanation": "Это тот же объект: изменения через `self` сохраняются."
+        },
+        {
+          "text": "Ключевым словом языка",
+          "correct": false,
+          "explanation": "Это обычное имя параметра, но отступать от традиции не стоит."
+        },
+        {
+          "text": "Объектом, с которым сейчас работает метод",
+          "correct": true,
+          "explanation": "Через него метод читает и меняет данные именно этого объекта."
+        }
+      ]
+    },
+    {
+      "key": "product-class",
+      "type": "code",
+      "title": "Класс товара",
+      "file": "product-class.md",
+      "starter": "product-class.start.py",
+      "solution": "product-class.solution.py",
+      "hints": [
+        "Метод `__init__` принимает `self` и три параметра.",
+        "Значение по умолчанию задают так же, как у обычной функции."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "product-class.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Практика: чек и проценты",
+  "summary": "Переменные, константы и вычисления в двух небольших задачах.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "naming",
+      "type": "theory",
+      "title": "Как называть переменные",
+      "file": "naming.md"
+    },
+    {
+      "key": "fix-receipt",
+      "type": "code",
+      "title": "Чек из кофейни",
+      "file": "fix-receipt.md",
+      "starter": "fix-receipt.start.go",
+      "solution": "fix-receipt.solution.go",
+      "hints": [
+        "Сравните вывод заготовки с нужным: какие строки отличаются и какая лишняя?",
+        "Стоимость булочек — это цена одной, умноженная на количество `bunCount`.",
+        "Когда `bunCount` участвует в вычислении, отдельный `fmt.Println(bunCount)` больше не нужен."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Чек",
+            "stdin": "",
+            "expected": "Кофе: 180\nБулочки: 190\nИтого: 370\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "subscription",
+      "type": "code",
+      "title": "Годовая подписка",
+      "file": "subscription.md",
+      "starter": "subscription.start.go",
+      "solution": "subscription.solution.go",
+      "hints": [
+        "Сначала вычислите полную цену: цена месяца, умноженная на 12.",
+        "Цена со скидкой: `monthPrice * (months - freeMonths)`. Скобки обязательны, умножение выполняется раньше вычитания.",
+        "Экономия — разность двух вычисленных значений."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Расчёт",
+            "stdin": "",
+            "expected": "За 12 месяцев: 3600\nПри оплате за год: 3000\nЭкономия: 600\n"
+          }
+        ]
+      }
+    }
+  ]
+}

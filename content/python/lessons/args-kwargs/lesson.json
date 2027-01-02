@@ -1,0 +1,58 @@
+{
+  "title": "Сколько угодно аргументов",
+  "summary": "Поймёте записи *args и **kwargs, которые встречаются в чужом коде повсюду.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "star-args",
+      "type": "theory",
+      "title": "Звёздочки в описании и в вызове",
+      "file": "star-args.md"
+    },
+    {
+      "key": "unpack-call",
+      "type": "quiz",
+      "title": "Звёздочка в вызове",
+      "question": "Что напечатает программа?\n\n```python\ndef count(*args):\n    return len(args)\n\nprint(count([1, 2, 3]))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`3`",
+          "correct": false,
+          "explanation": "Так ответит вызов со звёздочкой: `count(*[1, 2, 3])`."
+        },
+        {
+          "text": "`[1, 2, 3]`",
+          "correct": false,
+          "explanation": "Функция возвращает количество, а не сами значения."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Один аргумент всё-таки передан."
+        },
+        {
+          "text": "`1`",
+          "correct": true,
+          "explanation": "Передан один аргумент — список целиком. Чтобы разложить его, нужно `count(*[1, 2, 3])`."
+        }
+      ]
+    },
+    {
+      "key": "make-tag",
+      "type": "code",
+      "title": "Собрать ссылку",
+      "file": "make-tag.md",
+      "starter": "make-tag.start.py",
+      "solution": "make-tag.solution.py",
+      "hints": [
+        "`parts` — кортеж. Соединить его с хостом можно так: `\"/\".join([host, *parts])`.",
+        "Пары соберите в список через `params.items()`, затем объедините через `&`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "make-tag.test.py"
+      }
+    }
+  ]
+}

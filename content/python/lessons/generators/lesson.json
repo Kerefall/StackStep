@@ -1,0 +1,53 @@
+{
+  "title": "Генераторы: значения по требованию",
+  "summary": "Научитесь писать функции с yield, которые выдают значения по одному.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "yield",
+      "type": "theory",
+      "title": "Функция с yield",
+      "file": "yield.md"
+    },
+    {
+      "key": "lazy",
+      "type": "quiz",
+      "title": "Когда выполнится код",
+      "question": "Что напечатает программа?\n\n```python\ndef gen():\n    print(\"работаю\")\n    yield 1\n\ng = gen()\nprint(\"конец\")\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`конец`",
+          "correct": true,
+          "explanation": "Генератор создан, но ни одного значения никто не попросил, поэтому тело не запускалось."
+        },
+        {
+          "text": "`конец работаю`",
+          "correct": false,
+          "explanation": "Без `next` или цикла тело не выполнится вообще."
+        },
+        {
+          "text": "`работаю конец`",
+          "correct": false,
+          "explanation": "Вызов функции с `yield` не выполняет её тело."
+        }
+      ]
+    },
+    {
+      "key": "batches",
+      "type": "code",
+      "title": "Разбить на порции",
+      "file": "batches.md",
+      "starter": "batches.start.py",
+      "solution": "batches.solution.py",
+      "hints": [
+        "Копите элементы в списке, а когда он заполнится, отдавайте его через `yield` и заводите новый.",
+        "После цикла мог остаться неполный список. Отдайте его, если он не пуст."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "batches.test.py"
+      }
+    }
+  ]
+}

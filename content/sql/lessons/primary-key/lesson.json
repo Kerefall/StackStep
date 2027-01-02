@@ -1,0 +1,66 @@
+{
+  "title": "Первичный ключ и обязательные поля",
+  "summary": "PRIMARY KEY, составной ключ и NOT NULL.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "pk",
+      "type": "theory",
+      "title": "PRIMARY KEY",
+      "file": "pk.md"
+    },
+    {
+      "key": "not-null",
+      "type": "theory",
+      "title": "NOT NULL",
+      "file": "not-null.md"
+    },
+    {
+      "key": "composite",
+      "type": "quiz",
+      "title": "Составной ключ",
+      "question": "В таблице оценок ключ `PRIMARY KEY (student_id, lesson_id)`. Какие строки можно добавить к уже имеющейся (5, 1)? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "(5, 2)",
+          "correct": true,
+          "explanation": "Пара новая, хотя студент тот же."
+        },
+        {
+          "text": "(5, 1)",
+          "correct": false,
+          "explanation": "Такая пара уже есть."
+        },
+        {
+          "text": "(6, 1)",
+          "correct": true,
+          "explanation": "Пара новая, хотя урок тот же."
+        },
+        {
+          "text": "(`NULL`, 1)",
+          "correct": false,
+          "explanation": "В первичном ключе значение обязательно."
+        }
+      ]
+    },
+    {
+      "key": "favorites",
+      "type": "code",
+      "title": "Избранное",
+      "file": "favorites.md",
+      "starter": "favorites.start.sql",
+      "solution": "favorites.solution.sql",
+      "hints": [
+        "С ключом из заготовки пользователь добавит только одно шоу.",
+        "Уберите `PRIMARY KEY` у `user_id` и добавьте отдельной строкой `PRIMARY KEY (user_id, show_id)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": false,
+        "verify": "INSERT OR IGNORE INTO favorites VALUES (1, 1, '2024-04-01');\nINSERT OR IGNORE INTO favorites VALUES (1, 2, '2024-04-02');\nINSERT OR IGNORE INTO favorites VALUES (1, 1, '2024-04-03');\nINSERT OR IGNORE INTO favorites VALUES (2, 1, NULL);\nINSERT OR IGNORE INTO favorites VALUES (NULL, 3, '2024-04-04');\nINSERT OR IGNORE INTO favorites VALUES (2, 1, '2024-04-05');\nSELECT * FROM favorites ORDER BY added_on;"
+      }
+    }
+  ]
+}

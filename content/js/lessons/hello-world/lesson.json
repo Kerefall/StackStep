@@ -1,0 +1,65 @@
+{
+  "title": "Напишите первую программу",
+  "summary": "Что такое JavaScript и как вывести текст на экран.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "what",
+      "type": "theory",
+      "title": "Что такое JavaScript",
+      "file": "what.md"
+    },
+    {
+      "key": "first",
+      "type": "theory",
+      "title": "Первая инструкция",
+      "file": "first.md"
+    },
+    {
+      "key": "quotes",
+      "type": "quiz",
+      "title": "Кавычки",
+      "question": "Что напечатает `console.log('4 + 1');`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`5`",
+          "correct": false,
+          "explanation": "Вычисляется только выражение без кавычек."
+        },
+        {
+          "text": "`4 + 1`",
+          "correct": true,
+          "explanation": "В кавычках записан текст, движок выводит его как есть."
+        },
+        {
+          "text": "`'4 + 1'`",
+          "correct": false,
+          "explanation": "Кавычки показывают границы текста, но сами не выводятся."
+        }
+      ]
+    },
+    {
+      "key": "ticket",
+      "type": "code",
+      "title": "Билет в музей",
+      "file": "ticket.md",
+      "starter": "ticket.start.js",
+      "solution": "ticket.solution.js",
+      "hints": [
+        "Каждая строка билета — отдельный вызов `console.log`.",
+        "Передайте текст и число через запятую: `console.log('Билетов:', 3)`. Пробел между ними появится сам.",
+        "Выражение `450 * 3` пишется без кавычек, иначе напечатается как текст."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Билет напечатан полностью",
+            "expected": "МУЗЕЙ КОСМОСА\nБилетов: 3\nЦена: 450\nИтого: 1350\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Убираем повторы: DISTINCT",
+  "summary": "Как получить список разных значений.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "distinct",
+      "type": "theory",
+      "title": "Разные значения",
+      "file": "distinct.md"
+    },
+    {
+      "key": "statuses",
+      "type": "code",
+      "title": "Какие бывают статусы",
+      "file": "statuses.md",
+      "starter": "statuses.start.sql",
+      "solution": "statuses.solution.sql",
+      "hints": [
+        "Заготовка возвращает статус каждого заказа, поэтому значения повторяются.",
+        "Слово `DISTINCT` ставится сразу после `SELECT`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "distinct-rows",
+      "type": "quiz",
+      "title": "Сколько строк останется",
+      "question": "В таблице `employees` десять строк, имена всех сотрудников разные, отделов четыре. Сколько строк вернёт запрос?\n\n```sql\nSELECT DISTINCT department, name\nFROM employees;\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Десять",
+          "correct": true,
+          "explanation": "Верно. Сравнивается пара «отдел + имя», а все пары разные."
+        },
+        {
+          "text": "Четыре",
+          "correct": false,
+          "explanation": "Столько вернул бы `SELECT DISTINCT department`. Здесь в сравнении участвует и имя."
+        },
+        {
+          "text": "Четырнадцать",
+          "correct": false,
+          "explanation": "`DISTINCT` только убирает строки. Больше, чем в таблице, их стать не может."
+        },
+        {
+          "text": "Запрос завершится ошибкой: после `DISTINCT` допустим один столбец",
+          "correct": false,
+          "explanation": "Столбцов может быть сколько угодно, они сравниваются вместе."
+        }
+      ]
+    }
+  ]
+}

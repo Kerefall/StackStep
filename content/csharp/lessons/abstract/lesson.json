@@ -1,0 +1,53 @@
+{
+  "title": "Абстрактный класс: заготовка с пробелами",
+  "summary": "Описываем общую часть и обязываем наследников дописать остальное.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "abstract",
+      "type": "theory",
+      "title": "Метод без тела",
+      "file": "abstract.md"
+    },
+    {
+      "key": "create",
+      "type": "quiz",
+      "title": "Что допустимо",
+      "question": "Класс `Shape` абстрактный, `Square` — его обычный наследник. Что **не** скомпилируется?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Shape s = new Square(2);`",
+          "correct": false,
+          "explanation": "Переменная абстрактного типа может указывать на наследника."
+        },
+        {
+          "text": "`List<Shape> list = [];`",
+          "correct": false,
+          "explanation": "Список создаёт пустой набор, а не фигуру."
+        },
+        {
+          "text": "`var s = new Shape();`",
+          "correct": true,
+          "explanation": "Объект абстрактного класса создать нельзя."
+        }
+      ]
+    },
+    {
+      "key": "exporters",
+      "type": "code",
+      "title": "Выгрузка отчёта",
+      "file": "exporters.md",
+      "starter": "exporters.start.cs",
+      "solution": "exporters.solution.cs",
+      "hints": [
+        "Метод `Export` менять не нужно, он вызовет ваши `Header` и `Row`.",
+        "Последовательность `\\n` внутри строки — это перевод строки."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "exporters.test.cs"
+      }
+    }
+  ]
+}

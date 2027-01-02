@@ -1,0 +1,59 @@
+{
+  "title": "NULL в списке NOT IN",
+  "summary": "Ловушка, из-за которой ответ оказывается пустым.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "not-in-null",
+      "type": "theory",
+      "title": "NOT IN и NULL",
+      "file": "not-in-null.md"
+    },
+    {
+      "key": "in-with-null",
+      "type": "quiz",
+      "title": "IN с пустым значением",
+      "question": "Товар относится к категории 2. Что даст условие `category_id IN (2, NULL)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Истину: совпадение с двойкой найдено.",
+          "correct": true,
+          "explanation": "Верно. `IN` — это цепочка через `OR`, и одной истины достаточно."
+        },
+        {
+          "text": "«Неизвестно»: в списке есть `NULL`.",
+          "correct": false,
+          "explanation": "Так было бы, если бы совпадения не нашлось."
+        },
+        {
+          "text": "Ложь: `NULL` запрещает совпадения.",
+          "correct": false,
+          "explanation": "`NULL` не отменяет найденное совпадение."
+        },
+        {
+          "text": "Ошибку: `NULL` нельзя писать в списке.",
+          "correct": false,
+          "explanation": "Можно, но для `NOT IN` это опасно."
+        }
+      ]
+    },
+    {
+      "key": "other-categories",
+      "type": "code",
+      "title": "Всё, кроме посуды",
+      "file": "other-categories.md",
+      "starter": "other-categories.start.sql",
+      "solution": "other-categories.solution.sql",
+      "hints": [
+        "Заготовка теряет подарочную карту: у неё `category_id` равен `NULL`.",
+        "Добавьте `OR category_id IS NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

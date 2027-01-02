@@ -1,0 +1,54 @@
+{
+  "title": "Скопировать срез и удалить элемент",
+  "summary": "copy, slices.Clone, slices.Delete и сравнение срезов.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "clone",
+      "type": "theory",
+      "title": "Независимая копия",
+      "file": "clone.md"
+    },
+    {
+      "key": "copy-len",
+      "type": "quiz",
+      "title": "Сколько скопируется",
+      "question": "Чему равно `n`?\n\n```go\ndst := make([]int, 2, 10)\nn := copy(dst, []int{1, 2, 3, 4})\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "2",
+          "correct": true,
+          "explanation": "Длина приёмника равна 2, ёмкость `copy` не учитывает."
+        },
+        {
+          "text": "4",
+          "correct": false,
+          "explanation": "В длину 2 четыре элемента не поместятся."
+        },
+        {
+          "text": "10",
+          "correct": false,
+          "explanation": "Ёмкость на `copy` не влияет."
+        }
+      ]
+    },
+    {
+      "key": "rotate",
+      "type": "code",
+      "title": "Дежурство по кругу",
+      "file": "rotate.md",
+      "starter": "rotate.start.go",
+      "solution": "rotate.solution.go",
+      "hints": [
+        "Что случится с `names[k:]`, если `k` больше длины? Уменьшите `k` остатком от деления.",
+        "Остаток от деления на ноль останавливает программу, поэтому пустой срез обработайте заранее.",
+        "Создайте отдельный результат `make([]string, 0, n)` и добавьте в него две части."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "rotate.test.go"
+      }
+    }
+  ]
+}

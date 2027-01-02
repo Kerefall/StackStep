@@ -1,0 +1,65 @@
+{
+  "title": "Почему строки пропадают",
+  "summary": "Трёхзначная логика на практике.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "lost-rows",
+      "type": "theory",
+      "title": "Строки, которые исчезают",
+      "file": "lost-rows.md"
+    },
+    {
+      "key": "lost-rows-check",
+      "type": "quiz",
+      "title": "Сколько строк останется",
+      "question": "В таблице 10 строк. В столбце `promo_code` у трёх строк значение `'SUMMER'`, у пяти — `NULL`, у двух — `'WINTER'`. Сколько строк вернёт условие `WHERE NOT (promo_code = 'SUMMER')`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "7",
+          "correct": false,
+          "explanation": "Столько строк не равны `'SUMMER'` «по здравому смыслу», но для пяти из них сравнение даёт «неизвестно»."
+        },
+        {
+          "text": "2",
+          "correct": true,
+          "explanation": "Верно. Для `NULL` сравнение «неизвестно», и `NOT` этого не меняет. Остаются только строки с `'WINTER'`."
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "explanation": "Строки с `NULL` как раз не проходят."
+        },
+        {
+          "text": "0",
+          "correct": false,
+          "explanation": "Для строк с `'WINTER'` сравнение ложно, а его отрицание истинно. Они проходят."
+        }
+      ]
+    },
+    {
+      "key": "three-valued",
+      "type": "theory",
+      "title": "Истина, ложь и «неизвестно»",
+      "file": "three-valued.md"
+    },
+    {
+      "key": "not-summer",
+      "type": "code",
+      "title": "Заказы без летней акции",
+      "file": "not-summer.md",
+      "starter": "not-summer.start.sql",
+      "solution": "not-summer.solution.sql",
+      "hints": [
+        "Заготовка теряет заказы, у которых в `promo_code` стоит `NULL`.",
+        "Добавьте `OR promo_code IS NULL`. Поскольку рядом есть `AND`, нужны скобки."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

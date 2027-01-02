@@ -1,0 +1,53 @@
+{
+  "title": "Спрячьте внутренние данные",
+  "summary": "Приватные поля и методы с решёткой.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "private",
+      "type": "theory",
+      "title": "Приватные поля",
+      "file": "private.md"
+    },
+    {
+      "key": "underscore",
+      "type": "quiz",
+      "title": "Решётка и подчёркивание",
+      "question": "Чем `#count` отличается от `_count`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничем, это стиль оформления",
+          "correct": false,
+          "explanation": "Решётка — часть языка, подчёркивание — договорённость."
+        },
+        {
+          "text": "К `#count` нельзя обратиться снаружи класса, а `_count` — обычное поле",
+          "correct": true,
+          "explanation": "Запрет проверяет сам движок."
+        },
+        {
+          "text": "`#count` нельзя менять",
+          "correct": false,
+          "explanation": "Внутри класса приватное поле можно менять свободно."
+        }
+      ]
+    },
+    {
+      "key": "account",
+      "type": "code",
+      "title": "Банковский счёт",
+      "file": "account.md",
+      "starter": "account.start.js",
+      "solution": "account.solution.js",
+      "hints": [
+        "Объявите `#balance = 0` и геттер `get balance()` без сеттера.",
+        "Проверку суммы удобно вынести в приватный метод."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "account.test.js"
+      }
+    }
+  ]
+}

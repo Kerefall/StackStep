@@ -1,0 +1,53 @@
+{
+  "title": "Считаем, сколько чего",
+  "summary": "Осваиваем самый полезный приём со словарём — подсчёт.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "count",
+      "type": "theory",
+      "title": "Словарь-счётчик",
+      "file": "count.md"
+    },
+    {
+      "key": "first",
+      "type": "quiz",
+      "title": "Первое появление",
+      "question": "Почему в цикле нельзя просто написать `counts[vote]++`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Потому что `++` не работает со словарём",
+          "correct": false,
+          "explanation": "Работает, если ключ уже есть."
+        },
+        {
+          "text": "При первом появлении ключа его ещё нет, и чтение вызовет ошибку",
+          "correct": true,
+          "explanation": "`++` сначала читает значение, а читать пока нечего."
+        },
+        {
+          "text": "Можно, это то же самое",
+          "correct": false,
+          "explanation": "Для первого же слова возникнет `KeyNotFoundException`."
+        }
+      ]
+    },
+    {
+      "key": "popular",
+      "type": "code",
+      "title": "Победитель голосования",
+      "file": "popular.md",
+      "starter": "popular.start.cs",
+      "solution": "popular.solution.cs",
+      "hints": [
+        "Сначала посчитайте все голоса, потом вторым циклом найдите лучшего.",
+        "Второй цикл ведите по `votes`, а не по словарю: так порядок появления сохранится."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "popular.test.cs"
+      }
+    }
+  ]
+}

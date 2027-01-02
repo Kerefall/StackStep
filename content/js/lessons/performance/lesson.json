@@ -1,0 +1,58 @@
+{
+  "title": "Ускорьте медленный код",
+  "summary": "Вкладка Performance и измерение времени.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "profile",
+      "type": "theory",
+      "title": "Сначала измерить",
+      "file": "profile.md"
+    },
+    {
+      "key": "fixes",
+      "type": "theory",
+      "title": "Что обычно тормозит",
+      "file": "fixes.md"
+    },
+    {
+      "key": "first-step",
+      "type": "quiz",
+      "title": "С чего начать",
+      "question": "Страница тормозит при вводе в поиск. Какой первый шаг верный?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Переписать все циклы на `for`",
+          "correct": false,
+          "explanation": "Без измерений вы можете оптимизировать то, что и так быстро."
+        },
+        {
+          "text": "Записать ввод во вкладке Performance и найти длинные задачи",
+          "correct": true,
+          "explanation": "Запись покажет, какая функция занимает время."
+        },
+        {
+          "text": "Перенести сайт на другой сервер",
+          "correct": false,
+          "explanation": "Ввод обрабатывается в браузере, сервер может быть ни при чём."
+        }
+      ]
+    },
+    {
+      "key": "fast-join",
+      "type": "code",
+      "title": "Быстрое соединение",
+      "file": "fast-join.md",
+      "starter": "fast-join.start.js",
+      "solution": "fast-join.solution.js",
+      "hints": [
+        "Сначала постройте `Map`: ключ — id покупателя, значение — имя."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fast-join.test.js"
+      }
+    }
+  ]
+}

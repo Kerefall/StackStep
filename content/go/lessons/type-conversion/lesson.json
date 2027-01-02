@@ -1,0 +1,85 @@
+{
+  "title": "Преобразовать один числовой тип в другой",
+  "summary": "Почему Go не смешивает типы сам и где теряется дробная часть.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "explicit",
+      "type": "theory",
+      "title": "Преобразования только явные",
+      "file": "explicit.md"
+    },
+    {
+      "key": "lost-fraction",
+      "type": "quiz",
+      "title": "Средняя оценка",
+      "question": "Сумма оценок `sum := 9`, их количество `n := 2` (обе переменные `int`). Какое выражение даст 4.5?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`sum / n`",
+          "correct": false,
+          "explanation": "Оба операнда целые, поэтому результат `4`."
+        },
+        {
+          "text": "`float64(sum / n)`",
+          "correct": false,
+          "explanation": "Сначала выполнится целочисленное деление, затем `4` превратится в `4.0`. Дробная часть уже потеряна."
+        },
+        {
+          "text": "`float64(sum) / float64(n)`",
+          "correct": true,
+          "explanation": "Оба операнда преобразованы до деления, поэтому деление дробное."
+        },
+        {
+          "text": "`float64(sum) / n`",
+          "correct": false,
+          "explanation": "Не скомпилируется: слева `float64`, справа `int`."
+        }
+      ]
+    },
+    {
+      "key": "average-speed",
+      "type": "code",
+      "title": "Средняя скорость",
+      "file": "average-speed.md",
+      "starter": "average-speed.start.go",
+      "solution": "average-speed.solution.go",
+      "hints": [
+        "Подставьте в заготовку числа из примера: чему равно `25 / 80` для целых?",
+        "Преобразуйте `d` и `t` в `float64` до деления.",
+        "Скорость в км/ч: `float64(d) * 60 / float64(t)`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "25 80\n",
+            "expected": "18.8 км/ч\n"
+          },
+          {
+            "name": "Ровно час",
+            "stdin": "30 60\n",
+            "expected": "30.0 км/ч\n"
+          },
+          {
+            "name": "Быстрый спуск",
+            "stdin": "1 1\n",
+            "expected": "60.0 км/ч\n"
+          },
+          {
+            "name": "Периодическая дробь",
+            "stdin": "10 45\n",
+            "expected": "13.3 км/ч\n"
+          },
+          {
+            "name": "Стоял на месте",
+            "stdin": "0 15\n",
+            "expected": "0.0 км/ч\n"
+          }
+        ]
+      }
+    }
+  ]
+}

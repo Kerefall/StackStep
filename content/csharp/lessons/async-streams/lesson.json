@@ -1,0 +1,53 @@
+{
+  "title": "Асинхронные последовательности",
+  "summary": "Получаем данные частями с помощью await foreach.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "stream",
+      "type": "theory",
+      "title": "По одному, но с ожиданием",
+      "file": "stream.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Что выбрать",
+      "question": "Метод читает из базы миллион строк, и каждую нужно сразу отправить клиенту. Какой тип результата подходит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Task<List<Row>>`",
+          "correct": false,
+          "explanation": "Весь миллион окажется в памяти до первой отправки."
+        },
+        {
+          "text": "`IEnumerable<Row>`",
+          "correct": false,
+          "explanation": "Чтение из базы будет занимать поток на время ожидания."
+        },
+        {
+          "text": "`IAsyncEnumerable<Row>`",
+          "correct": true,
+          "explanation": "Строки идут по одной, а ожидание не занимает поток."
+        }
+      ]
+    },
+    {
+      "key": "pages",
+      "type": "code",
+      "title": "Постраничная загрузка",
+      "file": "pages.md",
+      "starter": "pages.start.cs",
+      "solution": "pages.solution.cs",
+      "hints": [
+        "Нужен цикл по номеру страницы без верхней границы: `for (int page = 1; ; page++)` или `while (true)`.",
+        "На пустой странице завершите выдачу: `yield break;`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "pages.test.cs"
+      }
+    }
+  ]
+}

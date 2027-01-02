@@ -1,0 +1,60 @@
+{
+  "title": "Частичный откат: SAVEPOINT",
+  "summary": "Возвращаемся к отметке, не теряя всю транзакцию.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "savepoint",
+      "type": "theory",
+      "title": "Точка сохранения",
+      "file": "savepoint.md"
+    },
+    {
+      "key": "after-rollback-to",
+      "type": "quiz",
+      "title": "Что останется",
+      "question": "Внутри транзакции: вставка A, `SAVEPOINT s`, вставка B, `ROLLBACK TO s`, вставка C, `ROLLBACK`. Что окажется в таблице?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "A и C",
+          "correct": false,
+          "explanation": "Так было бы, если бы транзакция закончилась `COMMIT`."
+        },
+        {
+          "text": "Только A",
+          "correct": false,
+          "explanation": "Последний `ROLLBACK` отменяет всю транзакцию, включая A."
+        },
+        {
+          "text": "Ничего",
+          "correct": true,
+          "explanation": "Верно: полный `ROLLBACK` отменил и то, что было до отметки."
+        },
+        {
+          "text": "A, B и C",
+          "correct": false,
+          "explanation": "B отменена ещё возвратом к отметке."
+        }
+      ]
+    },
+    {
+      "key": "partial-import",
+      "type": "code",
+      "title": "Загрузка с поправкой",
+      "file": "partial-import.md",
+      "starter": "partial-import.start.sql",
+      "solution": "partial-import.solution.sql",
+      "hints": [
+        "Точка сохранения ставится между двумя вставками.",
+        "`ROLLBACK TO before_loan;` и затем `COMMIT;`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false,
+        "verify": "SELECT r.id, r.name, r.joined_on, (SELECT COUNT(*) FROM loans WHERE id = 20) FROM readers AS r WHERE r.id = 7;"
+      }
+    }
+  ]
+}

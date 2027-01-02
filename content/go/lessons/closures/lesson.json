@@ -1,0 +1,65 @@
+{
+  "title": "Запомнить состояние в замыкании",
+  "summary": "Функция, которая помнит переменные вокруг себя.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "closure",
+      "type": "theory",
+      "title": "Замыкания",
+      "file": "closure.md"
+    },
+    {
+      "key": "capture",
+      "type": "quiz",
+      "title": "Общая переменная",
+      "question": "Что напечатает код?\n\n```go\nx := 1\nadd := func() { x += 10 }\nadd()\nx = 5\nadd()\nfmt.Println(x)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`21`",
+          "correct": false,
+          "explanation": "Так было бы без строки `x = 5`."
+        },
+        {
+          "text": "`5`",
+          "correct": false,
+          "explanation": "Второй вызов `add` выполняется после присваивания и снова меняет `x`."
+        },
+        {
+          "text": "`15`",
+          "correct": true,
+          "explanation": "Замыкание работает с самой переменной: стало 11, затем ей присвоили 5, второй вызов дал 15."
+        },
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "Замыкание захватывает переменную, а не копию, поэтому изменения видны снаружи."
+        }
+      ]
+    },
+    {
+      "key": "loop-capture",
+      "type": "theory",
+      "title": "Замыкания в цикле",
+      "file": "loop-capture.md"
+    },
+    {
+      "key": "limiter",
+      "type": "code",
+      "title": "Ограничитель попыток",
+      "file": "limiter.md",
+      "starter": "limiter.start.go",
+      "solution": "limiter.solution.go",
+      "hints": [
+        "Нужна переменная, которая переживёт отдельный вызов. Объявите её в `newLimiter` до `return func`.",
+        "Возвращаемая функция видит эту переменную и может увеличивать её.",
+        "Если использовано уже `max` попыток, верните `false`, иначе увеличьте счётчик и верните `true`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "limiter.test.go"
+      }
+    }
+  ]
+}

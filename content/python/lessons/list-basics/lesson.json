@@ -1,0 +1,63 @@
+{
+  "title": "Список: много значений под одним именем",
+  "summary": "Научитесь хранить набор значений, обращаться к ним по номеру и менять их.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "list-intro",
+      "type": "theory",
+      "title": "Создаём список",
+      "file": "list-intro.md"
+    },
+    {
+      "key": "replace-item",
+      "type": "quiz",
+      "title": "Меняем элемент",
+      "question": "Что напечатает программа?\n\n```python\na = [10, 20, 30]\na[-1] = 5\nprint(a)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`[5, 20, 30]`",
+          "correct": false,
+          "explanation": "Первый элемент имеет индекс 0."
+        },
+        {
+          "text": "`[10, 20, 30]`",
+          "correct": false,
+          "explanation": "Список изменяемый, замена сработает."
+        },
+        {
+          "text": "`[10, 20, 5]`",
+          "correct": true,
+          "explanation": "Индекс `-1` указывает на последний элемент."
+        },
+        {
+          "text": "`[10, 20, 30, 5]`",
+          "correct": false,
+          "explanation": "Присваивание по индексу заменяет элемент, а не добавляет новый."
+        }
+      ]
+    },
+    {
+      "key": "first-last",
+      "type": "code",
+      "title": "Поменять местами крайние",
+      "file": "first-last.md",
+      "starter": "first-last.start.py",
+      "solution": "first-last.solution.py",
+      "hints": [
+        "Если сразу записать `stops[0] = stops[-1]`, старое значение первой остановки пропадёт.",
+        "Сначала сохраните первую остановку в отдельную переменную."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Маршрут",
+            "expected": "['Вокзал', 'Рынок', 'Музей', 'Парк']\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Как на самом деле работает for",
+  "summary": "Поймёте, что такое итератор и почему он одноразовый.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "iter-next",
+      "type": "theory",
+      "title": "iter и next",
+      "file": "iter-next.md"
+    },
+    {
+      "key": "exhausted",
+      "type": "quiz",
+      "title": "Один раз и всё",
+      "question": "Что напечатает программа?\n\n```python\nnumbers = map(int, [\"1\", \"2\", \"3\"])\nprint(sum(numbers), sum(numbers))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`6 6`",
+          "correct": false,
+          "explanation": "Так было бы со списком: `list(map(...))`."
+        },
+        {
+          "text": "`6 None`",
+          "correct": false,
+          "explanation": "Сумма пустого набора равна нулю, а не `None`."
+        },
+        {
+          "text": "`6 0`",
+          "correct": true,
+          "explanation": "Первый `sum` забрал все значения, второму ничего не досталось."
+        }
+      ]
+    },
+    {
+      "key": "pairwise",
+      "type": "code",
+      "title": "Соседние пары",
+      "file": "pairwise.md",
+      "starter": "pairwise.start.py",
+      "solution": "pairwise.solution.py",
+      "hints": [
+        "Первый элемент возьмите через `next(it, None)`, остальные переберёт `for` по тому же итератору.",
+        "На каждом шаге сравнивайте текущий с предыдущим и запоминайте текущий."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "pairwise.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Менять структуру через указатель",
+  "summary": "Указатели на структуры и функции-конструкторы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "auto-deref",
+      "type": "theory",
+      "title": "Точка работает и с указателем",
+      "file": "auto-deref.md"
+    },
+    {
+      "key": "ptr-copy",
+      "type": "quiz",
+      "title": "Две переменные",
+      "question": "`a := &User{Name: \"Ия\"}`, затем `b := *a` и `b.Name = \"Лев\"`. Чему равно `a.Name`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`\"Ия\"`",
+          "correct": true,
+          "explanation": "`*a` — значение структуры, при присваивании оно скопировано."
+        },
+        {
+          "text": "`\"Лев\"`",
+          "correct": false,
+          "explanation": "Так было бы при `b := a`: тогда копируется адрес."
+        },
+        {
+          "text": "Программа остановится",
+          "correct": false,
+          "explanation": "Указатель не `nil`, всё корректно."
+        }
+      ]
+    },
+    {
+      "key": "transfer",
+      "type": "code",
+      "title": "Перевод между счетами",
+      "file": "transfer.md",
+      "starter": "transfer.start.go",
+      "solution": "transfer.solution.go",
+      "hints": [
+        "Сначала все проверки, потом изменения: тогда при отказе ничего не успеет поменяться.",
+        "Поля меняются через указатель обычной точкой: `from.Balance -= sum`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "transfer.test.go"
+      }
+    }
+  ]
+}

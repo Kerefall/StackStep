@@ -1,0 +1,37 @@
+{
+  "title": "Практика: повторы и очередь",
+  "summary": "Повторные попытки и ограничение числа запросов.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "retry",
+      "type": "code",
+      "title": "Повторить при сбое",
+      "file": "retry.md",
+      "starter": "retry.start.js",
+      "solution": "retry.solution.js",
+      "hints": [
+        "Внутри цикла пишите именно `return await action()`: без `await` блок `catch` не сработает."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "retry.test.js"
+      }
+    },
+    {
+      "key": "map-limit",
+      "type": "code",
+      "title": "Не больше N одновременно",
+      "file": "map-limit.md",
+      "starter": "map-limit.start.js",
+      "solution": "map-limit.solution.js",
+      "hints": [
+        "Между чтением `next` и его увеличением нет `await`, поэтому два работника не возьмут один индекс."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "map-limit.test.js"
+      }
+    }
+  ]
+}

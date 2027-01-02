@@ -1,0 +1,68 @@
+{
+  "title": "Повторите действие N раз",
+  "summary": "Цикл for и границы счётчика.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "for",
+      "type": "theory",
+      "title": "Цикл for",
+      "file": "for.md"
+    },
+    {
+      "key": "countdown",
+      "type": "code",
+      "title": "Обратный отсчёт",
+      "file": "countdown.md",
+      "starter": "countdown.start.js",
+      "solution": "countdown.solution.js",
+      "hints": [
+        "Начните с 5, продолжайте, пока `i >= 1`, и уменьшайте: `i--`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Отсчёт от пяти",
+            "expected": "5\n4\n3\n2\n1\nСтарт\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "bounds",
+      "type": "theory",
+      "title": "Границы: промах на единицу",
+      "file": "bounds.md"
+    },
+    {
+      "key": "iterations",
+      "type": "quiz",
+      "title": "Сколько раз",
+      "question": "Сколько раз выполнится тело цикла?\n\n```js\nfor (let i = 0; i < 20; i += 5) {\n  console.log(i);\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "5",
+          "correct": false,
+          "explanation": "Пятым было бы значение 20, но условие `20 < 20` ложно."
+        },
+        {
+          "text": "20",
+          "correct": false,
+          "explanation": "Столько было бы при шаге 1."
+        },
+        {
+          "text": "4",
+          "correct": true,
+          "explanation": "Значения `i`: 0, 5, 10, 15. На 20 цикл закончится."
+        },
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "Не забудьте первую итерацию, где `i` равно 0."
+        }
+      ]
+    }
+  ]
+}

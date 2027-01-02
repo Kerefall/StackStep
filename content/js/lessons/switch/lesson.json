@@ -1,0 +1,57 @@
+{
+  "title": "Сравните одно значение со многими",
+  "summary": "Конструкция switch и break.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "switch-case",
+      "type": "theory",
+      "title": "switch",
+      "file": "switch-case.md"
+    },
+    {
+      "key": "fall",
+      "type": "quiz",
+      "title": "Забытый break",
+      "question": "Что напечатает код?\n\n```js\nconst size = 'S';\nswitch (size) {\n  case 'S':\n    console.log('малый');\n  case 'M':\n    console.log('средний');\n    break;\n  default:\n    console.log('другой');\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`малый`",
+          "correct": false,
+          "explanation": "После `case 'S'` нет `break`, выполнение пойдёт дальше."
+        },
+        {
+          "text": "`малый` и `средний`",
+          "correct": true,
+          "explanation": "Без `break` выполнение провалилось в следующую ветку и остановилось на её `break`."
+        },
+        {
+          "text": "Все три строки",
+          "correct": false,
+          "explanation": "`break` во второй ветке прерывает `switch`."
+        }
+      ]
+    },
+    {
+      "key": "weekday",
+      "type": "code",
+      "title": "Расписание клуба",
+      "file": "weekday.md",
+      "starter": "weekday.start.js",
+      "solution": "weekday.solution.js",
+      "hints": [
+        "Две метки `case` подряд ведут к одному коду."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Среда",
+            "expected": "Йога\n"
+          }
+        ]
+      }
+    }
+  ]
+}

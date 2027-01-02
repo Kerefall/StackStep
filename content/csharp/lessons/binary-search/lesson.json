@@ -1,0 +1,53 @@
+{
+  "title": "Двоичный поиск",
+  "summary": "Находим элемент среди миллиона за двадцать шагов.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "halves",
+      "type": "theory",
+      "title": "Делим пополам",
+      "file": "halves.md"
+    },
+    {
+      "key": "unsorted",
+      "type": "quiz",
+      "title": "Данные не по порядку",
+      "question": "Двоичным поиском ищут число 9 в массиве `[9, 2, 5]`. Что получится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Найдёт, просто медленнее",
+          "correct": false,
+          "explanation": "Алгоритм отбрасывает половину, не глядя в неё."
+        },
+        {
+          "text": "Не найдёт, хотя число в массиве есть",
+          "correct": true,
+          "explanation": "В середине стоит 2, это меньше 9, и поиск уходит вправо. Левая половина с девяткой отброшена."
+        },
+        {
+          "text": "Бросит исключение",
+          "correct": false,
+          "explanation": "Порядок никто не проверяет."
+        }
+      ]
+    },
+    {
+      "key": "first-not-less",
+      "type": "code",
+      "title": "Подходящий размер",
+      "file": "first-not-less.md",
+      "starter": "first-not-less.start.cs",
+      "solution": "first-not-less.solution.cs",
+      "hints": [
+        "Если `sizes[middle]` подходит, запомните его и ищите левее: вдруг есть подходящий раньше.",
+        "Если не подходит, ищите правее: `left = middle + 1`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "first-not-less.test.cs"
+      }
+    }
+  ]
+}

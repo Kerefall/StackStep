@@ -1,0 +1,52 @@
+{
+  "title": "Выберите между forEach и map",
+  "summary": "Побочные действия и второй аргумент колбэка.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "foreach",
+      "type": "theory",
+      "title": "forEach и аргументы колбэка",
+      "file": "foreach.md"
+    },
+    {
+      "key": "foreach-result",
+      "type": "quiz",
+      "title": "Результат forEach",
+      "question": "Что хранит `r` после `const r = [1, 2].forEach((n) => n * 2);`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`[2, 4]`",
+          "correct": false,
+          "explanation": "Такой результат дал бы `map`."
+        },
+        {
+          "text": "`[1, 2]`",
+          "correct": false,
+          "explanation": "Исходный массив `forEach` тоже не возвращает."
+        },
+        {
+          "text": "`undefined`",
+          "correct": true,
+          "explanation": "`forEach` нужен только ради действий, он ничего не возвращает."
+        }
+      ]
+    },
+    {
+      "key": "numbered",
+      "type": "code",
+      "title": "Пронумерованный список",
+      "file": "numbered.md",
+      "starter": "numbered.start.js",
+      "solution": "numbered.solution.js",
+      "hints": [
+        "Колбэк `map` вторым аргументом получает индекс с нуля."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "numbered.test.js"
+      }
+    }
+  ]
+}

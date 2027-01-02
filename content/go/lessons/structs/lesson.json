@@ -1,0 +1,53 @@
+{
+  "title": "Собрать данные в структуру",
+  "summary": "Свой тип с именованными полями.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "fields",
+      "type": "theory",
+      "title": "Поля под одним именем",
+      "file": "fields.md"
+    },
+    {
+      "key": "struct-zero",
+      "type": "quiz",
+      "title": "Неуказанное поле",
+      "question": "Чему равно `p.Price`, если `p := Product{Name: \"Чай\"}`, а `Price` имеет тип `float64`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`nil`",
+          "correct": false,
+          "explanation": "У числовых типов не бывает `nil`."
+        },
+        {
+          "text": "`0`",
+          "correct": true,
+          "explanation": "Пропущенные поля получают нулевое значение своего типа."
+        },
+        {
+          "text": "Код не скомпилируется",
+          "correct": false,
+          "explanation": "При записи с именами поля можно пропускать."
+        }
+      ]
+    },
+    {
+      "key": "cart",
+      "type": "code",
+      "title": "Сумма корзины",
+      "file": "cart.md",
+      "starter": "cart.start.go",
+      "solution": "cart.solution.go",
+      "hints": [
+        "Пройдите по срезу циклом `range`, каждый элемент — структура.",
+        "К полям обращайтесь через точку: `it.Price * it.Count`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "cart.test.go"
+      }
+    }
+  ]
+}

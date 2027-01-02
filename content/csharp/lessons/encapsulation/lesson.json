@@ -1,0 +1,53 @@
+{
+  "title": "Объект бережёт свои правила",
+  "summary": "Прячем внутренние данные, чтобы объект нельзя было сломать снаружи.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "private",
+      "type": "theory",
+      "title": "private по умолчанию",
+      "file": "private.md"
+    },
+    {
+      "key": "readonly",
+      "type": "quiz",
+      "title": "Что запрещает readonly",
+      "question": "В классе есть `private readonly List<int> marks = [];`. Какая команда внутри обычного метода **не** скомпилируется?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`marks.Add(5);`",
+          "correct": false,
+          "explanation": "Содержимое списка менять можно."
+        },
+        {
+          "text": "`marks = [];`",
+          "correct": true,
+          "explanation": "Присвоить полю другой список нельзя, это и запрещает `readonly`."
+        },
+        {
+          "text": "`marks.Clear();`",
+          "correct": false,
+          "explanation": "Список остаётся тем же, меняется только содержимое."
+        }
+      ]
+    },
+    {
+      "key": "parking",
+      "type": "code",
+      "title": "Парковка",
+      "file": "parking.md",
+      "starter": "parking.start.cs",
+      "solution": "parking.solution.cs",
+      "hints": [
+        "Номера удобно хранить в `HashSet<string>`: он сам не допустит повторов.",
+        "`Add` и `Remove` у множества уже возвращают нужные `true` и `false`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parking.test.cs"
+      }
+    }
+  ]
+}

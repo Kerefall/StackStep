@@ -1,0 +1,40 @@
+{
+  "title": "Практика: коллекции и равенство",
+  "summary": "Найдите повтор и сравните данные на всю глубину.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "duplicate",
+      "type": "code",
+      "title": "Первый повтор",
+      "file": "duplicate.md",
+      "starter": "duplicate.start.js",
+      "solution": "duplicate.solution.js",
+      "hints": [
+        "Идите по массиву и запоминайте всё, что уже видели, в `Set`.",
+        "Проверяйте наличие до добавления: сначала `has`, потом `add`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "duplicate.test.js"
+      }
+    },
+    {
+      "key": "deep-equal",
+      "type": "code",
+      "title": "Глубокое сравнение",
+      "file": "deep-equal.md",
+      "starter": "deep-equal.start.js",
+      "solution": "deep-equal.solution.js",
+      "hints": [
+        "Сначала отсеките простое: `a === b` — сразу `true`; если хотя бы один не объект или `null` — `false`.",
+        "`Object.keys` для массива вернёт индексы, поэтому массивы и объекты можно сравнить одним кодом, проверив `Array.isArray` у обоих.",
+        "Для каждого ключа вызовите `deepEqual(a[key], b[key])`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "deep-equal.test.js"
+      }
+    }
+  ]
+}

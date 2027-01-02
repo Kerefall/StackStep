@@ -1,0 +1,63 @@
+{
+  "title": "Вырежьте часть строки",
+  "summary": "Метод slice и его границы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "slice-text",
+      "type": "theory",
+      "title": "Вырезание части",
+      "file": "slice-text.md"
+    },
+    {
+      "key": "slice",
+      "type": "quiz",
+      "title": "Границы slice",
+      "question": "Чему равно `'JavaScript'.slice(4, 7)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`'Scri'`",
+          "correct": false,
+          "explanation": "Символ с индексом 7 не входит: конец не включается."
+        },
+        {
+          "text": "`'Scr'`",
+          "correct": true,
+          "explanation": "Берутся индексы 4, 5 и 6. Их ровно 7 − 4 = 3."
+        },
+        {
+          "text": "`'aScr'`",
+          "correct": false,
+          "explanation": "Индексы считаются с нуля: `J` — 0, `a` — 1, `v` — 2, `a` — 3, `S` — 4."
+        },
+        {
+          "text": "`'Script'`",
+          "correct": false,
+          "explanation": "Такой результат даст `slice(4)` без второго аргумента."
+        }
+      ]
+    },
+    {
+      "key": "name",
+      "type": "code",
+      "title": "Оформление имени",
+      "file": "name.md",
+      "starter": "name.start.js",
+      "solution": "name.solution.js",
+      "hints": [
+        "Сначала уберите пробелы и переведите всё в нижний регистр.",
+        "Возьмите первую букву `clean[0]`, сделайте её большой и приклейте остаток `clean.slice(1)`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Имя оформлено",
+            "expected": "Здравствуйте, Мария!\nБукв в имени: 5\n"
+          }
+        ]
+      }
+    }
+  ]
+}

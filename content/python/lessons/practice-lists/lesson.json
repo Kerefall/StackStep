@@ -1,0 +1,103 @@
+{
+  "title": "Практика: обрабатываем списки",
+  "summary": "Соедините ввод, циклы, срезы и сортировку в задачах с наборами данных.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "above-average",
+      "type": "code",
+      "title": "Дни выше среднего",
+      "file": "above-average.md",
+      "starter": "above-average.start.py",
+      "solution": "above-average.solution.py",
+      "hints": [
+        "Нужно два прохода: сначала посчитать среднее, потом отобрать значения.",
+        "Для `join` элементы должны быть строками, поэтому добавляйте `str(s)`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Неделя",
+            "stdin": "5000 12000 7000 9000 3000\n",
+            "expected": "12000 9000\n"
+          },
+          {
+            "name": "Все одинаковые",
+            "stdin": "4000 4000\n",
+            "expected": "нет\n"
+          },
+          {
+            "name": "Один день",
+            "stdin": "100\n",
+            "expected": "нет\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "unique-order",
+      "type": "code",
+      "title": "Убрать повторы",
+      "file": "unique-order.md",
+      "starter": "unique-order.start.py",
+      "solution": "unique-order.solution.py",
+      "hints": [
+        "Заведите новый список.",
+        "Добавляйте слово, только если его там ещё нет: `if w not in result`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "С повторами",
+            "stdin": "чай кофе чай сок кофе\n",
+            "expected": "чай кофе сок\n"
+          },
+          {
+            "name": "Без повторов",
+            "stdin": "раз два три\n",
+            "expected": "раз два три\n"
+          },
+          {
+            "name": "Всё одно и то же",
+            "stdin": "да да да\n",
+            "expected": "да\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "transpose",
+      "type": "code",
+      "title": "Повернуть таблицу",
+      "file": "transpose.md",
+      "starter": "transpose.start.py",
+      "solution": "transpose.solution.py",
+      "hints": [
+        "Число новых строк равно числу старых столбцов: `len(table[0])`.",
+        "Для каждого столбца `col` соберите `row[col]` из всех строк."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Две на три",
+            "stdin": "2\n1 2 3\n4 5 6\n",
+            "expected": "1 4\n2 5\n3 6\n"
+          },
+          {
+            "name": "Одна строка",
+            "stdin": "1\n7 8\n",
+            "expected": "7\n8\n"
+          },
+          {
+            "name": "Один столбец",
+            "stdin": "3\n1\n2\n3\n",
+            "expected": "1 2 3\n"
+          }
+        ]
+      }
+    }
+  ]
+}

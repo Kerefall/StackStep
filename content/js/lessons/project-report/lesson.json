@@ -1,0 +1,38 @@
+{
+  "title": "Постройте отчёт и хранилище",
+  "summary": "Части 2 и 3: группировка и подписка на изменения.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "report",
+      "type": "code",
+      "title": "Отчёт по категориям",
+      "file": "report.md",
+      "starter": "report.start.js",
+      "solution": "report.solution.js",
+      "hints": [
+        "Соберите суммы в `Map` и параллельно считайте общий итог.",
+        "Сортировка по двум признакам соединяется через `||`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "report.test.js"
+      }
+    },
+    {
+      "key": "store",
+      "type": "code",
+      "title": "Хранилище с подпиской",
+      "file": "store.md",
+      "starter": "store.start.js",
+      "solution": "store.solution.js",
+      "hints": [
+        "Подписчиков храните в приватном `Set`, тогда отписка — это `delete`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "store.test.js"
+      }
+    }
+  ]
+}

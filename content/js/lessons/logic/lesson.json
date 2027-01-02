@@ -1,0 +1,59 @@
+{
+  "title": "Объединяйте условия",
+  "summary": "Операторы И, ИЛИ, НЕ.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "and-or-not",
+      "type": "theory",
+      "title": "Логические операторы",
+      "file": "and-or-not.md"
+    },
+    {
+      "key": "range",
+      "type": "quiz",
+      "title": "Проверка диапазона",
+      "question": "Как проверить, что `age` от 18 до 30 включительно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`18 <= age <= 30`",
+          "correct": false,
+          "explanation": "Сначала вычислится `18 <= age`, а затем `true` или `false` сравнится с 30. Результат всегда `true`."
+        },
+        {
+          "text": "`age >= 18 || age <= 30`",
+          "correct": false,
+          "explanation": "С «или» подойдёт любое число."
+        },
+        {
+          "text": "`age >= 18 && age <= 30`",
+          "correct": true,
+          "explanation": "Должны выполняться оба условия."
+        }
+      ]
+    },
+    {
+      "key": "delivery",
+      "type": "code",
+      "title": "Стоимость доставки",
+      "file": "delivery.md",
+      "starter": "delivery.start.js",
+      "solution": "delivery.solution.js",
+      "hints": [
+        "Сначала определите базовую цену цепочкой `if`, `else if`, `else`.",
+        "Скидку примените отдельным `if` после цепочки.",
+        "Условие скидки: `isRegular && delivery > 0`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Заказ на 2999 рублей за город",
+            "expected": "Доставка: 400\n"
+          }
+        ]
+      }
+    }
+  ]
+}

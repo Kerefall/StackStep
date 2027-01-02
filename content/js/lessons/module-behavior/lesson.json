@@ -1,0 +1,61 @@
+{
+  "title": "Узнайте, как загружаются модули",
+  "summary": "Одно выполнение, живые привязки и динамический import.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "once",
+      "type": "theory",
+      "title": "Модуль выполняется один раз",
+      "file": "once.md"
+    },
+    {
+      "key": "dynamic",
+      "type": "quiz",
+      "title": "Когда нужен import()",
+      "question": "Редактор диаграмм весит много, а открывают его редко. Как лучше его подключить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`import` вверху главного файла",
+          "correct": false,
+          "explanation": "Тогда файл загрузят все пользователи."
+        },
+        {
+          "text": "Скопировать код в главный файл",
+          "correct": false,
+          "explanation": "Загрузка станет ещё больше, а код — запутаннее."
+        },
+        {
+          "text": "`await import('./editor.js')` при открытии редактора",
+          "correct": true,
+          "explanation": "Код загрузится только у тех, кому он нужен."
+        }
+      ]
+    },
+    {
+      "key": "shared-state",
+      "type": "quiz",
+      "title": "Общее состояние",
+      "question": "Файлы `a.js` и `b.js` импортируют `counter.js`. В `a.js` вызвали `increase()`. Что увидит `b.js` в `count`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1`",
+          "correct": true,
+          "explanation": "Модуль один на всех, привязка живая."
+        },
+        {
+          "text": "`0`, у каждого файла своя копия",
+          "correct": false,
+          "explanation": "Модуль выполняется один раз, копий нет."
+        },
+        {
+          "text": "Ошибку, `count` нельзя экспортировать через `let`",
+          "correct": false,
+          "explanation": "Можно, менять его имеет право только сам модуль."
+        }
+      ]
+    }
+  ]
+}

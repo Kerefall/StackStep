@@ -1,0 +1,77 @@
+{
+  "title": "Читаем план запроса: EXPLAIN",
+  "summary": "Как узнать, что база делает на самом деле.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "explain-sqlite",
+      "type": "theory",
+      "title": "План в SQLite",
+      "file": "explain-sqlite.md"
+    },
+    {
+      "key": "scan-good",
+      "type": "quiz",
+      "title": "Просмотр всей таблицы",
+      "question": "В плане запроса `SELECT SUM(amount) FROM payments` стоит `SCAN payments`. Нужно ли что-то исправлять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, `SCAN` всегда признак ошибки.",
+          "correct": false,
+          "explanation": "Он плох, когда из большой таблицы нужны единицы строк."
+        },
+        {
+          "text": "Да, нужен индекс по `id`.",
+          "correct": false,
+          "explanation": "Искать здесь нечего, нужны все строки."
+        },
+        {
+          "text": "Нет: запросу и так нужны все строки.",
+          "correct": true,
+          "explanation": "Верно. Если сумму спрашивают часто, её можно хранить готовой."
+        },
+        {
+          "text": "Да, нужно добавить `LIMIT`.",
+          "correct": false,
+          "explanation": "Сумма — одна строка, `LIMIT` ничего не сократит."
+        }
+      ]
+    },
+    {
+      "key": "explain-pg",
+      "type": "theory",
+      "title": "План в PostgreSQL",
+      "file": "explain-pg.md"
+    },
+    {
+      "key": "explain-analyze",
+      "type": "quiz",
+      "title": "Осторожно с ANALYZE",
+      "question": "Коллега хочет узнать, сколько времени займёт `DELETE` в рабочей базе PostgreSQL, и выполняет `EXPLAIN ANALYZE DELETE FROM logs WHERE …`. Что произойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Строки будут удалены.",
+          "correct": true,
+          "explanation": "Верно: `ANALYZE` выполняет запрос по-настоящему."
+        },
+        {
+          "text": "База покажет план и ничего не изменит.",
+          "correct": false,
+          "explanation": "Так работает `EXPLAIN` без `ANALYZE`."
+        },
+        {
+          "text": "База удалит строки, а потом вернёт их.",
+          "correct": false,
+          "explanation": "Автоматического отката нет, для него нужна транзакция с `ROLLBACK`."
+        },
+        {
+          "text": "Запрос завершится ошибкой: `EXPLAIN` работает только с `SELECT`.",
+          "correct": false,
+          "explanation": "Он принимает и команды изменения данных."
+        }
+      ]
+    }
+  ]
+}

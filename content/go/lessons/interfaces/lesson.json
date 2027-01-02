@@ -1,0 +1,53 @@
+{
+  "title": "Описать, что тип умеет",
+  "summary": "Интерфейс как набор методов и неявная реализация.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "contract",
+      "type": "theory",
+      "title": "Важно поведение, а не тип",
+      "file": "contract.md"
+    },
+    {
+      "key": "implicit",
+      "type": "quiz",
+      "title": "Как реализовать интерфейс",
+      "question": "Что нужно, чтобы тип `Email` подходил под `interface { Send(text string) error }`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Написать `type Email struct implements Sender`",
+          "correct": false,
+          "explanation": "Слова `implements` в Go нет."
+        },
+        {
+          "text": "Объявить у `Email` метод `Send(text string) error`",
+          "correct": true,
+          "explanation": "Совпадения имени, параметров и результата достаточно."
+        },
+        {
+          "text": "Метод `Send(text string)` без результата тоже подойдёт",
+          "correct": false,
+          "explanation": "Сигнатура должна совпадать полностью, включая `error`."
+        }
+      ]
+    },
+    {
+      "key": "notifiers",
+      "type": "code",
+      "title": "Рассылка уведомлений",
+      "file": "notifiers.md",
+      "starter": "notifiers.start.go",
+      "solution": "notifiers.solution.go",
+      "hints": [
+        "В `broadcast` не нужно знать, какой тип внутри: просто вызывайте `n.Message(text)`.",
+        "Строки можно склеить через `+`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "notifiers.test.go"
+      }
+    }
+  ]
+}

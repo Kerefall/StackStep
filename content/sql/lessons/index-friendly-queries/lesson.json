@@ -1,0 +1,59 @@
+{
+  "title": "Почему индекс не используется",
+  "summary": "Функции над столбцом, шаблоны и неявные преобразования.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "sargable",
+      "type": "theory",
+      "title": "Не прячьте столбец",
+      "file": "sargable.md"
+    },
+    {
+      "key": "rewrite",
+      "type": "quiz",
+      "title": "Что переписать",
+      "question": "Какие условия мешают обычному индексу по столбцу? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`DATE(created_at) = '2024-03-08'`",
+          "correct": true,
+          "explanation": "Столбец внутри функции."
+        },
+        {
+          "text": "`created_at >= '2024-03-08' AND created_at < '2024-03-09'`",
+          "correct": false,
+          "explanation": "Столбец стоит отдельно, это диапазон."
+        },
+        {
+          "text": "`amount / 100 = 5`",
+          "correct": true,
+          "explanation": "Столбец участвует в вычислении. Перенесите вычисление на другую сторону."
+        },
+        {
+          "text": "`customer_id IN (1, 5, 9)`",
+          "correct": false,
+          "explanation": "Это несколько поисков по равенству."
+        }
+      ]
+    },
+    {
+      "key": "rewrite-year",
+      "type": "code",
+      "title": "Перепишите условие",
+      "file": "rewrite-year.md",
+      "starter": "rewrite-year.start.sql",
+      "solution": "rewrite-year.solution.sql",
+      "hints": [
+        "Полугодие — это диапазон: от его первого дня до первого дня следующего.",
+        "`registered_at >= '2023-07-01' AND registered_at < '2024-01-01'`. Проверка видит только результат, поэтому за отсутствием функций проследите сами."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

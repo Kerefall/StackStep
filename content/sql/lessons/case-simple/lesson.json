@@ -1,0 +1,65 @@
+{
+  "title": "Короткий CASE и свой порядок",
+  "summary": "Переводим коды в слова и сортируем не по алфавиту.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "case-simple",
+      "type": "theory",
+      "title": "Короткая форма",
+      "file": "case-simple.md"
+    },
+    {
+      "key": "case-null",
+      "type": "quiz",
+      "title": "CASE и NULL",
+      "question": "Что вернёт выражение, если `city` равен `NULL`?\n\n```sql\nCASE city\n  WHEN 'Москва' THEN 'столица'\n  WHEN NULL THEN 'не указан'\n  ELSE 'регион'\nEND\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`'не указан'`",
+          "correct": false,
+          "explanation": "Сравнение `city = NULL` не бывает истинным, эта ветка не сработает."
+        },
+        {
+          "text": "`NULL`",
+          "correct": false,
+          "explanation": "`NULL` получился бы, если бы не было `ELSE`."
+        },
+        {
+          "text": "`'столица'`",
+          "correct": false,
+          "explanation": "`NULL` не равен «Москва»."
+        },
+        {
+          "text": "`'регион'`",
+          "correct": true,
+          "explanation": "Верно: ни одна ветка не подошла, сработал `ELSE`. Нужна полная форма с `city IS NULL`."
+        }
+      ]
+    },
+    {
+      "key": "case-order",
+      "type": "theory",
+      "title": "CASE в ORDER BY",
+      "file": "case-order.md"
+    },
+    {
+      "key": "plan-order",
+      "type": "code",
+      "title": "Сначала платные",
+      "file": "plan-order.md",
+      "starter": "plan-order.start.sql",
+      "solution": "plan-order.solution.sql",
+      "hints": [
+        "По алфавиту `basic` идёт раньше `premium`. Замените название тарифа числом.",
+        "`CASE plan WHEN 'premium' THEN 1 WHEN 'basic' THEN 2 ELSE 3 END` — первый ключ, `name` — второй."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

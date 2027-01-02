@@ -1,0 +1,67 @@
+{
+  "title": ".NET на вашем компьютере: команда dotnet",
+  "summary": "Создаём и запускаем настоящий проект через командную строку.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "cli",
+      "type": "theory",
+      "title": "Пять команд",
+      "file": "cli.md"
+    },
+    {
+      "key": "platform",
+      "type": "theory",
+      "title": "Что входит в .NET",
+      "file": "platform.md"
+    },
+    {
+      "key": "publish",
+      "type": "quiz",
+      "title": "Какая команда",
+      "question": "Вы только что скачали чужой проект и хотите собрать и запустить его. Какой команды достаточно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`dotnet new console`",
+          "correct": false,
+          "explanation": "Она создаёт новый проект, а не запускает готовый."
+        },
+        {
+          "text": "`dotnet run`",
+          "correct": true,
+          "explanation": "Она сама скачает зависимости, соберёт и запустит."
+        },
+        {
+          "text": "`dotnet publish`",
+          "correct": false,
+          "explanation": "Готовит файлы для сервера, но ничего не запускает."
+        }
+      ]
+    },
+    {
+      "key": "lts",
+      "type": "quiz",
+      "title": "Выбор версии",
+      "question": "Компания начинает проект, который хочет обновлять пореже. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": ".NET Framework 4.8",
+          "correct": false,
+          "explanation": "Старая ветка только для Windows, новых возможностей там не будет."
+        },
+        {
+          "text": "Последнюю LTS-версию, например .NET 10",
+          "correct": true,
+          "explanation": "LTS поддерживают три года."
+        },
+        {
+          "text": "Любую, срок поддержки у всех одинаковый",
+          "correct": false,
+          "explanation": "У чётных он больше, чем у нечётных."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Обновляйте данные без мутаций",
+  "summary": "Новая версия объекта вместо изменения старой.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "immutable-object",
+      "type": "theory",
+      "title": "Обновление вложенного объекта",
+      "file": "immutable-object.md"
+    },
+    {
+      "key": "city-update",
+      "type": "code",
+      "title": "Переезд",
+      "file": "city-update.md",
+      "starter": "city-update.start.js",
+      "solution": "city-update.solution.js",
+      "hints": [
+        "Разложите `person`, а затем перезапишите поле `address` новым объектом."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "city-update.test.js"
+      }
+    },
+    {
+      "key": "immutable-array",
+      "type": "theory",
+      "title": "Обновление массива",
+      "file": "immutable-array.md"
+    },
+    {
+      "key": "quantity",
+      "type": "code",
+      "title": "Количество в корзине",
+      "file": "quantity.md",
+      "starter": "quantity.start.js",
+      "solution": "quantity.solution.js",
+      "hints": [
+        "Удаление — это `filter`, замена — `map`.",
+        "В `map` для нужного товара верните `{ ...item, qty }`, для остальных — сам `item`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "quantity.test.js"
+      }
+    }
+  ]
+}

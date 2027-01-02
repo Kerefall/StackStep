@@ -1,0 +1,57 @@
+{
+  "title": "Создавайте даты",
+  "summary": "Объект Date, метка времени и номера месяцев.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "date",
+      "type": "theory",
+      "title": "Дата и время",
+      "file": "date.md"
+    },
+    {
+      "key": "month",
+      "type": "quiz",
+      "title": "Номер месяца",
+      "question": "Что вернёт `new Date('2026-12-05T08:00:00Z').getUTCMonth()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`12`",
+          "correct": false,
+          "explanation": "Нумерация месяцев начинается с нуля, значения 12 не бывает."
+        },
+        {
+          "text": "`11`",
+          "correct": true,
+          "explanation": "Январь — 0, декабрь — 11."
+        },
+        {
+          "text": "`'декабрь'`",
+          "correct": false,
+          "explanation": "Метод возвращает число. Название даёт форматирование через `Intl`."
+        },
+        {
+          "text": "`5`",
+          "correct": false,
+          "explanation": "Это число месяца, его возвращает `getUTCDate()`."
+        }
+      ]
+    },
+    {
+      "key": "weekend",
+      "type": "code",
+      "title": "Выходной ли день",
+      "file": "weekend.md",
+      "starter": "weekend.start.js",
+      "solution": "weekend.solution.js",
+      "hints": [
+        "`getUTCDay()` возвращает 0 для воскресенья и 6 для субботы."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "weekend.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Расширьте готовый класс",
+  "summary": "extends, super и переопределение методов.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "extends",
+      "type": "theory",
+      "title": "Наследование",
+      "file": "extends.md"
+    },
+    {
+      "key": "super-first",
+      "type": "quiz",
+      "title": "Порядок в конструкторе",
+      "question": "Что будет, если в конструкторе наследника написать `this.phone = phone` до `super(text)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Поле запишется, а `super` его сотрёт",
+          "correct": false,
+          "explanation": "До записи дело не дойдёт."
+        },
+        {
+          "text": "Ошибка `ReferenceError`",
+          "correct": true,
+          "explanation": "Объект для `this` создаёт родительский конструктор, до `super` его ещё нет."
+        },
+        {
+          "text": "Ничего особенного, порядок не важен",
+          "correct": false,
+          "explanation": "Порядок строго задан языком."
+        }
+      ]
+    },
+    {
+      "key": "discount-product",
+      "type": "code",
+      "title": "Товар со скидкой",
+      "file": "discount-product.md",
+      "starter": "discount-product.start.js",
+      "solution": "discount-product.solution.js",
+      "hints": [
+        "Начните так: `class SaleProduct extends Product` и вызовите `super(name, price)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "discount-product.test.js"
+      }
+    }
+  ]
+}

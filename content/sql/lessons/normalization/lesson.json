@@ -1,0 +1,66 @@
+{
+  "title": "Каждый факт — один раз",
+  "summary": "Нормализация на примере одной большой таблицы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "anomalies",
+      "type": "theory",
+      "title": "Что не так с одной таблицей",
+      "file": "anomalies.md"
+    },
+    {
+      "key": "normal-forms",
+      "type": "theory",
+      "title": "Три шага",
+      "file": "normal-forms.md"
+    },
+    {
+      "key": "transitive",
+      "type": "quiz",
+      "title": "Лишний столбец",
+      "question": "Таблица сотрудников: `id`, `name`, `department_id`, `department_phone`. Телефон у отдела один на всех. Что нужно сделать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Перенести `department_phone` в таблицу отделов.",
+          "correct": true,
+          "explanation": "Верно: телефон зависит от отдела, а не от сотрудника."
+        },
+        {
+          "text": "Ничего: в каждой клетке одно значение.",
+          "correct": false,
+          "explanation": "Это лишь первая форма. При смене телефона придётся править много строк."
+        },
+        {
+          "text": "Сделать `department_phone` уникальным.",
+          "correct": false,
+          "explanation": "Тогда в отделе сможет числиться только один сотрудник."
+        },
+        {
+          "text": "Сделать ключ из `id` и `department_phone`.",
+          "correct": false,
+          "explanation": "Ключ станет сложнее, а повторение останется."
+        }
+      ]
+    },
+    {
+      "key": "split-table",
+      "type": "code",
+      "title": "Разделить таблицу",
+      "file": "split-table.md",
+      "starter": "split-table.start.sql",
+      "solution": "split-table.solution.sql",
+      "hints": [
+        "Клиентов без повторов даст `SELECT DISTINCT phone, name, city FROM raw_visits`.",
+        "Сначала создайте и заполните `clients`: на неё ссылается `visits`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT 'client', phone, name, city FROM clients\nUNION ALL SELECT 'visit', v.visited_on, v.phone, c.name FROM visits AS v JOIN clients AS c ON c.phone = v.phone\nUNION ALL SELECT 'fk', lower(\"table\"), lower(\"from\"), '' FROM pragma_foreign_key_list('visits');"
+      }
+    }
+  ]
+}

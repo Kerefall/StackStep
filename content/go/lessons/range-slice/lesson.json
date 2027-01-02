@@ -1,0 +1,53 @@
+{
+  "title": "Обойти срез и отобрать нужное",
+  "summary": "range по срезу и сборка нового среза.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "range-copy",
+      "type": "theory",
+      "title": "Номер и копия элемента",
+      "file": "range-copy.md"
+    },
+    {
+      "key": "range-mod",
+      "type": "quiz",
+      "title": "Удвоить элементы",
+      "question": "Какой цикл удвоит все элементы среза `s`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`for _, v := range s { v *= 2 }`",
+          "correct": false,
+          "explanation": "Удваивается копия, срез остаётся прежним."
+        },
+        {
+          "text": "`for i := range s { s[i] *= 2 }`",
+          "correct": true,
+          "explanation": "Запись идёт в сам элемент."
+        },
+        {
+          "text": "`for i := range s { i *= 2 }`",
+          "correct": false,
+          "explanation": "Здесь удваивается номер, а не значение."
+        }
+      ]
+    },
+    {
+      "key": "remove-outliers",
+      "type": "code",
+      "title": "Отсеять сбои датчика",
+      "file": "remove-outliers.md",
+      "starter": "remove-outliers.start.go",
+      "solution": "remove-outliers.solution.go",
+      "hints": [
+        "Заведите пустой результат: `var result []int`.",
+        "Добавляйте значение, если `r >= low && r <= high`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "remove-outliers.test.go"
+      }
+    }
+  ]
+}

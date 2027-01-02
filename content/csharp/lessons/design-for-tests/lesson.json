@@ -1,0 +1,53 @@
+{
+  "title": "Код, который легко проверить",
+  "summary": "Отделяем зависимости, чтобы тест мог подставить свои.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "seams",
+      "type": "theory",
+      "title": "Что мешает тесту",
+      "file": "seams.md"
+    },
+    {
+      "key": "hidden",
+      "type": "quiz",
+      "title": "Найдите скрытую зависимость",
+      "question": "Какой метод труднее всего проверить тестом?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`int Tax(int sum) => sum * 13 / 100;`",
+          "correct": false,
+          "explanation": "Результат зависит только от аргумента."
+        },
+        {
+          "text": "`string Greet(string name, int hour)`",
+          "correct": false,
+          "explanation": "Час передан снаружи, подставить можно любой."
+        },
+        {
+          "text": "`string NewCode() => $\"A{new Random().Next(1000)}\";`",
+          "correct": true,
+          "explanation": "Случайное число создаётся внутри, и результат нельзя предсказать."
+        }
+      ]
+    },
+    {
+      "key": "reminder",
+      "type": "code",
+      "title": "Напоминания",
+      "file": "reminder.md",
+      "starter": "reminder.start.cs",
+      "solution": "reminder.solution.cs",
+      "hints": [
+        "Число дней просрочки — разность `DayNumber`.",
+        "Отправляйте письмо только при положительной разности и считайте отправленные."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "reminder.test.cs"
+      }
+    }
+  ]
+}

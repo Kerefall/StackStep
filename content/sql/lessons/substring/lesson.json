@@ -1,0 +1,53 @@
+{
+  "title": "Длина и часть строки",
+  "summary": "LENGTH, SUBSTR и поиск позиции символа.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "length-substr",
+      "type": "theory",
+      "title": "LENGTH и SUBSTR",
+      "file": "length-substr.md"
+    },
+    {
+      "key": "initials",
+      "type": "code",
+      "title": "Первая буква",
+      "file": "initials.md",
+      "starter": "initials.start.sql",
+      "solution": "initials.solution.sql",
+      "hints": [
+        "Первая буква — часть строки, которая начинается с позиции 1 и имеет длину 1.",
+        "`SUBSTR(title, 1, 1)` и `LENGTH(title)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "position",
+      "type": "theory",
+      "title": "Найти позицию",
+      "file": "position.md"
+    },
+    {
+      "key": "email-login",
+      "type": "code",
+      "title": "Имя почтового ящика",
+      "file": "email-login.md",
+      "starter": "email-login.start.sql",
+      "solution": "email-login.solution.sql",
+      "hints": [
+        "Начало известно — 1. Длина зависит от позиции `@`.",
+        "Если `@` стоит на пятом месте, перед ним четыре символа: длина равна `INSTR(email, '@') - 1`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Сумма, среднее и крайние значения",
+  "summary": "SUM, AVG, MIN и MAX.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "sum-avg",
+      "type": "theory",
+      "title": "Четыре функции",
+      "file": "sum-avg.md"
+    },
+    {
+      "key": "stock-summary",
+      "type": "code",
+      "title": "Сводка по складу",
+      "file": "stock-summary.md",
+      "starter": "stock-summary.start.sql",
+      "solution": "stock-summary.solution.sql",
+      "hints": [
+        "Внутри `SUM` может стоять выражение: `SUM(price * stock)`.",
+        "Отбор по остатку поместите в `WHERE`, он выполнится до агрегации. Округление — снаружи: `ROUND(AVG(price), 2)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "bare-column",
+      "type": "theory",
+      "title": "Агрегат рядом со столбцом",
+      "file": "bare-column.md"
+    },
+    {
+      "key": "sum-expression",
+      "type": "quiz",
+      "title": "Сумма произведений",
+      "question": "Нужна стоимость всего склада: у каждого товара цена умножается на остаток, результаты складываются. Что верно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`SUM(price) * SUM(stock)`",
+          "correct": false,
+          "explanation": "Сумма цен, умноженная на общий остаток, смешает цены одних товаров с остатками других."
+        },
+        {
+          "text": "`SUM(price * stock)`",
+          "correct": true,
+          "explanation": "Верно: сначала произведение в каждой строке, затем сумма."
+        },
+        {
+          "text": "`price * SUM(stock)`",
+          "correct": false,
+          "explanation": "Столбец `price` вне агрегата не имеет одного значения."
+        },
+        {
+          "text": "`SUM(price, stock)`",
+          "correct": false,
+          "explanation": "`SUM` принимает один аргумент."
+        }
+      ]
+    }
+  ]
+}

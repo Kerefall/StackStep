@@ -1,0 +1,59 @@
+{
+  "title": "Отличить массив от среза",
+  "summary": "Массивы фиксированной длины и переходы между ними и срезами.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "fixed",
+      "type": "theory",
+      "title": "Массивы",
+      "file": "fixed.md"
+    },
+    {
+      "key": "convert",
+      "type": "theory",
+      "title": "Из массива в срез и обратно",
+      "file": "convert.md"
+    },
+    {
+      "key": "array-pass",
+      "type": "quiz",
+      "title": "Массив в функции",
+      "question": "Функция `reset(a [3]int)` обнуляет элементы параметра. Что увидит вызвавший код?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего не изменится",
+          "correct": true,
+          "explanation": "Массив скопирован при передаче, обнулилась копия."
+        },
+        {
+          "text": "Массив обнулится",
+          "correct": false,
+          "explanation": "Так было бы со срезом `[]int`: элементы у копии среза общие."
+        },
+        {
+          "text": "Код не скомпилируется",
+          "correct": false,
+          "explanation": "Массивы можно передавать в функции."
+        }
+      ]
+    },
+    {
+      "key": "board",
+      "type": "code",
+      "title": "Ход в игре",
+      "file": "board.md",
+      "starter": "board.start.go",
+      "solution": "board.solution.go",
+      "hints": [
+        "Сначала проверьте границы, потом содержимое клетки. В обратном порядке программа упадёт на `pos` равном 9.",
+        "После проверок: `board[pos] = mark` и `return board, true`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "board.test.go"
+      }
+    }
+  ]
+}

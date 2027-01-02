@@ -1,0 +1,65 @@
+{
+  "title": "Сравниваем текст",
+  "summary": "Кавычки, регистр и оператор «не равно».",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "quotes",
+      "type": "theory",
+      "title": "Текст в одинарных кавычках",
+      "file": "quotes.md"
+    },
+    {
+      "key": "quotes-check",
+      "type": "quiz",
+      "title": "Кавычки",
+      "question": "Какой запрос правильно найдёт заказы со статусом `new` в любой СУБД?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`SELECT id FROM orders WHERE status = new`",
+          "correct": false,
+          "explanation": "Без кавычек `new` читается как имя столбца, а такого столбца нет."
+        },
+        {
+          "text": "`SELECT id FROM orders WHERE status = 'new'`",
+          "correct": true,
+          "explanation": "Верно: текстовые значения пишут в одинарных кавычках."
+        },
+        {
+          "text": "`SELECT id FROM orders WHERE status = \"new\"`",
+          "correct": false,
+          "explanation": "В двойных кавычках пишут имена. SQLite может простить такую запись, а PostgreSQL сообщит об отсутствующем столбце."
+        },
+        {
+          "text": "`SELECT id FROM orders WHERE 'status' = 'new'`",
+          "correct": false,
+          "explanation": "Здесь сравниваются две строки — «status» и «new». Они никогда не равны, и ответ будет пустым."
+        }
+      ]
+    },
+    {
+      "key": "exact-match",
+      "type": "theory",
+      "title": "Точное совпадение",
+      "file": "exact-match.md"
+    },
+    {
+      "key": "not-delivered",
+      "type": "code",
+      "title": "Всё, кроме доставленного",
+      "file": "not-delivered.md",
+      "starter": "not-delivered.start.sql",
+      "solution": "not-delivered.solution.sql",
+      "hints": [
+        "Оператор «не равно» записывается как `<>`.",
+        "Статус — это текст, поэтому он нужен в одинарных кавычках: `'delivered'`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

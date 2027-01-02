@@ -1,0 +1,52 @@
+{
+  "title": "Создайте свой промис",
+  "summary": "Конструктор Promise и обёртка над колбэками.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "constructor",
+      "type": "theory",
+      "title": "new Promise",
+      "file": "constructor.md"
+    },
+    {
+      "key": "executor",
+      "type": "quiz",
+      "title": "Когда выполняется код",
+      "question": "Когда запустится функция, переданная в `new Promise(...)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "После первого `then`",
+          "correct": false,
+          "explanation": "Промис не ждёт подписчиков."
+        },
+        {
+          "text": "Немедленно, при создании",
+          "correct": true,
+          "explanation": "Отложенно выполняются только обработчики `then`, `catch` и `finally`."
+        },
+        {
+          "text": "В очереди микрозадач",
+          "correct": false,
+          "explanation": "Это верно для обработчиков, но не для самой функции."
+        }
+      ]
+    },
+    {
+      "key": "promisify",
+      "type": "code",
+      "title": "Превратите колбэк в промис",
+      "file": "promisify.md",
+      "starter": "promisify.start.js",
+      "solution": "promisify.solution.js",
+      "hints": [
+        "Внутри `new Promise` вызовите `fn(...args, колбэк)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "promisify.test.js"
+      }
+    }
+  ]
+}

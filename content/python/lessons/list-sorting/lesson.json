@@ -1,0 +1,69 @@
+{
+  "title": "Сортировка списка",
+  "summary": "Научитесь упорядочивать данные и выбирать между sort и sorted.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "sort-and-sorted",
+      "type": "theory",
+      "title": "sort и sorted",
+      "file": "sort-and-sorted.md"
+    },
+    {
+      "key": "sort-returns",
+      "type": "quiz",
+      "title": "Что вернёт sort",
+      "question": "Что напечатает программа?\n\n```python\na = [3, 1, 2]\nb = a.sort()\nprint(b)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`[3, 1, 2]`",
+          "correct": false,
+          "explanation": "Метод не возвращает исходный порядок, и в `a` его тоже больше нет."
+        },
+        {
+          "text": "`[1, 2, 3]`",
+          "correct": false,
+          "explanation": "Это содержимое `a`. Чтобы получить новый список, нужен `sorted(a)`."
+        },
+        {
+          "text": "`None`",
+          "correct": true,
+          "explanation": "`sort` меняет сам список `a` и ничего полезного не возвращает."
+        }
+      ]
+    },
+    {
+      "key": "podium",
+      "type": "code",
+      "title": "Тройка лучших",
+      "file": "podium.md",
+      "starter": "podium.start.py",
+      "solution": "podium.solution.py",
+      "hints": [
+        "Отсортируйте список по убыванию.",
+        "Три лучших окажутся на местах 0, 1 и 2."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пять участников",
+            "stdin": "50 90 70 65 80\n",
+            "expected": "90 80 70\n"
+          },
+          {
+            "name": "Одинаковые баллы",
+            "stdin": "10 10 9 10\n",
+            "expected": "10 10 10\n"
+          },
+          {
+            "name": "Отрицательные",
+            "stdin": "-5 -1 -3\n",
+            "expected": "-1 -3 -5\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Задаём порядок: ORDER BY",
+  "summary": "Сортировка по возрастанию и убыванию.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "order-by",
+      "type": "theory",
+      "title": "ORDER BY",
+      "file": "order-by.md"
+    },
+    {
+      "key": "newest-books",
+      "type": "code",
+      "title": "Сначала новые",
+      "file": "newest-books.md",
+      "starter": "newest-books.start.sql",
+      "solution": "newest-books.solution.sql",
+      "hints": [
+        "`ORDER BY` пишется в самом конце, после `WHERE`.",
+        "По убыванию сортирует `ORDER BY year DESC`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "no-order",
+      "type": "quiz",
+      "title": "Запрос без сортировки",
+      "question": "Запрос `SELECT name FROM products` всегда возвращал товары по возрастанию `id`. Можно ли на это рассчитывать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, таблицы хранятся упорядоченными по ключу.",
+          "correct": false,
+          "explanation": "Даже если строки так и лежат, база вправе читать их в другом порядке."
+        },
+        {
+          "text": "Да, если таблица маленькая.",
+          "correct": false,
+          "explanation": "Размер ничего не гарантирует."
+        },
+        {
+          "text": "Да, но только в SQLite.",
+          "correct": false,
+          "explanation": "SQLite тоже не обещает порядок без `ORDER BY`."
+        },
+        {
+          "text": "Нет: порядок определён, только если указан `ORDER BY`.",
+          "correct": true,
+          "explanation": "Верно. Сегодняшнее совпадение может исчезнуть после обновления или добавления индекса."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Кому что можно: GRANT и REVOKE",
+  "summary": "Роли и права на таблицы в PostgreSQL.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "grant",
+      "type": "theory",
+      "title": "Выдать права",
+      "file": "grant.md"
+    },
+    {
+      "key": "min-rights",
+      "type": "quiz",
+      "title": "Права для приложения",
+      "question": "Сервис оформления заказов читает товары, создаёт заказы и меняет их статус. Какие права ему выдать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Права владельца всех таблиц.",
+          "correct": false,
+          "explanation": "Взлом сервиса откроет всё, включая удаление таблиц."
+        },
+        {
+          "text": "`SELECT` на `products`, `SELECT, INSERT, UPDATE` на `orders`.",
+          "correct": true,
+          "explanation": "Верно: ровно то, что нужно для работы."
+        },
+        {
+          "text": "`SELECT` на все таблицы.",
+          "correct": false,
+          "explanation": "Создать заказ не получится, зато видны лишние данные."
+        },
+        {
+          "text": "`INSERT, UPDATE, DELETE` на `orders` и `products`.",
+          "correct": false,
+          "explanation": "Нет чтения, зато есть лишнее право удалять и менять товары."
+        }
+      ]
+    },
+    {
+      "key": "revoke",
+      "type": "theory",
+      "title": "Забрать права",
+      "file": "revoke.md"
+    },
+    {
+      "key": "still-reads",
+      "type": "quiz",
+      "title": "Право не исчезло",
+      "question": "Роль `anna` входит в группу `readers`. У группы есть `SELECT` на `orders`. Выполнили `REVOKE SELECT ON orders FROM anna`, но Анна по-прежнему читает таблицу. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нужно дождаться её повторного входа.",
+          "correct": false,
+          "explanation": "Права проверяются при каждом запросе, переподключение не требуется."
+        },
+        {
+          "text": "`REVOKE` не действует на чтение.",
+          "correct": false,
+          "explanation": "Действует на любые права."
+        },
+        {
+          "text": "Таблица `orders` открыта всем по умолчанию.",
+          "correct": false,
+          "explanation": "Новые таблицы PostgreSQL другим ролям не открывает."
+        },
+        {
+          "text": "Право приходит от группы `readers`.",
+          "correct": true,
+          "explanation": "Верно: нужно исключить Анну из группы или отозвать право у группы."
+        }
+      ]
+    }
+  ]
+}

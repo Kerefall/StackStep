@@ -1,0 +1,53 @@
+{
+  "title": "Вернуть несколько значений",
+  "summary": "Два результата, имена результатов и пустой идентификатор.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "two-results",
+      "type": "theory",
+      "title": "Несколько результатов",
+      "file": "two-results.md"
+    },
+    {
+      "key": "named",
+      "type": "quiz",
+      "title": "Голый return",
+      "question": "Что вернёт `f()`?\n\n```go\nfunc f() (n int, ok bool) {\n\tn = 7\n\treturn\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`0, false`",
+          "correct": false,
+          "explanation": "`n` успели присвоить 7."
+        },
+        {
+          "text": "`7, false`",
+          "correct": true,
+          "explanation": "Возвращаются текущие значения именованных результатов, а `ok` осталось нулевым."
+        },
+        {
+          "text": "Код не скомпилируется",
+          "correct": false,
+          "explanation": "Для именованных результатов `return` без значений разрешён."
+        }
+      ]
+    },
+    {
+      "key": "change",
+      "type": "code",
+      "title": "Сдача купюрами",
+      "file": "change.md",
+      "starter": "change.start.go",
+      "solution": "change.solution.go",
+      "hints": [
+        "Сотни — это `sum / 100`.",
+        "Десятки ищите в том, что осталось от сотен: `sum % 100 / 10`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "change.test.go"
+      }
+    }
+  ]
+}

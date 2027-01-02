@@ -1,0 +1,39 @@
+{
+  "title": "Практика: замыкания и рекурсия",
+  "summary": "Две задачи посложнее по темам модуля.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "once",
+      "type": "code",
+      "title": "Сработать один раз",
+      "file": "once.md",
+      "starter": "once.start.js",
+      "solution": "once.solution.js",
+      "hints": [
+        "В замыкании нужны две переменные: был ли вызов и какой результат получен.",
+        "Не проверяйте `result === undefined`: такой результат возможен. Используйте отдельный флаг `called`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "once.test.js"
+      }
+    },
+    {
+      "key": "power",
+      "type": "code",
+      "title": "Быстрая степень",
+      "file": "power.md",
+      "starter": "power.start.js",
+      "solution": "power.solution.js",
+      "hints": [
+        "В заготовке нет базового случая: любое число в степени 0 равно 1.",
+        "Сохраните половину в `half` и верните `half * half`. Два отдельных вызова сведут выигрыш на нет."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "power.test.js"
+      }
+    }
+  ]
+}

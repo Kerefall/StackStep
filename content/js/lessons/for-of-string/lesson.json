@@ -1,0 +1,33 @@
+{
+  "title": "Переберите символы строки",
+  "summary": "Цикл for...of.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "for-of",
+      "type": "theory",
+      "title": "for...of",
+      "file": "for-of.md"
+    },
+    {
+      "key": "vowels",
+      "type": "code",
+      "title": "Сосчитайте гласные",
+      "file": "vowels.md",
+      "starter": "vowels.start.js",
+      "solution": "vowels.solution.js",
+      "hints": [
+        "Слово начинается с большой буквы. Приведите его к нижнему регистру."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Гласные в слове",
+            "expected": "Гласных: 5\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Напишите свою функцию",
+  "summary": "Объявление, параметры и вызов.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "declare",
+      "type": "theory",
+      "title": "Объявление и вызов",
+      "file": "declare.md"
+    },
+    {
+      "key": "area",
+      "type": "code",
+      "title": "Площадь комнаты",
+      "file": "area.md",
+      "starter": "area.start.js",
+      "solution": "area.solution.js",
+      "hints": [
+        "Верните результат через `return`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "area.test.js"
+      }
+    },
+    {
+      "key": "params",
+      "type": "quiz",
+      "title": "Порядок аргументов",
+      "question": "Функция объявлена как `function send(from, to)`. Что окажется в `to` при вызове `send('Оля', 'Иван')`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`'Оля'`",
+          "correct": false,
+          "explanation": "Первый аргумент попадает в первый параметр, `from`."
+        },
+        {
+          "text": "`'Иван'`",
+          "correct": true,
+          "explanation": "Аргументы сопоставляются с параметрами по порядку."
+        },
+        {
+          "text": "`undefined`",
+          "correct": false,
+          "explanation": "Так было бы, если передать только один аргумент."
+        }
+      ]
+    }
+  ]
+}

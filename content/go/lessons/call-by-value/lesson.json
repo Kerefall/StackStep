@@ -1,0 +1,74 @@
+{
+  "title": "Понять, что функция получает копию",
+  "summary": "Почему изменение параметра не видно снаружи.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "copies",
+      "type": "theory",
+      "title": "Параметры копируются",
+      "file": "copies.md"
+    },
+    {
+      "key": "copy-param",
+      "type": "quiz",
+      "title": "Что увидит main",
+      "question": "Что напечатает программа?\n\n```go\nfunc addBonus(points int) int {\n\tpoints += 50\n\treturn points\n}\n\nfunc main() {\n\tpoints := 100\n\taddBonus(points)\n\tfmt.Println(points)\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`100`",
+          "correct": true,
+          "explanation": "Функция изменила свою копию и вернула 150, но результат никто не сохранил. Нужно `points = addBonus(points)`."
+        },
+        {
+          "text": "`150`",
+          "correct": false,
+          "explanation": "Одинаковое имя `points` не делает это одной переменной: у функции своя копия."
+        },
+        {
+          "text": "`50`",
+          "correct": false,
+          "explanation": "Внутри функции `points` начинается со 100, а не с нуля."
+        },
+        {
+          "text": "Программа не скомпилируется: результат не использован",
+          "correct": false,
+          "explanation": "Результат вызова своей функции можно отбросить, хотя здесь это ошибка в логике."
+        }
+      ]
+    },
+    {
+      "key": "bonus",
+      "type": "code",
+      "title": "Начислить баллы",
+      "file": "bonus.md",
+      "starter": "bonus.start.go",
+      "solution": "bonus.solution.go",
+      "hints": [
+        "Добавьте функции тип результата `int` и верните сумму.",
+        "В `main` нужно присваивание: `balance = addBonus(balance, purchase)`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "100 1000\n",
+            "expected": "Баланс: 150\n"
+          },
+          {
+            "name": "Бонус округляется вниз",
+            "stdin": "0 99\n",
+            "expected": "Баланс: 4\n"
+          },
+          {
+            "name": "Без покупки",
+            "stdin": "70 0\n",
+            "expected": "Баланс: 70\n"
+          }
+        ]
+      }
+    }
+  ]
+}

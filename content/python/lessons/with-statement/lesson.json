@@ -1,0 +1,59 @@
+{
+  "title": "Как устроен with",
+  "summary": "Поймёте, что делает with, и напишете свой контекстный менеджер.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "enter-exit",
+      "type": "theory",
+      "title": "Вход и выход",
+      "file": "enter-exit.md"
+    },
+    {
+      "key": "exit-true",
+      "type": "quiz",
+      "title": "Что значит True",
+      "question": "Метод `__exit__` возвращает `True`. Что случится с исключением внутри блока `with`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Блок выполнится ещё раз",
+          "correct": false,
+          "explanation": "`with` ничего не повторяет."
+        },
+        {
+          "text": "Оно пройдёт наружу",
+          "correct": false,
+          "explanation": "Так будет при `False` или `None`."
+        },
+        {
+          "text": "Оно будет подавлено, программа продолжится после блока",
+          "correct": true,
+          "explanation": "Истинное значение говорит Python «ошибка обработана»."
+        },
+        {
+          "text": "Программа завершится с кодом 1",
+          "correct": false,
+          "explanation": "Исключение исчезает, завершать нечего."
+        }
+      ]
+    },
+    {
+      "key": "temp-change",
+      "type": "code",
+      "title": "Временная настройка",
+      "file": "temp-change.md",
+      "starter": "temp-change.start.py",
+      "solution": "temp-change.solution.py",
+      "hints": [
+        "В `__enter__` запомните старое значение и то, был ли ключ вообще.",
+        "По одному старому значению нельзя понять, был ли ключ: он мог хранить `None`.",
+        "В `__exit__` верните значение или удалите ключ."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "temp-change.test.py"
+      }
+    }
+  ]
+}

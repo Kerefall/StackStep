@@ -1,0 +1,63 @@
+{
+  "title": "Присваивайте при условии",
+  "summary": "Операторы",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "assign",
+      "type": "theory",
+      "title": "Логическое присваивание",
+      "file": "assign.md"
+    },
+    {
+      "key": "draft",
+      "type": "code",
+      "title": "Черновик статьи",
+      "file": "draft.md",
+      "starter": "draft.start.js",
+      "solution": "draft.solution.js",
+      "hints": [
+        "Пустая строка — ложное значение, но не `null`. Какой оператор её заменит?"
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пропуски заполнены",
+            "expected": "Черновик, просмотров: 0, лимит: 0\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "comma",
+      "type": "theory",
+      "title": "Оператор запятая",
+      "file": "comma.md"
+    },
+    {
+      "key": "comma-result",
+      "type": "quiz",
+      "title": "Значение запятой",
+      "question": "Чему равно `x` после `const x = (1, 2, 3);`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "Оператор запятая возвращает последнее значение, а не первое."
+        },
+        {
+          "text": "`3`",
+          "correct": true,
+          "explanation": "Вычислены все три выражения, вернулось последнее."
+        },
+        {
+          "text": "`6`",
+          "correct": false,
+          "explanation": "Запятая ничего не складывает."
+        }
+      ]
+    }
+  ]
+}

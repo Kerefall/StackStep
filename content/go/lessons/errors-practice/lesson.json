@@ -1,0 +1,24 @@
+{
+  "title": "Практика: разбор заказа",
+  "summary": "Проверка ввода с понятными ошибками, которые можно различить.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "parse-order",
+      "type": "code",
+      "title": "Строка заказа",
+      "file": "parse-order.md",
+      "starter": "parse-order.start.go",
+      "solution": "parse-order.solution.go",
+      "hints": [
+        "`item, rest, ok := strings.Cut(s, \":\")`. Проверьте `ok` и пустое название.",
+        "Одна и та же обёртка подходит всем случаям: `fmt.Errorf(\"заказ %q: %w\", s, err)`.",
+        "Ошибку своего типа тоже можно обернуть: `fmt.Errorf(\"заказ %q: %w\", s, &CountError{Count: n})`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-order.test.go"
+      }
+    }
+  ]
+}

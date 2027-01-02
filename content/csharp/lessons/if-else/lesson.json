@@ -1,0 +1,79 @@
+{
+  "title": "Выбираем: if и else",
+  "summary": "Учим программу принимать решения по условию.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "branch",
+      "type": "theory",
+      "title": "Если — то — иначе",
+      "file": "branch.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Порядок проверок",
+      "question": "Что напечатает код?\n\n```csharp\nint score = 95;\nif (score >= 50) Console.WriteLine(\"зачёт\");\nelse if (score >= 90) Console.WriteLine(\"отлично\");\nelse Console.WriteLine(\"незачёт\");\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`отлично`",
+          "correct": false,
+          "explanation": "До второй проверки дело не дойдёт: уже первая истинна."
+        },
+        {
+          "text": "`зачёт` и `отлично`",
+          "correct": false,
+          "explanation": "В цепочке `if — else if` выполняется только одна ветка."
+        },
+        {
+          "text": "`зачёт`",
+          "correct": true,
+          "explanation": "95 ≥ 50, сработала первая ветка. Более строгое условие нужно ставить выше."
+        }
+      ]
+    },
+    {
+      "key": "delivery",
+      "type": "code",
+      "title": "Стоимость доставки",
+      "file": "delivery.md",
+      "starter": "delivery.start.cs",
+      "solution": "delivery.solution.cs",
+      "hints": [
+        "Во второй ветке достаточно `else if (order >= 1000)`: заказы от 3000 уже обработаны.",
+        "Всё, что осталось, обработает `else` без условия."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "большой заказ",
+            "stdin": "5000\n",
+            "expected": "0\n"
+          },
+          {
+            "name": "ровно 3000",
+            "stdin": "3000\n",
+            "expected": "0\n"
+          },
+          {
+            "name": "чуть меньше порога",
+            "stdin": "2999\n",
+            "expected": "150\n"
+          },
+          {
+            "name": "ровно 1000",
+            "stdin": "1000\n",
+            "expected": "150\n"
+          },
+          {
+            "name": "маленький",
+            "stdin": "999\n",
+            "expected": "300\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Аргументы по имени и по умолчанию",
+  "summary": "Научитесь делать параметры необязательными и вызывать функции понятно.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "defaults",
+      "type": "theory",
+      "title": "Значения по умолчанию",
+      "file": "defaults.md"
+    },
+    {
+      "key": "keyword-order",
+      "type": "quiz",
+      "title": "Какой вызов ошибочный",
+      "question": "Есть функция `def book(hotel, nights=1, breakfast=False)`. Какой вызов не сработает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`book(\"Маяк\", breakfast=True)`",
+          "correct": false,
+          "explanation": "`nights` возьмёт значение 1."
+        },
+        {
+          "text": "`book(nights=2, hotel=\"Маяк\")`",
+          "correct": false,
+          "explanation": "Именованные аргументы можно передавать в любом порядке."
+        },
+        {
+          "text": "`book(\"Маяк\", 2, True)`",
+          "correct": false,
+          "explanation": "Три значения по порядку — тоже верно."
+        },
+        {
+          "text": "`book(nights=3)`",
+          "correct": true,
+          "explanation": "Обязательный параметр `hotel` не передан, будет `TypeError`."
+        }
+      ]
+    },
+    {
+      "key": "greet",
+      "type": "code",
+      "title": "Приветствие с настройкой",
+      "file": "greet.md",
+      "starter": "greet.start.py",
+      "solution": "greet.solution.py",
+      "hints": [
+        "Добавьте два параметра со значениями по умолчанию.",
+        "Соберите строку в переменную, а регистр измените в самом конце."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "greet.test.py"
+      }
+    },
+    {
+      "key": "add-tag",
+      "type": "code",
+      "title": "Исправьте общую корзину",
+      "file": "add-tag.md",
+      "starter": "add-tag.start.py",
+      "solution": "add-tag.solution.py",
+      "hints": [
+        "Список в значении по умолчанию один на все вызовы.",
+        "Поставьте `None` и создавайте список внутри функции."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "add-tag.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Группы по нескольким столбцам",
+  "summary": "Сочетания значений, NULL как группа и выбор ключа.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "combinations",
+      "type": "theory",
+      "title": "Сочетания",
+      "file": "combinations.md"
+    },
+    {
+      "key": "combinations-count",
+      "type": "quiz",
+      "title": "Число групп",
+      "question": "В таблице заказов 3 статуса и 4 города. Сколько строк вернёт `GROUP BY status, city`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ровно 12",
+          "correct": false,
+          "explanation": "12 — это наибольшее возможное число. Сочетания, которых нет в данных, не появятся."
+        },
+        {
+          "text": "Ровно 7",
+          "correct": false,
+          "explanation": "Значения столбцов не складываются, группы образуют пары."
+        },
+        {
+          "text": "Ровно 4",
+          "correct": false,
+          "explanation": "Так было бы при группировке только по городу."
+        },
+        {
+          "text": "От 4 до 12, в зависимости от данных",
+          "correct": true,
+          "explanation": "Верно: каждый город встретился хотя бы раз, а всех пар может и не быть."
+        }
+      ]
+    },
+    {
+      "key": "null-group",
+      "type": "theory",
+      "title": "NULL и выбор ключа",
+      "file": "null-group.md"
+    },
+    {
+      "key": "genre-decades",
+      "type": "code",
+      "title": "Книги по жанрам и годам",
+      "file": "genre-decades.md",
+      "starter": "genre-decades.start.sql",
+      "solution": "genre-decades.solution.sql",
+      "hints": [
+        "Отметку вычисляет `CASE WHEN year < 2010 THEN 'старые' ELSE 'новые' END`.",
+        "В `GROUP BY` перечислите оба выражения: жанр с `COALESCE` и отметку с `CASE`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

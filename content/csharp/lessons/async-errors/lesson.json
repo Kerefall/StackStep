@@ -1,0 +1,53 @@
+{
+  "title": "Ошибки в асинхронном коде",
+  "summary": "Ловим исключения из задач и избегаем потерянных ошибок.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "errors",
+      "type": "theory",
+      "title": "Исключение ждёт внутри задачи",
+      "file": "errors.md"
+    },
+    {
+      "key": "void",
+      "type": "quiz",
+      "title": "Чем плох async void",
+      "question": "Метод объявлен как `async void SaveAsync()`. В чём главная проблема?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Внутри него нельзя писать `await`",
+          "correct": false,
+          "explanation": "Можно, `async` это разрешает."
+        },
+        {
+          "text": "Его нельзя дождаться и нельзя поймать его ошибку снаружи",
+          "correct": true,
+          "explanation": "Вызывающий не получает `Task`, с которым можно работать."
+        },
+        {
+          "text": "Он выполняется медленнее",
+          "correct": false,
+          "explanation": "Дело не в скорости, а в потере контроля."
+        }
+      ]
+    },
+    {
+      "key": "fallback",
+      "type": "code",
+      "title": "Запасной источник",
+      "file": "fallback.md",
+      "starter": "fallback.start.cs",
+      "solution": "fallback.solution.cs",
+      "hints": [
+        "Внутри `try` нужен именно `return await main();`. Без `await` ошибка возникнет уже снаружи.",
+        "Ловите только `TimeoutException`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fallback.test.cs"
+      }
+    }
+  ]
+}

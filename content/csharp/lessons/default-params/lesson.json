@@ -1,0 +1,53 @@
+{
+  "title": "Необязательные и именованные аргументы",
+  "summary": "Упрощаем вызовы методов с большим числом параметров.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "optional",
+      "type": "theory",
+      "title": "Значение по умолчанию",
+      "file": "optional.md"
+    },
+    {
+      "key": "valid",
+      "type": "quiz",
+      "title": "Какой вызов неверен",
+      "question": "Дан метод `void Send(string to, string text = \"\", bool urgent = false)`. Какой вызов **не** скомпилируется?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Send(\"Оля\");`",
+          "correct": false,
+          "explanation": "Остальные параметры получат значения по умолчанию."
+        },
+        {
+          "text": "`Send(\"Оля\", urgent: true);`",
+          "correct": false,
+          "explanation": "Именованный аргумент позволяет пропустить `text`."
+        },
+        {
+          "text": "`Send(urgent: true);`",
+          "correct": true,
+          "explanation": "Параметр `to` обязательный, у него нет значения по умолчанию."
+        }
+      ]
+    },
+    {
+      "key": "cargo",
+      "type": "code",
+      "title": "Расчёт доставки груза",
+      "file": "cargo.md",
+      "starter": "cargo.start.cs",
+      "solution": "cargo.solution.cs",
+      "hints": [
+        "Значение по умолчанию пишут прямо в списке параметров: `int perKg = 20`.",
+        "Заготовка не компилируется с проверкой, пока у `perKg` и `fragile` нет значений по умолчанию."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "cargo.test.cs"
+      }
+    }
+  ]
+}

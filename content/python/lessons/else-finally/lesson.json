@@ -1,0 +1,53 @@
+{
+  "title": "Ветки else и finally",
+  "summary": "Поймёте, где писать код «если всё удалось» и «в любом случае».",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "four-blocks",
+      "type": "theory",
+      "title": "Полная форма try",
+      "file": "four-blocks.md"
+    },
+    {
+      "key": "finally-return",
+      "type": "quiz",
+      "title": "Кто последний",
+      "question": "Что напечатает программа?\n\n```python\ndef f():\n    try:\n        return \"результат\"\n    finally:\n        print(\"уборка\")\n\nprint(f())\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`результат`",
+          "correct": false,
+          "explanation": "`return` не отменяет `finally`."
+        },
+        {
+          "text": "`уборка результат`",
+          "correct": true,
+          "explanation": "`finally` успевает выполниться до того, как функция отдаст значение."
+        },
+        {
+          "text": "`результат уборка`",
+          "correct": false,
+          "explanation": "Значение выводит внешний `print`, а он срабатывает уже после выхода из функции."
+        }
+      ]
+    },
+    {
+      "key": "journal",
+      "type": "code",
+      "title": "Журнал операции",
+      "file": "journal.md",
+      "starter": "journal.start.py",
+      "solution": "journal.solution.py",
+      "hints": [
+        "Запись `\"done\"` место в `finally`.",
+        "В `try` оставьте только вызов `operation()`, а запись об успехе сделайте в `else`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "journal.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Общее для всех: атрибуты класса",
+  "summary": "Научитесь отличать данные класса от данных объекта.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "shared-data",
+      "type": "theory",
+      "title": "Атрибут класса",
+      "file": "shared-data.md"
+    },
+    {
+      "key": "shared-trap",
+      "type": "quiz",
+      "title": "Общий список",
+      "question": "Что напечатает программа?\n\n```python\nclass Cart:\n    items = []\n\n    def add(self, x):\n        self.items.append(x)\n\na = Cart()\nb = Cart()\na.add(\"чай\")\nprint(len(b.items))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1`",
+          "correct": true,
+          "explanation": "Список один, он принадлежит классу. Корзина `b` видит чужой товар."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Так было бы, если бы список создавался в `__init__`: `self.items = []`."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Чтение атрибута класса через объект разрешено, и это делает ошибку незаметной."
+        }
+      ]
+    },
+    {
+      "key": "playlist",
+      "type": "code",
+      "title": "Отдельные плейлисты",
+      "file": "playlist.md",
+      "starter": "playlist.start.py",
+      "solution": "playlist.solution.py",
+      "hints": [
+        "Перенесите создание списка в `__init__`.",
+        "`self.created += 1` создаёт атрибут у объекта. Обратитесь к классу по имени."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "playlist.test.py"
+      }
+    }
+  ]
+}

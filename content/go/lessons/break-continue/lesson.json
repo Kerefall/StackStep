@@ -1,0 +1,85 @@
+{
+  "title": "Прервать цикл или пропустить шаг",
+  "summary": "break, continue и чтение ввода до конца.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "exit-skip",
+      "type": "theory",
+      "title": "break и continue",
+      "file": "exit-skip.md"
+    },
+    {
+      "key": "break-in-switch",
+      "type": "quiz",
+      "title": "break внутри switch",
+      "question": "Что напечатает код?\n\n```go\nfor i := range 3 {\n\tswitch i {\n\tcase 1:\n\t\tbreak\n\t}\n\tfmt.Print(i, \" \")\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`0 `",
+          "correct": false,
+          "explanation": "`break` относится к `switch`, а не к циклу, поэтому цикл продолжается."
+        },
+        {
+          "text": "`0 2 `",
+          "correct": false,
+          "explanation": "Так сработал бы `continue`: он относится к циклу и пропустил бы печать."
+        },
+        {
+          "text": "`1 2 3 `",
+          "correct": false,
+          "explanation": "`range 3` перебирает числа с нуля."
+        },
+        {
+          "text": "`0 1 2 `",
+          "correct": true,
+          "explanation": "`break` завершает только `switch`, после него печать выполняется на каждой итерации."
+        }
+      ]
+    },
+    {
+      "key": "until-end",
+      "type": "theory",
+      "title": "Чтение до конца ввода",
+      "file": "until-end.md"
+    },
+    {
+      "key": "until-stop",
+      "type": "code",
+      "title": "Сумма до команды",
+      "file": "until-stop.md",
+      "starter": "until-stop.start.go",
+      "solution": "until-stop.solution.go",
+      "hints": [
+        "Сначала проверьте ноль и выйдите через `break`.",
+        "Отрицательные числа пропустите через `continue` до прибавления к сумме."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "5 -3 10 0\n",
+            "expected": "15\n"
+          },
+          {
+            "name": "Сразу конец",
+            "stdin": "0\n",
+            "expected": "0\n"
+          },
+          {
+            "name": "Только ошибки",
+            "stdin": "-1 -2 0\n",
+            "expected": "0\n"
+          },
+          {
+            "name": "После нуля ничего не читаем",
+            "stdin": "4 0 100\n",
+            "expected": "4\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Проект: что смотрят",
+  "summary": "Рейтинг каталога и итог курса.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "completion-rate",
+      "type": "code",
+      "title": "Досматривают ли до конца",
+      "file": "completion-rate.md",
+      "starter": "completion-rate.start.sql",
+      "solution": "completion-rate.solution.sql",
+      "hints": [
+        "Полные просмотры считает `SUM(CASE WHEN v.minutes >= s.duration_min * 0.9 THEN 1 ELSE 0 END)`.",
+        "Делитель `NULLIF(COUNT(v.id), 0)` даст `NULL` для шоу без просмотров."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "genre-by-country",
+      "type": "code",
+      "title": "Любимый жанр страны",
+      "file": "genre-by-country.md",
+      "starter": "genre-by-country.start.sql",
+      "solution": "genre-by-country.solution.sql",
+      "hints": [
+        "Шаги: минуты по паре «страна — жанр», место внутри страны, отбор первых мест.",
+        "`RANK() OVER (PARTITION BY country ORDER BY total DESC)` сохранит ничьи."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "what-next",
+      "type": "theory",
+      "title": "Что дальше",
+      "file": "what-next.md"
+    }
+  ]
+}

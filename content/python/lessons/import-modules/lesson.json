@@ -1,0 +1,70 @@
+{
+  "title": "Подключаем готовое: import",
+  "summary": "Научитесь пользоваться модулями стандартной библиотеки.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "import",
+      "type": "theory",
+      "title": "Три способа импорта",
+      "file": "import.md"
+    },
+    {
+      "key": "after-from",
+      "type": "quiz",
+      "title": "Какое имя доступно",
+      "question": "Программа начинается строкой `from math import sqrt`. Какая запись сработает дальше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`math.sqrt(9)`",
+          "correct": false,
+          "explanation": "Само имя `math` этой строкой не создано, будет `NameError`."
+        },
+        {
+          "text": "`sqrt(9)`",
+          "correct": true,
+          "explanation": "Имя `sqrt` импортировано напрямую."
+        },
+        {
+          "text": "`math.pi`",
+          "correct": false,
+          "explanation": "Ни `math`, ни `pi` не импортированы."
+        },
+        {
+          "text": "`from.sqrt(9)`",
+          "correct": false,
+          "explanation": "`from` — ключевое слово, такая запись ошибочна."
+        }
+      ]
+    },
+    {
+      "key": "hypotenuse",
+      "type": "code",
+      "title": "Диагональ экрана",
+      "file": "hypotenuse.md",
+      "starter": "hypotenuse.start.py",
+      "solution": "hypotenuse.solution.py",
+      "hints": [
+        "Импортируйте `math` в первой строке.",
+        "`math.sqrt(...)` извлекает корень. Затем разделите на 2.54.",
+        "Один знак после точки даст формат `:.1f`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Монитор",
+            "stdin": "59.8 33.6\n",
+            "expected": "27.0\n"
+          },
+          {
+            "name": "Простые числа",
+            "stdin": "3 4\n",
+            "expected": "2.0\n"
+          }
+        ]
+      }
+    }
+  ]
+}

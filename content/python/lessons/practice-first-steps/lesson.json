@@ -1,0 +1,95 @@
+{
+  "title": "Практика: чек из магазина",
+  "summary": "Соедините ввод, перевод типов, вычисления и вывод в небольших программах.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "minutes",
+      "type": "code",
+      "title": "Сколько минут в поездке",
+      "file": "minutes.md",
+      "starter": "minutes.start.py",
+      "solution": "minutes.solution.py",
+      "hints": [
+        "Прочитайте минуты так же, как часы.",
+        "В одном часе 60 минут: часы нужно умножить на 60 и прибавить остаток."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Два с половиной часа",
+            "stdin": "2\n30\n",
+            "expected": "150\n"
+          },
+          {
+            "name": "Меньше часа",
+            "stdin": "0\n45\n",
+            "expected": "45\n"
+          },
+          {
+            "name": "Ровно три часа",
+            "stdin": "3\n0\n",
+            "expected": "180\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "receipt",
+      "type": "code",
+      "title": "Чек",
+      "file": "receipt.md",
+      "starter": "receipt.start.py",
+      "solution": "receipt.solution.py",
+      "hints": [
+        "Читайте данные в том порядке, в каком они даны: название, цена, количество.",
+        "Вторая строка чека — это `print` с тремя значениями, среднее из них буква `\"x\"` (латинская).",
+        "Итог посчитайте прямо внутри `print`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Тетради",
+            "stdin": "Тетрадь\n45\n4\n",
+            "expected": "Товар: Тетрадь\n45 x 4\nИтого: 180 руб.\n"
+          },
+          {
+            "name": "Один товар",
+            "stdin": "Рюкзак\n3200\n1\n",
+            "expected": "Товар: Рюкзак\n3200 x 1\nИтого: 3200 руб.\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "date-format",
+      "type": "code",
+      "title": "Дата в другом виде",
+      "file": "date-format.md",
+      "starter": "date-format.start.py",
+      "solution": "date-format.solution.py",
+      "hints": [
+        "Поменяйте порядок значений в `print`.",
+        "Разделитель задаёт `sep`.",
+        "Не переводите значения в `int`: тогда `05` превратится в `5`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Ноль впереди",
+            "stdin": "05\n11\n2025\n",
+            "expected": "2025/11/05\n"
+          },
+          {
+            "name": "Конец года",
+            "stdin": "31\n12\n1999\n",
+            "expected": "1999/12/31\n"
+          }
+        ]
+      }
+    }
+  ]
+}

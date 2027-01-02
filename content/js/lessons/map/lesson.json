@@ -1,0 +1,58 @@
+{
+  "title": "Храните пары в Map",
+  "summary": "Словарь с ключами любого типа.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "map-theory",
+      "type": "theory",
+      "title": "Map: словарь",
+      "file": "map-theory.md"
+    },
+    {
+      "key": "map-object",
+      "type": "theory",
+      "title": "Чем Map отличается от объекта",
+      "file": "map-object.md"
+    },
+    {
+      "key": "key",
+      "type": "quiz",
+      "title": "Тип ключа",
+      "question": "Что выведет код?\n\n```js\nconst m = new Map();\nm.set(1, 'число');\nm.set('1', 'строка');\nconsole.log(m.size, m.get(1));\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1 строка`",
+          "correct": false,
+          "explanation": "Так повёл бы себя объект: он превращает ключи в строки. `Map` сохраняет тип."
+        },
+        {
+          "text": "`2 строка`",
+          "correct": false,
+          "explanation": "Записи независимы: по ключу-числу лежит своё значение."
+        },
+        {
+          "text": "`2 число`",
+          "correct": true,
+          "explanation": "Число `1` и строка `'1'` — разные ключи."
+        }
+      ]
+    },
+    {
+      "key": "votes",
+      "type": "code",
+      "title": "Голосование",
+      "file": "votes.md",
+      "starter": "votes.start.js",
+      "solution": "votes.solution.js",
+      "hints": [
+        "Приём тот же, что с объектом, но через `get` и `set`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "votes.test.js"
+      }
+    }
+  ]
+}

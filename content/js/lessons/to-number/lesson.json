@@ -1,0 +1,59 @@
+{
+  "title": "Превратите текст в число",
+  "summary": "Явное преобразование через Number и String.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "explicit",
+      "type": "theory",
+      "title": "Явное преобразование",
+      "file": "explicit.md"
+    },
+    {
+      "key": "empty-field",
+      "type": "quiz",
+      "title": "Пустое поле",
+      "question": "Пользователь не заполнил поле возраста, программа получила `''`. Что вернёт `Number('')`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`NaN`",
+          "correct": false,
+          "explanation": "Это было бы логично, но пустая строка — исключение."
+        },
+        {
+          "text": "`0`",
+          "correct": true,
+          "explanation": "Поэтому пустое поле нужно проверять отдельно, иначе возраст станет нулём."
+        },
+        {
+          "text": "`undefined`",
+          "correct": false,
+          "explanation": "`Number` всегда возвращает число или `NaN`."
+        }
+      ]
+    },
+    {
+      "key": "form",
+      "type": "code",
+      "title": "Данные из формы",
+      "file": "form.md",
+      "starter": "form.start.js",
+      "solution": "form.solution.js",
+      "hints": [
+        "Запустите код как есть. Получится `900250`: последний `+` склеил строки.",
+        "Оберните каждую строку в `Number(...)` до вычислений.",
+        "Тип печатает инструкция `console.log('Тип:', typeof total);`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Сумма посчитана как число",
+            "expected": "Сумма: 1150\nТип: number\n"
+          }
+        ]
+      }
+    }
+  ]
+}

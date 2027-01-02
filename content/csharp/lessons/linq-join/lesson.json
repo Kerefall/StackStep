@@ -1,0 +1,53 @@
+{
+  "title": "Соединяем и разворачиваем списки",
+  "summary": "Связываем два списка по ключу и делаем из вложенных списков один.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "join",
+      "type": "theory",
+      "title": "Join и SelectMany",
+      "file": "join.md"
+    },
+    {
+      "key": "flat",
+      "type": "quiz",
+      "title": "Select или SelectMany",
+      "question": "У каждого автора есть список книг. Нужен один список всех книг. Что взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`authors.Select(a => a.Books)`",
+          "correct": false,
+          "explanation": "Получится последовательность списков."
+        },
+        {
+          "text": "`authors.SelectMany(a => a.Books)`",
+          "correct": true,
+          "explanation": "Вложенные списки склеятся в один."
+        },
+        {
+          "text": "`authors.GroupBy(a => a.Books)`",
+          "correct": false,
+          "explanation": "Группировка раскладывает по ключу, а не разворачивает."
+        }
+      ]
+    },
+    {
+      "key": "debts",
+      "type": "code",
+      "title": "Кто что взял",
+      "file": "debts.md",
+      "starter": "debts.start.cs",
+      "solution": "debts.solution.cs",
+      "hints": [
+        "Первый ключ — `l.ReaderId`, второй — `r.Id`.",
+        "Последняя лямбда `Join` собирает строку, потом идёт сортировка."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "debts.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Переберите и отсортируйте Map",
+  "summary": "Перебор, массив пар и обмен с объектом.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "map-loop",
+      "type": "theory",
+      "title": "Перебор и преобразования",
+      "file": "map-loop.md"
+    },
+    {
+      "key": "map-json",
+      "type": "quiz",
+      "title": "Map и JSON",
+      "question": "Что вернёт `JSON.stringify(new Map([['a', 1]]))`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`{\"a\":1}`",
+          "correct": false,
+          "explanation": "Записи `Map` — не поля объекта, сериализация их не видит."
+        },
+        {
+          "text": "`{}`",
+          "correct": true,
+          "explanation": "Сначала превратите `Map` в объект или массив пар."
+        },
+        {
+          "text": "`[[\"a\",1]]`",
+          "correct": false,
+          "explanation": "Так будет для `[...map]`."
+        }
+      ]
+    },
+    {
+      "key": "sales",
+      "type": "code",
+      "title": "Рейтинг товаров",
+      "file": "sales.md",
+      "starter": "sales.start.js",
+      "solution": "sales.solution.js",
+      "hints": [
+        "Накопление: `totals.set(name, (totals.get(name) ?? 0) + qty)`.",
+        "Отсортируйте массив пар по второму элементу по убыванию. Сортировка устойчива, поэтому равные сохранят порядок."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "sales.test.js"
+      }
+    }
+  ]
+}

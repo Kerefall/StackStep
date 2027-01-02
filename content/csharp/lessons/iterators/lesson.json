@@ -1,0 +1,54 @@
+{
+  "title": "yield: выдаём значения по одному",
+  "summary": "Создаём собственную последовательность, которая вычисляется по мере надобности.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "yield",
+      "type": "theory",
+      "title": "Метод с паузами",
+      "file": "yield.md"
+    },
+    {
+      "key": "lazy",
+      "type": "quiz",
+      "title": "Вызов без перебора",
+      "question": "Что напечатает программа, если единственная её команда — `var x = Countdown(3);`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`старт`",
+          "correct": false,
+          "explanation": "Даже первая строка метода ждёт начала перебора."
+        },
+        {
+          "text": "Все числа",
+          "correct": false,
+          "explanation": "Никто их не запросил."
+        },
+        {
+          "text": "Ничего",
+          "correct": true,
+          "explanation": "Метод с `yield` начинает работать только при переборе результата."
+        }
+      ]
+    },
+    {
+      "key": "batches",
+      "type": "code",
+      "title": "Пачками по N",
+      "file": "batches.md",
+      "starter": "batches.start.cs",
+      "solution": "batches.solution.cs",
+      "hints": [
+        "Бесконечная последовательность — это `while (true)` с `yield return` внутри.",
+        "В `Batch` копите список, при полном размере отдавайте его и начинайте **новый**: `batch = [];`.",
+        "После цикла не забудьте отдать неполный остаток."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "batches.test.cs"
+      }
+    }
+  ]
+}

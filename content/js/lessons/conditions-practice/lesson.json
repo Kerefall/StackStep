@@ -1,0 +1,49 @@
+{
+  "title": "Практика: примите решение",
+  "summary": "Соберите условия вместе в двух задачах.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "season",
+      "type": "code",
+      "title": "Время года",
+      "file": "season.md",
+      "starter": "season.start.js",
+      "solution": "season.solution.js",
+      "hints": [
+        "Сначала отсейте неверные номера, затем зиму: она объединяет начало и конец года."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Декабрь",
+            "expected": "зима\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "access",
+      "type": "code",
+      "title": "Пропуск в спортзал",
+      "file": "access.md",
+      "starter": "access.start.js",
+      "solution": "access.solution.js",
+      "hints": [
+        "Порядок веток в `if` / `else if` повторяет порядок причин в условии.",
+        "«Вне часов работы» — это `hour < 7 || hour >= 23`.",
+        "Сравнивайте строго: `visitsLeft === 0`. Проверка `!visitsLeft` сработает и для `undefined`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Вход ровно в 7 часов",
+            "expected": "Проходите, осталось: 4\n"
+          }
+        ]
+      }
+    }
+  ]
+}

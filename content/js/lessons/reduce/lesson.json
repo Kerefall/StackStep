@@ -1,0 +1,52 @@
+{
+  "title": "Сведите массив к одному значению",
+  "summary": "Метод reduce и начальное значение.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "reduce-theory",
+      "type": "theory",
+      "title": "reduce",
+      "file": "reduce-theory.md"
+    },
+    {
+      "key": "initial",
+      "type": "quiz",
+      "title": "Начальное значение",
+      "question": "Что произойдёт при вызове `[].reduce((a, b) => a + b)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вернётся 0",
+          "correct": false,
+          "explanation": "Движок не знает, какой ноль вам нужен: число, строка или что-то ещё."
+        },
+        {
+          "text": "Ошибка `TypeError`",
+          "correct": true,
+          "explanation": "У пустого массива нет первого элемента, а начальное значение не задано."
+        },
+        {
+          "text": "Вернётся `undefined`",
+          "correct": false,
+          "explanation": "Вместо этого движок сообщает об ошибке."
+        }
+      ]
+    },
+    {
+      "key": "longest",
+      "type": "code",
+      "title": "Самое длинное слово",
+      "file": "longest.md",
+      "starter": "longest.start.js",
+      "solution": "longest.solution.js",
+      "hints": [
+        "Колбэк возвращает то, что станет новым `best`: либо `word`, либо прежнее значение."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "longest.test.js"
+      }
+    }
+  ]
+}

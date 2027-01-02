@@ -1,0 +1,80 @@
+{
+  "title": "Прочитать числа и слова",
+  "summary": "Как программа получает данные снаружи через fmt.Scan.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "scan",
+      "type": "theory",
+      "title": "Чтение значений",
+      "file": "scan.md"
+    },
+    {
+      "key": "scan-words",
+      "type": "quiz",
+      "title": "Что попадёт в переменные",
+      "question": "Ввод состоит из одной строки `Нижний Новгород 800`. Что окажется в переменных?\n\n```go\nvar city string\nvar age int\nfmt.Scan(&city, &age)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`city` = `\"Нижний Новгород\"`, `age` = `800`",
+          "correct": false,
+          "explanation": "`Scan` делит ввод по пробелам и не знает, что два слова составляют одно название."
+        },
+        {
+          "text": "`city` = `\"Нижний\"`, `age` = `0`",
+          "correct": true,
+          "explanation": "Первое слово попало в `city`. Слово «Новгород» нельзя прочитать как целое число, поэтому `Scan` вернула ошибку, а `age` сохранила нулевое значение."
+        },
+        {
+          "text": "`city` = `\"Нижний\"`, `age` = `800`",
+          "correct": false,
+          "explanation": "`Scan` не пропускает неподходящие слова в поисках числа."
+        },
+        {
+          "text": "Программа аварийно завершится",
+          "correct": false,
+          "explanation": "`Scan` сообщает о неудаче через возвращаемое значение, выполнение продолжается."
+        }
+      ]
+    },
+    {
+      "key": "ticket-price",
+      "type": "code",
+      "title": "Билеты в музей",
+      "file": "ticket-price.md",
+      "starter": "ticket-price.start.go",
+      "solution": "ticket-price.solution.go",
+      "hints": [
+        "Чтобы прочитать два числа сразу, передайте в `fmt.Scan` два адреса через запятую.",
+        "Проверьте формулу в заготовке: цена детского билета в ней не участвует.",
+        "`fmt.Scan(&adults, &children)`, а сумма равна `adults*adultPrice + children*childPrice`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Двое взрослых и трое детей",
+            "stdin": "2 3\n",
+            "expected": "К оплате: 1500 руб.\n"
+          },
+          {
+            "name": "Только взрослые",
+            "stdin": "1 0\n",
+            "expected": "К оплате: 450 руб.\n"
+          },
+          {
+            "name": "Никто не пришёл",
+            "stdin": "0 0\n",
+            "expected": "К оплате: 0 руб.\n"
+          },
+          {
+            "name": "Школьный класс, числа на разных строках",
+            "stdin": "2\n28\n",
+            "expected": "К оплате: 6500 руб.\n"
+          }
+        ]
+      }
+    }
+  ]
+}

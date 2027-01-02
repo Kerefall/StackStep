@@ -1,0 +1,69 @@
+{
+  "title": "Множество: только уникальное",
+  "summary": "Научитесь убирать повторы и быстро проверять, есть ли элемент.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "set-intro",
+      "type": "theory",
+      "title": "Без повторов и без порядка",
+      "file": "set-intro.md"
+    },
+    {
+      "key": "empty-braces",
+      "type": "quiz",
+      "title": "Что такое {}",
+      "question": "Что напечатает программа?\n\n```python\nprint(type({}) is set)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`True`",
+          "correct": false,
+          "explanation": "Фигурные скобки заняты словарём, он появился в языке раньше."
+        },
+        {
+          "text": "`False`",
+          "correct": true,
+          "explanation": "`{}` — пустой словарь. Пустое множество создаёт `set()`."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Запись верная, просто это словарь."
+        }
+      ]
+    },
+    {
+      "key": "unique-visitors",
+      "type": "code",
+      "title": "Сколько разных гостей",
+      "file": "unique-visitors.md",
+      "starter": "unique-visitors.start.py",
+      "solution": "unique-visitors.solution.py",
+      "hints": [
+        "Множество само уберёт повторы.",
+        "Нужна длина множества, а не списка."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "С повторами",
+            "stdin": "17 4 17 9 4\n",
+            "expected": "3\n"
+          },
+          {
+            "name": "Все разные",
+            "stdin": "1 2 3\n",
+            "expected": "3\n"
+          },
+          {
+            "name": "Один человек",
+            "stdin": "5 5 5\n",
+            "expected": "1\n"
+          }
+        ]
+      }
+    }
+  ]
+}

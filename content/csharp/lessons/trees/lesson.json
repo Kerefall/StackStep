@@ -1,0 +1,53 @@
+{
+  "title": "Дерево: данные с ветвями",
+  "summary": "Храним данные в двоичном дереве поиска и обходим его рекурсией.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "bst",
+      "type": "theory",
+      "title": "Меньшие влево, большие вправо",
+      "file": "bst.md"
+    },
+    {
+      "key": "chain",
+      "type": "quiz",
+      "title": "Вытянутое дерево",
+      "question": "В простое дерево поиска по очереди добавили 1, 2, 3, 4, 5. Какой стала высота?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "Так было бы у сбалансированного дерева."
+        },
+        {
+          "text": "5",
+          "correct": true,
+          "explanation": "Каждое новое число больше всех, оно уходит вправо, и получается цепочка."
+        },
+        {
+          "text": "1",
+          "correct": false,
+          "explanation": "Высота равна 1 только у дерева из одного узла."
+        }
+      ]
+    },
+    {
+      "key": "bst",
+      "type": "code",
+      "title": "Дерево поиска",
+      "file": "bst.md",
+      "starter": "bst.start.cs",
+      "solution": "bst.solution.cs",
+      "hints": [
+        "В `Add` спускайтесь от корня: меньше — влево, больше — вправо, пока не найдёте пустое место.",
+        "Обход: перебрать `Walk(node.Left)` с `yield return`, затем само значение, затем `Walk(node.Right)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "bst.test.cs"
+      }
+    }
+  ]
+}

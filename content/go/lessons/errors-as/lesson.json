@@ -1,0 +1,53 @@
+{
+  "title": "Достать данные из ошибки",
+  "summary": "errors.As находит ошибку нужного типа под обёртками.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "as-func",
+      "type": "theory",
+      "title": "Ищем по типу",
+      "file": "as-func.md"
+    },
+    {
+      "key": "is-or-as",
+      "type": "quiz",
+      "title": "Is или As",
+      "question": "Нужно узнать, сколько секунд ждать перед повтором. Это число лежит в поле `After` ошибки типа `*RetryError`. Что использовать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`errors.Is(err, RetryError)`",
+          "correct": false,
+          "explanation": "`Is` сравнивает с конкретным значением, а не с типом."
+        },
+        {
+          "text": "`errors.As(err, &retryErr)`",
+          "correct": true,
+          "explanation": "После успеха можно прочитать `retryErr.After`."
+        },
+        {
+          "text": "`strings.Contains(err.Error(), \"retry\")`",
+          "correct": false,
+          "explanation": "Текст может измениться, и число из него придётся вырезать."
+        }
+      ]
+    },
+    {
+      "key": "retry-after",
+      "type": "code",
+      "title": "Когда повторить",
+      "file": "retry-after.md",
+      "starter": "retry-after.start.go",
+      "solution": "retry-after.solution.go",
+      "hints": [
+        "Утверждение типа видит только внешнюю ошибку, обёртки оно не разворачивает.",
+        "Объявите `var retry *RetryError` и вызовите `errors.As(err, &retry)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "retry-after.test.go"
+      }
+    }
+  ]
+}

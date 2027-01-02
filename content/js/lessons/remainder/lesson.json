@@ -1,0 +1,57 @@
+{
+  "title": "Найдите остаток",
+  "summary": "Оператор % для чётности, разбивки и последней цифры.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "remainder",
+      "type": "theory",
+      "title": "Зачем нужен остаток",
+      "file": "remainder.md"
+    },
+    {
+      "key": "last-digit",
+      "type": "quiz",
+      "title": "Остаток на практике",
+      "question": "Чему равно `48 % 10`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`4`",
+          "correct": false,
+          "explanation": "Это число полных десятков, остаток — то, что осталось после них."
+        },
+        {
+          "text": "`4.8`",
+          "correct": false,
+          "explanation": "Это результат деления, а не остаток."
+        },
+        {
+          "text": "`8`",
+          "correct": true,
+          "explanation": "В 48 четыре полных десятка, остаётся 8."
+        }
+      ]
+    },
+    {
+      "key": "eggs",
+      "type": "code",
+      "title": "Яйца в упаковке",
+      "file": "eggs.md",
+      "starter": "eggs.start.js",
+      "solution": "eggs.solution.js",
+      "hints": [
+        "Оператор остатка — `%`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Остаток от 137",
+            "expected": "Осталось: 7\n"
+          }
+        ]
+      }
+    }
+  ]
+}

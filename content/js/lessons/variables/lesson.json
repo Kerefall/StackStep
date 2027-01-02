@@ -1,0 +1,63 @@
+{
+  "title": "Сохраните значение под именем",
+  "summary": "Что такое переменная и чем отличаются let и const.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "let-const",
+      "type": "theory",
+      "title": "let и const",
+      "file": "let-const.md"
+    },
+    {
+      "key": "first-vars",
+      "type": "code",
+      "title": "Две переменные",
+      "file": "first-vars.md",
+      "starter": "first-vars.start.js",
+      "solution": "first-vars.solution.js",
+      "hints": [
+        "Значения не меняются, поэтому подойдёт `const`.",
+        "Текст пишется в кавычках, число — без них."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Переменные объявлены",
+            "expected": "Томск -7\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "const",
+      "type": "quiz",
+      "title": "Когда нужен let",
+      "question": "В какой программе обязательно нужен `let` вместо `const`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Переменная хранит дробное число",
+          "correct": false,
+          "explanation": "Тип значения не влияет на выбор между `let` и `const`."
+        },
+        {
+          "text": "Переменная хранит счёт игры и увеличивается после каждого гола",
+          "correct": true,
+          "explanation": "Переменной присваивают новое значение, а `const` это запрещает."
+        },
+        {
+          "text": "Переменная используется в десяти местах программы",
+          "correct": false,
+          "explanation": "Читать `const` можно сколько угодно раз."
+        },
+        {
+          "text": "Значение вычисляется из других переменных",
+          "correct": false,
+          "explanation": "`const total = price * count` — правильная запись. Важно только, что потом `total` не присваивают заново."
+        }
+      ]
+    }
+  ]
+}

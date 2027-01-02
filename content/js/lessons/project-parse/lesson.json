@@ -1,0 +1,44 @@
+{
+  "title": "Прочитайте выписку",
+  "summary": "Часть 1: разбор и проверка данных.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "plan",
+      "type": "theory",
+      "title": "Что мы строим",
+      "file": "plan.md"
+    },
+    {
+      "key": "parse-line",
+      "type": "code",
+      "title": "Одна строка выписки",
+      "file": "parse-line.md",
+      "starter": "parse-line.start.js",
+      "solution": "parse-line.solution.js",
+      "hints": [
+        "Дату проверит регулярное выражение `/^\\d{4}-\\d{2}-\\d{2}$/`.",
+        "`19.99 * 100` даёт дробь с погрешностью, округлите через `Math.round`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-line.test.js"
+      }
+    },
+    {
+      "key": "parse-all",
+      "type": "code",
+      "title": "Вся выписка",
+      "file": "parse-all.md",
+      "starter": "parse-all.start.js",
+      "solution": "parse-all.solution.js",
+      "hints": [
+        "`try` и `catch` нужны внутри цикла, для каждой строки отдельно."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-all.test.js"
+      }
+    }
+  ]
+}

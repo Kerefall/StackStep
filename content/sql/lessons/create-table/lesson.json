@@ -1,0 +1,60 @@
+{
+  "title": "Первая таблица: CREATE TABLE",
+  "summary": "Столбцы, типы и команды DDL.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "create",
+      "type": "theory",
+      "title": "CREATE TABLE",
+      "file": "create.md"
+    },
+    {
+      "key": "ddl-dml",
+      "type": "quiz",
+      "title": "DDL или DML",
+      "question": "Какие команды относятся к DDL? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`CREATE TABLE`",
+          "correct": true,
+          "explanation": "Создаёт структуру, это DDL."
+        },
+        {
+          "text": "`INSERT`",
+          "correct": false,
+          "explanation": "Добавляет данные, это DML."
+        },
+        {
+          "text": "`ALTER TABLE`",
+          "correct": true,
+          "explanation": "Меняет структуру, это DDL."
+        },
+        {
+          "text": "`UPDATE`",
+          "correct": false,
+          "explanation": "Меняет данные, это DML."
+        }
+      ]
+    },
+    {
+      "key": "create-reviews",
+      "type": "code",
+      "title": "Таблица отзывов",
+      "file": "create-reviews.md",
+      "starter": "create-reviews.start.sql",
+      "solution": "create-reviews.solution.sql",
+      "hints": [
+        "Обязательность задаёт `NOT NULL` после типа.",
+        "Последний столбец: `status TEXT NOT NULL DEFAULT 'new'`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "INSERT OR IGNORE INTO reviews (product_id, rating) VALUES (1, 5);\nINSERT OR IGNORE INTO reviews (product_id, rating) VALUES (NULL, 4);\nINSERT OR IGNORE INTO reviews (product_id, rating) VALUES (2, NULL);\nINSERT OR IGNORE INTO reviews (product_id, rating, comment, status) VALUES (3, 4, 'Хорошо', 'shown');\nSELECT * FROM reviews ORDER BY id;"
+      }
+    }
+  ]
+}

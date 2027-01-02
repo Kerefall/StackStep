@@ -1,0 +1,114 @@
+{
+  "title": "Практика: задачи с числами",
+  "summary": "Примените деление, остаток и логику в трёх задачах, где сложность растёт.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "boxes",
+      "type": "code",
+      "title": "Сколько нужно коробок",
+      "file": "boxes.md",
+      "starter": "boxes.start.py",
+      "solution": "boxes.solution.py",
+      "hints": [
+        "`cakes // size` считает только полные коробки, остаток теряется.",
+        "Прибавьте к числу пирожных `size - 1` и только потом делите нацело: неполная коробка «дотянется» до целой, а полные не изменятся."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "С остатком",
+            "stdin": "10\n4\n",
+            "expected": "3\n"
+          },
+          {
+            "name": "Ровно",
+            "stdin": "12\n4\n",
+            "expected": "3\n"
+          },
+          {
+            "name": "Одно пирожное",
+            "stdin": "1\n6\n",
+            "expected": "1\n"
+          },
+          {
+            "name": "Нет пирожных",
+            "stdin": "0\n6\n",
+            "expected": "0\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "digits-sum",
+      "type": "code",
+      "title": "Сумма цифр билета",
+      "file": "digits-sum.md",
+      "starter": "digits-sum.start.py",
+      "solution": "digits-sum.solution.py",
+      "hints": [
+        "Последняя цифра — `n % 10`, первая — `n // 100`.",
+        "Чтобы получить среднюю, сначала отбросьте последнюю: `n // 10`, затем возьмите последнюю цифру результата."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Разные цифры",
+            "stdin": "472\n",
+            "expected": "13\n"
+          },
+          {
+            "name": "Нули внутри",
+            "stdin": "100\n",
+            "expected": "1\n"
+          },
+          {
+            "name": "Все девятки",
+            "stdin": "999\n",
+            "expected": "27\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "leap",
+      "type": "code",
+      "title": "Високосный год",
+      "file": "leap.md",
+      "starter": "leap.start.py",
+      "solution": "leap.solution.py",
+      "hints": [
+        "«Делится на 4» записывают как `year % 4 == 0`.",
+        "Первая часть правила — два условия через `and`.",
+        "Исключение добавьте через `or`, а первую часть возьмите в скобки."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Обычный високосный",
+            "stdin": "2024\n",
+            "expected": "True\n"
+          },
+          {
+            "name": "Невисокосный",
+            "stdin": "2023\n",
+            "expected": "False\n"
+          },
+          {
+            "name": "Делится на 100",
+            "stdin": "1900\n",
+            "expected": "False\n"
+          },
+          {
+            "name": "Делится на 400",
+            "stdin": "2000\n",
+            "expected": "True\n"
+          }
+        ]
+      }
+    }
+  ]
+}

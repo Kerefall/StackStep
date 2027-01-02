@@ -1,0 +1,59 @@
+{
+  "title": "Лучшие в каждой группе",
+  "summary": "Два самых дорогих товара в каждой категории.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "top-n",
+      "type": "theory",
+      "title": "Рейтинг внутри группы",
+      "file": "top-n.md"
+    },
+    {
+      "key": "which-rank",
+      "type": "quiz",
+      "title": "Выбор функции",
+      "question": "Премию получают сотрудники с **двумя самыми высокими значениями** зарплаты в отделе, сколько бы человек их ни получало. Что подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`ROW_NUMBER() … <= 2`",
+          "correct": false,
+          "explanation": "Если вторую зарплату получают двое, один останется без премии."
+        },
+        {
+          "text": "`RANK() … <= 2`",
+          "correct": false,
+          "explanation": "Если наибольшая зарплата у двоих, следующий получит место 3 и выпадет."
+        },
+        {
+          "text": "`LIMIT 2`",
+          "correct": false,
+          "explanation": "Ограничит весь ответ, а не каждый отдел."
+        },
+        {
+          "text": "`DENSE_RANK() … <= 2`",
+          "correct": true,
+          "explanation": "Верно: места нумеруют разные значения."
+        }
+      ]
+    },
+    {
+      "key": "top-two-salaries",
+      "type": "code",
+      "title": "Две верхние зарплаты",
+      "file": "top-two-salaries.md",
+      "starter": "top-two-salaries.start.sql",
+      "solution": "top-two-salaries.solution.sql",
+      "hints": [
+        "Посчитайте место в CTE, отберите его снаружи.",
+        "В «Продажах» вторую зарплату получают двое, и нужны оба: подойдёт `DENSE_RANK`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "title": "Выровнять таблицу",
+  "summary": "Ширина поля, ведущие нули и строка вместо печати.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "width",
+      "type": "theory",
+      "title": "Ширина поля",
+      "file": "width.md"
+    },
+    {
+      "key": "format-choice",
+      "type": "quiz",
+      "title": "Подходящий шаблон",
+      "question": "Номер заказа `n := 58` нужно напечатать как `№0058`. Какой вызов подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`fmt.Printf(\"№%4d\\n\", n)`",
+          "correct": false,
+          "explanation": "Ширина правильная, но дополнение будет пробелами: `№  58`."
+        },
+        {
+          "text": "`fmt.Printf(\"№%.4f\\n\", n)`",
+          "correct": false,
+          "explanation": "`%f` предназначен для дробных чисел, для `int` получится пометка `%!f(int=0058)`."
+        },
+        {
+          "text": "`fmt.Println(\"№%04d\", n)`",
+          "correct": false,
+          "explanation": "`Println` не разбирает шаблоны и напечатает знак процента как обычный текст."
+        },
+        {
+          "text": "`fmt.Printf(\"№%04d\\n\", n)`",
+          "correct": true,
+          "explanation": "Ширина 4, а ноль перед ней означает дополнение нулями слева."
+        }
+      ]
+    },
+    {
+      "key": "sprintf",
+      "type": "theory",
+      "title": "Строка вместо печати",
+      "file": "sprintf.md"
+    },
+    {
+      "key": "receipt-line",
+      "type": "code",
+      "title": "Строка чека",
+      "file": "receipt-line.md",
+      "starter": "receipt-line.start.go",
+      "solution": "receipt-line.solution.go",
+      "hints": [
+        "Ширину задаёт число после `%`, минус выравнивает по левому краю.",
+        "Шаблон строки: `%-10s`, затем `%4.0f`, затем `%10.2f`, без пробелов между ними."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "чай 3 74.5\n",
+            "expected": "чай          3    223.50|\n"
+          },
+          {
+            "name": "Длинное название",
+            "stdin": "макароны 12 99.99\n",
+            "expected": "макароны    12   1199.88|\n"
+          },
+          {
+            "name": "Ноль штук",
+            "stdin": "сахар 0 60\n",
+            "expected": "сахар        0      0.00|\n"
+          }
+        ]
+      }
+    }
+  ]
+}

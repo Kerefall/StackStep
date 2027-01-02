@@ -1,0 +1,52 @@
+{
+  "title": "Добавьте вычисляемые поля",
+  "summary": "Геттеры, сеттеры и статические методы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "accessors",
+      "type": "theory",
+      "title": "get, set и static",
+      "file": "accessors.md"
+    },
+    {
+      "key": "static-call",
+      "type": "quiz",
+      "title": "Вызов статического метода",
+      "question": "Как вызвать `static compare(a, b)` класса `Version`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Version.compare(a, b)`",
+          "correct": true,
+          "explanation": "Статический метод принадлежит самому классу."
+        },
+        {
+          "text": "`new Version().compare(a, b)`",
+          "correct": false,
+          "explanation": "У экземпляров такого метода нет."
+        },
+        {
+          "text": "`a.compare(b)`",
+          "correct": false,
+          "explanation": "Это был бы обычный метод экземпляра."
+        }
+      ]
+    },
+    {
+      "key": "rect",
+      "type": "code",
+      "title": "Прямоугольник",
+      "file": "rect.md",
+      "starter": "rect.start.js",
+      "solution": "rect.solution.js",
+      "hints": [
+        "В заготовке площадь посчитана один раз. Геттер будет вычислять её при каждом чтении."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "rect.test.js"
+      }
+    }
+  ]
+}

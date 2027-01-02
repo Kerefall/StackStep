@@ -1,0 +1,53 @@
+{
+  "title": "Отмена: остановиться по просьбе",
+  "summary": "Прекращаем долгую работу, когда результат больше не нужен.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "token",
+      "type": "theory",
+      "title": "Жетон отмены",
+      "file": "token.md"
+    },
+    {
+      "key": "ignore",
+      "type": "quiz",
+      "title": "Метод не смотрит на жетон",
+      "question": "Метод принимает `CancellationToken`, но нигде его не использует. Что будет при отмене?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, метод доработает до конца",
+          "correct": true,
+          "explanation": "Отмена работает, только если код проверяет жетон или передаёт его дальше."
+        },
+        {
+          "text": "Среда остановит метод сама",
+          "correct": false,
+          "explanation": "Принудительной остановки нет."
+        },
+        {
+          "text": "Компилятор не соберёт программу",
+          "correct": false,
+          "explanation": "Неиспользуемый параметр не ошибка."
+        }
+      ]
+    },
+    {
+      "key": "process",
+      "type": "code",
+      "title": "Обработка с отменой",
+      "file": "process.md",
+      "starter": "process.start.cs",
+      "solution": "process.solution.cs",
+      "hints": [
+        "Проверка стоит в начале тела цикла, до `handle`.",
+        "Счётчик увеличивайте после успешной обработки."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "process.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Накопите результат",
+  "summary": "Сумма, счётчик и сборка строки в цикле.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "accumulator",
+      "type": "theory",
+      "title": "Переменная-накопитель",
+      "file": "accumulator.md"
+    },
+    {
+      "key": "inside",
+      "type": "quiz",
+      "title": "Место накопителя",
+      "question": "Что напечатает код?\n\n```js\nfor (let i = 1; i <= 3; i++) {\n  let sum = 0;\n  sum += i;\n  if (i === 3) console.log(sum);\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`6`",
+          "correct": false,
+          "explanation": "Так было бы, если объявить `sum` до цикла."
+        },
+        {
+          "text": "`3`",
+          "correct": true,
+          "explanation": "`sum` создаётся заново на каждой итерации, в последней к нулю прибавили 3."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "К нулю успели прибавить `i`."
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "type": "code",
+      "title": "Факториал",
+      "file": "product.md",
+      "starter": "product.start.js",
+      "solution": "product.solution.js",
+      "hints": [
+        "С какого значения начинать? Умножение на 0 всегда даёт 0."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Произведение от 1 до 6",
+            "expected": "720\n"
+          }
+        ]
+      }
+    }
+  ]
+}

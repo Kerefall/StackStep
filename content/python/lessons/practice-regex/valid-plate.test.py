@@ -1,0 +1,5 @@
+test("Регион из двух цифр", lambda: assert_equal(is_plate("А123ВС77"), True))
+test("Регион из трёх цифр", lambda: assert_equal(is_plate("М001ОР777"), True))
+test("Недопустимая буква", lambda: assert_equal(is_plate("Я123ВС77"), False))
+test("Лишний символ", lambda: assert_equal(is_plate("А123ВС7777"), False))
+test("Мало цифр", lambda: assert_equal(is_plate("А12ВС77"), False))

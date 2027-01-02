@@ -1,0 +1,53 @@
+{
+  "title": "Сопоставление: смотрим внутрь объекта",
+  "summary": "Выбираем действие по типу и свойствам объекта одним выражением.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "patterns",
+      "type": "theory",
+      "title": "Образцы в switch",
+      "file": "patterns.md"
+    },
+    {
+      "key": "not-null",
+      "type": "quiz",
+      "title": "Что проверяет образец",
+      "question": "Когда истинно `user is { Age: >= 18 }`, если `user` имеет тип `User?`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Всегда, когда `user` не `null`",
+          "correct": false,
+          "explanation": "Возраст тоже проверяется."
+        },
+        {
+          "text": "Когда `user` не `null` и возраст не меньше 18",
+          "correct": true,
+          "explanation": "Образец в фигурных скобках сначала убеждается, что объект есть."
+        },
+        {
+          "text": "При `null` возникнет ошибка",
+          "correct": false,
+          "explanation": "Образец с `null` просто не совпадёт, результат `false`."
+        }
+      ]
+    },
+    {
+      "key": "shipping",
+      "type": "code",
+      "title": "Тариф посылки",
+      "file": "shipping.md",
+      "starter": "shipping.start.cs",
+      "solution": "shipping.solution.cs",
+      "hints": [
+        "Каждое правило — строка с образцом в фигурных скобках, в том же порядке.",
+        "«Не Россия»: `{ Country: not \"RU\" } => 1500`. Справа от стрелки можно писать и `throw`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "shipping.test.cs"
+      }
+    }
+  ]
+}

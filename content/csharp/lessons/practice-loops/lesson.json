@@ -1,0 +1,83 @@
+{
+  "title": "Практика: циклы внутри циклов",
+  "summary": "Вкладываем один цикл в другой и решаем две задачи на повторение.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "nested",
+      "type": "theory",
+      "title": "Строки и столбцы",
+      "file": "nested.md"
+    },
+    {
+      "key": "stairs",
+      "type": "code",
+      "title": "Лестница",
+      "file": "stairs.md",
+      "starter": "stairs.start.cs",
+      "solution": "stairs.solution.cs",
+      "hints": [
+        "Сколько решёток в строке с номером `row`? Столько раз должен повториться внутренний цикл.",
+        "Решётки печатайте через `Write`, а после внутреннего цикла вызовите `Console.WriteLine()`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "четыре ступени",
+            "stdin": "4\n",
+            "expected": "#\n##\n###\n####\n"
+          },
+          {
+            "name": "одна",
+            "stdin": "1\n",
+            "expected": "#\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "prime",
+      "type": "code",
+      "title": "Простое ли число",
+      "file": "prime.md",
+      "starter": "prime.start.cs",
+      "solution": "prime.solution.cs",
+      "hints": [
+        "Если `n % d == 0`, число делится на `d`. Запомните это в `isPrime`.",
+        "Нашли делитель — дальше искать незачем, поможет `break`.",
+        "Печатать ответ нужно один раз, после цикла."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "простое",
+            "stdin": "13\n",
+            "expected": "простое\n"
+          },
+          {
+            "name": "составное",
+            "stdin": "91\n",
+            "expected": "не простое\n"
+          },
+          {
+            "name": "единица",
+            "stdin": "1\n",
+            "expected": "не простое\n"
+          },
+          {
+            "name": "двойка",
+            "stdin": "2\n",
+            "expected": "простое\n"
+          },
+          {
+            "name": "большое простое",
+            "stdin": "99991\n",
+            "expected": "простое\n"
+          }
+        ]
+      }
+    }
+  ]
+}

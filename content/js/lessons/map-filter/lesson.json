@@ -1,0 +1,52 @@
+{
+  "title": "Преобразуйте и отбирайте",
+  "summary": "Методы map и filter.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "map-filter-theory",
+      "type": "theory",
+      "title": "map и filter",
+      "file": "map-filter-theory.md"
+    },
+    {
+      "key": "map-length",
+      "type": "quiz",
+      "title": "Длина результата",
+      "question": "В массиве 8 элементов. Сколько элементов вернёт `map`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ровно 8",
+          "correct": true,
+          "explanation": "`map` заменяет каждый элемент результатом колбэка."
+        },
+        {
+          "text": "От 0 до 8",
+          "correct": false,
+          "explanation": "Так работает `filter`."
+        },
+        {
+          "text": "Зависит от колбэка",
+          "correct": false,
+          "explanation": "Если колбэк ничего не вернёт, элемент станет `undefined`, но место останется."
+        }
+      ]
+    },
+    {
+      "key": "discounts",
+      "type": "code",
+      "title": "Цены со скидкой",
+      "file": "discounts.md",
+      "starter": "discounts.start.js",
+      "solution": "discounts.solution.js",
+      "hints": [
+        "Сначала `filter`, потом `map`. При обратном порядке отбор пойдёт уже по сниженным ценам."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "discounts.test.js"
+      }
+    }
+  ]
+}

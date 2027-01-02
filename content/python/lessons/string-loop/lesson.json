@@ -1,0 +1,72 @@
+{
+  "title": "Перебираем строку по символам",
+  "summary": "Научитесь проходить по строке циклом и собирать новую.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "loop-chars",
+      "type": "theory",
+      "title": "for по строке",
+      "file": "loop-chars.md"
+    },
+    {
+      "key": "vowels",
+      "type": "code",
+      "title": "Гласные буквы",
+      "file": "vowels.md",
+      "starter": "vowels.start.py",
+      "solution": "vowels.solution.py",
+      "hints": [
+        "Сначала приведите строку к нижнему регистру.",
+        "Проверка символа: `ch in \"аеёиоуыэюя\"`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Фраза",
+            "stdin": "Ёжик в тумане\n",
+            "expected": "5\n"
+          },
+          {
+            "name": "Без гласных",
+            "stdin": "гр. ст.\n",
+            "expected": "0\n"
+          },
+          {
+            "name": "Заглавные",
+            "stdin": "АЭРОПОРТ\n",
+            "expected": "4\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "spaces-to-dash",
+      "type": "code",
+      "title": "Адрес страницы",
+      "file": "spaces-to-dash.md",
+      "starter": "spaces-to-dash.start.py",
+      "solution": "spaces-to-dash.solution.py",
+      "hints": [
+        "Переберите символы строки `title.lower()`.",
+        "Буквы и цифры дописывайте как есть, пробел — как дефис. Для остальных ничего не делайте."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Со знаками",
+            "stdin": "Python: первые шаги!\n",
+            "expected": "python-первые-шаги\n"
+          },
+          {
+            "name": "С цифрами",
+            "stdin": "Топ 10 книг\n",
+            "expected": "топ-10-книг\n"
+          }
+        ]
+      }
+    }
+  ]
+}

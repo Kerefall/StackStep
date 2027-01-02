@@ -1,0 +1,64 @@
+{
+  "title": "Вставляем значения в текст",
+  "summary": "Собираем фразы из текста и переменных с помощью интерполяции.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "dollar",
+      "type": "theory",
+      "title": "Знак доллара перед кавычкой",
+      "file": "dollar.md"
+    },
+    {
+      "key": "missing",
+      "type": "quiz",
+      "title": "Чего не хватает",
+      "question": "Переменная `price` равна 90. Какая команда напечатает `Цена: 90`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Console.WriteLine(\"Цена: {price}\");`",
+          "correct": false,
+          "explanation": "Без `$` напечатается сам текст `{price}`."
+        },
+        {
+          "text": "`Console.WriteLine($\"Цена: price\");`",
+          "correct": false,
+          "explanation": "Без фигурных скобок `price` — обычное слово."
+        },
+        {
+          "text": "`Console.WriteLine(Цена: {price});`",
+          "correct": false,
+          "explanation": "Текст должен быть в кавычках, это не скомпилируется."
+        },
+        {
+          "text": "`Console.WriteLine($\"Цена: {price}\");`",
+          "correct": true,
+          "explanation": "Есть и `$`, и фигурные скобки вокруг имени."
+        }
+      ]
+    },
+    {
+      "key": "ticket",
+      "type": "code",
+      "title": "Билет на поезд",
+      "file": "ticket.md",
+      "starter": "ticket.start.cs",
+      "solution": "ticket.solution.cs",
+      "hints": [
+        "Запустите заготовку и посмотрите, что напечаталось. Какого знака не хватает перед кавычкой?",
+        "Прибавить единицу можно прямо в скобках: `{car + 1}`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "билет",
+            "stdin": "",
+            "expected": "Поезд 742, вагон 5\nПассажир: Олег\nСледующий вагон: 6\n"
+          }
+        ]
+      }
+    }
+  ]
+}

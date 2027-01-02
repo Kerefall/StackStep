@@ -1,0 +1,53 @@
+{
+  "title": "Передайте функцию в функцию",
+  "summary": "Функции как значения и первые колбэки.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "callback-intro",
+      "type": "theory",
+      "title": "Функция как аргумент",
+      "file": "callback-intro.md"
+    },
+    {
+      "key": "callback",
+      "type": "quiz",
+      "title": "Передача функции",
+      "question": "Есть функция `repeat(times, action)` из урока и `const beep = () => console.log('бип');`. Как напечатать «бип» три раза?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`repeat(3, beep())`",
+          "correct": false,
+          "explanation": "`beep()` выполнится один раз сразу, а в `repeat` попадёт `undefined`. Вызов `undefined` как функции закончится ошибкой."
+        },
+        {
+          "text": "`repeat(3, 'beep')`",
+          "correct": false,
+          "explanation": "Строка с именем функции — это не функция, вызвать её нельзя."
+        },
+        {
+          "text": "`repeat(3, beep)`",
+          "correct": true,
+          "explanation": "Передаётся сама функция, а вызывает её уже `repeat`."
+        }
+      ]
+    },
+    {
+      "key": "count-if",
+      "type": "code",
+      "title": "Подсчёт по условию",
+      "file": "count-if.md",
+      "starter": "count-if.start.js",
+      "solution": "count-if.solution.js",
+      "hints": [
+        "Понадобится цикл `for` от `from` до `to` включительно и счётчик.",
+        "Внутри цикла: `if (check(n)) count++;`. Функция `check` вызывается так же, как любая другая."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "count-if.test.js"
+      }
+    }
+  ]
+}

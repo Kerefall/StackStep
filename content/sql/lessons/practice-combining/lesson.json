@@ -1,0 +1,41 @@
+{
+  "title": "Практика: отчёт с итогом",
+  "summary": "Сводная таблица со строкой «Итого».",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "revenue-with-total",
+      "type": "code",
+      "title": "Платежи с итогом",
+      "file": "revenue-with-total.md",
+      "starter": "revenue-with-total.start.sql",
+      "solution": "revenue-with-total.solution.sql",
+      "hints": [
+        "Итог — это отдельный запрос без `GROUP BY`. Добавьте его через `UNION ALL`.",
+        "Вместо статуса во втором запросе стоит текст `'итого'`, а `ORDER BY` остаётся один, в конце."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "plan-by-country",
+      "type": "code",
+      "title": "Тарифы по странам",
+      "file": "plan-by-country.md",
+      "starter": "plan-by-country.start.sql",
+      "solution": "plan-by-country.solution.sql",
+      "hints": [
+        "Каждый тариф — отдельная `SUM(CASE …)`.",
+        "Строчная «н» стоит после заглавных букв, поэтому `неизвестно` окажется последней без дополнительных усилий."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

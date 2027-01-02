@@ -1,0 +1,48 @@
+{
+  "title": "Познакомиться с bool и комплексными числами",
+  "summary": "Логический тип и редкий, но встроенный в язык тип complex128.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "bool-values",
+      "type": "theory",
+      "title": "Логические значения",
+      "file": "bool-values.md"
+    },
+    {
+      "key": "complex-numbers",
+      "type": "theory",
+      "title": "Комплексные числа",
+      "file": "complex-numbers.md"
+    },
+    {
+      "key": "bool-quiz",
+      "type": "quiz",
+      "title": "Сохранённое сравнение",
+      "question": "Какой тип и значение у `ok` после `ok := 7%2 == 1`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`int`, 1",
+          "correct": false,
+          "explanation": "Сначала вычисляется остаток, но затем он сравнивается, и результат — логический."
+        },
+        {
+          "text": "`bool`, `true`",
+          "correct": true,
+          "explanation": "7 делится на 2 с остатком 1, сравнение истинно."
+        },
+        {
+          "text": "`bool`, `false`",
+          "correct": false,
+          "explanation": "Остаток от деления 7 на 2 действительно равен 1."
+        },
+        {
+          "text": "Код не скомпилируется",
+          "correct": false,
+          "explanation": "Результат сравнения можно присвоить переменной."
+        }
+      ]
+    }
+  ]
+}

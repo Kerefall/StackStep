@@ -1,0 +1,59 @@
+{
+  "title": "Замена и разбиение по шаблону",
+  "summary": "Научитесь менять текст по шаблону и резать строку по нескольким разделителям.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "sub-split",
+      "type": "theory",
+      "title": "re.sub и re.split",
+      "file": "sub-split.md"
+    },
+    {
+      "key": "greedy",
+      "type": "theory",
+      "title": "Жадность",
+      "file": "greedy.md"
+    },
+    {
+      "key": "greedy-result",
+      "type": "quiz",
+      "title": "Жадный поиск",
+      "question": "Что напечатает программа?\n\n```python\nimport re\n\nprint(re.findall(r'\"(.*)\"', 'он сказал \"да\" и \"нет\"'))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`['да']`",
+          "correct": false,
+          "explanation": "`findall` ищет все совпадения, но первое заняло всю строку."
+        },
+        {
+          "text": "`['да', 'нет']`",
+          "correct": false,
+          "explanation": "Для этого нужен ленивый вариант: `\"(.*?)\"`."
+        },
+        {
+          "text": "`['да\" и \"нет']`",
+          "correct": true,
+          "explanation": "Жадная звёздочка дошла до последней кавычки."
+        }
+      ]
+    },
+    {
+      "key": "mask-phones",
+      "type": "code",
+      "title": "Скрыть телефоны",
+      "file": "mask-phones.md",
+      "starter": "mask-phones.start.py",
+      "solution": "mask-phones.solution.py",
+      "hints": [
+        "Плюс — служебный знак, в шаблоне он пишется `\\+`.",
+        "Последние две цифры возьмите в группу и подставьте через `\\1`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mask-phones.test.py"
+      }
+    }
+  ]
+}

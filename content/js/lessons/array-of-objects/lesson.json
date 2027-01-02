@@ -1,0 +1,28 @@
+{
+  "title": "Работайте со списком записей",
+  "summary": "Методы массивов для объектов и группировка.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "list",
+      "type": "theory",
+      "title": "Список объектов",
+      "file": "list.md"
+    },
+    {
+      "key": "expensive",
+      "type": "code",
+      "title": "Названия дорогих товаров",
+      "file": "expensive.md",
+      "starter": "expensive.start.js",
+      "solution": "expensive.solution.js",
+      "hints": [
+        "Три шага: `filter`, `toSorted`, `map`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "expensive.test.js"
+      }
+    }
+  ]
+}

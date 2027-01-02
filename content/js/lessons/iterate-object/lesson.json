@@ -1,0 +1,58 @@
+{
+  "title": "Переберите поля объекта",
+  "summary": "Object.keys, values, entries и цикл for...in.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "entries",
+      "type": "theory",
+      "title": "Ключи, значения и пары",
+      "file": "entries.md"
+    },
+    {
+      "key": "for-in",
+      "type": "theory",
+      "title": "Цикл for...in",
+      "file": "for-in.md"
+    },
+    {
+      "key": "in-of",
+      "type": "quiz",
+      "title": "for...in и for...of",
+      "question": "Что перебирает `for (const x in ['а', 'б'])`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Значения `'а'` и `'б'`",
+          "correct": false,
+          "explanation": "Значения перебирает `for...of`."
+        },
+        {
+          "text": "Строки `'0'` и `'1'`",
+          "correct": true,
+          "explanation": "`for...in` обходит ключи, у массива это индексы в виде строк."
+        },
+        {
+          "text": "Числа `0` и `1`",
+          "correct": false,
+          "explanation": "Ключи объектов — строки, поэтому `x + 1` даст `'01'`."
+        }
+      ]
+    },
+    {
+      "key": "total-stock",
+      "type": "code",
+      "title": "Сумма остатков",
+      "file": "total-stock.md",
+      "starter": "total-stock.start.js",
+      "solution": "total-stock.solution.js",
+      "hints": [
+        "`Object.values(stock)` даёт массив чисел, дальше поможет `reduce`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "total-stock.test.js"
+      }
+    }
+  ]
+}

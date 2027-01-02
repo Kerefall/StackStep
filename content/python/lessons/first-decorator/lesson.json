@@ -1,0 +1,54 @@
+{
+  "title": "Декоратор: обернуть функцию",
+  "summary": "Поймёте запись с @ и напишете первый декоратор.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "wrap",
+      "type": "theory",
+      "title": "Добавить поведение снаружи",
+      "file": "wrap.md"
+    },
+    {
+      "key": "missing-return",
+      "type": "quiz",
+      "title": "Чего не хватает",
+      "question": "Что напечатает программа?\n\n```python\ndef quiet(fn):\n    def wrapper(*args):\n        fn(*args)\n    return wrapper\n\n@quiet\ndef double(x):\n    return x * 2\n\nprint(double(4))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`8`",
+          "correct": false,
+          "explanation": "Исходная функция вернула 8, но обёртка его потеряла."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "С точки зрения Python всё верно, функция просто ничего не возвращает."
+        },
+        {
+          "text": "`None`",
+          "correct": true,
+          "explanation": "Обёртка вызвала функцию, но результат не вернула. Нужно `return fn(*args)`."
+        }
+      ]
+    },
+    {
+      "key": "count-calls",
+      "type": "code",
+      "title": "Считаем вызовы",
+      "file": "count-calls.md",
+      "starter": "count-calls.start.py",
+      "solution": "count-calls.solution.py",
+      "hints": [
+        "Функции можно добавить атрибут: `wrapper.calls = 0`.",
+        "Увеличивайте его внутри обёртки перед вызовом исходной функции.",
+        "Не забудьте `@wraps(fn)` и `return`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "count-calls.test.py"
+      }
+    }
+  ]
+}

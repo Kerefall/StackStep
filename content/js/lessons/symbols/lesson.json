@@ -1,0 +1,52 @@
+{
+  "title": "Создайте уникальный ключ",
+  "summary": "Тип symbol и встроенные символы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "symbol",
+      "type": "theory",
+      "title": "Символ — значение, равное только себе",
+      "file": "symbol.md"
+    },
+    {
+      "key": "symbol-eq",
+      "type": "quiz",
+      "title": "Уникальность",
+      "question": "Почему два символа с одинаковым описанием не равны?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Описание — только подпись, а каждый вызов `Symbol()` создаёт новое значение",
+          "correct": true,
+          "explanation": "Общий символ по имени даёт `Symbol.for`."
+        },
+        {
+          "text": "Символы сравнивают через `==`",
+          "correct": false,
+          "explanation": "Результат будет тем же: значения разные."
+        },
+        {
+          "text": "Описание должно быть числом",
+          "correct": false,
+          "explanation": "Обычно это строка, и на равенство она не влияет."
+        }
+      ]
+    },
+    {
+      "key": "mark",
+      "type": "code",
+      "title": "Незаметная метка",
+      "file": "mark.md",
+      "starter": "mark.start.js",
+      "solution": "mark.solution.js",
+      "hints": [
+        "Создайте один символ вне функций и используйте его как ключ в квадратных скобках."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mark.test.js"
+      }
+    }
+  ]
+}

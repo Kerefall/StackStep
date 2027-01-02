@@ -1,0 +1,57 @@
+{
+  "title": "Практика: разбираем тексты",
+  "summary": "Примените шаблоны, группы и замены в трёх задачах.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "valid-plate",
+      "type": "code",
+      "title": "Автомобильный номер",
+      "file": "valid-plate.md",
+      "starter": "valid-plate.start.py",
+      "solution": "valid-plate.solution.py",
+      "hints": [
+        "Набор букв запишите в квадратных скобках.",
+        "Полную проверку делает `fullmatch`, а `bool` превратит результат в `True` или `False`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "valid-plate.test.py"
+      }
+    },
+    {
+      "key": "parse-log-regex",
+      "type": "code",
+      "title": "Строка веб-сервера",
+      "file": "parse-log-regex.md",
+      "starter": "parse-log-regex.start.py",
+      "solution": "parse-log-regex.solution.py",
+      "hints": [
+        "Дайте группам имена: метод `groupdict()` сразу вернёт словарь.",
+        "`\\S*` — любые непробельные символы, подходит для пути.",
+        "`re.compile` сохраняет готовый шаблон в переменную, если он нужен много раз."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-log-regex.test.py"
+      }
+    },
+    {
+      "key": "template",
+      "type": "code",
+      "title": "Шаблон письма",
+      "file": "template.md",
+      "starter": "template.start.py",
+      "solution": "template.solution.py",
+      "hints": [
+        "В `re.sub` вместо строки замены передайте функцию.",
+        "`m.group(1)` — имя, `m.group(0)` — весь фрагмент со скобками.",
+        "Функция замены обязана вернуть строку, числа оборачивайте в `str`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "template.test.py"
+      }
+    }
+  ]
+}

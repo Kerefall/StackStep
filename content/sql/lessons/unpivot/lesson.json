@@ -1,0 +1,59 @@
+{
+  "title": "Столбцы в строки: unpivot",
+  "summary": "Превращаем широкую таблицу в длинную.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "unpivot",
+      "type": "theory",
+      "title": "Обратный разворот",
+      "file": "unpivot.md"
+    },
+    {
+      "key": "order-dates-long",
+      "type": "code",
+      "title": "Даты в длинном виде",
+      "file": "order-dates-long.md",
+      "starter": "order-dates-long.start.sql",
+      "solution": "order-dates-long.solution.sql",
+      "hints": [
+        "Добавьте второй запрос для `returned_on` через `UNION ALL`.",
+        "Во втором запросе исключите невозвращённые книги, а сортировку поставьте один раз в конце."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "pivot-or-unpivot",
+      "type": "quiz",
+      "title": "Какой разворот нужен",
+      "question": "В таблице `temperatures` столбцы `city`, `jan`, `feb`, `mar`. Нужно найти средний показатель по всем месяцам и городам. Что поможет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Pivot: месяцы и так должны стать столбцами.",
+          "correct": false,
+          "explanation": "Они уже столбцы, это и мешает."
+        },
+        {
+          "text": "Ничего: `AVG(jan, feb, mar)` посчитает среднее.",
+          "correct": false,
+          "explanation": "`AVG` принимает один аргумент и считает по строкам."
+        },
+        {
+          "text": "Unpivot: получить строки «город, месяц, температура» и взять `AVG`.",
+          "correct": true,
+          "explanation": "Верно: после разворота хватает одного агрегата."
+        },
+        {
+          "text": "`GROUP BY jan, feb, mar`.",
+          "correct": false,
+          "explanation": "Это сгруппирует города с одинаковыми наборами температур."
+        }
+      ]
+    }
+  ]
+}

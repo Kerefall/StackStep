@@ -1,0 +1,47 @@
+{
+  "title": "Практика: цепочка обработки",
+  "summary": "Собираем настраиваемый обработчик текста из маленьких функций.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "recap",
+      "type": "quiz",
+      "title": "Сколько раз вызовется",
+      "question": "Делегат собран так: `Action a = Ring; a += Ring; a -= Ring;`. Сколько раз выполнится `Ring` при вызове `a()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ни разу",
+          "correct": false,
+          "explanation": "`-=` убирает одну подписку, а их было две."
+        },
+        {
+          "text": "Один раз",
+          "correct": true,
+          "explanation": "Две добавили, одну убрали."
+        },
+        {
+          "text": "Два раза",
+          "correct": false,
+          "explanation": "Последняя команда удалила одну из них."
+        }
+      ]
+    },
+    {
+      "key": "pipeline",
+      "type": "code",
+      "title": "Конвейер",
+      "file": "pipeline.md",
+      "starter": "pipeline.start.cs",
+      "solution": "pipeline.solution.cs",
+      "hints": [
+        "`return this;` позволяет продолжить цепочку. В методах осталось сохранить шаг в список.",
+        "`AddIf` можно выразить через `Add`: лямбда проверяет условие и либо применяет шаг, либо возвращает значение как есть."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "pipeline.test.cs"
+      }
+    }
+  ]
+}

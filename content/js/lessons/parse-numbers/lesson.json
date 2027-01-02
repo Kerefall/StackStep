@@ -1,0 +1,57 @@
+{
+  "title": "Разбирайте числа в тексте",
+  "summary": "parseInt, parseFloat и системы счисления.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "parse",
+      "type": "theory",
+      "title": "Number или parseInt",
+      "file": "parse.md"
+    },
+    {
+      "key": "strict-parse",
+      "type": "quiz",
+      "title": "Строгость",
+      "question": "Пользователь в поле «возраст» ввёл `30 лет`. Какой вызов сообщит о неправильном вводе?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Number('30 лет')`",
+          "correct": true,
+          "explanation": "Вернёт `NaN`, и ошибку можно показать пользователю."
+        },
+        {
+          "text": "`Number.parseInt('30 лет', 10)`",
+          "correct": false,
+          "explanation": "Вернёт 30 и не заметит лишнего текста."
+        },
+        {
+          "text": "`Number.parseFloat('30 лет')`",
+          "correct": false,
+          "explanation": "Тоже остановится на пробеле и вернёт 30."
+        }
+      ]
+    },
+    {
+      "key": "binary",
+      "type": "code",
+      "title": "Размер и цвет",
+      "file": "binary.md",
+      "starter": "binary.start.js",
+      "solution": "binary.solution.js",
+      "hints": [
+        "Для цвета основание равно 16: `Number.parseInt(red, 16)`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Числа разобраны",
+            "expected": "120\n31\n11111\n"
+          }
+        ]
+      }
+    }
+  ]
+}

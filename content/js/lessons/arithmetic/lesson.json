@@ -1,0 +1,57 @@
+{
+  "title": "Считайте с помощью операторов",
+  "summary": "Действия, степень и порядок вычислений.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "operators",
+      "type": "theory",
+      "title": "Арифметические операторы",
+      "file": "operators.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Порядок действий",
+      "question": "Чему равно `2 + 6 / 2 ** 2`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`16`",
+          "correct": false,
+          "explanation": "Так получится, если идти слева направо. Степень и деление выполняются раньше сложения."
+        },
+        {
+          "text": "`3.5`",
+          "correct": true,
+          "explanation": "Сначала `2 ** 2` = 4, затем 6 / 4 = 1.5, затем + 2."
+        },
+        {
+          "text": "`11`",
+          "correct": false,
+          "explanation": "Степень сильнее деления: сначала 2 ** 2, а не 6 / 2."
+        }
+      ]
+    },
+    {
+      "key": "average",
+      "type": "code",
+      "title": "Средняя оценка",
+      "file": "average.md",
+      "starter": "average.start.js",
+      "solution": "average.solution.js",
+      "hints": [
+        "Сейчас на 3 делится только последняя оценка. Помогут скобки."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Среднее посчитано",
+            "expected": "4\n"
+          }
+        ]
+      }
+    }
+  ]
+}

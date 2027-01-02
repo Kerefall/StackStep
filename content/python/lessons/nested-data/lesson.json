@@ -1,0 +1,75 @@
+{
+  "title": "Данные внутри данных",
+  "summary": "Научитесь читать вложенные словари и списки, в которых приходят реальные данные.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "nested-structures",
+      "type": "theory",
+      "title": "Список словарей",
+      "file": "nested-structures.md"
+    },
+    {
+      "key": "path",
+      "type": "quiz",
+      "title": "Путь к значению",
+      "question": "Дан словарь `user = {\"name\": \"Ян\", \"phones\": [{\"type\": \"дом\", \"number\": \"111\"}]}`. Как получить номер телефона?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`user[1][0][\"number\"]`",
+          "correct": false,
+          "explanation": "Словарь ищет по ключу, а ключа `1` нет."
+        },
+        {
+          "text": "`user[\"phones\"][0][\"number\"]`",
+          "correct": true,
+          "explanation": "Ключ `phones` даёт список, `[0]` — первый словарь в нём, `number` — само значение."
+        },
+        {
+          "text": "`user[\"phones\"][\"number\"]`",
+          "correct": false,
+          "explanation": "`phones` — список, у него нет строковых индексов. Будет `TypeError`."
+        },
+        {
+          "text": "`user[\"number\"]`",
+          "correct": false,
+          "explanation": "Ключ `number` лежит глубже, на верхнем уровне его нет."
+        }
+      ]
+    },
+    {
+      "key": "cheapest",
+      "type": "code",
+      "title": "Самый дешёвый рейс",
+      "file": "cheapest.md",
+      "starter": "cheapest.start.py",
+      "solution": "cheapest.solution.py",
+      "hints": [
+        "Храните в `best` весь словарь рейса, а не только цену.",
+        "Пока `best` равен `None`, подходит любой рейс в нужный город.",
+        "Условие `best is None or ...` не даст обратиться к цене раньше времени."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Три рейса",
+            "stdin": "Сочи\n",
+            "expected": "C3\n"
+          },
+          {
+            "name": "Один рейс",
+            "stdin": "Казань\n",
+            "expected": "B7\n"
+          },
+          {
+            "name": "Нет рейсов",
+            "stdin": "Томск\n",
+            "expected": "нет рейсов\n"
+          }
+        ]
+      }
+    }
+  ]
+}

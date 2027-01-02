@@ -1,0 +1,58 @@
+{
+  "title": "Собрать интерфейс из маленьких",
+  "summary": "Встраивание интерфейсов на примере io.Reader и io.Writer.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "embed-interfaces",
+      "type": "theory",
+      "title": "Интерфейс внутри интерфейса",
+      "file": "embed-interfaces.md"
+    },
+    {
+      "key": "minimal",
+      "type": "quiz",
+      "title": "Что просить у параметра",
+      "question": "Функция считает строки в тексте из файла, сети или памяти. Какой тип параметра лучше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`*os.File`",
+          "correct": false,
+          "explanation": "Тогда текст из памяти или сети не передать."
+        },
+        {
+          "text": "`io.Reader`",
+          "correct": true,
+          "explanation": "Функции нужно только чтение, а подходит любой источник."
+        },
+        {
+          "text": "`io.ReadWriteCloser`",
+          "correct": false,
+          "explanation": "Лишние требования: писать и закрывать функция не собирается."
+        },
+        {
+          "text": "`any`",
+          "correct": false,
+          "explanation": "Компилятор не проверит, что из значения можно читать."
+        }
+      ]
+    },
+    {
+      "key": "door-lock",
+      "type": "code",
+      "title": "Умный замок",
+      "file": "door-lock.md",
+      "starter": "door-lock.start.go",
+      "solution": "door-lock.solution.go",
+      "hints": [
+        "Второй интерфейс добавляется отдельной строкой в `SafeDoor`.",
+        "Результаты склейте: `d.Lock() + \", \" + d.Arm()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "door-lock.test.go"
+      }
+    }
+  ]
+}

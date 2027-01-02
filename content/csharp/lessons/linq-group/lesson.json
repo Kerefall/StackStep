@@ -1,0 +1,53 @@
+{
+  "title": "Группируем данные",
+  "summary": "Раскладываем элементы по группам и считаем итоги в каждой.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "group",
+      "type": "theory",
+      "title": "GroupBy",
+      "file": "group.md"
+    },
+    {
+      "key": "group-count",
+      "type": "quiz",
+      "title": "Сколько групп",
+      "question": "`string[] w = [\"кот\", \"дом\", \"лес\", \"река\", \"сад\"];` Сколько групп даст `w.GroupBy(x => x.Length)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "5",
+          "correct": false,
+          "explanation": "Группа создаётся на каждый **ключ**, а не на каждый элемент."
+        },
+        {
+          "text": "2",
+          "correct": true,
+          "explanation": "Длины бывают только 3 и 4."
+        },
+        {
+          "text": "1",
+          "correct": false,
+          "explanation": "У слова «река» длина другая."
+        }
+      ]
+    },
+    {
+      "key": "by-city",
+      "type": "code",
+      "title": "Средний чек по городам",
+      "file": "by-city.md",
+      "starter": "by-city.start.cs",
+      "solution": "by-city.solution.cs",
+      "hints": [
+        "После `GroupBy` к группам можно применить `Where(g => g.Count() >= 2)`.",
+        "Закончите цепочку `ToDictionary`, где ключ — `g.Key`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "by-city.test.cs"
+      }
+    }
+  ]
+}

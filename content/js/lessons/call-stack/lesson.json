@@ -1,0 +1,61 @@
+{
+  "title": "Загляните в стек вызовов",
+  "summary": "Как движок запоминает, куда вернуться.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "stack",
+      "type": "theory",
+      "title": "Стек вызовов",
+      "file": "stack.md"
+    },
+    {
+      "key": "lexical",
+      "type": "quiz",
+      "title": "Чья переменная",
+      "question": "Что напечатает код?\n\n```js\nconst city = 'Псков';\nfunction showCity() {\n  return city;\n}\nfunction run() {\n  const city = 'Тула';\n  return showCity();\n}\nconsole.log(run());\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Псков`",
+          "correct": true,
+          "explanation": "`showCity` видит переменные места, где написана, а не места, откуда вызвана."
+        },
+        {
+          "text": "`Тула`",
+          "correct": false,
+          "explanation": "Переменная внутри `run` доступна только коду, написанному внутри `run`."
+        },
+        {
+          "text": "Ошибка: два имени `city`",
+          "correct": false,
+          "explanation": "Области разные, поэтому имена не мешают друг другу."
+        }
+      ]
+    },
+    {
+      "key": "top",
+      "type": "quiz",
+      "title": "Вершина стека",
+      "question": "Функция `a` вызвала `b`, а `b` вызвала `c`. В `c` произошла ошибка. Какая функция указана в сообщении первой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`a`, с неё всё началось",
+          "correct": false,
+          "explanation": "Она внизу списка."
+        },
+        {
+          "text": "`c`, она на вершине стека",
+          "correct": true,
+          "explanation": "Дальше перечислены те, кто ждёт её завершения: `b`, затем `a`."
+        },
+        {
+          "text": "Порядок случайный",
+          "correct": false,
+          "explanation": "Стек всегда показывает точную цепочку вызовов."
+        }
+      ]
+    }
+  ]
+}

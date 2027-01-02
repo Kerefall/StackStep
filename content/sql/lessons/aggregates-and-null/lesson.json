@@ -1,0 +1,65 @@
+{
+  "title": "Агрегаты и пустые значения",
+  "summary": "Что происходит с NULL и пустым набором.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "skip-null",
+      "type": "theory",
+      "title": "Агрегаты пропускают NULL",
+      "file": "skip-null.md"
+    },
+    {
+      "key": "average-null",
+      "type": "quiz",
+      "title": "Средняя оценка",
+      "question": "Отзыв может быть без оценки, тогда в `rating` стоит `NULL`. В таблице четыре отзыва: 5, 3, `NULL`, 4. Чему равен `AVG(rating)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "Так было бы, если считать пропуск нулём: 12 / 4. `AVG` пропуски не учитывает."
+        },
+        {
+          "text": "4",
+          "correct": true,
+          "explanation": "Верно: (5 + 3 + 4) / 3. Строка без оценки не участвует ни в сумме, ни в количестве."
+        },
+        {
+          "text": "`NULL`, потому что среди значений есть `NULL`",
+          "correct": false,
+          "explanation": "Так ведёт себя оператор `+`, но агрегаты `NULL` пропускают."
+        },
+        {
+          "text": "Запрос завершится ошибкой",
+          "correct": false,
+          "explanation": "Пропуски для агрегатных функций — обычное дело."
+        }
+      ]
+    },
+    {
+      "key": "empty-set",
+      "type": "theory",
+      "title": "Пустой набор",
+      "file": "empty-set.md"
+    },
+    {
+      "key": "refund-sum",
+      "type": "code",
+      "title": "Возвраты пользователя",
+      "file": "refund-sum.md",
+      "starter": "refund-sum.start.sql",
+      "solution": "refund-sum.solution.sql",
+      "hints": [
+        "Сумма пустого набора — `NULL`.",
+        "Оберните сумму в `COALESCE(…, 0)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Узнайте, откуда берутся методы",
+  "summary": "Прототип объекта и цепочка поиска.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "chain",
+      "type": "theory",
+      "title": "Цепочка прототипов",
+      "file": "chain.md"
+    },
+    {
+      "key": "write",
+      "type": "theory",
+      "title": "Запись идёт в сам объект",
+      "file": "write.md"
+    },
+    {
+      "key": "lookup",
+      "type": "quiz",
+      "title": "Поиск поля",
+      "question": "У `box` прототип `base`, в `base` есть `size: 1`, в `box` поля `size` нет. Что изменит `box.size = 5`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Поле `size` в `base`",
+          "correct": false,
+          "explanation": "Запись обычного поля не затрагивает прототип."
+        },
+        {
+          "text": "У `box` появится собственное поле `size`",
+          "correct": true,
+          "explanation": "Оно заслонит унаследованное, а `base.size` останется 1."
+        },
+        {
+          "text": "Ничего: поле наследуется и доступно только для чтения",
+          "correct": false,
+          "explanation": "Обычное унаследованное поле можно заслонить своим."
+        }
+      ]
+    },
+    {
+      "key": "inherit",
+      "type": "code",
+      "title": "Роль по образцу",
+      "file": "inherit.md",
+      "starter": "inherit.start.js",
+      "solution": "inherit.solution.js",
+      "hints": [
+        "Spread копирует поля, а нужна связь через прототип: `Object.create(proto)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "inherit.test.js"
+      }
+    }
+  ]
+}

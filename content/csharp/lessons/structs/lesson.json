@@ -1,0 +1,53 @@
+{
+  "title": "Структуры: свои маленькие значения",
+  "summary": "Создаём значимый тип и решаем, когда он уместен.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "struct",
+      "type": "theory",
+      "title": "Класс, который копируется",
+      "file": "struct.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Класс или структура",
+      "question": "Какой тип разумнее сделать структурой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Пользователь с профилем, адресом и историей заказов",
+          "correct": false,
+          "explanation": "Большой объект будет копироваться при каждой передаче."
+        },
+        {
+          "text": "Координата на карте: широта и долгота",
+          "correct": true,
+          "explanation": "Маленькое неизменяемое значение, которое сравнивают по содержимому."
+        },
+        {
+          "text": "Корзина, куда добавляют товары",
+          "correct": false,
+          "explanation": "Она меняется, а копии структур будут жить своей жизнью."
+        }
+      ]
+    },
+    {
+      "key": "vector",
+      "type": "code",
+      "title": "Перемещение по карте",
+      "file": "vector.md",
+      "starter": "vector.start.cs",
+      "solution": "vector.solution.cs",
+      "hints": [
+        "`Move` создаёт новую позицию: `new Position(X + dx, Y + dy)`.",
+        "Сложите модули разностей по `X` и по `Y`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "vector.test.cs"
+      }
+    }
+  ]
+}

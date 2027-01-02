@@ -1,0 +1,41 @@
+{
+  "title": "Проект: активность",
+  "summary": "Активные пользователи по месяцам и их вовлечённость.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "monthly-active",
+      "type": "code",
+      "title": "Активные за месяц",
+      "file": "monthly-active.md",
+      "starter": "monthly-active.start.sql",
+      "solution": "monthly-active.solution.sql",
+      "hints": [
+        "Один пользователь смотрит много раз, а посчитать его нужно однажды.",
+        "`AVG(minutes)` — это минуты на просмотр. На пользователя: `SUM(minutes) * 1.0 / COUNT(DISTINCT user_id)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "user-segments",
+      "type": "code",
+      "title": "Сегменты пользователей",
+      "file": "user-segments.md",
+      "starter": "user-segments.start.sql",
+      "solution": "user-segments.solution.sql",
+      "hints": [
+        "Сначала минуты каждого пользователя в CTE, начиная с `users LEFT JOIN views`.",
+        "Затем сегмент через `CASE` и группировка по этому же выражению."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

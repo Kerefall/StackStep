@@ -1,0 +1,53 @@
+{
+  "title": "Специальные методы: объект как встроенный",
+  "summary": "Научитесь задавать вывод, сложение и длину для своих объектов.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "dunder",
+      "type": "theory",
+      "title": "Методы с двойным подчёркиванием",
+      "file": "dunder.md"
+    },
+    {
+      "key": "default-eq",
+      "type": "quiz",
+      "title": "Равны ли объекты",
+      "question": "Что напечатает программа?\n\n```python\nclass Point:\n    def __init__(self, x):\n        self.x = x\n\nprint(Point(1) == Point(1))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`True`",
+          "correct": false,
+          "explanation": "Python сам не смотрит на атрибуты, сравнение нужно описать."
+        },
+        {
+          "text": "`False`",
+          "correct": true,
+          "explanation": "Метода `__eq__` нет, поэтому сравнивается, один ли это объект."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Сравнивать через `==` можно любые объекты."
+        }
+      ]
+    },
+    {
+      "key": "playlist-dunder",
+      "type": "code",
+      "title": "Плейлист как список",
+      "file": "playlist-dunder.md",
+      "starter": "playlist-dunder.start.py",
+      "solution": "playlist-dunder.solution.py",
+      "hints": [
+        "Каждый специальный метод здесь — одна строка, которая обращается к `self.songs`.",
+        "`self.songs + other.songs` создаёт новый список, остаётся обернуть его в `Playlist`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "playlist-dunder.test.py"
+      }
+    }
+  ]
+}

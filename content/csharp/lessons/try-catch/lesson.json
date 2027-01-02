@@ -1,0 +1,53 @@
+{
+  "title": "Ловим ошибку и продолжаем",
+  "summary": "Обрабатываем исключения, не давая программе упасть.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "try",
+      "type": "theory",
+      "title": "Когда что-то пошло не так",
+      "file": "try.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Что выполнится",
+      "question": "Что напечатает код?\n\n```csharp\ntry\n{\n    Console.Write(\"1\");\n    int[] a = [1];\n    Console.Write(a[5]);\n    Console.Write(\"2\");\n}\ncatch (IndexOutOfRangeException)\n{\n    Console.Write(\"3\");\n}\nConsole.Write(\"4\");\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1234`",
+          "correct": false,
+          "explanation": "После ошибки остаток `try` не выполняется, двойки не будет."
+        },
+        {
+          "text": "`13`",
+          "correct": false,
+          "explanation": "После `catch` программа продолжает работу."
+        },
+        {
+          "text": "`134`",
+          "correct": true,
+          "explanation": "Единица, затем ошибка, `catch` печатает 3, и выполнение идёт дальше."
+        }
+      ]
+    },
+    {
+      "key": "safe-get",
+      "type": "code",
+      "title": "Безопасный калькулятор",
+      "file": "safe-get.md",
+      "starter": "safe-get.start.cs",
+      "solution": "safe-get.solution.cs",
+      "hints": [
+        "Поместите в `try` и разбор чисел, и вычисление.",
+        "Действие выбирает `switch`-выражение по `parts[1]`. Последний вариант может быть `_`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "safe-get.test.cs"
+      }
+    }
+  ]
+}

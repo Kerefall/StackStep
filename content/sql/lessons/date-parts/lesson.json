@@ -1,0 +1,65 @@
+{
+  "title": "Достаём год и месяц",
+  "summary": "DATEPART, EXTRACT и STRFTIME.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "parts",
+      "type": "theory",
+      "title": "Часть даты",
+      "file": "parts.md"
+    },
+    {
+      "key": "month-filter",
+      "type": "quiz",
+      "title": "Март в SQLite",
+      "question": "Нужны заказы, созданные в марте 2024 года. Какие условия дадут верный ответ в SQLite? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`created_at >= '2024-03-01' AND created_at < '2024-04-01'`",
+          "correct": true,
+          "explanation": "Верно, и к тому же такое условие может использовать индекс."
+        },
+        {
+          "text": "`STRFTIME('%m', created_at) = 3`",
+          "correct": false,
+          "explanation": "`STRFTIME` возвращает текст `'03'`. Числу 3 он не равен, и год тут тоже не проверяется."
+        },
+        {
+          "text": "`STRFTIME('%Y-%m', created_at) = '2024-03'`",
+          "correct": true,
+          "explanation": "Ответ верный, хотя обычный индекс по `created_at` не поможет."
+        },
+        {
+          "text": "`STRFTIME('%Y-%M', created_at) = '2024-03'`",
+          "correct": false,
+          "explanation": "`%M` — это минуты. У даты без времени там всегда `00`."
+        }
+      ]
+    },
+    {
+      "key": "signup-months",
+      "type": "code",
+      "title": "Месяцы регистрации",
+      "file": "signup-months.md",
+      "starter": "signup-months.start.sql",
+      "solution": "signup-months.solution.sql",
+      "hints": [
+        "Нужна функция `STRFTIME` с форматом из года и месяца.",
+        "Формат — `'%Y-%m'`, первая буква заглавная, вторая строчная."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "function-in-where",
+      "type": "theory",
+      "title": "Функция в условии",
+      "file": "function-in-where.md"
+    }
+  ]
+}

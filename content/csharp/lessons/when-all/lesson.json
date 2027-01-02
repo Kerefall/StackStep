@@ -1,0 +1,53 @@
+{
+  "title": "Несколько ожиданий одновременно",
+  "summary": "Запускаем независимые задачи вместе и ждём все сразу.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "all",
+      "type": "theory",
+      "title": "Сначала запустить, потом ждать",
+      "file": "all.md"
+    },
+    {
+      "key": "time",
+      "type": "quiz",
+      "title": "Сколько ждать",
+      "question": "Запросы занимают 300 и 500 мс, друг от друга не зависят. Сколько примерно займёт каждый способ?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Два `await` подряд — 500, `WhenAll` — 800",
+          "correct": false,
+          "explanation": "Всё наоборот: подряд время складывается."
+        },
+        {
+          "text": "Два `await` подряд — 800, `WhenAll` — 500",
+          "correct": true,
+          "explanation": "По очереди время складывается, вместе оно равно самому долгому."
+        },
+        {
+          "text": "В обоих случаях 800",
+          "correct": false,
+          "explanation": "`WhenAll` ждёт задачи, которые уже идут одновременно."
+        }
+      ]
+    },
+    {
+      "key": "load-all",
+      "type": "code",
+      "title": "Загрузить всё сразу",
+      "file": "load-all.md",
+      "starter": "load-all.start.cs",
+      "solution": "load-all.solution.cs",
+      "hints": [
+        "`names.Select(load)` создаёт по задаче на каждое имя.",
+        "`await Task.WhenAll(...)` вернёт массив чисел, останется вызвать `Sum()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "load-all.test.cs"
+      }
+    }
+  ]
+}

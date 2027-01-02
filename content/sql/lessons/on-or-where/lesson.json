@@ -1,0 +1,65 @@
+{
+  "title": "Условие в ON или в WHERE",
+  "summary": "Самая частая ошибка с LEFT JOIN.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "in-where",
+      "type": "theory",
+      "title": "Условие в WHERE",
+      "file": "in-where.md"
+    },
+    {
+      "key": "in-on",
+      "type": "theory",
+      "title": "Условие в ON",
+      "file": "in-on.md"
+    },
+    {
+      "key": "on-where",
+      "type": "quiz",
+      "title": "Отчёт за июнь",
+      "question": "Нужны **все** покупатели и число их заказов с 1 июня 2024 года, включая нули:\n\n```sql\nSELECT c.id, COUNT(o.id)\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id\nWHERE o.created_at >= '2024-06-01'\nGROUP BY c.id;\n```\n\nПокупателей без таких заказов в ответе нет. Как исправить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Заменить `COUNT(o.id)` на `COUNT(*)`.",
+          "correct": false,
+          "explanation": "Строки уже отброшены в `WHERE`, считать нечего."
+        },
+        {
+          "text": "Перенести условие на дату в `HAVING`.",
+          "correct": false,
+          "explanation": "После группировки отдельной даты заказа уже нет."
+        },
+        {
+          "text": "Перенести условие на дату в `ON`.",
+          "correct": true,
+          "explanation": "Верно: дата станет частью поиска пары, и покупатели без пары сохранятся."
+        },
+        {
+          "text": "Заменить `LEFT JOIN` на `INNER JOIN`.",
+          "correct": false,
+          "explanation": "Он теряет строки без пары по определению."
+        }
+      ]
+    },
+    {
+      "key": "spring-activity",
+      "type": "code",
+      "title": "Весенняя активность",
+      "file": "spring-activity.md",
+      "starter": "spring-activity.start.sql",
+      "solution": "spring-activity.solution.sql",
+      "hints": [
+        "Если написать условия в `WHERE`, покупатели без весенних заказов исчезнут.",
+        "Добавьте условия на дату и статус в `ON` через `AND`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

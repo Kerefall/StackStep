@@ -1,0 +1,52 @@
+{
+  "title": "Обработайте отказ",
+  "summary": "catch и finally в цепочке.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "catch",
+      "type": "theory",
+      "title": "Ошибка идёт вниз по цепочке",
+      "file": "catch.md"
+    },
+    {
+      "key": "catch-return",
+      "type": "quiz",
+      "title": "После catch",
+      "question": "Цепочка: `Promise.reject(new Error('x')).catch(() => 7).then((v) => ...)`. Что получит `then`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`7`",
+          "correct": true,
+          "explanation": "`catch` обработал ошибку и вернул значение, дальше цепочка успешна."
+        },
+        {
+          "text": "Он не вызовется",
+          "correct": false,
+          "explanation": "Так было бы, если `catch` снова выбросил ошибку."
+        },
+        {
+          "text": "Объект ошибки",
+          "correct": false,
+          "explanation": "Его получил `catch`, а дальше пошло возвращённое значение."
+        }
+      ]
+    },
+    {
+      "key": "with-fallback",
+      "type": "code",
+      "title": "Запасной вариант",
+      "file": "with-fallback.md",
+      "starter": "with-fallback.start.js",
+      "solution": "with-fallback.solution.js",
+      "hints": [
+        "В `catch` сделайте два действия: вызовите `log` и верните `fallback`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "with-fallback.test.js"
+      }
+    }
+  ]
+}

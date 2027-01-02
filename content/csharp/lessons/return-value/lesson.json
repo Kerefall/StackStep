@@ -1,0 +1,59 @@
+{
+  "title": "Метод, который отвечает: return",
+  "summary": "Возвращаем результат из метода и знакомимся с новым видом проверки.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "return",
+      "type": "theory",
+      "title": "Вернуть результат",
+      "file": "return.md"
+    },
+    {
+      "key": "class-box",
+      "type": "theory",
+      "title": "Задачи с методами",
+      "file": "class-box.md"
+    },
+    {
+      "key": "print-or-return",
+      "type": "quiz",
+      "title": "Печатать или возвращать",
+      "question": "Чем отличается метод, который возвращает сумму, от метода, который её печатает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничем, `return` и есть печать",
+          "correct": false,
+          "explanation": "`return` на экран ничего не выводит."
+        },
+        {
+          "text": "Возвращённую сумму можно использовать в дальнейших вычислениях",
+          "correct": true,
+          "explanation": "Например, сравнить с порогом или передать в другой метод."
+        },
+        {
+          "text": "Возвращающий метод можно вызвать только один раз",
+          "correct": false,
+          "explanation": "Вызывать можно любой метод сколько угодно раз."
+        }
+      ]
+    },
+    {
+      "key": "larger",
+      "type": "code",
+      "title": "Дороже из двух",
+      "file": "larger.md",
+      "starter": "larger.start.cs",
+      "solution": "larger.solution.cs",
+      "hints": [
+        "Подойдёт `if` с двумя `return` или тернарная операция.",
+        "`return a > b ? a : b;`"
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "larger.test.cs"
+      }
+    }
+  ]
+}

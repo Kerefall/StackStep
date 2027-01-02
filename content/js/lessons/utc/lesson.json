@@ -1,0 +1,57 @@
+{
+  "title": "Не запутайтесь в часовых поясах",
+  "summary": "Местное время, UTC и форматы строк.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "zones",
+      "type": "theory",
+      "title": "Местное время и UTC",
+      "file": "zones.md"
+    },
+    {
+      "key": "parse-date",
+      "type": "quiz",
+      "title": "Чтение строки",
+      "question": "Какая строка описывает **один и тот же** момент на любом устройстве?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`'2026-07-01T12:00:00Z'`",
+          "correct": true,
+          "explanation": "Буква `Z` означает UTC."
+        },
+        {
+          "text": "`'2026-07-01T12:00:00'`",
+          "correct": false,
+          "explanation": "Без пояса это местное время, на разных устройствах момент разный."
+        },
+        {
+          "text": "`'2026-07-01T12:00:00+03:00'`",
+          "correct": true,
+          "explanation": "Смещение указано явно."
+        },
+        {
+          "text": "`'2026-07-01'`",
+          "correct": true,
+          "explanation": "Дата без времени по стандарту читается как полночь UTC."
+        }
+      ]
+    },
+    {
+      "key": "valid-date",
+      "type": "code",
+      "title": "Проверка даты",
+      "file": "valid-date.md",
+      "starter": "valid-date.start.js",
+      "solution": "valid-date.solution.js",
+      "hints": [
+        "У неверной даты `getTime()` возвращает `NaN`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "valid-date.test.js"
+      }
+    }
+  ]
+}

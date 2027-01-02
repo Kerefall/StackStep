@@ -1,0 +1,47 @@
+{
+  "title": "Проект: знакомимся с данными",
+  "summary": "Первый день аналитика видеосервиса: объёмы и качество данных.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "brief",
+      "type": "theory",
+      "title": "Задание",
+      "file": "brief.md"
+    },
+    {
+      "key": "tables-size",
+      "type": "code",
+      "title": "Сколько чего в базе",
+      "file": "tables-size.md",
+      "starter": "tables-size.start.sql",
+      "solution": "tables-size.solution.sql",
+      "hints": [
+        "Один запрос на таблицу, результаты складывает `UNION ALL`.",
+        "`ORDER BY` один, в самом конце."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "data-quality",
+      "type": "code",
+      "title": "Подозрительные просмотры",
+      "file": "data-quality.md",
+      "starter": "data-quality.start.sql",
+      "solution": "data-quality.solution.sql",
+      "hints": [
+        "Три скалярных подзапроса в одном `SELECT`.",
+        "Для повторов сгруппируйте по трём столбцам с `HAVING COUNT(*) > 1`, а затем посчитайте строки этого запроса."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

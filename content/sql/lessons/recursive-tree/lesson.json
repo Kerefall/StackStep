@@ -1,0 +1,65 @@
+{
+  "title": "Обходим дерево",
+  "summary": "Подчинённые всех уровней и путь в категориях.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "tree",
+      "type": "theory",
+      "title": "От корня к листьям",
+      "file": "tree.md"
+    },
+    {
+      "key": "kitchen-subtree",
+      "type": "code",
+      "title": "Всё для кухни",
+      "file": "kitchen-subtree.md",
+      "starter": "kitchen-subtree.start.sql",
+      "solution": "kitchen-subtree.solution.sql",
+      "hints": [
+        "Заготовка — это начало рекурсии. Добавьте в неё `id`, он нужен для поиска детей.",
+        "Шаг: соедините `categories` с `tree` по `c.parent_id = t.id` и увеличьте уровень."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "path",
+      "type": "theory",
+      "title": "Путь и защита от циклов",
+      "file": "path.md"
+    },
+    {
+      "key": "cycle",
+      "type": "quiz",
+      "title": "Бесконечный обход",
+      "question": "В данных есть цикл A → B → A. Рекурсивный CTE выбирает `id` и `level` через `UNION`. Остановится ли он?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да: `UNION` уберёт повторный `id`.",
+          "correct": false,
+          "explanation": "Повтором считается вся строка, а `level` в ней уже другой."
+        },
+        {
+          "text": "Нет: `level` растёт, и каждая строка новая.",
+          "correct": true,
+          "explanation": "Верно. Нужна граница глубины или проверка пути."
+        },
+        {
+          "text": "Да: базы сами находят циклы.",
+          "correct": false,
+          "explanation": "По умолчанию нет. В PostgreSQL с версии 14 для этого есть отдельная конструкция `CYCLE`."
+        },
+        {
+          "text": "Нет: `UNION` в рекурсии запрещён.",
+          "correct": false,
+          "explanation": "Он разрешён и полезен, когда в строке только `id`."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Индекс по нескольким столбцам",
+  "summary": "Почему порядок столбцов так важен.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "composite",
+      "type": "theory",
+      "title": "Как в телефонной книге",
+      "file": "composite.md"
+    },
+    {
+      "key": "column-order",
+      "type": "quiz",
+      "title": "Какой индекс выбрать",
+      "question": "Частый запрос: `WHERE status = 'new' AND created_at >= '2024-06-01' ORDER BY created_at`. Какой индекс подходит лучше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`(created_at, status)`",
+          "correct": false,
+          "explanation": "Сначала придётся прочитать весь диапазон дат по всем статусам."
+        },
+        {
+          "text": "`(status, created_at)`",
+          "correct": true,
+          "explanation": "Верно: равенство выбирает участок индекса, а внутри него даты уже упорядочены."
+        },
+        {
+          "text": "Два отдельных: `(status)` и `(created_at)`",
+          "correct": false,
+          "explanation": "База использует один из них или соединит оба, но это дороже одного подходящего."
+        },
+        {
+          "text": "`(id, status, created_at)`",
+          "correct": false,
+          "explanation": "Главный столбец `id` в условии не участвует."
+        }
+      ]
+    },
+    {
+      "key": "index-for-feed",
+      "type": "code",
+      "title": "Индекс для истории просмотров",
+      "file": "index-for-feed.md",
+      "starter": "index-for-feed.start.sql",
+      "solution": "index-for-feed.solution.sql",
+      "hints": [
+        "Какой столбец сравнивается через `=`, а какой — через диапазон?",
+        "Сначала `user_id`, затем `watched_on`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": false,
+        "verify": "SELECT l.name, i.seqno, i.name FROM pragma_index_list('views') AS l, pragma_index_info(l.name) AS i WHERE l.origin = 'c';"
+      }
+    }
+  ]
+}

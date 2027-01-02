@@ -1,0 +1,39 @@
+{
+  "title": "Практика: анализ журнала",
+  "summary": "Соедините файлы, словари, даты и обработку ошибок в одной задаче.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "parse-line",
+      "type": "code",
+      "title": "Шаг 1. Разобрать строку",
+      "file": "parse-line.md",
+      "starter": "parse-line.start.py",
+      "solution": "parse-line.solution.py",
+      "hints": [
+        "`split(\" \", 2)` сделает не больше двух разрезов, и сообщение останется целым.",
+        "Дату вида `2025-03-01` разбирает `date.fromisoformat`. При неудаче она вызывает `ValueError`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-line.test.py"
+      }
+    },
+    {
+      "key": "log-summary",
+      "type": "code",
+      "title": "Шаг 2. Сводка по файлу",
+      "file": "log-summary.md",
+      "starter": "log-summary.start.py",
+      "solution": "log-summary.solution.py",
+      "hints": [
+        "Читайте файл построчно.",
+        "Считать удобно через `Counter` или `get(level, 0) + 1`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "log-summary.test.py"
+      }
+    }
+  ]
+}

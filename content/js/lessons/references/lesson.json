@@ -1,0 +1,66 @@
+{
+  "title": "Отличайте значение от ссылки",
+  "summary": "Почему объект меняется «сам».",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "reference",
+      "type": "theory",
+      "title": "Значение и ссылка",
+      "file": "reference.md"
+    },
+    {
+      "key": "const-object",
+      "type": "quiz",
+      "title": "const и содержимое",
+      "question": "Дано `const cart = { items: [] };`. Какие инструкции **не** вызовут ошибку?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`cart.items.push('чай');`",
+          "correct": true,
+          "explanation": "Содержимое массива можно менять, имя `cart` указывает на прежний объект."
+        },
+        {
+          "text": "`cart = { items: ['чай'] };`",
+          "correct": false,
+          "explanation": "Это присваивание имени, объявленному через `const`: будет `TypeError`."
+        },
+        {
+          "text": "`cart.items = ['чай'];`",
+          "correct": true,
+          "explanation": "Меняется поле объекта, а не сама переменная."
+        },
+        {
+          "text": "`cart.total = 0;`",
+          "correct": true,
+          "explanation": "К объекту можно добавлять новые поля, `const` этому не мешает."
+        }
+      ]
+    },
+    {
+      "key": "param",
+      "type": "quiz",
+      "title": "Присваивание параметру",
+      "question": "Что напечатает код?\n\n```js\nfunction clear(list) {\n  list = [];\n}\nconst items = [1, 2];\nclear(items);\nconsole.log(items.length);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Изменилась только локальная переменная `list`, она теперь указывает на другой массив."
+        },
+        {
+          "text": "`2`",
+          "correct": true,
+          "explanation": "Исходный массив никто не трогал. Очистить его можно было бы через `list.length = 0`."
+        },
+        {
+          "text": "`undefined`",
+          "correct": false,
+          "explanation": "Длина есть у любого массива."
+        }
+      ]
+    }
+  ]
+}

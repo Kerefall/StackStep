@@ -1,0 +1,72 @@
+{
+  "title": "Считаем, что сколько раз встретилось",
+  "summary": "Освоите подсчёт и группировку — самые частые задачи для словаря.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "counter-pattern",
+      "type": "theory",
+      "title": "Словарь счётчиков",
+      "file": "counter-pattern.md"
+    },
+    {
+      "key": "letters",
+      "type": "code",
+      "title": "Самая частая буква",
+      "file": "letters.md",
+      "starter": "letters.start.py",
+      "solution": "letters.solution.py",
+      "hints": [
+        "Посчитайте буквы приёмом с `get(ch, 0) + 1`.",
+        "Словарь помнит порядок добавления. Если менять лучшую букву только при строгом `>`, при равенстве останется первая."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Одна частая",
+            "stdin": "колокол\n",
+            "expected": "о 3\n"
+          },
+          {
+            "name": "Все по разу",
+            "stdin": "мир\n",
+            "expected": "м 1\n"
+          },
+          {
+            "name": "Ничья",
+            "stdin": "анна\n",
+            "expected": "а 2\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "group-orders",
+      "type": "code",
+      "title": "Заказы по клиентам",
+      "file": "group-orders.md",
+      "starter": "group-orders.start.py",
+      "solution": "group-orders.solution.py",
+      "hints": [
+        "Это тот же счётчик, только прибавляется не 1, а сумма заказа.",
+        "Вывод делайте вторым циклом, после того как всё сложено."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Два клиента",
+            "stdin": "3\nКим 500\nЛев 200\nКим 150\n",
+            "expected": "Ким: 650\nЛев: 200\n"
+          },
+          {
+            "name": "Один заказ",
+            "stdin": "1\nАся 90\n",
+            "expected": "Ася: 90\n"
+          }
+        ]
+      }
+    }
+  ]
+}

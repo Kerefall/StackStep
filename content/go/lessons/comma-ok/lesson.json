@@ -1,0 +1,58 @@
+{
+  "title": "Проверить, есть ли ключ",
+  "summary": "Форма с ok и разница между нулём и отсутствием.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "ok-form",
+      "type": "theory",
+      "title": "Ноль или ничего",
+      "file": "ok-form.md"
+    },
+    {
+      "key": "missing-key",
+      "type": "quiz",
+      "title": "Отсутствующий ключ",
+      "question": "Дано `ages := map[string]int{\"Ира\": 0}`. Как узнать, что Олега в отображении нет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сравнить `ages[\"Олег\"] == nil`",
+          "correct": false,
+          "explanation": "Значения имеют тип `int`, сравнение с `nil` не скомпилируется."
+        },
+        {
+          "text": "Сравнить `ages[\"Олег\"] == 0`",
+          "correct": false,
+          "explanation": "Для Иры результат тоже 0, хотя ключ есть."
+        },
+        {
+          "text": "Прочитать с двумя переменными: `_, ok := ages[\"Олег\"]`",
+          "correct": true,
+          "explanation": "`ok` сообщает о наличии ключа независимо от значения."
+        },
+        {
+          "text": "Никак, без ключа программа остановится",
+          "correct": false,
+          "explanation": "Чтение по отсутствующему ключу безопасно."
+        }
+      ]
+    },
+    {
+      "key": "settings",
+      "type": "code",
+      "title": "Настройка по умолчанию",
+      "file": "settings.md",
+      "starter": "settings.start.go",
+      "solution": "settings.solution.go",
+      "hints": [
+        "Заготовка путает «громкость 0» и «настройки нет».",
+        "Используйте `if v, ok := settings[\"volume\"]; ok { ... }`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "settings.test.go"
+      }
+    }
+  ]
+}

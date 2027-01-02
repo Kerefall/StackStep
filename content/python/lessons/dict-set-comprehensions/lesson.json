@@ -1,0 +1,58 @@
+{
+  "title": "Словарь и множество в одну строку",
+  "summary": "Научитесь строить словари и множества той же короткой записью.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "dict-comp",
+      "type": "theory",
+      "title": "Фигурные скобки",
+      "file": "dict-comp.md"
+    },
+    {
+      "key": "dup-keys",
+      "type": "quiz",
+      "title": "Одинаковые ключи",
+      "question": "Что напечатает программа?\n\n```python\nprint({len(w): w for w in [\"дом\", \"кот\", \"лиса\"]})\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Повтор ключа ошибкой не считается."
+        },
+        {
+          "text": "`{3: 'кот', 4: 'лиса'}`",
+          "correct": true,
+          "explanation": "У слов «дом» и «кот» один ключ 3, осталась последняя пара."
+        },
+        {
+          "text": "`{3: ['дом', 'кот'], 4: ['лиса']}`",
+          "correct": false,
+          "explanation": "Сама группировка не происходит, для неё нужен `setdefault` или `defaultdict`."
+        },
+        {
+          "text": "`{3: 'дом', 4: 'лиса'}`",
+          "correct": false,
+          "explanation": "Новое значение заменяет старое, а не наоборот."
+        }
+      ]
+    },
+    {
+      "key": "price-changes",
+      "type": "code",
+      "title": "Что подорожало",
+      "file": "price-changes.md",
+      "starter": "price-changes.start.py",
+      "solution": "price-changes.solution.py",
+      "hints": [
+        "Перебирайте `new.items()`.",
+        "В условии сначала проверьте `item in old`, потом сравнивайте цены. Тогда `KeyError` не возникнет."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "price-changes.test.py"
+      }
+    }
+  ]
+}

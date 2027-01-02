@@ -1,0 +1,69 @@
+{
+  "title": "Словарь: находим значение по ключу",
+  "summary": "Научитесь хранить пары «ключ — значение» и быстро находить нужное.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "dict-intro",
+      "type": "theory",
+      "title": "Не по номеру, а по имени",
+      "file": "dict-intro.md"
+    },
+    {
+      "key": "dict-in",
+      "type": "quiz",
+      "title": "Что проверяет in",
+      "question": "Что напечатает программа?\n\n```python\nages = {\"Оля\": 28, \"Пётр\": 35}\nprint(35 in ages)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Пётр`",
+          "correct": false,
+          "explanation": "`in` отвечает только `True` или `False`."
+        },
+        {
+          "text": "Будет ошибка `KeyError`",
+          "correct": false,
+          "explanation": "Проверка `in` ошибок не вызывает, для того она и нужна."
+        },
+        {
+          "text": "`False`",
+          "correct": true,
+          "explanation": "`in` ищет среди ключей, а 35 — это значение."
+        },
+        {
+          "text": "`True`",
+          "correct": false,
+          "explanation": "Для поиска среди значений пишут `35 in ages.values()`."
+        }
+      ]
+    },
+    {
+      "key": "stock",
+      "type": "code",
+      "title": "Учёт на складе",
+      "file": "stock.md",
+      "starter": "stock.start.py",
+      "solution": "stock.solution.py",
+      "hints": [
+        "Сначала проверьте наличие ключа: `if item in stock:`.",
+        "Присваивание `stock[item] = 10` само создаст новую пару."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Товар есть",
+            "stdin": "болты\n",
+            "expected": "{'гвозди': 100, 'болты': 50}\n"
+          },
+          {
+            "name": "Товара нет",
+            "stdin": "шурупы\n",
+            "expected": "{'гвозди': 100, 'болты': 40, 'шурупы': 10}\n"
+          }
+        ]
+      }
+    }
+  ]
+}

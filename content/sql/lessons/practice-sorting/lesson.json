@@ -1,0 +1,41 @@
+{
+  "title": "Практика: рейтинги и списки",
+  "summary": "Отбор, сортировка и ограничение в одном запросе.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "longest-views",
+      "type": "code",
+      "title": "Самые долгие просмотры",
+      "file": "longest-views.md",
+      "starter": "longest-views.start.sql",
+      "solution": "longest-views.solution.sql",
+      "hints": [
+        "Порядок частей: `WHERE`, `ORDER BY`, `LIMIT`.",
+        "Февраль — это `watched_on >= '2024-02-01' AND watched_on < '2024-03-01'`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "second-salary",
+      "type": "code",
+      "title": "Второй по зарплате",
+      "file": "second-salary.md",
+      "starter": "second-salary.start.sql",
+      "solution": "second-salary.solution.sql",
+      "hints": [
+        "Нужно пропустить одну строку и взять одну.",
+        "`LIMIT 1 OFFSET 1`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

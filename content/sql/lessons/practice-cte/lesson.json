@@ -1,0 +1,41 @@
+{
+  "title": "Практика: отчёт по шагам",
+  "summary": "Собираем сложный запрос из простых именованных частей.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "managers-chain",
+      "type": "code",
+      "title": "Цепочка начальников",
+      "file": "managers-chain.md",
+      "starter": "managers-chain.start.sql",
+      "solution": "managers-chain.solution.sql",
+      "hints": [
+        "Теперь движемся вверх: следующий — тот, чей `id` равен `manager_id` текущего.",
+        "Условие шага: `m.id = c.manager_id`. У директора `manager_id` равен `NULL`, и обход закончится сам."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "city-share",
+      "type": "code",
+      "title": "Вклад городов",
+      "file": "city-share.md",
+      "starter": "city-share.start.sql",
+      "solution": "city-share.solution.sql",
+      "hints": [
+        "В заготовке нет условия на статус и замены `NULL`.",
+        "Доля: `revenue * 100.0 / (SELECT SUM(revenue) FROM city_revenue)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

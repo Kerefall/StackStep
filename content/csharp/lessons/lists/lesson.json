@@ -1,0 +1,59 @@
+{
+  "title": "Список, который растёт",
+  "summary": "Добавляем и удаляем элементы с помощью List.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "list",
+      "type": "theory",
+      "title": "Массив без фиксированного размера",
+      "file": "list.md"
+    },
+    {
+      "key": "modify",
+      "type": "theory",
+      "title": "Удаление во время перебора",
+      "file": "modify.md"
+    },
+    {
+      "key": "skip",
+      "type": "quiz",
+      "title": "Почему остался лишний",
+      "question": "Из списка `[-1, -2, 5]` удаляют отрицательные циклом `for` от начала, вызывая `RemoveAt(i)`. Что останется?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`5`",
+          "correct": false,
+          "explanation": "Так было бы при движении с конца."
+        },
+        {
+          "text": "`-2, 5`",
+          "correct": true,
+          "explanation": "После удаления `-1` число `-2` переехало на индекс 0, а счётчик уже ушёл на 1."
+        },
+        {
+          "text": "Список не изменится",
+          "correct": false,
+          "explanation": "Первый элемент удалится нормально."
+        }
+      ]
+    },
+    {
+      "key": "unique",
+      "type": "code",
+      "title": "Без повторов",
+      "file": "unique.md",
+      "starter": "unique.start.cs",
+      "solution": "unique.solution.cs",
+      "hints": [
+        "Перебирайте `tags` и добавляйте в `result` только то, чего там ещё нет.",
+        "Проверка «ещё нет»: `!result.Contains(tag)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "unique.test.cs"
+      }
+    }
+  ]
+}

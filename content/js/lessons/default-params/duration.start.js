@@ -1,0 +1,2 @@
+function formatDuration(minutes, separator) {
+}

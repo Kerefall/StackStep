@@ -1,0 +1,59 @@
+{
+  "title": "Запрос по шагам",
+  "summary": "Несколько CTE, которые опираются друг на друга.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "chain",
+      "type": "theory",
+      "title": "Цепочка CTE",
+      "file": "chain.md"
+    },
+    {
+      "key": "chain-syntax",
+      "type": "quiz",
+      "title": "Найдите ошибку",
+      "question": "Почему запрос не выполнится?\n\n```sql\nWITH a AS (SELECT 1 AS x),\nWITH b AS (SELECT x + 1 AS y FROM a)\nSELECT y FROM b;\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "CTE `b` не может обращаться к `a`.",
+          "correct": false,
+          "explanation": "Может: следующие CTE видят предыдущие."
+        },
+        {
+          "text": "В CTE обязательна таблица в `FROM`.",
+          "correct": false,
+          "explanation": "`SELECT 1` допустим и без таблицы."
+        },
+        {
+          "text": "Имена CTE должны быть длиннее одной буквы.",
+          "correct": false,
+          "explanation": "Длина имени не ограничена снизу."
+        },
+        {
+          "text": "Слово `WITH` повторено дважды.",
+          "correct": true,
+          "explanation": "Верно: его пишут один раз, дальше CTE идут через запятую."
+        }
+      ]
+    },
+    {
+      "key": "loyal-readers",
+      "type": "code",
+      "title": "Читатели выше среднего",
+      "file": "loyal-readers.md",
+      "starter": "loyal-readers.start.sql",
+      "solution": "loyal-readers.solution.sql",
+      "hints": [
+        "Добавьте второй CTE, который считает среднее по первому.",
+        "В последнем запросе присоедините `readers` и сравните число выдач со средним."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

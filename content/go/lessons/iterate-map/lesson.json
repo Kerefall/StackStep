@@ -1,0 +1,53 @@
+{
+  "title": "Обойти отображение по порядку",
+  "summary": "Случайный порядок range и сортировка ключей.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "random-order",
+      "type": "theory",
+      "title": "Порядок не определён",
+      "file": "random-order.md"
+    },
+    {
+      "key": "order-quiz",
+      "type": "quiz",
+      "title": "Ненадёжный тест",
+      "question": "Функция склеивает ключи отображения в строку в порядке `range`. Тест то проходит, то нет. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В `map` иногда теряются ключи",
+          "correct": false,
+          "explanation": "Данные не теряются, меняется только порядок обхода."
+        },
+        {
+          "text": "Порядок обхода каждый раз может быть другим",
+          "correct": true,
+          "explanation": "Ключи нужно отсортировать перед склейкой."
+        },
+        {
+          "text": "`range` работает с копией отображения",
+          "correct": false,
+          "explanation": "Копии нет, и на порядок это не повлияло бы."
+        }
+      ]
+    },
+    {
+      "key": "report",
+      "type": "code",
+      "title": "Отчёт по расходам",
+      "file": "report.md",
+      "starter": "report.start.go",
+      "solution": "report.solution.go",
+      "hints": [
+        "Сначала соберите и отсортируйте ключи, потом по ним стройте строки.",
+        "Одну строку собирает `fmt.Sprintf(\"%s: %d\", name, expenses[name])`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "report.test.go"
+      }
+    }
+  ]
+}

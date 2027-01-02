@@ -1,0 +1,48 @@
+{
+  "title": "Практика: журнал посещений",
+  "summary": "Отвечаем на вопросы о данных цепочками LINQ.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "recap",
+      "type": "quiz",
+      "title": "Найдите ошибку",
+      "question": "Нужны три самых дорогих товара. Почему `items.Take(3).OrderByDescending(i => i.Price)` не годится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`OrderByDescending` сортирует по возрастанию",
+          "correct": false,
+          "explanation": "Нет, по убыванию."
+        },
+        {
+          "text": "`Take` сработал раньше сортировки",
+          "correct": true,
+          "explanation": "Взяты первые три попавшихся товара, а потом они упорядочены между собой."
+        },
+        {
+          "text": "После `OrderByDescending` обязателен `ToList`",
+          "correct": false,
+          "explanation": "Он нужен, только если требуется список."
+        }
+      ]
+    },
+    {
+      "key": "visits",
+      "type": "code",
+      "title": "Фитнес-клуб",
+      "file": "visits.md",
+      "starter": "visits.start.cs",
+      "solution": "visits.solution.cs",
+      "hints": [
+        "Все три метода начинаются с `GroupBy`: два раза по имени, один раз по залу.",
+        "Разных посетителей в группе: `g.Select(v => v.Name).Distinct().Count()`.",
+        "Возьмите первый ключ через `FirstOrDefault()`, на пустом наборе он даст `null`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "visits.test.cs"
+      }
+    }
+  ]
+}

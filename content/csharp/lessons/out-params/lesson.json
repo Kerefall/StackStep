@@ -1,0 +1,69 @@
+{
+  "title": "TryParse: проверяем ввод без аварии",
+  "summary": "Разбираемся с параметром out и безопасно превращаем текст в число.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "out",
+      "type": "theory",
+      "title": "Два результата сразу",
+      "file": "out.md"
+    },
+    {
+      "key": "copy",
+      "type": "quiz",
+      "title": "Изменится ли переменная",
+      "question": "Что напечатает код?\n\n```csharp\nint lives = 3;\nLose(lives);\nConsole.WriteLine(lives);\n\nvoid Lose(int count)\n{\n    count--;\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2`",
+          "correct": false,
+          "explanation": "Метод уменьшил только свою копию."
+        },
+        {
+          "text": "`3`",
+          "correct": true,
+          "explanation": "Параметр `count` получил копию значения, переменная `lives` не тронута."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Ничто здесь не обнуляет переменную."
+        }
+      ]
+    },
+    {
+      "key": "ages",
+      "type": "code",
+      "title": "Сумма того, что удалось прочитать",
+      "file": "ages.md",
+      "starter": "ages.start.cs",
+      "solution": "ages.solution.cs",
+      "hints": [
+        "`if (int.TryParse(line, out int value))` — внутри этой ветки `value` уже содержит число.",
+        "Ветка `else` увеличивает `skipped`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "пример",
+            "stdin": "4\n10\nнет\n5\n7 руб\n",
+            "expected": "Сумма: 15\nПропущено: 2\n"
+          },
+          {
+            "name": "отрицательные числа",
+            "stdin": "2\n-4\n1\n",
+            "expected": "Сумма: -3\nПропущено: 0\n"
+          },
+          {
+            "name": "ни одного числа",
+            "stdin": "2\nа\nб\n",
+            "expected": "Сумма: 0\nПропущено: 2\n"
+          }
+        ]
+      }
+    }
+  ]
+}

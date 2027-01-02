@@ -1,0 +1,41 @@
+{
+  "title": "Проект: деньги",
+  "summary": "Выручка нарастающим итогом и неудачные платежи.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "revenue-dynamics",
+      "type": "code",
+      "title": "Динамика выручки",
+      "file": "revenue-dynamics.md",
+      "starter": "revenue-dynamics.start.sql",
+      "solution": "revenue-dynamics.solution.sql",
+      "hints": [
+        "Выручку и плательщиков посчитайте в CTE, остальное — снаружи.",
+        "`SUM(revenue) OVER (ORDER BY month)` даёт нарастающий итог."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "paying-not-watching",
+      "type": "code",
+      "title": "Последний платёж не прошёл",
+      "file": "paying-not-watching.md",
+      "starter": "paying-not-watching.start.sql",
+      "solution": "paying-not-watching.solution.sql",
+      "hints": [
+        "Заготовка показывает все неудачные платежи, даже если после них был успешный.",
+        "Пронумеруйте платежи каждого пользователя от новых к старым и проверьте статус только у первого."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

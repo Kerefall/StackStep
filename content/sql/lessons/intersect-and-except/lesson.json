@@ -1,0 +1,82 @@
+{
+  "title": "Общее и разница: INTERSECT и EXCEPT",
+  "summary": "Пересекаем и вычитаем наборы строк.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "intersect",
+      "type": "theory",
+      "title": "INTERSECT",
+      "file": "intersect.md"
+    },
+    {
+      "key": "bought-both",
+      "type": "code",
+      "title": "И кружка, и тарелка",
+      "file": "bought-both.md",
+      "starter": "bought-both.start.sql",
+      "solution": "bought-both.solution.sql",
+      "hints": [
+        "Условие `product_id = 1 AND product_id = 2` не истинно ни для одной строки.",
+        "Получите покупателей первого товара и покупателей второго, затем найдите общее."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "except",
+      "type": "theory",
+      "title": "EXCEPT",
+      "file": "except.md"
+    },
+    {
+      "key": "lost-viewers",
+      "type": "code",
+      "title": "Ушедшие зрители",
+      "file": "lost-viewers.md",
+      "starter": "lost-viewers.start.sql",
+      "solution": "lost-viewers.solution.sql",
+      "hints": [
+        "Из январских зрителей вычтите мартовских.",
+        "Разность — это `EXCEPT`. Повторы он уберёт сам."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "except-direction",
+      "type": "quiz",
+      "title": "Что останется",
+      "question": "Результат A содержит 1, 2, 2, 3. Результат B содержит 3, 4. Что вернёт `A EXCEPT B`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "1, 2, 2",
+          "correct": false,
+          "explanation": "Повторы `EXCEPT` убирает, останется одна двойка."
+        },
+        {
+          "text": "1, 2, 4",
+          "correct": false,
+          "explanation": "Из второго результата в ответ ничего не попадает."
+        },
+        {
+          "text": "4",
+          "correct": false,
+          "explanation": "Это `B EXCEPT A`."
+        },
+        {
+          "text": "1, 2",
+          "correct": true,
+          "explanation": "Верно: тройка вычтена, двойка осталась одна."
+        }
+      ]
+    }
+  ]
+}

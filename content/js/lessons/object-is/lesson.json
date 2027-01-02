@@ -1,0 +1,42 @@
+{
+  "title": "Разберитесь с NaN и минус нулём",
+  "summary": "Object.is, SameValue и SameValueZero.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "same-value",
+      "type": "theory",
+      "title": "Ещё два способа сравнения",
+      "file": "same-value.md"
+    },
+    {
+      "key": "nan-search",
+      "type": "quiz",
+      "title": "Поиск NaN",
+      "question": "В массиве `values` могут быть `NaN`. Какие способы правильно это обнаружат?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`values.includes(NaN)`",
+          "correct": true,
+          "explanation": "`includes` работает по SameValueZero."
+        },
+        {
+          "text": "`values.indexOf(NaN) !== -1`",
+          "correct": false,
+          "explanation": "`indexOf` использует `===` и `NaN` не найдёт никогда."
+        },
+        {
+          "text": "`values.some((v) => Number.isNaN(v))`",
+          "correct": true,
+          "explanation": "Прямая и самая понятная проверка."
+        },
+        {
+          "text": "`values.some((v) => v === NaN)`",
+          "correct": false,
+          "explanation": "Сравнение с `NaN` через `===` всегда ложно."
+        }
+      ]
+    }
+  ]
+}

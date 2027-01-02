@@ -1,0 +1,53 @@
+{
+  "title": "Собрать тип из готовых частей",
+  "summary": "Встраивание структур и продвижение методов.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "embedding",
+      "type": "theory",
+      "title": "Встраивание вместо наследования",
+      "file": "embedding.md"
+    },
+    {
+      "key": "embed-quiz",
+      "type": "quiz",
+      "title": "Что передать",
+      "question": "Есть `func check(e Engine)` и переменная `c` типа `Car` со встроенным `Engine`. Как вызвать функцию?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`check(c)`",
+          "correct": false,
+          "explanation": "`Car` и `Engine` — разные типы, встраивание не делает их взаимозаменяемыми."
+        },
+        {
+          "text": "`check(c.Engine)`",
+          "correct": true,
+          "explanation": "Встроенное поле доступно по имени своего типа."
+        },
+        {
+          "text": "`check(Engine(c))`",
+          "correct": false,
+          "explanation": "Преобразовать структуры с разными полями нельзя."
+        }
+      ]
+    },
+    {
+      "key": "timestamps",
+      "type": "code",
+      "title": "Журнал изменений",
+      "file": "timestamps.md",
+      "starter": "timestamps.start.go",
+      "solution": "timestamps.solution.go",
+      "hints": [
+        "Встроенное поле записывают одним типом, без имени: `Audit`.",
+        "После этого метод доступен напрямую: `n.Touch()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "timestamps.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Наследование: общее выносим наверх",
+  "summary": "Строим новый класс на основе существующего.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "base",
+      "type": "theory",
+      "title": "Класс-основа",
+      "file": "base.md"
+    },
+    {
+      "key": "relation",
+      "type": "quiz",
+      "title": "Является или содержит",
+      "question": "Где наследование уместно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Kitchen : Employee`, потому что на кухне работают сотрудники",
+          "correct": false,
+          "explanation": "Кухня не сотрудник. Ей нужен список сотрудников в поле."
+        },
+        {
+          "text": "`Truck : Vehicle`, потому что грузовик — это транспорт",
+          "correct": true,
+          "explanation": "Связь «является» выполняется."
+        },
+        {
+          "text": "`Order : List<Product>`, потому что в заказе есть товары",
+          "correct": false,
+          "explanation": "Заказ содержит товары, но не является списком: наружу попадут `Clear` и `Insert`."
+        }
+      ]
+    },
+    {
+      "key": "pets",
+      "type": "code",
+      "title": "Абонементы",
+      "file": "pets.md",
+      "starter": "pets.start.cs",
+      "solution": "pets.solution.cs",
+      "hints": [
+        "Передайте параметры дальше: `: Pass(title, price)`.",
+        "`Price` доступно в наследнике просто по имени."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "pets.test.cs"
+      }
+    }
+  ]
+}

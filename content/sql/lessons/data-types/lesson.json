@@ -1,0 +1,65 @@
+{
+  "title": "Выбираем типы данных",
+  "summary": "Числа, деньги, текст, даты и логические значения.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "types",
+      "type": "theory",
+      "title": "Основные типы",
+      "file": "types.md"
+    },
+    {
+      "key": "money-type",
+      "type": "quiz",
+      "title": "Тип для цены",
+      "question": "Цены бывают с копейками, их складывают в отчётах. Какой тип PostgreSQL выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`numeric(10, 2)`",
+          "correct": true,
+          "explanation": "Верно: точное число с двумя знаками после запятой."
+        },
+        {
+          "text": "`double precision`",
+          "correct": false,
+          "explanation": "Значения приближённые, в суммах появятся лишние доли копейки."
+        },
+        {
+          "text": "`text`",
+          "correct": false,
+          "explanation": "Складывать и сравнивать как числа не получится."
+        },
+        {
+          "text": "`integer` в рублях",
+          "correct": false,
+          "explanation": "Копейки потеряются. Целое подходит, если хранить копейки."
+        }
+      ]
+    },
+    {
+      "key": "sqlite-types",
+      "type": "theory",
+      "title": "SQLite относится к типам мягко",
+      "file": "sqlite-types.md"
+    },
+    {
+      "key": "bad-types",
+      "type": "code",
+      "title": "Найти испорченные значения",
+      "file": "bad-types.md",
+      "starter": "bad-types.start.sql",
+      "solution": "bad-types.solution.sql",
+      "hints": [
+        "`TYPEOF` можно использовать и в `SELECT`, и в `WHERE`.",
+        "`TYPEOF(price) NOT IN ('integer', 'real')`. Для `NULL` функция возвращает текст `'null'`, поэтому такая строка тоже попадёт в ответ."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

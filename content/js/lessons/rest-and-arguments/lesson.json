@@ -1,0 +1,53 @@
+{
+  "title": "Принимайте любое число аргументов",
+  "summary": "Остаточный параметр и объект arguments.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "rest",
+      "type": "theory",
+      "title": "Остаточный параметр",
+      "file": "rest.md"
+    },
+    {
+      "key": "arrow-arguments",
+      "type": "quiz",
+      "title": "arguments в стрелке",
+      "question": "Функцию `function log() { return arguments.length; }` переписали как `const log = () => arguments.length;`. Что изменилось?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Своего `arguments` у стрелки нет, результат больше не связан с её аргументами",
+          "correct": true,
+          "explanation": "Стрелка возьмёт `arguments` внешней обычной функции, а если её нет, возникнет ошибка."
+        },
+        {
+          "text": "Ничего, это короткая запись того же",
+          "correct": false,
+          "explanation": "У стрелочных функций нет собственных `arguments` и `this`."
+        },
+        {
+          "text": "Вернётся текст вместо числа",
+          "correct": false,
+          "explanation": "Дело не в типе, а в том, чей это `arguments`."
+        }
+      ]
+    },
+    {
+      "key": "path",
+      "type": "code",
+      "title": "Путь из частей",
+      "file": "path.md",
+      "starter": "path.start.js",
+      "solution": "path.solution.js",
+      "hints": [
+        "Накапливайте строку: к каждой непустой части приклейте `/` спереди.",
+        "Если после цикла строка пуста, верните `'/'`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "path.test.js"
+      }
+    }
+  ]
+}

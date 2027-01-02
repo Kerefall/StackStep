@@ -1,0 +1,52 @@
+{
+  "title": "Выдавайте значения по одному",
+  "summary": "Функции-генераторы и yield.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "yield",
+      "type": "theory",
+      "title": "Генератор",
+      "file": "yield.md"
+    },
+    {
+      "key": "lazy-start",
+      "type": "quiz",
+      "title": "Запуск генератора",
+      "question": "Что произойдёт при вызове `steps()` без последующего `next()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Напечатается `начало`",
+          "correct": false,
+          "explanation": "Тело не начнёт выполняться до первого `next()`."
+        },
+        {
+          "text": "Ничего, вернётся итератор",
+          "correct": true,
+          "explanation": "Поэтому генератор можно создать заранее и не тратить время."
+        },
+        {
+          "text": "Выполнится всё тело",
+          "correct": false,
+          "explanation": "Генератор работает по шагам, от `yield` до `yield`."
+        }
+      ]
+    },
+    {
+      "key": "chunks",
+      "type": "code",
+      "title": "Порции данных",
+      "file": "chunks.md",
+      "starter": "chunks.start.js",
+      "solution": "chunks.solution.js",
+      "hints": [
+        "Цикл с шагом `size` и `yield list.slice(i, i + size)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "chunks.test.js"
+      }
+    }
+  ]
+}

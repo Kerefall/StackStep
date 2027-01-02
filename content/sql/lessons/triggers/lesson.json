@@ -1,0 +1,60 @@
+{
+  "title": "Код по событию: триггеры",
+  "summary": "Автоматический журнал изменений, который работает и в SQLite.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "trigger",
+      "type": "theory",
+      "title": "CREATE TRIGGER",
+      "file": "trigger.md"
+    },
+    {
+      "key": "status-log",
+      "type": "code",
+      "title": "Журнал статусов",
+      "file": "status-log.md",
+      "starter": "status-log.start.sql",
+      "solution": "status-log.solution.sql",
+      "hints": [
+        "Образец — триггер для цен: замените таблицу, столбец и условие.",
+        "`AFTER UPDATE OF status ON orders WHEN OLD.status <> NEW.status`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "UPDATE orders SET status = 'shipped' WHERE id IN (115, 117);\nUPDATE orders SET status = 'delivered' WHERE id = 117;\nUPDATE orders SET promo_code = 'X' WHERE id = 118;\nSELECT order_id, old_status, new_status FROM status_log;"
+      }
+    },
+    {
+      "key": "delete-trigger",
+      "type": "quiz",
+      "title": "OLD и NEW",
+      "question": "Триггер `AFTER DELETE` сохраняет удалённые строки в архив. Откуда брать значения?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Из `NEW`",
+          "correct": false,
+          "explanation": "При удалении новой строки нет."
+        },
+        {
+          "text": "Из `OLD`",
+          "correct": true,
+          "explanation": "Верно: это строка в том виде, в каком она была до удаления."
+        },
+        {
+          "text": "Запросом к таблице",
+          "correct": false,
+          "explanation": "Строка уже удалена, запрос её не найдёт."
+        },
+        {
+          "text": "Из обеих: `OLD` и `NEW` совпадают",
+          "correct": false,
+          "explanation": "У `DELETE` есть только `OLD`, у `INSERT` — только `NEW`."
+        }
+      ]
+    }
+  ]
+}

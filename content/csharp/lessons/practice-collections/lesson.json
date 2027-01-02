@@ -1,0 +1,53 @@
+{
+  "title": "Практика: выбираем коллекцию",
+  "summary": "Учимся подбирать коллекцию под задачу и соединяем их вместе.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "choose",
+      "type": "theory",
+      "title": "Какой вопрос вы задаёте",
+      "file": "choose.md"
+    },
+    {
+      "key": "pick",
+      "type": "quiz",
+      "title": "Подберите коллекцию",
+      "question": "Сервис хранит миллион заблокированных номеров и при каждом звонке проверяет, есть ли номер среди них. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`HashSet<string>`",
+          "correct": true,
+          "explanation": "Проверка наличия не зависит от размера набора."
+        },
+        {
+          "text": "`List<string>`",
+          "correct": false,
+          "explanation": "`Contains` просматривает элементы по одному, на миллионе это медленно."
+        },
+        {
+          "text": "`Queue<string>`",
+          "correct": false,
+          "explanation": "Очередь нужна для обработки по порядку, а не для поиска."
+        }
+      ]
+    },
+    {
+      "key": "group-by-letter",
+      "type": "code",
+      "title": "Алфавитный указатель",
+      "file": "group-by-letter.md",
+      "starter": "group-by-letter.start.cs",
+      "solution": "group-by-letter.solution.cs",
+      "hints": [
+        "Ключ — это `word[0]`, его тип `char`.",
+        "Перед `Add` создайте пустой список, если буквы ещё нет в словаре."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "group-by-letter.test.cs"
+      }
+    }
+  ]
+}

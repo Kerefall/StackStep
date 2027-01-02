@@ -1,0 +1,36 @@
+{
+  "title": "Печатать текст и числа",
+  "summary": "Чем отличаются Print и Println и как оставить пояснение в коде.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "print-println",
+      "type": "theory",
+      "title": "Println, Print и комментарии",
+      "file": "print-println.md"
+    },
+    {
+      "key": "minutes-in-week",
+      "type": "code",
+      "title": "Пусть считает программа",
+      "file": "minutes-in-week.md",
+      "starter": "minutes-in-week.start.go",
+      "solution": "minutes-in-week.solution.go",
+      "hints": [
+        "`Println` принимает несколько значений через запятую и сам ставит между ними пробел.",
+        "В неделе 7 дней, в дне 24 часа, в часе 60 минут. Перемножьте эти числа.",
+        "Выражение пишется без кавычек, иначе напечатается его текст, а не результат."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Число минут",
+            "stdin": "",
+            "expected": "Минут в неделе: 10080\n"
+          }
+        ]
+      }
+    }
+  ]
+}

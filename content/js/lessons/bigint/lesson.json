@@ -1,0 +1,57 @@
+{
+  "title": "Считайте огромные целые",
+  "summary": "Тип bigint и его операторы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "big",
+      "type": "theory",
+      "title": "Целые без предела",
+      "file": "big.md"
+    },
+    {
+      "key": "big-mix",
+      "type": "quiz",
+      "title": "Смешивание типов",
+      "question": "Чему равно `10n / 4n`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2.5`",
+          "correct": false,
+          "explanation": "`bigint` хранит только целые."
+        },
+        {
+          "text": "`3n`",
+          "correct": false,
+          "explanation": "Дробная часть отбрасывается, а не округляется."
+        },
+        {
+          "text": "`2n`",
+          "correct": true,
+          "explanation": "Результат деления усекается до целого."
+        },
+        {
+          "text": "`TypeError`",
+          "correct": false,
+          "explanation": "Ошибка возникает при смешивании с `number`, здесь оба операнда `bigint`."
+        }
+      ]
+    },
+    {
+      "key": "fact-big",
+      "type": "code",
+      "title": "Большой факториал",
+      "file": "fact-big.md",
+      "starter": "fact-big.start.js",
+      "solution": "fact-big.solution.js",
+      "hints": [
+        "Начните с `1n`. Счётчик тоже должен быть `bigint`, или преобразуйте его: `BigInt(i)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fact-big.test.js"
+      }
+    }
+  ]
+}

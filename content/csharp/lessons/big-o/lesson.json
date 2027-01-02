@@ -1,0 +1,53 @@
+{
+  "title": "Быстро или медленно: считаем шаги",
+  "summary": "Оцениваем, как растёт время работы с ростом данных.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "growth",
+      "type": "theory",
+      "title": "Не секунды, а рост",
+      "file": "growth.md"
+    },
+    {
+      "key": "contains",
+      "type": "quiz",
+      "title": "Скрытый цикл",
+      "question": "Внутри цикла по списку из `n` элементов вызывают `other.Contains(x)`, где `other` — тоже `List` на `n` элементов. Какова сложность?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`O(n)`",
+          "correct": false,
+          "explanation": "Цикл виден один, но `Contains` у списка сам просматривает элементы."
+        },
+        {
+          "text": "`O(n²)`",
+          "correct": true,
+          "explanation": "На каждый из `n` шагов приходится ещё до `n` проверок внутри `Contains`."
+        },
+        {
+          "text": "`O(log n)`",
+          "correct": false,
+          "explanation": "Деления пополам здесь нет."
+        }
+      ]
+    },
+    {
+      "key": "common",
+      "type": "code",
+      "title": "Общие друзья",
+      "file": "common.md",
+      "starter": "common.start.cs",
+      "solution": "common.solution.cs",
+      "hints": [
+        "Какая коллекция отвечает на вопрос «есть ли такой элемент» за `O(1)`?",
+        "Создайте множество из `b`: `HashSet<int> known = new(b);`, затем пройдите по `a`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "common.test.cs"
+      }
+    }
+  ]
+}

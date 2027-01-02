@@ -1,0 +1,65 @@
+{
+  "title": "Несколько условий: AND, OR, NOT",
+  "summary": "Как сочетать условия и зачем нужны скобки.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "combining",
+      "type": "theory",
+      "title": "И, ИЛИ, НЕ",
+      "file": "combining.md"
+    },
+    {
+      "key": "cheap-in-stock",
+      "type": "code",
+      "title": "Недорого и в наличии",
+      "file": "cheap-in-stock.md",
+      "starter": "cheap-in-stock.start.sql",
+      "solution": "cheap-in-stock.solution.sql",
+      "hints": [
+        "Должны выполняться оба условия сразу.",
+        "Допишите `AND stock > 0`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "precedence",
+      "type": "theory",
+      "title": "Сначала AND, потом OR",
+      "file": "precedence.md"
+    },
+    {
+      "key": "precedence-check",
+      "type": "quiz",
+      "title": "Порядок проверки",
+      "question": "Какие строки вернёт условие?\n\n```sql\nWHERE city = 'Москва' OR city = 'Тверь' AND registered_at >= '2024-01-01'\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Покупателей из Москвы и Твери, которые зарегистрировались с 2024 года.",
+          "correct": false,
+          "explanation": "Так было бы со скобками вокруг `OR`. Без них дата относится только к Твери."
+        },
+        {
+          "text": "Всех покупателей из Москвы, а из Твери — только зарегистрированных с 2024 года.",
+          "correct": true,
+          "explanation": "Верно: `AND` выполняется раньше `OR`, и дата проверяется только вместе с Тверью."
+        },
+        {
+          "text": "Никого: город не может быть одновременно Москвой и Тверью.",
+          "correct": false,
+          "explanation": "Это было бы верно для `AND` между городами, а здесь `OR`."
+        },
+        {
+          "text": "Всех, кто зарегистрирован с 2024 года, независимо от города.",
+          "correct": false,
+          "explanation": "Для каждой подходящей строки город всё равно проверяется."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "title": "Превращаем текст в число",
+  "summary": "Научитесь переводить значения из одного типа в другой и не попадать в типичные ловушки.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "int-float-str",
+      "type": "theory",
+      "title": "Функции int, float и str",
+      "file": "int-float-str.md"
+    },
+    {
+      "key": "int-cuts",
+      "type": "quiz",
+      "title": "Дробная часть",
+      "question": "Что напечатает программа?\n\n```python\nprint(int(7.99))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Будет ошибка `ValueError`",
+          "correct": false,
+          "explanation": "Ошибку даёт строка `\"7.99\"`, а число перевести можно."
+        },
+        {
+          "text": "`7`",
+          "correct": true,
+          "explanation": "`int` просто отбрасывает дробную часть."
+        },
+        {
+          "text": "`8`",
+          "correct": false,
+          "explanation": "Округляет функция `round`, а `int` — нет."
+        },
+        {
+          "text": "`7.99`",
+          "correct": false,
+          "explanation": "Результат `int` всегда целый."
+        }
+      ]
+    },
+    {
+      "key": "next-birthday",
+      "type": "code",
+      "title": "Сколько исполнится",
+      "file": "next-birthday.md",
+      "starter": "next-birthday.start.py",
+      "solution": "next-birthday.solution.py",
+      "hints": [
+        "Сейчас `age` — строка. Прибавить к ней число нельзя.",
+        "Оберните ввод: `int(input())`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Обычный возраст",
+            "stdin": "29\n",
+            "expected": "30\n"
+          },
+          {
+            "name": "Переход через десяток",
+            "stdin": "99\n",
+            "expected": "100\n"
+          },
+          {
+            "name": "Ноль",
+            "stdin": "0\n",
+            "expected": "1\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "fuel",
+      "type": "code",
+      "title": "Сколько стоит бензин",
+      "file": "fuel.md",
+      "starter": "fuel.start.py",
+      "solution": "fuel.solution.py",
+      "hints": [
+        "Числа могут быть дробными, значит нужен `float`, а не `int`.",
+        "Переведите обе строки, затем перемножьте."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Дробные литры",
+            "stdin": "10.5\n60\n",
+            "expected": "630.0\n"
+          },
+          {
+            "name": "Дробная цена",
+            "stdin": "20\n52.5\n",
+            "expected": "1050.0\n"
+          },
+          {
+            "name": "Ничего не залили",
+            "stdin": "0\n60\n",
+            "expected": "0.0\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Узнать ошибку и добавить контекст",
+  "summary": "Ошибки-метки, обёртка через %w и errors.Is.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "sentinel",
+      "type": "theory",
+      "title": "Ошибки-метки",
+      "file": "sentinel.md"
+    },
+    {
+      "key": "wrap",
+      "type": "theory",
+      "title": "Обёртка с контекстом",
+      "file": "wrap.md"
+    },
+    {
+      "key": "w-or-v",
+      "type": "quiz",
+      "title": "Потерянная метка",
+      "question": "Функция возвращает `fmt.Errorf(\"чтение: %v\", io.EOF)`. Что даст `errors.Is(err, io.EOF)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`true`, текст содержит EOF",
+          "correct": false,
+          "explanation": "`errors.Is` не смотрит на текст."
+        },
+        {
+          "text": "`false`",
+          "correct": true,
+          "explanation": "`%v` вставил только текст. Чтобы сохранить связь, нужен `%w`."
+        },
+        {
+          "text": "Программа остановится",
+          "correct": false,
+          "explanation": "Функция безопасна для любых ошибок, включая `nil`."
+        }
+      ]
+    },
+    {
+      "key": "config-lookup",
+      "type": "code",
+      "title": "Настройки с контекстом",
+      "file": "config-lookup.md",
+      "starter": "config-lookup.start.go",
+      "solution": "config-lookup.solution.go",
+      "hints": [
+        "Отличить отсутствие ключа от пустого значения поможет форма `v, ok := cfg[key]`.",
+        "`fmt.Errorf(\"настройка %q: %w\", key, ErrMissing)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "config-lookup.test.go"
+      }
+    }
+  ]
+}

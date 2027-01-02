@@ -1,0 +1,128 @@
+{
+  "title": "Практика: решения и правила",
+  "summary": "Соедините условия, логику и ввод в задачах, похожих на настоящие правила.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "triangle",
+      "type": "code",
+      "title": "Можно ли собрать рамку",
+      "file": "triangle.md",
+      "starter": "triangle.start.py",
+      "solution": "triangle.solution.py",
+      "hints": [
+        "Условий три, и выполняться должны все, поэтому нужно `and`.",
+        "Первая пара: `a + b > c`. Запишите остальные так же."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Обычный треугольник",
+            "stdin": "3\n4\n5\n",
+            "expected": "да\n"
+          },
+          {
+            "name": "Рейки легли в линию",
+            "stdin": "1\n2\n3\n",
+            "expected": "нет\n"
+          },
+          {
+            "name": "Длинная рейка первая",
+            "stdin": "10\n2\n3\n",
+            "expected": "нет\n"
+          },
+          {
+            "name": "Равные",
+            "stdin": "5\n5\n5\n",
+            "expected": "да\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "years",
+      "type": "code",
+      "title": "Год, года, лет",
+      "file": "years.md",
+      "starter": "years.start.py",
+      "solution": "years.solution.py",
+      "hints": [
+        "Сначала проверьте исключение с 11–14, иначе 11 попадёт в ветку «год».",
+        "Слово удобно сохранить в переменную, а выводить один раз в конце."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Двадцать один",
+            "stdin": "21\n",
+            "expected": "21 год\n"
+          },
+          {
+            "name": "Одиннадцать",
+            "stdin": "11\n",
+            "expected": "11 лет\n"
+          },
+          {
+            "name": "Сто двенадцать",
+            "stdin": "112\n",
+            "expected": "112 лет\n"
+          },
+          {
+            "name": "Три",
+            "stdin": "3\n",
+            "expected": "3 года\n"
+          },
+          {
+            "name": "Ноль",
+            "stdin": "0\n",
+            "expected": "0 лет\n"
+          },
+          {
+            "name": "Сто один",
+            "stdin": "101\n",
+            "expected": "101 год\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "discount",
+      "type": "code",
+      "title": "Скидка в магазине",
+      "file": "discount.md",
+      "starter": "discount.start.py",
+      "solution": "discount.solution.py",
+      "hints": [
+        "Здесь два независимых правила, значит нужны два отдельных `if`.",
+        "Сначала определите скидку по карте, затем прибавьте 5 за крупную покупку."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Золотая и крупная покупка",
+            "stdin": "12000\nзолотая\n",
+            "expected": "20\n"
+          },
+          {
+            "name": "Обычная карта",
+            "stdin": "9999\nобычная\n",
+            "expected": "5\n"
+          },
+          {
+            "name": "Ровно 10000 и обычная",
+            "stdin": "10000\nобычная\n",
+            "expected": "10\n"
+          },
+          {
+            "name": "Без карты",
+            "stdin": "500\n\n",
+            "expected": "0\n"
+          }
+        ]
+      }
+    }
+  ]
+}

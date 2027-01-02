@@ -1,0 +1,59 @@
+{
+  "title": "Композиция: объект из объектов",
+  "summary": "Научитесь собирать сложное из простого и выбирать между композицией и наследованием.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "has-a",
+      "type": "theory",
+      "title": "«Является» или «содержит»",
+      "file": "has-a.md"
+    },
+    {
+      "key": "is-or-has",
+      "type": "quiz",
+      "title": "Выберите связь",
+      "question": "Нужен класс `Library` (библиотека) и класс `Book`. Как их связать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Library` наследует `Book`",
+          "correct": false,
+          "explanation": "Библиотека не является книгой. У неё появились бы название и число страниц."
+        },
+        {
+          "text": "`Library` хранит список объектов `Book`",
+          "correct": true,
+          "explanation": "Библиотека содержит книги, это композиция."
+        },
+        {
+          "text": "Один класс на всё",
+          "correct": false,
+          "explanation": "Данные книги и операции с набором книг перемешаются."
+        },
+        {
+          "text": "`Book` наследует `Library`",
+          "correct": false,
+          "explanation": "Книга — не разновидность библиотеки."
+        }
+      ]
+    },
+    {
+      "key": "order-class",
+      "type": "code",
+      "title": "Заказ и его состав",
+      "file": "order-class.md",
+      "starter": "order-class.start.py",
+      "solution": "order-class.solution.py",
+      "hints": [
+        "Список позиций создавайте в `__init__`.",
+        "Сумму позиции уже умеет считать `line.total()`.",
+        "Заказ не должен знать, как устроена скидка: он просто вызывает `self.discount.apply(amount)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "order-class.test.py"
+      }
+    }
+  ]
+}

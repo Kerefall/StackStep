@@ -1,0 +1,67 @@
+{
+  "title": "Узнайте, откуда взялся JavaScript",
+  "summary": "История языка, стандарт ECMAScript и ежегодные версии.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "history",
+      "type": "theory",
+      "title": "От Netscape до стандарта",
+      "file": "history.md"
+    },
+    {
+      "key": "ecma",
+      "type": "quiz",
+      "title": "ECMAScript и JavaScript",
+      "question": "Как связаны ECMAScript и JavaScript?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "ECMAScript — старое название языка",
+          "correct": false,
+          "explanation": "Раньше язык назывался Mocha и LiveScript. Оба нынешних названия в ходу, но означают разное."
+        },
+        {
+          "text": "Это два соперничающих языка",
+          "correct": false,
+          "explanation": "Соперничали JavaScript и JScript, стандарт появился, чтобы их согласовать."
+        },
+        {
+          "text": "ECMAScript — стандарт, по которому движки реализуют язык",
+          "correct": true,
+          "explanation": "Стандарт задаёт правила языка, а окружение дополняет его своими возможностями."
+        }
+      ]
+    },
+    {
+      "key": "versions",
+      "type": "theory",
+      "title": "Версии языка",
+      "file": "versions.md"
+    },
+    {
+      "key": "es6",
+      "type": "quiz",
+      "title": "Версии",
+      "question": "Почему из языка не удаляют неудачные старые возможности?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "На них рассчитаны существующие сайты, они перестали бы работать",
+          "correct": true,
+          "explanation": "Совместимость — главный принцип развития языка."
+        },
+        {
+          "text": "Комитет TC39 может только добавлять движки",
+          "correct": false,
+          "explanation": "Комитет обсуждает сам язык, а движки пишут разработчики браузеров."
+        },
+        {
+          "text": "Старые возможности работают быстрее новых",
+          "correct": false,
+          "explanation": "Скорость ни при чём, причина в совместимости."
+        }
+      ]
+    }
+  ]
+}

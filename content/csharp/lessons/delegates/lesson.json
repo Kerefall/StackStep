@@ -1,0 +1,53 @@
+{
+  "title": "Функция как значение",
+  "summary": "Храним методы в переменных и передаём их другим методам.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "func",
+      "type": "theory",
+      "title": "Func и Action",
+      "file": "func.md"
+    },
+    {
+      "key": "type",
+      "type": "quiz",
+      "title": "Какой тип у лямбды",
+      "question": "В какую переменную можно положить `(string s, int n) => s.Length > n`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Func<string, int>`",
+          "correct": false,
+          "explanation": "Здесь один параметр `string` и результат `int`."
+        },
+        {
+          "text": "`Action<string, int>`",
+          "correct": false,
+          "explanation": "`Action` ничего не возвращает, а лямбда даёт `bool`."
+        },
+        {
+          "text": "`Func<string, int, bool>`",
+          "correct": true,
+          "explanation": "Два параметра и последним — тип результата."
+        }
+      ]
+    },
+    {
+      "key": "filter",
+      "type": "code",
+      "title": "Свой фильтр",
+      "file": "filter.md",
+      "starter": "filter.start.cs",
+      "solution": "filter.solution.cs",
+      "hints": [
+        "Функция в параметре вызывается как обычный метод: `test(item)`.",
+        "`Map` отличается тем, что добавляет не сам элемент, а `convert(item)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "filter.test.cs"
+      }
+    }
+  ]
+}

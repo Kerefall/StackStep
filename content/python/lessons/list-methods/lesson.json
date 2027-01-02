@@ -1,0 +1,64 @@
+{
+  "title": "Добавляем и удаляем элементы",
+  "summary": "Научитесь наращивать список, убирать лишнее и не терять результат.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "grow-shrink",
+      "type": "theory",
+      "title": "Основные методы",
+      "file": "grow-shrink.md"
+    },
+    {
+      "key": "append-none",
+      "type": "quiz",
+      "title": "Куда делся список",
+      "question": "Что напечатает программа?\n\n```python\na = [1, 2]\na = a.append(3)\nprint(a)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`[1, 2, 3]`",
+          "correct": false,
+          "explanation": "Так будет, если написать просто `a.append(3)`."
+        },
+        {
+          "text": "`None`",
+          "correct": true,
+          "explanation": "`append` изменил список и вернул `None`, а присваивание записало этот `None` в `a`."
+        },
+        {
+          "text": "`[1, 2]`",
+          "correct": false,
+          "explanation": "Список изменился, но имя `a` на него уже не указывает."
+        }
+      ]
+    },
+    {
+      "key": "collect",
+      "type": "code",
+      "title": "Собрать список из ввода",
+      "file": "collect.md",
+      "starter": "collect.start.py",
+      "solution": "collect.solution.py",
+      "hints": [
+        "Повторите чтение `n` раз циклом `for`.",
+        "`insert(0, x)` ставит элемент в начало."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Три имени",
+            "stdin": "3\nАня\nБорис\nВера\n",
+            "expected": "['Вера', 'Борис', 'Аня']\n"
+          },
+          {
+            "name": "Одно имя",
+            "stdin": "1\nГлеб\n",
+            "expected": "['Глеб']\n"
+          }
+        ]
+      }
+    }
+  ]
+}

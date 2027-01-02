@@ -1,0 +1,60 @@
+{
+  "title": "Защищаем базу целиком",
+  "summary": "Минимум прав, пароли, копии и журналы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "practices",
+      "type": "theory",
+      "title": "Слои защиты",
+      "file": "practices.md"
+    },
+    {
+      "key": "password-storage",
+      "type": "quiz",
+      "title": "Пароли пользователей",
+      "question": "Как хранить пароли посетителей сайта?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Зашифровать и хранить ключ в той же базе.",
+          "correct": false,
+          "explanation": "Кто получил базу, получил и ключ."
+        },
+        {
+          "text": "В открытом виде, но в отдельной таблице.",
+          "correct": false,
+          "explanation": "Отдельная таблица утечёт вместе с остальными."
+        },
+        {
+          "text": "В виде хеша bcrypt или Argon2, где соль своя у каждого пароля.",
+          "correct": true,
+          "explanation": "Верно: исходный пароль из хеша не восстановить, а подбор медленный."
+        },
+        {
+          "text": "В виде SHA-256 без соли.",
+          "correct": false,
+          "explanation": "Быстрый хеш подбирают миллиардами вариантов в секунду, а одинаковые пароли дают одинаковый хеш."
+        }
+      ]
+    },
+    {
+      "key": "public-view",
+      "type": "code",
+      "title": "Безопасное представление",
+      "file": "public-view.md",
+      "starter": "public-view.start.sql",
+      "solution": "public-view.solution.sql",
+      "hints": [
+        "Первая буква — `SUBSTR(email, 1, 1)`, хвост — `SUBSTR(email, INSTR(email, '@'))`.",
+        "Для пустой почты склейка сама даст `NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT id, city, masked_email FROM customers_public ORDER BY id;"
+      }
+    }
+  ]
+}

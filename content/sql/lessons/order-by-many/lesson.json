@@ -1,0 +1,65 @@
+{
+  "title": "Сортировка по нескольким столбцам",
+  "summary": "Главный ключ, запасные ключи и однозначный порядок.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "several-keys",
+      "type": "theory",
+      "title": "Несколько ключей",
+      "file": "several-keys.md"
+    },
+    {
+      "key": "desc-scope",
+      "type": "quiz",
+      "title": "На что действует DESC",
+      "question": "Как упорядочит строки `ORDER BY city, registered_at DESC`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Города от Я до А, внутри города — от новых к старым.",
+          "correct": false,
+          "explanation": "`DESC` стоит только после `registered_at`. На город он не распространяется."
+        },
+        {
+          "text": "Сначала по дате регистрации, а при совпадении — по городу.",
+          "correct": false,
+          "explanation": "Главный ключ — тот, который записан первым, то есть город."
+        },
+        {
+          "text": "Города от А до Я, внутри города — от старых регистраций к новым.",
+          "correct": false,
+          "explanation": "Для даты указан `DESC`, поэтому новые идут раньше."
+        },
+        {
+          "text": "Города от А до Я, внутри города — от новых регистраций к старым.",
+          "correct": true,
+          "explanation": "Верно: у города направление по умолчанию, у даты — убывание."
+        }
+      ]
+    },
+    {
+      "key": "nulls-and-text",
+      "type": "theory",
+      "title": "NULL и русские буквы",
+      "file": "nulls-and-text.md"
+    },
+    {
+      "key": "salary-list",
+      "type": "code",
+      "title": "Ведомость",
+      "file": "salary-list.md",
+      "starter": "salary-list.start.sql",
+      "solution": "salary-list.solution.sql",
+      "hints": [
+        "В `ORDER BY` можно перечислить несколько столбцов через запятую. Первый — главный.",
+        "`DESC` нужен только у зарплаты и ставится сразу после её имени."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

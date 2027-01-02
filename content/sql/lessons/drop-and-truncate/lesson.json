@@ -1,0 +1,66 @@
+{
+  "title": "Удаляем таблицу или только строки",
+  "summary": "DROP, TRUNCATE и DELETE: в чём разница.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "drop",
+      "type": "theory",
+      "title": "DROP TABLE",
+      "file": "drop.md"
+    },
+    {
+      "key": "truncate",
+      "type": "theory",
+      "title": "TRUNCATE",
+      "file": "truncate.md"
+    },
+    {
+      "key": "pick-command",
+      "type": "quiz",
+      "title": "Какая команда нужна",
+      "question": "Таблица `events` на 200 миллионов строк в PostgreSQL. Нужно удалить события старше года, остальные оставить. Что подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`DELETE` с условием, лучше небольшими порциями.",
+          "correct": true,
+          "explanation": "Верно: удалять нужно выборочно, а порции не держат долгую блокировку."
+        },
+        {
+          "text": "`TRUNCATE TABLE events WHERE …`",
+          "correct": false,
+          "explanation": "У `TRUNCATE` не бывает `WHERE`."
+        },
+        {
+          "text": "`DROP TABLE events`",
+          "correct": false,
+          "explanation": "Исчезнут и новые события, и сама таблица."
+        },
+        {
+          "text": "`TRUNCATE TABLE events`",
+          "correct": false,
+          "explanation": "Удалятся все строки, включая свежие."
+        }
+      ]
+    },
+    {
+      "key": "reset-table",
+      "type": "code",
+      "title": "Очистить и удалить",
+      "file": "reset-table.md",
+      "starter": "reset-table.start.sql",
+      "solution": "reset-table.solution.sql",
+      "hints": [
+        "В SQLite вместо `TRUNCATE` пишут `DELETE` без условия.",
+        "Таблицу целиком удаляет `DROP TABLE`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false,
+        "verify": "SELECT id, book_id, reader_id, loaned_on, due_on, returned_on, (SELECT COUNT(*) FROM sqlite_master WHERE name = 'book_authors'), (SELECT COUNT(*) FROM books) FROM loans;"
+      }
+    }
+  ]
+}

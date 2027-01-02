@@ -1,0 +1,43 @@
+{
+  "title": "Прочитать трассировку стека",
+  "summary": "Как по сообщению о панике найти строку с ошибкой и чем помогает отладчик.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "trace-reading",
+      "type": "theory",
+      "title": "Что напечатано при панике",
+      "file": "trace-reading.md"
+    },
+    {
+      "key": "debugging",
+      "type": "theory",
+      "title": "Как искать дальше",
+      "file": "debugging.md"
+    },
+    {
+      "key": "where-look",
+      "type": "quiz",
+      "title": "Куда смотреть",
+      "question": "Верхние строки трассировки указывают на `strings.Repeat` и файл `strings.go`, ниже — `main.banner` в `main.go:21`. Где вероятнее всего причина?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В пакете `strings`, нужно сообщить разработчикам Go",
+          "correct": false,
+          "explanation": "Возможно, но крайне маловероятно."
+        },
+        {
+          "text": "В строке 21 файла `main.go`",
+          "correct": true,
+          "explanation": "Скорее всего, туда передали отрицательное число повторений."
+        },
+        {
+          "text": "В первой строке функции `main`",
+          "correct": false,
+          "explanation": "Трассировка уже указывает точное место вызова."
+        }
+      ]
+    }
+  ]
+}

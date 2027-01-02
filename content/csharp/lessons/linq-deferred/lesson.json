@@ -1,0 +1,53 @@
+{
+  "title": "Когда запрос выполняется",
+  "summary": "Понимаем отложенное выполнение и не считаем одно и то же дважды.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "deferred",
+      "type": "theory",
+      "title": "Запрос — это план",
+      "file": "deferred.md"
+    },
+    {
+      "key": "times",
+      "type": "quiz",
+      "title": "Сколько раз сработает",
+      "question": "Что напечатает код?\n\n```csharp\nint calls = 0;\nvar q = new[] { 1, 2 }.Select(x => { calls++; return x; });\nq.ToList();\nq.ToList();\nConsole.WriteLine(calls);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2`",
+          "correct": false,
+          "explanation": "Запрос выполнен дважды, и каждый раз лямбда вызвана для двух элементов."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "`ToList` запускает выполнение."
+        },
+        {
+          "text": "`4`",
+          "correct": true,
+          "explanation": "Два перебора по два элемента: результаты сами собой не запоминаются."
+        }
+      ]
+    },
+    {
+      "key": "first-match",
+      "type": "code",
+      "title": "Не делать лишнего",
+      "file": "first-match.md",
+      "starter": "first-match.start.cs",
+      "solution": "first-match.solution.cs",
+      "hints": [
+        "`ToList` загружает все страницы сразу, от него нужно избавиться.",
+        "`FirstOrDefault` с условием останавливается на первом подходящем и даёт ноль, если ничего нет."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "first-match.test.cs"
+      }
+    }
+  ]
+}

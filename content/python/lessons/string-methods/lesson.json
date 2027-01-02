@@ -1,0 +1,69 @@
+{
+  "title": "Методы строк: чистим и ищем",
+  "summary": "Познакомитесь с готовыми действиями для строк: регистр, пробелы, поиск и замена.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "methods",
+      "type": "theory",
+      "title": "Действия через точку",
+      "file": "methods.md"
+    },
+    {
+      "key": "method-result",
+      "type": "quiz",
+      "title": "Потерянный результат",
+      "question": "Что напечатает программа?\n\n```python\ncity = \"омск\"\ncity.upper()\nprint(city)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Омск`",
+          "correct": false,
+          "explanation": "Первую букву делает заглавной метод `capitalize()`, и его результат тоже надо сохранять."
+        },
+        {
+          "text": "`ОМСК`",
+          "correct": false,
+          "explanation": "Строки неизменяемы, сама переменная не поменялась."
+        },
+        {
+          "text": "`омск`",
+          "correct": true,
+          "explanation": "Метод вернул новую строку, но её никто не сохранил. Нужно `city = city.upper()`."
+        }
+      ]
+    },
+    {
+      "key": "normalize-login",
+      "type": "code",
+      "title": "Одинаковые логины",
+      "file": "normalize-login.md",
+      "starter": "normalize-login.start.py",
+      "solution": "normalize-login.solution.py",
+      "hints": [
+        "Приведите обе строки к одному виду до сравнения.",
+        "Методы можно вызвать сразу после ввода: `input().strip().lower()`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Разный регистр",
+            "stdin": "Sova\nsova\n",
+            "expected": "занят\n"
+          },
+          {
+            "name": "Лишний пробел",
+            "stdin": "kot \nKot\n",
+            "expected": "занят\n"
+          },
+          {
+            "name": "Разные логины",
+            "stdin": "sova\nowl\n",
+            "expected": "свободен\n"
+          }
+        ]
+      }
+    }
+  ]
+}

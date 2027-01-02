@@ -1,0 +1,41 @@
+{
+  "title": "Практика: цепочки таблиц",
+  "summary": "Три и четыре таблицы в одном запросе.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "moscow-cart",
+      "type": "code",
+      "title": "Что покупают москвичи",
+      "file": "moscow-cart.md",
+      "starter": "moscow-cart.start.sql",
+      "solution": "moscow-cart.solution.sql",
+      "hints": [
+        "Добавьте к заготовке `order_items`, затем `products`.",
+        "Связи: `i.order_id = o.id` и `p.id = i.product_id`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "category-revenue",
+      "type": "code",
+      "title": "Выручка по категориям",
+      "file": "category-revenue.md",
+      "starter": "category-revenue.start.sql",
+      "solution": "category-revenue.solution.sql",
+      "hints": [
+        "Статус хранится в `orders`, количество и цена — в `order_items`, категория — через `products`.",
+        "Цена есть и в `products`, и в `order_items`. Нужна `i.price`: текущая цена могла измениться."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

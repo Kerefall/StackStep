@@ -1,0 +1,58 @@
+{
+  "title": "Практика: сложные условия",
+  "summary": "Соединяем сравнения, списки, диапазоны и шаблоны.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "restock",
+      "type": "code",
+      "title": "Что пора заказать",
+      "file": "restock.md",
+      "starter": "restock.start.sql",
+      "solution": "restock.solution.sql",
+      "hints": [
+        "Запишите каждое условие отдельно, затем соедините их через `OR`.",
+        "Второе условие составное: `price BETWEEN … AND …` и `stock < 15`. Возьмите его в скобки."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "novels-and-mysteries",
+      "type": "code",
+      "title": "Что почитать в отпуске",
+      "file": "novels-and-mysteries.md",
+      "starter": "novels-and-mysteries.start.sql",
+      "solution": "novels-and-mysteries.solution.sql",
+      "hints": [
+        "Здесь три условия, и все должны выполняться одновременно.",
+        "Жанр проверьте через `IN`, страницы — через `BETWEEN`, год — через `>=`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "kettles-and-mugs",
+      "type": "code",
+      "title": "Кружки и чайники",
+      "file": "kettles-and-mugs.md",
+      "starter": "kettles-and-mugs.start.sql",
+      "solution": "kettles-and-mugs.solution.sql",
+      "hints": [
+        "Два шаблона соединяются через `OR`, остаток — через `AND`.",
+        "Без скобок условие на остаток подействует только на чайники или только на кружки."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

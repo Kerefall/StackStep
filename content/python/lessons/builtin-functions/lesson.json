@@ -1,0 +1,58 @@
+{
+  "title": "Встроенные функции, которые экономят циклы",
+  "summary": "Познакомитесь с any, all, zip, map и другими готовыми инструментами.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "handy-builtins",
+      "type": "theory",
+      "title": "Готовые инструменты",
+      "file": "handy-builtins.md"
+    },
+    {
+      "key": "zip-short",
+      "type": "quiz",
+      "title": "Разная длина",
+      "question": "Что напечатает программа?\n\n```python\nprint(list(zip([1, 2, 3], [\"a\", \"b\"])))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`[(1, 'a'), (2, 'b')]`",
+          "correct": true,
+          "explanation": "`zip` закончил, когда закончился короткий список."
+        },
+        {
+          "text": "`[(1, 'a'), (2, 'b'), (3, None)]`",
+          "correct": false,
+          "explanation": "Недостающее `zip` не дополняет. Так умеет `zip_longest` из модуля `itertools`."
+        },
+        {
+          "text": "`[1, 'a', 2, 'b']`",
+          "correct": false,
+          "explanation": "Получаются пары, а не плоский список."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "По умолчанию лишнее молча отбрасывается. Ошибку можно включить: `zip(a, b, strict=True)`."
+        }
+      ]
+    },
+    {
+      "key": "dot-product",
+      "type": "code",
+      "title": "Стоимость корзины",
+      "file": "dot-product.md",
+      "starter": "dot-product.start.py",
+      "solution": "dot-product.solution.py",
+      "hints": [
+        "Идите по двум спискам одновременно через `zip`.",
+        "На каждом шаге прибавляйте `price * count`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "dot-product.test.py"
+      }
+    }
+  ]
+}

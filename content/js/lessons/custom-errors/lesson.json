@@ -1,0 +1,28 @@
+{
+  "title": "Практика: свои классы ошибок",
+  "summary": "Наследование от Error и проверка формы.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "custom",
+      "type": "theory",
+      "title": "Ошибка с дополнительными данными",
+      "file": "custom.md"
+    },
+    {
+      "key": "validate",
+      "type": "code",
+      "title": "Проверка регистрации",
+      "file": "validate.md",
+      "starter": "validate.start.js",
+      "solution": "validate.solution.js",
+      "hints": [
+        "Класс можно взять из примера целиком, функция состоит из двух `if` и `return true`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "validate.test.js"
+      }
+    }
+  ]
+}

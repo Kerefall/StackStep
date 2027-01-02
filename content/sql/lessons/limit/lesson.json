@@ -1,0 +1,59 @@
+{
+  "title": "Первые N строк: LIMIT",
+  "summary": "Ответы на вопросы вида «пять самых дорогих».",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "limit",
+      "type": "theory",
+      "title": "LIMIT",
+      "file": "limit.md"
+    },
+    {
+      "key": "limit-without-order",
+      "type": "quiz",
+      "title": "LIMIT без сортировки",
+      "question": "Что вернёт `SELECT name FROM products WHERE stock > 0 LIMIT 3`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Три товара с наибольшим остатком.",
+          "correct": false,
+          "explanation": "Про сортировку по остатку в запросе ничего не сказано."
+        },
+        {
+          "text": "Три самых старых товара.",
+          "correct": false,
+          "explanation": "Порядок не задан, «старые» ничем не выделены."
+        },
+        {
+          "text": "Какие-то три товара в наличии.",
+          "correct": true,
+          "explanation": "Верно. Без `ORDER BY` база вправе выбрать любые три подходящие строки."
+        },
+        {
+          "text": "Ошибку: `LIMIT` требует `ORDER BY`.",
+          "correct": false,
+          "explanation": "Ошибки нет, просто набор строк не определён."
+        }
+      ]
+    },
+    {
+      "key": "heaviest",
+      "type": "code",
+      "title": "Самые тяжёлые товары",
+      "file": "heaviest.md",
+      "starter": "heaviest.start.sql",
+      "solution": "heaviest.solution.sql",
+      "hints": [
+        "Сначала отберите строки в `WHERE`, затем отсортируйте и только потом ограничьте количество.",
+        "Части запроса идут в порядке `WHERE`, `ORDER BY`, `LIMIT`. В условии нужны и остаток, и проверка `IS NOT NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

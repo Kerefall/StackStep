@@ -1,0 +1,53 @@
+{
+  "title": "Изменить объект из метода",
+  "summary": "Получатель-указатель и как выбрать между двумя видами.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "ptr-receiver",
+      "type": "theory",
+      "title": "Получатель-указатель",
+      "file": "ptr-receiver.md"
+    },
+    {
+      "key": "lost-update",
+      "type": "quiz",
+      "title": "Пропавшее изменение",
+      "question": "Метод объявлен как `func (p Player) Heal() { p.HP += 10 }`. Что произойдёт с `hero` после `hero.Heal()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "HP вырастет на 10",
+          "correct": false,
+          "explanation": "Для этого получатель должен быть указателем: `(p *Player)`."
+        },
+        {
+          "text": "Ничего: изменилась копия",
+          "correct": true,
+          "explanation": "Обычный получатель передаётся по значению, как любой параметр."
+        },
+        {
+          "text": "Код не скомпилируется",
+          "correct": false,
+          "explanation": "Компилятор такое разрешает, но анализаторы предупреждают."
+        }
+      ]
+    },
+    {
+      "key": "stack",
+      "type": "code",
+      "title": "Стек для отмены действий",
+      "file": "stack.md",
+      "starter": "stack.start.go",
+      "solution": "stack.solution.go",
+      "hints": [
+        "Оба метода меняют историю, значит, получатель — `*History`.",
+        "Последний элемент: `h.actions[last]`, где `last := len(h.actions) - 1`. Убрать его: `h.actions = h.actions[:last]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "stack.test.go"
+      }
+    }
+  ]
+}

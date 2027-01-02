@@ -1,0 +1,52 @@
+{
+  "title": "Работайте с будущим результатом",
+  "summary": "Состояния промиса и цепочка then.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "then",
+      "type": "theory",
+      "title": "Промис",
+      "file": "then.md"
+    },
+    {
+      "key": "missing-return",
+      "type": "quiz",
+      "title": "Потерянное значение",
+      "question": "Что получит второй `then`?\n\n```js\nPromise.resolve(3)\n  .then((n) => { n + 1; })\n  .then((n) => console.log(n));\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`4`",
+          "correct": false,
+          "explanation": "Сумма вычислена, но не возвращена."
+        },
+        {
+          "text": "`3`",
+          "correct": false,
+          "explanation": "Прежнее значение не передаётся дальше само."
+        },
+        {
+          "text": "`undefined`",
+          "correct": true,
+          "explanation": "В колбэке с фигурными скобками нет `return`."
+        }
+      ]
+    },
+    {
+      "key": "total-promise",
+      "type": "code",
+      "title": "Цепочка расчёта",
+      "file": "total-promise.md",
+      "starter": "total-promise.start.js",
+      "solution": "total-promise.solution.js",
+      "hints": [
+        "Верните всю цепочку: `return loadOrder(id).then(...)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "total-promise.test.js"
+      }
+    }
+  ]
+}

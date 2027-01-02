@@ -1,0 +1,66 @@
+{
+  "title": "Различайте типы значений",
+  "summary": "Числа, строки, логические значения, undefined и null, оператор typeof.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "types",
+      "type": "theory",
+      "title": "Основные типы",
+      "file": "types.md"
+    },
+    {
+      "key": "quoted",
+      "type": "quiz",
+      "title": "Тип значения",
+      "question": "Что вернёт `typeof '42'`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`'number'`",
+          "correct": false,
+          "explanation": "Тип определяют кавычки, а не содержание текста."
+        },
+        {
+          "text": "`'string'`",
+          "correct": true,
+          "explanation": "Значение записано в кавычках, значит, это строка."
+        },
+        {
+          "text": "`'undefined'`",
+          "correct": false,
+          "explanation": "Значение задано, это строка из двух символов."
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "type": "quiz",
+      "title": "Пустые значения",
+      "question": "Вы объявили `let winner;` и ничего не присвоили. Что хранит переменная?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`null`",
+          "correct": false,
+          "explanation": "`null` появляется, только если его записал программист."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Числа сами по себе не подставляются."
+        },
+        {
+          "text": "`undefined`",
+          "correct": true,
+          "explanation": "Это значение переменной, которой ещё ничего не присвоили."
+        },
+        {
+          "text": "Пустую строку",
+          "correct": false,
+          "explanation": "Пустую строку `''` тоже нужно записать явно."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Несколько счётчиков в одном запросе",
+  "summary": "CASE внутри SUM и запись FILTER.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "conditional",
+      "type": "theory",
+      "title": "Условие внутри агрегата",
+      "file": "conditional.md"
+    },
+    {
+      "key": "status-columns",
+      "type": "code",
+      "title": "Статусы в одной строке",
+      "file": "status-columns.md",
+      "starter": "status-columns.start.sql",
+      "solution": "status-columns.solution.sql",
+      "hints": [
+        "Общее условие по дате оставьте в `WHERE`, а условия по статусу перенесите внутрь агрегатов.",
+        "Шаблон для одного счётчика: `SUM(CASE WHEN status = '…' THEN 1 ELSE 0 END)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "count-else-zero",
+      "type": "quiz",
+      "title": "Странный счётчик",
+      "question": "В таблице 18 заказов, из них 2 отменены. Что вернёт `COUNT(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "2",
+          "correct": false,
+          "explanation": "Так было бы с `SUM` или без `ELSE 0`."
+        },
+        {
+          "text": "16",
+          "correct": false,
+          "explanation": "Неотменённые заказы здесь отдельно не считаются."
+        },
+        {
+          "text": "0",
+          "correct": false,
+          "explanation": "`COUNT` не складывает значения, он считает непустые."
+        },
+        {
+          "text": "18",
+          "correct": true,
+          "explanation": "Верно: ноль — тоже значение, и `COUNT` посчитает все строки. Для `COUNT` ветку `ELSE` не пишут."
+        }
+      ]
+    }
+  ]
+}

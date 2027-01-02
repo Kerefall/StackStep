@@ -1,0 +1,52 @@
+{
+  "title": "Пользуйтесь встроенными объектами",
+  "summary": "Что уже есть в языке и как работает глобальная isNaN.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "builtin",
+      "type": "theory",
+      "title": "Готовые функции и объекты",
+      "file": "builtin.md"
+    },
+    {
+      "key": "isnan",
+      "type": "quiz",
+      "title": "Две проверки",
+      "question": "Какая функция ответит `true` **только** для самого значения `NaN`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`isNaN(x)`",
+          "correct": false,
+          "explanation": "Она приводит аргумент к числу, поэтому `isNaN('abc')` — тоже `true`."
+        },
+        {
+          "text": "`Number.isNaN(x)`",
+          "correct": true,
+          "explanation": "Преобразования нет, для строк и `undefined` ответ `false`."
+        },
+        {
+          "text": "`x !== NaN`",
+          "correct": false,
+          "explanation": "Это истинно для любого значения, в том числе для `NaN`."
+        }
+      ]
+    },
+    {
+      "key": "query",
+      "type": "code",
+      "title": "Безопасная ссылка",
+      "file": "query.md",
+      "starter": "query.start.js",
+      "solution": "query.solution.js",
+      "hints": [
+        "Функция `encodeURIComponent` заменяет опасные символы кодами."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "query.test.js"
+      }
+    }
+  ]
+}

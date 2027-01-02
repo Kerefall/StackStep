@@ -1,0 +1,79 @@
+{
+  "title": "Выбор по образцу: match",
+  "summary": "Познакомитесь с оператором match, который удобен для команд и кодов.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "match-basics",
+      "type": "theory",
+      "title": "Сравнить с несколькими образцами",
+      "file": "match-basics.md"
+    },
+    {
+      "key": "http-code",
+      "type": "code",
+      "title": "Расшифровка кода",
+      "file": "http-code.md",
+      "starter": "http-code.start.py",
+      "solution": "http-code.solution.py",
+      "hints": [
+        "Два кода в одной ветке соединяют знаком `|`.",
+        "Последняя ветка — `case _`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Успех",
+            "stdin": "200\n",
+            "expected": "успех\n"
+          },
+          {
+            "name": "Первый код переезда",
+            "stdin": "301\n",
+            "expected": "переезд\n"
+          },
+          {
+            "name": "Второй код переезда",
+            "stdin": "302\n",
+            "expected": "переезд\n"
+          },
+          {
+            "name": "Не найдено",
+            "stdin": "404\n",
+            "expected": "не найдено\n"
+          },
+          {
+            "name": "Незнакомый код",
+            "stdin": "500\n",
+            "expected": "другой код\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "no-case",
+      "type": "quiz",
+      "title": "Если ничего не подошло",
+      "question": "Что произойдёт, если ни один `case` не подошёл, а ветки `case _` нет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Программа пойдёт дальше, ничего не выполнив",
+          "correct": true,
+          "explanation": "Как и `if` без `else`."
+        },
+        {
+          "text": "Выполнится последняя ветка",
+          "correct": false,
+          "explanation": "Ветка выполняется, только если подошёл её образец."
+        },
+        {
+          "text": "Возникнет ошибка `MatchError`",
+          "correct": false,
+          "explanation": "В Python такой ошибки нет, неподходящее значение просто пропускается."
+        }
+      ]
+    }
+  ]
+}

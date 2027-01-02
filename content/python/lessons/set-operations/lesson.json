@@ -1,0 +1,69 @@
+{
+  "title": "Общее, разное, объединение",
+  "summary": "Научитесь сравнивать два набора одной операцией вместо вложенных циклов.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "set-math",
+      "type": "theory",
+      "title": "Операции с множествами",
+      "file": "set-math.md"
+    },
+    {
+      "key": "which-op",
+      "type": "quiz",
+      "title": "Подберите операцию",
+      "question": "Есть множество приглашённых `invited` и множество пришедших `came`. Как узнать, кто был приглашён, но не пришёл?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`invited - came`",
+          "correct": true,
+          "explanation": "Убираем из приглашённых всех, кто пришёл."
+        },
+        {
+          "text": "`invited & came`",
+          "correct": false,
+          "explanation": "Это те, кто приглашён и пришёл."
+        },
+        {
+          "text": "`came - invited`",
+          "correct": false,
+          "explanation": "Это незваные гости: пришли без приглашения."
+        },
+        {
+          "text": "`invited ^ came`",
+          "correct": false,
+          "explanation": "Сюда попадут и незваные гости тоже."
+        }
+      ]
+    },
+    {
+      "key": "common-friends",
+      "type": "code",
+      "title": "Общие друзья",
+      "file": "common-friends.md",
+      "starter": "common-friends.start.py",
+      "solution": "common-friends.solution.py",
+      "hints": [
+        "Превратите оба списка в множества.",
+        "Пересечение `a & b` отсортируйте: `sorted` вернёт список, готовый для `join`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Двое общих",
+            "stdin": "Оля Ян Ира\nИра Глеб Оля\n",
+            "expected": "Ира Оля\n"
+          },
+          {
+            "name": "Никого",
+            "stdin": "Оля\nЯн\n",
+            "expected": "нет общих\n"
+          }
+        ]
+      }
+    }
+  ]
+}

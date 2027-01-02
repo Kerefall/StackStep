@@ -1,0 +1,65 @@
+{
+  "title": "Поиск по шаблону: LIKE",
+  "summary": "Находим текст, который знаем не целиком.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "patterns",
+      "type": "theory",
+      "title": "Шаблоны",
+      "file": "patterns.md"
+    },
+    {
+      "key": "like-patterns",
+      "type": "quiz",
+      "title": "Шаблоны LIKE",
+      "question": "Какие из этих строк подойдут под шаблон `'к_т%'`? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`кот`",
+          "correct": true,
+          "explanation": "Подходит: `_` соответствует букве «о», а `%` — пустой последовательности."
+        },
+        {
+          "text": "`крот`",
+          "correct": false,
+          "explanation": "Между «к» и «т» здесь два символа, а `_` заменяет ровно один."
+        },
+        {
+          "text": "`китёнок`",
+          "correct": true,
+          "explanation": "Подходит: «к», любой символ, «т», а дальше что угодно."
+        },
+        {
+          "text": "`скат`",
+          "correct": false,
+          "explanation": "Шаблон начинается с «к», а строка — с «с». Чтобы допустить текст в начале, нужен `%` слева."
+        }
+      ]
+    },
+    {
+      "key": "like-case",
+      "type": "theory",
+      "title": "Регистр в LIKE",
+      "file": "like-case.md"
+    },
+    {
+      "key": "email-domain",
+      "type": "code",
+      "title": "Почта на example.com",
+      "file": "email-domain.md",
+      "starter": "email-domain.start.sql",
+      "solution": "email-domain.solution.sql",
+      "hints": [
+        "Конец строки проверяет шаблон, в котором `%` стоит только слева.",
+        "Соедините `email LIKE '%@example.com'` и условие на город через `AND`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

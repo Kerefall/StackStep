@@ -1,0 +1,54 @@
+{
+  "title": "Практика: оформить заказ",
+  "summary": "Несколько таблиц, одна транзакция.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "place-order",
+      "type": "code",
+      "title": "Покупка чайника",
+      "file": "place-order.md",
+      "starter": "place-order.start.sql",
+      "solution": "place-order.solution.sql",
+      "hints": [
+        "Позицию удобно добавить через `INSERT … SELECT`.",
+        "`SELECT 119, id, 2, price FROM products WHERE id = 4`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT o.customer_id, o.status, o.created_at, i.product_id, i.quantity, i.price, p.stock FROM orders AS o LEFT JOIN order_items AS i ON i.order_id = o.id LEFT JOIN products AS p ON p.id = i.product_id WHERE o.id = 119;"
+      }
+    },
+    {
+      "key": "long-transaction",
+      "type": "quiz",
+      "title": "Что убрать из транзакции",
+      "question": "Программа делает `BEGIN`, списывает товар, отправляет запрос платёжному сервису, ждёт до 30 секунд ответа и делает `COMMIT`. В чём главная проблема?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Строка товара заблокирована всё время ожидания, остальные покупатели ждут.",
+          "correct": true,
+          "explanation": "Верно. Товар резервируют короткой транзакцией, оплату ждут вне её, результат записывают второй."
+        },
+        {
+          "text": "Внутри транзакции нельзя обращаться в сеть.",
+          "correct": false,
+          "explanation": "Запретить этого база не может, она о запросе даже не знает."
+        },
+        {
+          "text": "`COMMIT` не сработает позже чем через 10 секунд.",
+          "correct": false,
+          "explanation": "Такого общего предела нет."
+        },
+        {
+          "text": "Проблемы нет: транзакция гарантирует и оплату.",
+          "correct": false,
+          "explanation": "На внешний сервис транзакция базы не распространяется."
+        }
+      ]
+    }
+  ]
+}

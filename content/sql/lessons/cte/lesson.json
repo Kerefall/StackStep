@@ -1,0 +1,59 @@
+{
+  "title": "Даём имя подзапросу: WITH",
+  "summary": "Общие табличные выражения вместо вложенности.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "cte",
+      "type": "theory",
+      "title": "WITH",
+      "file": "cte.md"
+    },
+    {
+      "key": "average-check-cte",
+      "type": "code",
+      "title": "Крупнее среднего",
+      "file": "average-check-cte.md",
+      "starter": "average-check-cte.start.sql",
+      "solution": "average-check-cte.solution.sql",
+      "hints": [
+        "К `order_totals` можно обратиться второй раз, в скалярном подзапросе.",
+        "`WHERE total > (SELECT AVG(total) FROM order_totals)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "cte-life",
+      "type": "quiz",
+      "title": "Сколько живёт CTE",
+      "question": "Вы выполнили запрос с `WITH totals AS (…)`, а затем отдельный запрос `SELECT * FROM totals`. Что произойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вернётся сохранённый результат.",
+          "correct": false,
+          "explanation": "CTE не сохраняется между запросами."
+        },
+        {
+          "text": "Ошибка: таблицы `totals` нет.",
+          "correct": true,
+          "explanation": "Верно: CTE существует только внутри своего запроса. Чтобы сохранить запрос надолго, создают представление."
+        },
+        {
+          "text": "Запрос из `WITH` выполнится заново.",
+          "correct": false,
+          "explanation": "База уже не знает, что означает это имя."
+        },
+        {
+          "text": "Вернётся пустая таблица.",
+          "correct": false,
+          "explanation": "Имени нет совсем, поэтому будет ошибка."
+        }
+      ]
+    }
+  ]
+}

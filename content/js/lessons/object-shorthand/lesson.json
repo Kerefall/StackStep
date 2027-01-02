@@ -1,0 +1,52 @@
+{
+  "title": "Создавайте объекты короче",
+  "summary": "Сокращённые поля, вычисляемые ключи и методы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "shorthand",
+      "type": "theory",
+      "title": "Сокращения в литерале",
+      "file": "shorthand.md"
+    },
+    {
+      "key": "arrow-object",
+      "type": "quiz",
+      "title": "Стрелка возвращает объект",
+      "question": "Какая запись возвращает объект с полем `id`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`(id) => { id }`",
+          "correct": false,
+          "explanation": "Скобки здесь — тело функции, результат — `undefined`."
+        },
+        {
+          "text": "`(id) => ({ id })`",
+          "correct": true,
+          "explanation": "Круглые скобки показывают, что внутри выражение."
+        },
+        {
+          "text": "`(id) => { id: id }`",
+          "correct": false,
+          "explanation": "И здесь это тело функции: движок прочитает `id:` как метку, а вернётся `undefined`."
+        }
+      ]
+    },
+    {
+      "key": "make-user",
+      "type": "code",
+      "title": "Создайте пользователя",
+      "file": "make-user.md",
+      "starter": "make-user.start.js",
+      "solution": "make-user.solution.js",
+      "hints": [
+        "Сравнение `role === 'admin'` уже даёт логическое значение."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "make-user.test.js"
+      }
+    }
+  ]
+}

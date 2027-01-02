@@ -1,0 +1,79 @@
+{
+  "title": "Программа принимает решение",
+  "summary": "Научитесь выполнять разные строки в зависимости от условия.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "if-block",
+      "type": "theory",
+      "title": "if, else и отступы",
+      "file": "if-block.md"
+    },
+    {
+      "key": "indent",
+      "type": "quiz",
+      "title": "Что внутри блока",
+      "question": "Что напечатает программа?\n\n```python\nt = 20\nif t > 25:\n    print(\"Жарко\")\nprint(\"Конец\")\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Жарко Конец`",
+          "correct": false,
+          "explanation": "Для этого нужна температура выше 25."
+        },
+        {
+          "text": "Ничего",
+          "correct": false,
+          "explanation": "Последняя строка в блок не входит, она выполнится всегда."
+        },
+        {
+          "text": "`Конец`",
+          "correct": true,
+          "explanation": "Условие неверно, блок пропущен. Строка без отступа выполняется в любом случае."
+        },
+        {
+          "text": "`Жарко`",
+          "correct": false,
+          "explanation": "20 не больше 25, блок не выполнится."
+        }
+      ]
+    },
+    {
+      "key": "parity",
+      "type": "code",
+      "title": "Чётный номер дома",
+      "file": "parity.md",
+      "starter": "parity.start.py",
+      "solution": "parity.solution.py",
+      "hints": [
+        "У чётного числа остаток от деления на 2 равен нулю.",
+        "Условие: `n % 2 == 0`. Второй вариант уйдёт в `else`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Чётный",
+            "stdin": "14\n",
+            "expected": "справа\n"
+          },
+          {
+            "name": "Нечётный",
+            "stdin": "7\n",
+            "expected": "слева\n"
+          },
+          {
+            "name": "Первый дом",
+            "stdin": "1\n",
+            "expected": "слева\n"
+          },
+          {
+            "name": "Маленький чётный",
+            "stdin": "2\n",
+            "expected": "справа\n"
+          }
+        ]
+      }
+    }
+  ]
+}

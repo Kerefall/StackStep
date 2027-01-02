@@ -1,0 +1,65 @@
+{
+  "title": "Считаем строки: COUNT",
+  "summary": "Одно число из многих строк.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "count",
+      "type": "theory",
+      "title": "Агрегатная функция",
+      "file": "count.md"
+    },
+    {
+      "key": "delivered-count",
+      "type": "code",
+      "title": "Сколько доставлено",
+      "file": "delivered-count.md",
+      "starter": "delivered-count.start.sql",
+      "solution": "delivered-count.solution.sql",
+      "hints": [
+        "Отберите нужные строки через `WHERE`.",
+        "Условие: `status = 'delivered'`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "count-column",
+      "type": "theory",
+      "title": "Три вида COUNT",
+      "file": "count-column.md"
+    },
+    {
+      "key": "count-kinds",
+      "type": "quiz",
+      "title": "Три вида COUNT",
+      "question": "В таблице пять строк, в столбце `city` значения: `'Москва'`, `'Казань'`, `'Москва'`, `NULL`, `NULL`. Что вернут `COUNT(*)`, `COUNT(city)` и `COUNT(DISTINCT city)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "5, 5, 3",
+          "correct": false,
+          "explanation": "`COUNT(city)` пропускает `NULL`, и в число разных значений `NULL` тоже не входит."
+        },
+        {
+          "text": "5, 3, 3",
+          "correct": false,
+          "explanation": "Первые два верны, но разных городов два: Москва повторяется."
+        },
+        {
+          "text": "3, 3, 2",
+          "correct": false,
+          "explanation": "`COUNT(*)` считает строки целиком, пропуски на него не влияют."
+        },
+        {
+          "text": "5, 3, 2",
+          "correct": true,
+          "explanation": "Верно: пять строк, три заполненных значения, два разных города."
+        }
+      ]
+    }
+  ]
+}

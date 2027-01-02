@@ -1,0 +1,64 @@
+{
+  "title": "Декоратор с настройками",
+  "summary": "Научитесь писать декораторы с параметрами и пользоваться готовым кешем.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "with-parameters",
+      "type": "theory",
+      "title": "Ещё один уровень",
+      "file": "with-parameters.md"
+    },
+    {
+      "key": "cache",
+      "type": "theory",
+      "title": "Готовый декоратор: cache",
+      "file": "cache.md"
+    },
+    {
+      "key": "cache-what",
+      "type": "quiz",
+      "title": "Что можно кешировать",
+      "question": "Какую функцию опасно обернуть в `@cache`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`current_balance(user_id)`, которая читает баланс из базы",
+          "correct": true,
+          "explanation": "Баланс меняется, а кеш будет возвращать старое число."
+        },
+        {
+          "text": "`to_roman(n)`",
+          "correct": false,
+          "explanation": "Запись числа римскими цифрами тоже не меняется со временем."
+        },
+        {
+          "text": "`factorial(n)`",
+          "correct": false,
+          "explanation": "Чистое вычисление, кеш его только ускорит."
+        },
+        {
+          "text": "`is_prime(n)`",
+          "correct": false,
+          "explanation": "Для одного числа ответ всегда одинаков."
+        }
+      ]
+    },
+    {
+      "key": "retry-decorator",
+      "type": "code",
+      "title": "Декоратор повторов",
+      "file": "retry-decorator.md",
+      "starter": "retry-decorator.start.py",
+      "solution": "retry-decorator.solution.py",
+      "hints": [
+        "Такую функцию вы уже писали в модуле об ошибках. Теперь её тело переезжает внутрь `wrapper`.",
+        "`return fn(*args, **kwargs)` в `try` сразу закончит цикл при успехе."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "retry-decorator.test.py"
+      }
+    }
+  ]
+}

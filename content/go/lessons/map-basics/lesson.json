@@ -1,0 +1,58 @@
+{
+  "title": "Найти значение по ключу",
+  "summary": "Что такое map, как добавлять, читать и удалять пары.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "key-value",
+      "type": "theory",
+      "title": "Ключ и значение",
+      "file": "key-value.md"
+    },
+    {
+      "key": "nil-map",
+      "type": "quiz",
+      "title": "Отображение без make",
+      "question": "Какие операции допустимы для `var m map[string]int`? Отметьте все.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`len(m)`",
+          "correct": true,
+          "explanation": "Длина `nil`-отображения равна 0."
+        },
+        {
+          "text": "`m[\"a\"] = 1`",
+          "correct": false,
+          "explanation": "Запись в `nil`-отображение останавливает программу."
+        },
+        {
+          "text": "`x := m[\"a\"]`",
+          "correct": true,
+          "explanation": "Чтение вернёт 0."
+        },
+        {
+          "text": "`delete(m, \"a\")`",
+          "correct": true,
+          "explanation": "Удалять нечего, вызов безопасен."
+        }
+      ]
+    },
+    {
+      "key": "stock",
+      "type": "code",
+      "title": "Поступление на склад",
+      "file": "stock.md",
+      "starter": "stock.start.go",
+      "solution": "stock.solution.go",
+      "hints": [
+        "Для незнакомого ключа чтение даёт 0, поэтому `stock[item] += count` работает и для нового товара.",
+        "После изменения проверьте остаток и при нуле вызовите `delete(stock, item)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "stock.test.go"
+      }
+    }
+  ]
+}

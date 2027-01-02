@@ -1,0 +1,59 @@
+{
+  "title": "Листаем по ключу",
+  "summary": "Как отдавать далёкие страницы так же быстро, как первую.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "keyset",
+      "type": "theory",
+      "title": "Продолжить после последней строки",
+      "file": "keyset.md"
+    },
+    {
+      "key": "next-by-price",
+      "type": "code",
+      "title": "Дальше по цене",
+      "file": "next-by-price.md",
+      "starter": "next-by-price.start.sql",
+      "solution": "next-by-price.solution.sql",
+      "hints": [
+        "Заготовка пропускает тостер: он стоит столько же, но его `id` больше.",
+        "Добавьте к условию `OR (price = 2490 AND id > 9)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "offset-or-key",
+      "type": "quiz",
+      "title": "Что выбрать",
+      "question": "В каком случае `OFFSET` удобнее выборки по ключу?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В небольшом справочнике, где пользователь открывает страницу по номеру.",
+          "correct": true,
+          "explanation": "Верно: строк мало, а переход по номеру нужен."
+        },
+        {
+          "text": "В бесконечной ленте новостей.",
+          "correct": false,
+          "explanation": "Там листают подряд, а новые записи сдвигают страницы. Лучше выборка по ключу."
+        },
+        {
+          "text": "В выгрузке миллиона строк частями.",
+          "correct": false,
+          "explanation": "Далёкие части с `OFFSET` будут всё медленнее."
+        },
+        {
+          "text": "Когда сортировка неоднозначна.",
+          "correct": false,
+          "explanation": "Однозначный порядок нужен обоим способам."
+        }
+      ]
+    }
+  ]
+}

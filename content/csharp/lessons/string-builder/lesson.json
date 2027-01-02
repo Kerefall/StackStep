@@ -1,0 +1,54 @@
+{
+  "title": "Длинный текст по кусочкам",
+  "summary": "Собираем большую строку быстро с помощью StringBuilder.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "builder",
+      "type": "theory",
+      "title": "Зачем нужен StringBuilder",
+      "file": "builder.md"
+    },
+    {
+      "key": "when",
+      "type": "quiz",
+      "title": "Что выбрать",
+      "question": "Нужно собрать фразу из имени, отчества и города. Что лучше взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`StringBuilder`, он всегда быстрее",
+          "correct": false,
+          "explanation": "На трёх частях выигрыша нет, а код становится длиннее."
+        },
+        {
+          "text": "Интерполяцию `$\"{name} {patronymic}, {city}\"`",
+          "correct": true,
+          "explanation": "Частей мало, и такая запись самая понятная."
+        },
+        {
+          "text": "Цикл с `+=`",
+          "correct": false,
+          "explanation": "Повторять здесь нечего."
+        }
+      ]
+    },
+    {
+      "key": "rle",
+      "type": "code",
+      "title": "Сжимаем повторы",
+      "file": "rle.md",
+      "starter": "rle.start.cs",
+      "solution": "rle.solution.cs",
+      "hints": [
+        "Запомните начало группы в `start` и двигайте `i` вложенным циклом, пока символ тот же.",
+        "Длина группы — `i - start`.",
+        "Во вложенном цикле сначала проверяйте `i < text.Length`, и только потом `text[i]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "rle.test.cs"
+      }
+    }
+  ]
+}

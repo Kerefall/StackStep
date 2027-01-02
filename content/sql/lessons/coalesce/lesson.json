@@ -1,0 +1,59 @@
+{
+  "title": "Значение по умолчанию: COALESCE",
+  "summary": "Подставляем запасное значение вместо пустого.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "coalesce",
+      "type": "theory",
+      "title": "Первое непустое",
+      "file": "coalesce.md"
+    },
+    {
+      "key": "coalesce-chain",
+      "type": "quiz",
+      "title": "Несколько аргументов",
+      "question": "Что вернёт `COALESCE(NULL, 0, 5)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`NULL`",
+          "correct": false,
+          "explanation": "Функция как раз пропускает `NULL`, пока есть другие аргументы."
+        },
+        {
+          "text": "0",
+          "correct": true,
+          "explanation": "Верно: это первый аргумент, который не равен `NULL`. Ноль — обычное значение."
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "explanation": "Ноль не считается пустым, и до пятёрки очередь не дойдёт."
+        },
+        {
+          "text": "3, число аргументов",
+          "correct": false,
+          "explanation": "Функция возвращает значение, а не количество."
+        }
+      ]
+    },
+    {
+      "key": "contact-card",
+      "type": "code",
+      "title": "Карточка покупателя",
+      "file": "contact-card.md",
+      "starter": "contact-card.start.sql",
+      "solution": "contact-card.solution.sql",
+      "hints": [
+        "Функция `COALESCE(значение, запасное)` вернёт запасное, если первое равно `NULL`.",
+        "Функция нужна дважды: для `email` и для `city`. Тексты-заменители пишутся в одинарных кавычках."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

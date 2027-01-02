@@ -1,0 +1,63 @@
+{
+  "title": "Оставляйте пометки в коде",
+  "summary": "Комментарии и точка с запятой.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "comments",
+      "type": "theory",
+      "title": "Комментарии",
+      "file": "comments.md"
+    },
+    {
+      "key": "disable",
+      "type": "code",
+      "title": "Отключите строку",
+      "file": "disable.md",
+      "starter": "disable.start.js",
+      "solution": "disable.solution.js",
+      "hints": [
+        "Поставьте `//` в начале второй строки."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Строка про скидку не выводится",
+            "expected": "Цена: 1500\nСпасибо за покупку\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "semicolon",
+      "type": "theory",
+      "title": "Точка с запятой",
+      "file": "semicolon.md"
+    },
+    {
+      "key": "comment",
+      "type": "quiz",
+      "title": "Что выполнится",
+      "question": "Сколько строк напечатает программа?\n\n```js\nconsole.log('А'); // console.log('Б');\n/* console.log('В');\nconsole.log('Г'); */\nconsole.log('Д');\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Одну",
+          "correct": false,
+          "explanation": "Инструкция перед `//` выполняется, комментарием становится только остаток строки."
+        },
+        {
+          "text": "Две",
+          "correct": true,
+          "explanation": "Выполнятся `А` и `Д`. Остальное — комментарии."
+        },
+        {
+          "text": "Три",
+          "correct": false,
+          "explanation": "Комментарий `/* */` занимает две строки и отключает обе."
+        }
+      ]
+    }
+  ]
+}

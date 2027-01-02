@@ -1,0 +1,57 @@
+{
+  "title": "Сравнивайте через ===",
+  "summary": "Чем отличаются == и === и почему выбирают строгое.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "strict",
+      "type": "theory",
+      "title": "Строгое и нестрогое равенство",
+      "file": "strict.md"
+    },
+    {
+      "key": "loose",
+      "type": "quiz",
+      "title": "Проверка на пустоту",
+      "question": "Какая проверка истинна для `null` и `undefined`, но ложна для `0`, `''` и `false`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`!value`",
+          "correct": false,
+          "explanation": "Отрицание истинно для всех ложных значений."
+        },
+        {
+          "text": "`value == false`",
+          "correct": false,
+          "explanation": "Для `0` и `''` это истинно, а для `null` — ложно."
+        },
+        {
+          "text": "`value == null`",
+          "correct": true,
+          "explanation": "`null` и `undefined` нестрого равны только друг другу."
+        },
+        {
+          "text": "`value === null`",
+          "correct": false,
+          "explanation": "`undefined` строго не равно `null`."
+        }
+      ]
+    },
+    {
+      "key": "find-id",
+      "type": "code",
+      "title": "Поиск по id",
+      "file": "find-id.md",
+      "starter": "find-id.start.js",
+      "solution": "find-id.solution.js",
+      "hints": [
+        "Преобразуйте `id` один раз, до поиска."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "find-id.test.js"
+      }
+    }
+  ]
+}

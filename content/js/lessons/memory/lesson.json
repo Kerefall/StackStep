@@ -1,0 +1,52 @@
+{
+  "title": "Поймите, как освобождается память",
+  "summary": "Жизненный цикл памяти и сборка мусора.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "lifecycle",
+      "type": "theory",
+      "title": "Три этапа",
+      "file": "lifecycle.md"
+    },
+    {
+      "key": "reachable",
+      "type": "quiz",
+      "title": "Что удалит сборщик",
+      "question": "Функция создала массив, вычислила сумму и вернула число. Что станет с массивом?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он станет недостижим, и сборщик сможет его удалить",
+          "correct": true,
+          "explanation": "Переменные завершённой функции исчезли, других ссылок нет."
+        },
+        {
+          "text": "Он останется до закрытия страницы",
+          "correct": false,
+          "explanation": "Так было бы, если на него осталась ссылка, например в глобальной переменной."
+        },
+        {
+          "text": "Его нужно удалить через `delete`",
+          "correct": false,
+          "explanation": "`delete` удаляет поле объекта и памятью не управляет."
+        }
+      ]
+    },
+    {
+      "key": "reachable-code",
+      "type": "code",
+      "title": "Пометить достижимое",
+      "file": "reachable-code.md",
+      "starter": "reachable-code.start.js",
+      "solution": "reachable-code.solution.js",
+      "hints": [
+        "Помечайте посещённые имена в `Set` и не заходите в них повторно."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "reachable-code.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Практика: готовим данные к отчёту",
+  "summary": "Текст, числа и даты в одном запросе.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "sale-poster",
+      "type": "code",
+      "title": "Афиша распродажи",
+      "file": "sale-poster.md",
+      "starter": "sale-poster.start.sql",
+      "solution": "sale-poster.solution.sql",
+      "hints": [
+        "Выражение `ROUND(…)` можно поставить прямо внутрь склейки.",
+        "В конце добавьте `|| ' руб.'` с пробелом перед словом."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "overdue-days",
+      "type": "code",
+      "title": "На сколько опоздали",
+      "file": "overdue-days.md",
+      "starter": "overdue-days.start.sql",
+      "solution": "overdue-days.solution.sql",
+      "hints": [
+        "Разность дат считают через `JULIANDAY`.",
+        "Дайте разности псевдоним и отсортируйте по нему с `DESC`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Больше двух вариантов",
+  "summary": "Научитесь выбирать одну ветку из нескольких и не запутаться в порядке условий.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "elif",
+      "type": "theory",
+      "title": "Цепочка elif",
+      "file": "elif.md"
+    },
+    {
+      "key": "first-match",
+      "type": "quiz",
+      "title": "Сработает одна ветка",
+      "question": "Что напечатает программа?\n\n```python\nx = 100\nif x > 10:\n    print(\"A\")\nelif x > 50:\n    print(\"B\")\nelse:\n    print(\"C\")\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`B`",
+          "correct": false,
+          "explanation": "Условие `x > 50` тоже верно, но до него дело не дойдёт."
+        },
+        {
+          "text": "`A`",
+          "correct": true,
+          "explanation": "Первое условие верно, дальше Python не смотрит."
+        },
+        {
+          "text": "`A B`",
+          "correct": false,
+          "explanation": "Так было бы с двумя отдельными `if`, а здесь цепочка."
+        },
+        {
+          "text": "`C`",
+          "correct": false,
+          "explanation": "`else` срабатывает, только если не подошло ничего."
+        }
+      ]
+    },
+    {
+      "key": "taxi",
+      "type": "code",
+      "title": "Тариф на самокат",
+      "file": "taxi.md",
+      "starter": "taxi.start.py",
+      "solution": "taxi.solution.py",
+      "hints": [
+        "Идите от меньшей границы к большей.",
+        "В `elif m <= 30` не нужно писать, что `m` больше 10: это уже известно."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Граница 10",
+            "stdin": "10\n",
+            "expected": "90\n"
+          },
+          {
+            "name": "Чуть больше 10",
+            "stdin": "11\n",
+            "expected": "200\n"
+          },
+          {
+            "name": "Граница 30",
+            "stdin": "30\n",
+            "expected": "200\n"
+          },
+          {
+            "name": "Час",
+            "stdin": "60\n",
+            "expected": "350\n"
+          },
+          {
+            "name": "Долгая поездка",
+            "stdin": "61\n",
+            "expected": "500\n"
+          }
+        ]
+      }
+    }
+  ]
+}

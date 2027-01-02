@@ -1,0 +1,69 @@
+{
+  "title": "Считаем повторы: for",
+  "summary": "Повторяем действие заданное число раз со счётчиком.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "for",
+      "type": "theory",
+      "title": "Три части в одной строке",
+      "file": "for.md"
+    },
+    {
+      "key": "last",
+      "type": "quiz",
+      "title": "Последнее значение",
+      "question": "Что напечатает код?\n\n```csharp\nfor (int i = 0; i < 6; i += 2)\n{\n    Console.Write(i);\n}\n```\n\n`Console.Write` печатает без перехода на новую строку.",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`0246`",
+          "correct": false,
+          "explanation": "При `i`, равном 6, условие `i < 6` ложно, шестёрка не печатается."
+        },
+        {
+          "text": "`246`",
+          "correct": false,
+          "explanation": "Отсчёт начинается с нуля."
+        },
+        {
+          "text": "`012345`",
+          "correct": false,
+          "explanation": "Шаг здесь не 1, а 2."
+        },
+        {
+          "text": "`024`",
+          "correct": true,
+          "explanation": "Значения 0, 2, 4, а на 6 цикл заканчивается."
+        }
+      ]
+    },
+    {
+      "key": "table",
+      "type": "code",
+      "title": "Таблица умножения",
+      "file": "table.md",
+      "starter": "table.start.cs",
+      "solution": "table.solution.cs",
+      "hints": [
+        "Счётчик идёт от 1 до 5 включительно: `i <= 5`.",
+        "Внутри одна команда печати, в ней используются `n`, `i` и `n * i`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "на семь",
+            "stdin": "7\n",
+            "expected": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n"
+          },
+          {
+            "name": "на ноль",
+            "stdin": "0\n",
+            "expected": "0 x 1 = 0\n0 x 2 = 0\n0 x 3 = 0\n0 x 4 = 0\n0 x 5 = 0\n"
+          }
+        ]
+      }
+    }
+  ]
+}

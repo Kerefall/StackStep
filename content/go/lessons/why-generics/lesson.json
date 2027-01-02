@@ -1,0 +1,53 @@
+{
+  "title": "Написать одну функцию для разных типов",
+  "summary": "Зачем нужны параметры типа и как выглядит обобщённая функция.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "the-problem",
+      "type": "theory",
+      "title": "Одинаковый код для разных типов",
+      "file": "the-problem.md"
+    },
+    {
+      "key": "any-vs-generic",
+      "type": "quiz",
+      "title": "Чем это лучше any",
+      "question": "Сравните `func first(s []any) any` и `func first[T any](s []T) T`. Что верно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Разницы нет, `T` — это и есть `any`",
+          "correct": false,
+          "explanation": "`any` здесь лишь ограничение: «подойдёт любой тип»."
+        },
+        {
+          "text": "Вторая сохраняет тип: для `[]int` вернётся `int`",
+          "correct": true,
+          "explanation": "С первой пришлось бы копировать срез в `[]any` и доставать `int` утверждением типа."
+        },
+        {
+          "text": "Первая работает и с `[]int`, и с `[]string`",
+          "correct": false,
+          "explanation": "Передать `[]int` туда, где нужен `[]any`, компилятор не даст."
+        }
+      ]
+    },
+    {
+      "key": "filter",
+      "type": "code",
+      "title": "Отобрать по условию",
+      "file": "filter.md",
+      "starter": "filter.start.go",
+      "solution": "filter.solution.go",
+      "hints": [
+        "Внутри функции `T` пишут как обычный тип: `var out []T`.",
+        "Остальное так же, как при отборе чисел: цикл, `if keep(it)`, `append`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "filter.test.go"
+      }
+    }
+  ]
+}

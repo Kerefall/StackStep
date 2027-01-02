@@ -1,0 +1,59 @@
+{
+  "title": "Регистр, пробелы и замена",
+  "summary": "UPPER, LOWER, TRIM и REPLACE для приведения текста к порядку.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "clean",
+      "type": "theory",
+      "title": "Приводим текст к одному виду",
+      "file": "clean.md"
+    },
+    {
+      "key": "trim-or-replace",
+      "type": "quiz",
+      "title": "TRIM или REPLACE",
+      "question": "Строка `' красный чай '` содержит пробелы по краям и внутри. Что даст `TRIM`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`'красныйчай'`",
+          "correct": false,
+          "explanation": "Все пробелы убрал бы `REPLACE(s, ' ', '')`."
+        },
+        {
+          "text": "`'красный чай'`",
+          "correct": true,
+          "explanation": "Верно: убраны только крайние пробелы."
+        },
+        {
+          "text": "`' красный чай'`",
+          "correct": false,
+          "explanation": "`TRIM` обрабатывает оба края. Только справа убирает `RTRIM`."
+        },
+        {
+          "text": "`'красный'`",
+          "correct": false,
+          "explanation": "Функция не удаляет слова."
+        }
+      ]
+    },
+    {
+      "key": "promo-labels",
+      "type": "code",
+      "title": "Подписи промокодов",
+      "file": "promo-labels.md",
+      "starter": "promo-labels.start.sql",
+      "solution": "promo-labels.solution.sql",
+      "hints": [
+        "Строчными буквы делает `LOWER`.",
+        "Знак приклеивает `'#' || …`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

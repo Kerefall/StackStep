@@ -1,0 +1,59 @@
+{
+  "title": "Ускоряем соединения",
+  "summary": "Индексы на ключах, ранний отбор и размер промежуточных данных.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "joins-speed",
+      "type": "theory",
+      "title": "Что влияет на скорость",
+      "file": "joins-speed.md"
+    },
+    {
+      "key": "slow-join",
+      "type": "quiz",
+      "title": "Медленное соединение",
+      "question": "Запрос соединяет `customers` и `orders` по `orders.customer_id` и отбирает одного покупателя. Таблица заказов огромная, в плане для неё стоит полный просмотр. Что проверить первым?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Переставить таблицы местами в `FROM`.",
+          "correct": false,
+          "explanation": "Для внутреннего соединения планировщик сам выбирает порядок."
+        },
+        {
+          "text": "Заменить `JOIN` на `LEFT JOIN`.",
+          "correct": false,
+          "explanation": "Это другой по смыслу запрос, и быстрее он не станет."
+        },
+        {
+          "text": "Добавить `DISTINCT`.",
+          "correct": false,
+          "explanation": "Это лишняя работа."
+        },
+        {
+          "text": "Есть ли индекс по `orders.customer_id`.",
+          "correct": true,
+          "explanation": "Верно: сам внешний ключ индекс не создаёт."
+        }
+      ]
+    },
+    {
+      "key": "drop-extra-join",
+      "type": "code",
+      "title": "Лишние таблицы",
+      "file": "drop-extra-join.md",
+      "starter": "drop-extra-join.start.sql",
+      "solution": "drop-extra-join.solution.sql",
+      "hints": [
+        "Из каких таблиц берутся `status`, `quantity` и `price`?",
+        "Хватает `orders` и `order_items`. Строка после соединения — позиция, поэтому заказы считает `COUNT(DISTINCT o.id)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

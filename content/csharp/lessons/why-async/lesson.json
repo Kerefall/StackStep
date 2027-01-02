@@ -1,0 +1,53 @@
+{
+  "title": "Зачем ждать, не занимая места",
+  "summary": "Понимаем смысл async и await на примере официанта.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "waiter",
+      "type": "theory",
+      "title": "Не стоять над плитой",
+      "file": "waiter.md"
+    },
+    {
+      "key": "forgot",
+      "type": "quiz",
+      "title": "Забыли await",
+      "question": "Что окажется в переменной после `var dish = CookAsync(\"суп\");`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Строка `суп готов`",
+          "correct": false,
+          "explanation": "Чтобы получить строку, нужен `await`."
+        },
+        {
+          "text": "`null`, пока суп не приготовится",
+          "correct": false,
+          "explanation": "Переменная сразу получает настоящий объект."
+        },
+        {
+          "text": "Объект `Task<string>`, то есть обещание результата",
+          "correct": true,
+          "explanation": "Метод запущен, но его результат ещё никто не дождался."
+        }
+      ]
+    },
+    {
+      "key": "weather",
+      "type": "code",
+      "title": "Прогноз из двух источников",
+      "file": "weather.md",
+      "starter": "weather.start.cs",
+      "solution": "weather.solution.cs",
+      "hints": [
+        "Запустите заготовку: вместо числа печатается имя типа. Чего не хватает перед `load(city)`?",
+        "Сохраните ответ: `int temperature = await load(city);`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "weather.test.cs"
+      }
+    }
+  ]
+}

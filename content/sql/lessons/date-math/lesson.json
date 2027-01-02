@@ -1,0 +1,53 @@
+{
+  "title": "Сдвигаем даты и считаем дни",
+  "summary": "Плюс 30 дней, конец месяца и срок доставки.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "shift",
+      "type": "theory",
+      "title": "Сдвиг даты",
+      "file": "shift.md"
+    },
+    {
+      "key": "return-deadline",
+      "type": "code",
+      "title": "Срок возврата",
+      "file": "return-deadline.md",
+      "starter": "return-deadline.start.sql",
+      "solution": "return-deadline.solution.sql",
+      "hints": [
+        "Сдвиг пишется текстом во втором аргументе `DATE`.",
+        "`DATE(delivered_at, '+14 days')`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "days-between",
+      "type": "theory",
+      "title": "Сколько дней прошло",
+      "file": "days-between.md"
+    },
+    {
+      "key": "delivery-time",
+      "type": "code",
+      "title": "Долгая доставка",
+      "file": "delivery-time.md",
+      "starter": "delivery-time.start.sql",
+      "solution": "delivery-time.solution.sql",
+      "hints": [
+        "Разность текстовых дат не имеет смысла. Сначала превратите каждую дату в число функцией `JULIANDAY`.",
+        "Повторите выражение с разностью в `WHERE` и сравните с 4. Недоставленные заказы отсеются сами: для них разность равна `NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

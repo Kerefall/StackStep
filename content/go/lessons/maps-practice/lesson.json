@@ -1,0 +1,45 @@
+{
+  "title": "Практика: популярное слово",
+  "summary": "Подсчёт с однозначным ответом при равенстве.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "ties",
+      "type": "theory",
+      "title": "Когда победителей несколько",
+      "file": "ties.md"
+    },
+    {
+      "key": "top-word",
+      "type": "code",
+      "title": "Самое частое слово",
+      "file": "top-word.md",
+      "starter": "top-word.start.go",
+      "solution": "top-word.solution.go",
+      "hints": [
+        "Перед подсчётом приведите слово к нижнему регистру: `strings.ToLower(w)`.",
+        "Заменяйте лучший результат, если `n > bestCount` или если `n == bestCount` и `w < best`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "top-word.test.go"
+      }
+    },
+    {
+      "key": "anagrams",
+      "type": "code",
+      "title": "Найти анаграммы",
+      "file": "anagrams.md",
+      "starter": "anagrams.start.go",
+      "solution": "anagrams.solution.go",
+      "hints": [
+        "Для каждого слова получите ключ: `letters := []rune(w)`, `slices.Sort(letters)`, `string(letters)`.",
+        "Храните встреченные ключи в `map[string]bool`. Повтор ключа означает анаграмму."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "anagrams.test.go"
+      }
+    }
+  ]
+}

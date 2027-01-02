@@ -1,0 +1,58 @@
+{
+  "title": "Ранний выход и несколько результатов",
+  "summary": "Научитесь упрощать функции с проверками и возвращать сразу несколько значений.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "guard",
+      "type": "theory",
+      "title": "Сначала особые случаи",
+      "file": "guard.md"
+    },
+    {
+      "key": "return-in-loop",
+      "type": "quiz",
+      "title": "Выход из цикла",
+      "question": "Что напечатает программа?\n\n```python\ndef find(items):\n    for x in items:\n        if x > 10:\n            return x\n    return -1\n\nprint(find([3, 12, 40]))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`-1`",
+          "correct": false,
+          "explanation": "Эта строка выполняется, только если ничего не нашлось."
+        },
+        {
+          "text": "`40`",
+          "correct": false,
+          "explanation": "До 40 цикл не дошёл."
+        },
+        {
+          "text": "`12 40`",
+          "correct": false,
+          "explanation": "Функция возвращает результат один раз."
+        },
+        {
+          "text": "`12`",
+          "correct": true,
+          "explanation": "`return` завершил функцию на первом подходящем элементе."
+        }
+      ]
+    },
+    {
+      "key": "split-name",
+      "type": "code",
+      "title": "Разобрать имя",
+      "file": "split-name.md",
+      "starter": "split-name.start.py",
+      "solution": "split-name.solution.py",
+      "hints": [
+        "Разрежьте строку через `split()` и проверьте длину списка.",
+        "Особый случай обработайте первым и сразу выйдите."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "split-name.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Записи: данные в одну строку",
+  "summary": "Описываем неизменяемые данные коротко и сравниваем их по содержимому.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "record",
+      "type": "theory",
+      "title": "Что даёт record",
+      "file": "record.md"
+    },
+    {
+      "key": "equality",
+      "type": "quiz",
+      "title": "Равны ли они",
+      "question": "`class Dog { public string Name = \"Рекс\"; }` и `record Cat(string Name);`. Что истинно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`new Dog() == new Dog()`",
+          "correct": false,
+          "explanation": "Обычные классы сравниваются по адресу, а объекта здесь два."
+        },
+        {
+          "text": "`new Cat(\"Том\") == new Cat(\"Том\")`",
+          "correct": true,
+          "explanation": "Записи сравниваются по содержимому свойств."
+        },
+        {
+          "text": "Оба сравнения",
+          "correct": false,
+          "explanation": "Для класса нужно писать сравнение самостоятельно."
+        }
+      ]
+    },
+    {
+      "key": "price-record",
+      "type": "code",
+      "title": "Товар со скидкой",
+      "file": "price-record.md",
+      "starter": "price-record.start.cs",
+      "solution": "price-record.solution.cs",
+      "hints": [
+        "Копию текущей записи делает `this with { Price = ... }`.",
+        "Цена со скидкой: `Price * (100 - percent) / 100`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "price-record.test.cs"
+      }
+    }
+  ]
+}

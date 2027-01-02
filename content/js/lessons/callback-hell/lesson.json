@@ -1,0 +1,52 @@
+{
+  "title": "Увидьте пределы колбэков",
+  "summary": "Вложенность, ошибки и причины перейти к промисам.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "hell",
+      "type": "theory",
+      "title": "Колбэк внутри колбэка",
+      "file": "hell.md"
+    },
+    {
+      "key": "outer-try",
+      "type": "quiz",
+      "title": "try снаружи",
+      "question": "Почему `try { setTimeout(() => { throw new Error('сбой'); }, 10); } catch { ... }` не поймает ошибку?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`setTimeout` подавляет ошибки",
+          "correct": false,
+          "explanation": "Ошибка никуда не денется и останется необработанной."
+        },
+        {
+          "text": "Когда функция сработает, блок `try` уже завершится",
+          "correct": true,
+          "explanation": "Он защищает только код, который выполняется прямо сейчас."
+        },
+        {
+          "text": "`catch` без переменной ничего не ловит",
+          "correct": false,
+          "explanation": "Ловит, переменная не обязательна."
+        }
+      ]
+    },
+    {
+      "key": "series",
+      "type": "code",
+      "title": "Два шага на колбэках",
+      "file": "series.md",
+      "starter": "series.start.js",
+      "solution": "series.solution.js",
+      "hints": [
+        "После `done(error)` не забудьте `return`, иначе выполнится и вторая ветка."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "series.test.js"
+      }
+    }
+  ]
+}

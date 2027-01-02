@@ -1,0 +1,65 @@
+{
+  "title": "Связь «многие ко многим»",
+  "summary": "Промежуточная таблица и цепочка из трёх таблиц.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "junction",
+      "type": "theory",
+      "title": "Промежуточная таблица",
+      "file": "junction.md"
+    },
+    {
+      "key": "junction-design",
+      "type": "quiz",
+      "title": "Где хранить связь",
+      "question": "Студент записывается на много курсов, на курсе учится много студентов. Ещё нужна дата записи. Как хранить эти данные?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Столбец `course_id` в таблице студентов.",
+          "correct": false,
+          "explanation": "Тогда у студента будет только один курс."
+        },
+        {
+          "text": "Столбец со списком номеров через запятую в таблице студентов.",
+          "correct": false,
+          "explanation": "По списку трудно искать, а база не проверит, что курсы существуют."
+        },
+        {
+          "text": "Таблица со столбцами `student_id`, `course_id`, `enrolled_on`.",
+          "correct": true,
+          "explanation": "Верно: одна строка — одна запись на курс, и дата относится именно к паре."
+        },
+        {
+          "text": "Таблица пар, а дата — в таблице студентов.",
+          "correct": false,
+          "explanation": "У каждой записи своя дата, а в таблице студентов поместится только одна."
+        }
+      ]
+    },
+    {
+      "key": "chain",
+      "type": "theory",
+      "title": "Цепочка соединений",
+      "file": "chain.md"
+    },
+    {
+      "key": "loan-journal",
+      "type": "code",
+      "title": "Журнал выдач",
+      "file": "loan-journal.md",
+      "starter": "loan-journal.start.sql",
+      "solution": "loan-journal.solution.sql",
+      "hints": [
+        "`loans` связывает читателей и книги. Добавьте второй `JOIN` — с `books`.",
+        "Книга на руках, если `returned_on IS NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

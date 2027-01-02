@@ -1,0 +1,52 @@
+{
+  "title": "Проверьте, есть ли элемент",
+  "summary": "includes, indexOf и lastIndexOf.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "search",
+      "type": "theory",
+      "title": "Поиск",
+      "file": "search.md"
+    },
+    {
+      "key": "index-zero",
+      "type": "quiz",
+      "title": "Опасная проверка",
+      "question": "`roles = ['admin', 'user']`. Почему `if (roles.indexOf('admin'))` не сработает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`indexOf` ищет только числа",
+          "correct": false,
+          "explanation": "Он ищет любые значения, сравнивая их через `===`."
+        },
+        {
+          "text": "Индекс равен 0, а это ложное значение",
+          "correct": true,
+          "explanation": "Поэтому для проверки наличия берут `includes`."
+        },
+        {
+          "text": "`indexOf` вернёт -1",
+          "correct": false,
+          "explanation": "Элемент есть, и его индекс — 0."
+        }
+      ]
+    },
+    {
+      "key": "allowed",
+      "type": "code",
+      "title": "Допустимый размер",
+      "file": "allowed.md",
+      "starter": "allowed.start.js",
+      "solution": "allowed.solution.js",
+      "hints": [
+        "Приведите `size` к верхнему регистру и вызовите `includes`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "allowed.test.js"
+      }
+    }
+  ]
+}

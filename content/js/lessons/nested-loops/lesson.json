@@ -1,0 +1,57 @@
+{
+  "title": "Вложите цикл в цикл",
+  "summary": "Таблицы и перебор пар.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "nested",
+      "type": "theory",
+      "title": "Вложенные циклы",
+      "file": "nested.md"
+    },
+    {
+      "key": "triangle",
+      "type": "code",
+      "title": "Лесенка",
+      "file": "triangle.md",
+      "starter": "triangle.start.js",
+      "solution": "triangle.solution.js",
+      "hints": [
+        "Граница внутреннего цикла зависит от внешнего: `col <= row`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Лесенка из четырёх ступеней",
+            "expected": "#\n##\n###\n####\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "times",
+      "type": "quiz",
+      "title": "Число итераций",
+      "question": "Внешний цикл выполняется 100 раз, внутренний — 50. Сколько раз выполнится тело внутреннего?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "150",
+          "correct": false,
+          "explanation": "Внутренний цикл проходит целиком на каждой итерации внешнего, поэтому числа перемножаются."
+        },
+        {
+          "text": "5000",
+          "correct": true,
+          "explanation": "100 × 50."
+        },
+        {
+          "text": "50",
+          "correct": false,
+          "explanation": "Столько раз за одну итерацию внешнего."
+        }
+      ]
+    }
+  ]
+}

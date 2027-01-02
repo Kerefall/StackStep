@@ -1,0 +1,53 @@
+{
+  "title": "LINQ: отобрать и преобразовать",
+  "summary": "Записываем обработку списка одной понятной цепочкой.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "where-select",
+      "type": "theory",
+      "title": "Вместо циклов",
+      "file": "where-select.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Порядок шагов",
+      "question": "`int[] n = [1, 2, 3, 4];` Что даст `n.Select(x => x * 2).Where(x => x > 4)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`3, 4`",
+          "correct": false,
+          "explanation": "Числа уже удвоены к моменту проверки."
+        },
+        {
+          "text": "`6, 8`",
+          "correct": true,
+          "explanation": "После удвоения получились 2, 4, 6, 8, из них больше четырёх только 6 и 8."
+        },
+        {
+          "text": "`4, 6, 8`",
+          "correct": false,
+          "explanation": "Условие строгое: 4 не больше 4."
+        }
+      ]
+    },
+    {
+      "key": "students",
+      "type": "code",
+      "title": "Список отличников",
+      "file": "students.md",
+      "starter": "students.start.cs",
+      "solution": "students.solution.cs",
+      "hints": [
+        "Сначала `Where` по баллу, потом `Select` со строкой.",
+        "В конце нужен `ToList()`, потому что метод возвращает `List<string>`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "students.test.cs"
+      }
+    }
+  ]
+}

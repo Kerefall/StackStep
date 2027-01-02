@@ -1,0 +1,53 @@
+{
+  "title": "Добавить типу поведение",
+  "summary": "Метод как функция с получателем.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "receiver",
+      "type": "theory",
+      "title": "Функция, привязанная к типу",
+      "file": "receiver.md"
+    },
+    {
+      "key": "method-place",
+      "type": "quiz",
+      "title": "Чужой тип",
+      "question": "Хочется вызывать `5.Double()`. Можно ли написать `func (n int) Double() int`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, `int` ничем не отличается от других типов",
+          "correct": false,
+          "explanation": "Методы объявляют только в том пакете, где объявлен сам тип."
+        },
+        {
+          "text": "Нет, но можно объявить `type Number int` и дать метод ему",
+          "correct": true,
+          "explanation": "Это собственный тип, методы для него разрешены."
+        },
+        {
+          "text": "Нет, методы бывают только у структур",
+          "correct": false,
+          "explanation": "Подойдёт почти любой свой тип, например на основе числа или среза."
+        }
+      ]
+    },
+    {
+      "key": "duration-type",
+      "type": "code",
+      "title": "Длительность трека",
+      "file": "duration-type.md",
+      "starter": "duration-type.start.go",
+      "solution": "duration-type.solution.go",
+      "hints": [
+        "Поля доступны через получатель: `t.Seconds`.",
+        "Строку с ведущим нулём соберёт `fmt.Sprintf(\"%d:%02d\", ...)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "duration-type.test.go"
+      }
+    }
+  ]
+}

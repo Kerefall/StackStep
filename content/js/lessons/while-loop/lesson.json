@@ -1,0 +1,58 @@
+{
+  "title": "Повторяйте до нужного момента",
+  "summary": "Циклы while и do...while.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "while",
+      "type": "theory",
+      "title": "while",
+      "file": "while.md"
+    },
+    {
+      "key": "do",
+      "type": "quiz",
+      "title": "Проверка после тела",
+      "question": "Чем `do...while` отличается от `while`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он работает быстрее",
+          "correct": false,
+          "explanation": "Скорость одинакова."
+        },
+        {
+          "text": "Тело выполнится хотя бы один раз",
+          "correct": true,
+          "explanation": "Условие проверяется после тела, а не до него."
+        },
+        {
+          "text": "Он не может стать бесконечным",
+          "correct": false,
+          "explanation": "Может, если условие всегда истинно."
+        }
+      ]
+    },
+    {
+      "key": "deposit",
+      "type": "code",
+      "title": "Сколько лет копить",
+      "file": "deposit.md",
+      "starter": "deposit.start.js",
+      "solution": "deposit.solution.js",
+      "hints": [
+        "Число повторений заранее неизвестно, поэтому подойдёт `while`.",
+        "Цикл продолжается, пока `sum < goal`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Рост вклада по годам",
+            "expected": "Год 1: 55000\nГод 2: 60500\nГод 3: 66550\nГод 4: 73205\nЛет: 4\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Практика: зарплаты и остатки",
+  "summary": "Арифметика, дробное деление и CASE вместе.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "salary-in-thousands",
+      "type": "code",
+      "title": "Премия к зарплате",
+      "file": "salary-in-thousands.md",
+      "starter": "salary-in-thousands.start.sql",
+      "solution": "salary-in-thousands.solution.sql",
+      "hints": [
+        "Если разделить целое на целое, дробная часть пропадёт. Делите на `1000.0`.",
+        "Премию выберет `CASE department WHEN 'Продажи' THEN … WHEN 'Склад' THEN … ELSE 0 END`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "stock-report",
+      "type": "code",
+      "title": "Отчёт об остатках",
+      "file": "stock-report.md",
+      "starter": "stock-report.start.sql",
+      "solution": "stock-report.solution.sql",
+      "hints": [
+        "Нулевой остаток проверьте первой веткой: 0 тоже меньше 15.",
+        "Дайте стоимости псевдоним и используйте его в `ORDER BY`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

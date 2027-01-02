@@ -1,0 +1,52 @@
+{
+  "title": "Разверните вложенные массивы",
+  "summary": "flat и flatMap.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "flat-theory",
+      "type": "theory",
+      "title": "Вложенные массивы",
+      "file": "flat-theory.md"
+    },
+    {
+      "key": "flat-depth",
+      "type": "quiz",
+      "title": "Глубина",
+      "question": "Чему равно `[1, [2, [3]]].flat().length`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2`",
+          "correct": false,
+          "explanation": "Один уровень развернулся, элементов стало больше."
+        },
+        {
+          "text": "`3`",
+          "correct": true,
+          "explanation": "Получится `[1, 2, [3]]`: внутренний массив остался как элемент."
+        },
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "Ни один элемент не пропадает."
+        }
+      ]
+    },
+    {
+      "key": "all-words",
+      "type": "code",
+      "title": "Все слова",
+      "file": "all-words.md",
+      "starter": "all-words.start.js",
+      "solution": "all-words.solution.js",
+      "hints": [
+        "`''.split(' ')` даёт `['']`, поэтому для пустой строки верните `[]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "all-words.test.js"
+      }
+    }
+  ]
+}

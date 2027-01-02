@@ -1,0 +1,39 @@
+{
+  "title": "Практика: список доставки",
+  "summary": "Соедините методы массивов и безопасное чтение.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "contacts",
+      "type": "code",
+      "title": "Список доставки",
+      "file": "contacts.md",
+      "starter": "contacts.start.js",
+      "solution": "contacts.solution.js",
+      "hints": [
+        "Безопасное чтение: `c.address?.city`.",
+        "Пустую строку тоже нужно заменить, поэтому здесь подходит `||`, а не `??`.",
+        "Сортируйте копию: `customers.toSorted((a, b) => (a.name < b.name ? -1 : 1))`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "contacts.test.js"
+      }
+    },
+    {
+      "key": "total-by",
+      "type": "code",
+      "title": "Расходы по категориям",
+      "file": "total-by.md",
+      "starter": "total-by.start.js",
+      "solution": "total-by.solution.js",
+      "hints": [
+        "Это тот же приём, что в подсчёте слов, но прибавляется не 1, а `expense.sum`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "total-by.test.js"
+      }
+    }
+  ]
+}

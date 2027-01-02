@@ -1,0 +1,74 @@
+{
+  "title": "Обрабатывать текст готовыми функциями",
+  "summary": "Поиск, замена, регистр и обрезка пробелов из пакета strings.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "functions",
+      "type": "theory",
+      "title": "Пакет strings",
+      "file": "functions.md"
+    },
+    {
+      "key": "immutable",
+      "type": "quiz",
+      "title": "Забытый результат",
+      "question": "Что выведет программа?\n\n```go\nname := \"  анна \"\nstrings.TrimSpace(name)\nstrings.ToUpper(name)\nfmt.Printf(\"%q\\n\", name)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`\"  анна \"`",
+          "correct": true,
+          "explanation": "Функции вернули новые строки, но их никто не сохранил. Переменная `name` осталась прежней."
+        },
+        {
+          "text": "`\"АННА\"`",
+          "correct": false,
+          "explanation": "Для этого результат нужно присвоить: `name = strings.ToUpper(strings.TrimSpace(name))`."
+        },
+        {
+          "text": "`\"анна\"`",
+          "correct": false,
+          "explanation": "`TrimSpace` не изменяет переданную строку: строки в Go неизменяемы."
+        },
+        {
+          "text": "`\"  АННА \"`",
+          "correct": false,
+          "explanation": "`ToUpper` тоже возвращает новую строку, а не меняет старую."
+        }
+      ]
+    },
+    {
+      "key": "email",
+      "type": "code",
+      "title": "Домен почты",
+      "file": "email.md",
+      "starter": "email.start.go",
+      "solution": "email.solution.go",
+      "hints": [
+        "Позицию знака найдёт `strings.Index(email, \"@\")`.",
+        "Домен начинается со следующего байта: `email[at+1:]`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "Anna@Example.COM\n",
+            "expected": "example.com\n"
+          },
+          {
+            "name": "Короткий адрес",
+            "stdin": "a@b.ru\n",
+            "expected": "b.ru\n"
+          },
+          {
+            "name": "Поддомен",
+            "stdin": "support@mail.Shop.org\n",
+            "expected": "mail.shop.org\n"
+          }
+        ]
+      }
+    }
+  ]
+}

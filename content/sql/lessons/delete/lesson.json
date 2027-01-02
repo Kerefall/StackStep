@@ -1,0 +1,60 @@
+{
+  "title": "Удаляем строки: DELETE",
+  "summary": "Удаление по условию, связи и мягкое удаление.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "delete",
+      "type": "theory",
+      "title": "DELETE",
+      "file": "delete.md"
+    },
+    {
+      "key": "delete-cancelled",
+      "type": "code",
+      "title": "Убрать отменённые",
+      "file": "delete-cancelled.md",
+      "starter": "delete-cancelled.start.sql",
+      "solution": "delete-cancelled.solution.sql",
+      "hints": [
+        "Сначала удалите позиции, у которых `order_id` относится к отменённым заказам.",
+        "Список номеров даст подзапрос: `SELECT id FROM orders WHERE status = 'cancelled'`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT o.id, COUNT(i.product_id), (SELECT COUNT(*) FROM order_items) FROM orders AS o LEFT JOIN order_items AS i ON i.order_id = o.id GROUP BY o.id;"
+      }
+    },
+    {
+      "key": "delete-safe",
+      "type": "quiz",
+      "title": "Перед удалением",
+      "question": "Вам нужно удалить заказы тестового покупателя в рабочей базе. Какая привычка лучше всего защитит от ошибки?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Выполнить `DELETE` с `LIMIT 1`.",
+          "correct": false,
+          "explanation": "Удалится произвольная строка, а в PostgreSQL такой записи вообще нет."
+        },
+        {
+          "text": "Сначала выполнить `SELECT` с тем же `WHERE` и проверить строки.",
+          "correct": true,
+          "explanation": "Верно. Ещё надёжнее сделать это внутри транзакции, которую можно отменить."
+        },
+        {
+          "text": "Удалить всё и загрузить нужное обратно.",
+          "correct": false,
+          "explanation": "Это самый рискованный путь."
+        },
+        {
+          "text": "Убрать `WHERE`, чтобы запрос был проще.",
+          "correct": false,
+          "explanation": "Тогда удалятся все заказы."
+        }
+      ]
+    }
+  ]
+}

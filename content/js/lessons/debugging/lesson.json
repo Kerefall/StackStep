@@ -1,0 +1,83 @@
+{
+  "title": "Найдите ошибку отладчиком",
+  "summary": "Панели DevTools, точки останова и пошаговое выполнение.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "panels",
+      "type": "theory",
+      "title": "Инструменты разработчика",
+      "file": "panels.md"
+    },
+    {
+      "key": "live-object",
+      "type": "quiz",
+      "title": "Странный вывод",
+      "question": "`console.log(order)` напечатан до изменения, но в развёрнутом объекте видны уже новые поля. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Программа выполняется в обратном порядке",
+          "correct": false,
+          "explanation": "Порядок обычный, дело в том, как консоль показывает объекты."
+        },
+        {
+          "text": "Консоль хранит ссылку и читает поля в момент раскрытия",
+          "correct": true,
+          "explanation": "Поэтому для снимка состояния печатайте копию."
+        },
+        {
+          "text": "`console.log` работает с задержкой",
+          "correct": false,
+          "explanation": "Сообщение создано вовремя, позже прочитаны его поля."
+        }
+      ]
+    },
+    {
+      "key": "breakpoints",
+      "type": "theory",
+      "title": "Точки останова",
+      "file": "breakpoints.md"
+    },
+    {
+      "key": "step",
+      "type": "quiz",
+      "title": "Какой шаг выбрать",
+      "question": "Вы остановились на строке `const total = calc(items);` и подозреваете ошибку внутри `calc`. Что нажать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Step over",
+          "correct": false,
+          "explanation": "Строка выполнится целиком, внутрь функции вы не попадёте."
+        },
+        {
+          "text": "Step into",
+          "correct": true,
+          "explanation": "Отладчик перейдёт к первой строке `calc`."
+        },
+        {
+          "text": "Step out",
+          "correct": false,
+          "explanation": "Это выход из текущей функции, а не вход в следующую."
+        }
+      ]
+    },
+    {
+      "key": "find-bug",
+      "type": "code",
+      "title": "Найдите причину",
+      "file": "find-bug.md",
+      "starter": "find-bug.start.js",
+      "solution": "find-bug.solution.js",
+      "hints": [
+        "Напечатайте `sum` и `count` перед `return`. Для каких людей увеличивается `count`?",
+        "Проверка `if (age)` отбрасывает и 0."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "find-bug.test.js"
+      }
+    }
+  ]
+}

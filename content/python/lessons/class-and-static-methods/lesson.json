@@ -1,0 +1,59 @@
+{
+  "title": "Методы класса и статические методы",
+  "summary": "Научитесь создавать объекты разными способами с помощью classmethod.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "classmethod",
+      "type": "theory",
+      "title": "Три вида методов",
+      "file": "classmethod.md"
+    },
+    {
+      "key": "which-decorator",
+      "type": "quiz",
+      "title": "Подберите вид метода",
+      "question": "Классу `User` нужен способ создать пользователя из словаря `{\"name\": ..., \"age\": ...}`. Какой метод подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`@property`",
+          "correct": false,
+          "explanation": "Свойство читают у готового объекта, и аргументов оно не принимает."
+        },
+        {
+          "text": "Обычный метод",
+          "correct": false,
+          "explanation": "Чтобы его вызвать, уже нужен готовый объект."
+        },
+        {
+          "text": "`@staticmethod`",
+          "correct": false,
+          "explanation": "Сработает, но имя класса придётся вписать жёстко, и наследники сломаются."
+        },
+        {
+          "text": "`@classmethod`",
+          "correct": true,
+          "explanation": "Объекта ещё нет, зато есть класс, из которого его можно создать."
+        }
+      ]
+    },
+    {
+      "key": "money-parse",
+      "type": "code",
+      "title": "Деньги из строки",
+      "file": "money-parse.md",
+      "starter": "money-parse.start.py",
+      "solution": "money-parse.solution.py",
+      "hints": [
+        "Создавайте объект через `cls(...)`.",
+        "Строка без точки требует отдельной проверки: `if \".\" in text`.",
+        "Есть и метод `text.partition(\".\")`: он всегда возвращает три части, и при отсутствии точки последняя пуста."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "money-parse.test.py"
+      }
+    }
+  ]
+}

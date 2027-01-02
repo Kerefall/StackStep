@@ -1,0 +1,53 @@
+{
+  "title": "Множество: есть или нет",
+  "summary": "Храним только уникальные значения и быстро проверяем наличие.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "set",
+      "type": "theory",
+      "title": "HashSet",
+      "file": "set.md"
+    },
+    {
+      "key": "add",
+      "type": "quiz",
+      "title": "Что вернёт Add",
+      "question": "`HashSet<int> s = [1, 2];` Что вернёт `s.Add(2)` и каким станет `s.Count`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`true`, 3",
+          "correct": false,
+          "explanation": "Двойка уже есть, повторы множество не хранит."
+        },
+        {
+          "text": "Возникнет ошибка",
+          "correct": false,
+          "explanation": "Повторное добавление допустимо, оно просто ничего не меняет."
+        },
+        {
+          "text": "`false`, 2",
+          "correct": true,
+          "explanation": "Элемент уже был, множество не изменилось."
+        }
+      ]
+    },
+    {
+      "key": "first-repeat",
+      "type": "code",
+      "title": "Первый повтор",
+      "file": "first-repeat.md",
+      "starter": "first-repeat.start.cs",
+      "solution": "first-repeat.solution.cs",
+      "hints": [
+        "`seen.Add(pass)` вернёт `false`, если номер уже был.",
+        "Нашли повтор — сразу `return`. До конца цикла дошли — повторов нет."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "first-repeat.test.cs"
+      }
+    }
+  ]
+}

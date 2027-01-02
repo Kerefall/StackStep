@@ -1,0 +1,56 @@
+{
+  "title": "Практика: собираем решение из функций",
+  "summary": "Решите несколько задач, разбивая их на небольшие функции.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "is-prime",
+      "type": "code",
+      "title": "Простые числа",
+      "file": "is-prime.md",
+      "starter": "is-prime.start.py",
+      "solution": "is-prime.solution.py",
+      "hints": [
+        "Сначала отсеките числа меньше 2.",
+        "Если нашёлся делитель, сразу возвращайте `False`. Если цикл закончился — `True`.",
+        "Делители больше корня из числа можно не проверять: остановитесь, когда `d * d > n`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "is-prime.test.py"
+      }
+    },
+    {
+      "key": "text-stats",
+      "type": "code",
+      "title": "Статистика текста",
+      "file": "text-stats.md",
+      "starter": "text-stats.start.py",
+      "solution": "text-stats.solution.py",
+      "hints": [
+        "Пустой текст обработайте первым, иначе будет деление на ноль.",
+        "`max(words, key=len)` вернёт первое из самых длинных слов."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "text-stats.test.py"
+      }
+    },
+    {
+      "key": "apply-all",
+      "type": "code",
+      "title": "Конвейер",
+      "file": "apply-all.md",
+      "starter": "apply-all.start.py",
+      "solution": "apply-all.solution.py",
+      "hints": [
+        "`functions` — кортеж функций, его можно перебрать.",
+        "На каждом шаге заменяйте `value` результатом вызова `fn(value)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "apply-all.test.py"
+      }
+    }
+  ]
+}

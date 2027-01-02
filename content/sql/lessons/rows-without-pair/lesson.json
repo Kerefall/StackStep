@@ -1,0 +1,76 @@
+{
+  "title": "Находим строки без пары",
+  "summary": "Антисоединение: LEFT JOIN и IS NULL.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "anti-join",
+      "type": "theory",
+      "title": "Антисоединение",
+      "file": "anti-join.md"
+    },
+    {
+      "key": "anti-join-column",
+      "type": "quiz",
+      "title": "Какой столбец проверять",
+      "question": "Нужны товары, которых нет ни в одном заказе: `products AS p LEFT JOIN order_items AS i ON i.product_id = p.id`. Какое условие верно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`WHERE i.quantity = 0`",
+          "correct": false,
+          "explanation": "У товара без пары `quantity` равен `NULL`, а не нулю."
+        },
+        {
+          "text": "`WHERE p.id IS NULL`",
+          "correct": false,
+          "explanation": "Левая таблица сохранена полностью, её ключ пустым не бывает."
+        },
+        {
+          "text": "`WHERE i.product_id = NULL`",
+          "correct": false,
+          "explanation": "Сравнение через `=` с `NULL` никогда не истинно."
+        },
+        {
+          "text": "`WHERE i.product_id IS NULL`",
+          "correct": true,
+          "explanation": "Верно: столбец обязателен в `order_items`, поэтому `NULL` означает, что пары нет."
+        }
+      ]
+    },
+    {
+      "key": "never-sold",
+      "type": "code",
+      "title": "Товары без продаж",
+      "file": "never-sold.md",
+      "starter": "never-sold.start.sql",
+      "solution": "never-sold.solution.sql",
+      "hints": [
+        "Внутреннее соединение оставляет только проданные товары. Сохраните все.",
+        "Затем отберите те, у которых `i.product_id IS NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "free-authors",
+      "type": "code",
+      "title": "Авторы без книг",
+      "file": "free-authors.md",
+      "starter": "free-authors.start.sql",
+      "solution": "free-authors.solution.sql",
+      "hints": [
+        "Сами книги не нужны: достаточно таблицы пар.",
+        "`LEFT JOIN book_authors`, затем проверка `ba.author_id IS NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

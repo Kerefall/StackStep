@@ -1,0 +1,56 @@
+{
+  "title": "Практика: конвейер обработки",
+  "summary": "Соберите цепочку из генераторов, которая обрабатывает данные по частям.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "parse-records",
+      "type": "code",
+      "title": "Шаг 1. Разобрать и отсеять",
+      "file": "parse-records.md",
+      "starter": "parse-records.start.py",
+      "solution": "parse-records.solution.py",
+      "hints": [
+        "Ненужные строки пропускайте через `continue`.",
+        "Проверьте число частей до перевода в `int`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-records.test.py"
+      }
+    },
+    {
+      "key": "running-total",
+      "type": "code",
+      "title": "Шаг 2. Нарастающий итог",
+      "file": "running-total.md",
+      "starter": "running-total.start.py",
+      "solution": "running-total.solution.py",
+      "hints": [
+        "Копилка та же, что в обычном цикле.",
+        "Вместо одного `return` в конце — `yield` на каждом шаге."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "running-total.test.py"
+      }
+    },
+    {
+      "key": "best-city",
+      "type": "code",
+      "title": "Шаг 3. Лучший город",
+      "file": "best-city.md",
+      "starter": "best-city.start.py",
+      "solution": "best-city.solution.py",
+      "hints": [
+        "Сложите суммы по городам в словаре.",
+        "`max(totals, key=...)` переберёт города, а ключ вернёт сумму города.",
+        "Для пустого словаря `max` вызовет ошибку, проверьте его заранее."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "best-city.test.py"
+      }
+    }
+  ]
+}

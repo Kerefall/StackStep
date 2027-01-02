@@ -1,0 +1,53 @@
+{
+  "title": "Модуль collections",
+  "summary": "Научитесь пользоваться Counter, defaultdict и deque вместо ручных приёмов.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "counter-defaultdict",
+      "type": "theory",
+      "title": "Готовые коллекции",
+      "file": "counter-defaultdict.md"
+    },
+    {
+      "key": "top-words",
+      "type": "code",
+      "title": "Самые частые слова",
+      "file": "top-words.md",
+      "starter": "top-words.start.py",
+      "solution": "top-words.solution.py",
+      "hints": [
+        "`Counter` принимает список слов. Сначала приведите текст к нижнему регистру.",
+        "`most_common(n)` вернёт пары «слово, количество», нужны только слова."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "top-words.test.py"
+      }
+    },
+    {
+      "key": "defaultdict-read",
+      "type": "quiz",
+      "title": "Побочный эффект",
+      "question": "Что напечатает программа?\n\n```python\nfrom collections import defaultdict\n\nd = defaultdict(int)\nd[\"a\"] += 1\nd[\"b\"]\nprint(len(d))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "Обычный словарь вызвал бы `KeyError`, а `defaultdict` добавляет ключ даже при чтении."
+        },
+        {
+          "text": "`2`",
+          "correct": true,
+          "explanation": "Обращение `d[\"b\"]` создало ключ со значением 0."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Ключ `a` точно добавлен."
+        }
+      ]
+    }
+  ]
+}

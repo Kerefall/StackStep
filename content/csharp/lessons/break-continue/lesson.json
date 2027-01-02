@@ -1,0 +1,69 @@
+{
+  "title": "Прерываем и пропускаем: break и continue",
+  "summary": "Выходим из цикла раньше срока и пропускаем ненужные повторы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "control",
+      "type": "theory",
+      "title": "Две команды для особых случаев",
+      "file": "control.md"
+    },
+    {
+      "key": "continue-while",
+      "type": "quiz",
+      "title": "Ловушка continue",
+      "question": "Что произойдёт с этим кодом?\n\n```csharp\nint i = 0;\nwhile (i < 5)\n{\n    if (i == 2) continue;\n    Console.WriteLine(i);\n    i++;\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Напечатает 0, 1, 3, 4",
+          "correct": false,
+          "explanation": "Так было бы в `for`, где шаг выполняется и после `continue`."
+        },
+        {
+          "text": "Напечатает 0 и 1, а потом зациклится",
+          "correct": true,
+          "explanation": "При `i == 2` команда `i++` пропускается, и `i` остаётся равным 2 навсегда."
+        },
+        {
+          "text": "Напечатает 0, 1 и завершится",
+          "correct": false,
+          "explanation": "Завершает цикл `break`, а не `continue`."
+        }
+      ]
+    },
+    {
+      "key": "stop-word",
+      "type": "code",
+      "title": "Список покупок",
+      "file": "stop-word.md",
+      "starter": "stop-word.start.cs",
+      "solution": "stop-word.solution.cs",
+      "hints": [
+        "`break` должен срабатывать не всегда, а только при `item == \"стоп\"`.",
+        "Для пустой строки подойдёт `continue`. Счётчик увеличивайте после обеих проверок."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "с пустой строкой",
+            "stdin": "хлеб\n\nсыр\nстоп\n",
+            "expected": "1. хлеб\n2. сыр\nВсего: 2\n"
+          },
+          {
+            "name": "сразу стоп",
+            "stdin": "стоп\n",
+            "expected": "Всего: 0\n"
+          },
+          {
+            "name": "после стопа не читаем",
+            "stdin": "чай\nстоп\nкофе\n",
+            "expected": "1. чай\nВсего: 1\n"
+          }
+        ]
+      }
+    }
+  ]
+}

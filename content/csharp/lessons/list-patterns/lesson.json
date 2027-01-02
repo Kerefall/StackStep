@@ -1,0 +1,58 @@
+{
+  "title": "Образцы для списков",
+  "summary": "Разбираем массив по форме: пустой, один элемент, начало и хвост.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "list",
+      "type": "theory",
+      "title": "Квадратные скобки в образце",
+      "file": "list.md"
+    },
+    {
+      "key": "match",
+      "type": "quiz",
+      "title": "Что совпадёт",
+      "question": "Какие массивы подходят под образец `[1, .., 5]`? Выберите все.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`[1, 5]`",
+          "correct": true,
+          "explanation": "Две точки допускают и ноль элементов."
+        },
+        {
+          "text": "`[1, 2, 3, 5]`",
+          "correct": true,
+          "explanation": "Первый и последний подходят, середина любая."
+        },
+        {
+          "text": "`[5, 1]`",
+          "correct": false,
+          "explanation": "Порядок важен: начинаться массив должен с 1."
+        },
+        {
+          "text": "`[1]`",
+          "correct": false,
+          "explanation": "Нужны как минимум два элемента, первый и последний."
+        }
+      ]
+    },
+    {
+      "key": "commands",
+      "type": "code",
+      "title": "Черепашка",
+      "file": "commands.md",
+      "starter": "commands.start.cs",
+      "solution": "commands.solution.cs",
+      "hints": [
+        "Образец `[\"вперёд\", var text]` совпадёт с двумя частями. Число проверьте через `when`.",
+        "Для поворота: `[\"поворот\", \"налево\" or \"направо\"]`. Можно сделать и две отдельные строки."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "commands.test.cs"
+      }
+    }
+  ]
+}

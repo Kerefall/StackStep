@@ -1,0 +1,39 @@
+{
+  "title": "Практика: массивы",
+  "summary": "Две задачи на перебор и порядок.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "unique-neighbors",
+      "type": "code",
+      "title": "Без повторов подряд",
+      "file": "unique-neighbors.md",
+      "starter": "unique-neighbors.start.js",
+      "solution": "unique-neighbors.solution.js",
+      "hints": [
+        "Сравнивайте значение с последним уже добавленным: `result.at(-1)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "unique-neighbors.test.js"
+      }
+    },
+    {
+      "key": "rotate",
+      "type": "code",
+      "title": "Дежурство по кругу",
+      "file": "rotate.md",
+      "starter": "rotate.start.js",
+      "solution": "rotate.solution.js",
+      "hints": [
+        "В заготовке два недостатка: она меняет `names` и ничего не возвращает. Начать можно с копии `names.slice()`.",
+        "Без многократных сдвигов: на месте `i` стоит элемент с индексом `(i + weeks) % names.length`.",
+        "Если сдвигаете копию через `shift` и `push`, проверьте пустой массив: `shift` вернёт `undefined`, и оно попадёт в результат."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "rotate.test.js"
+      }
+    }
+  ]
+}

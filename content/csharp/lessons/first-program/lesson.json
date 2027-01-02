@@ -1,0 +1,59 @@
+{
+  "title": "Ваша первая программа",
+  "summary": "Пишем программу на C#, которая печатает текст, и разбираем её по частям.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "writeline",
+      "type": "theory",
+      "title": "Программа из одной строки",
+      "file": "writeline.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Порядок команд",
+      "question": "Что напечатает программа?\n\n```csharp\nConsole.WriteLine(\"два\");\nConsole.WriteLine(\"один\");\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сначала `один`, потом `два`",
+          "correct": false,
+          "explanation": "Компилятор не сортирует команды по смыслу текста."
+        },
+        {
+          "text": "Сначала `два`, потом `один`",
+          "correct": true,
+          "explanation": "Команды выполняются сверху вниз, содержание текста роли не играет."
+        },
+        {
+          "text": "`два один` в одной строке",
+          "correct": false,
+          "explanation": "`WriteLine` после текста переходит на новую строку, поэтому строк будет две."
+        }
+      ]
+    },
+    {
+      "key": "poster",
+      "type": "code",
+      "title": "Афиша",
+      "file": "poster.md",
+      "starter": "poster.start.cs",
+      "solution": "poster.solution.cs",
+      "hints": [
+        "На каждую строку афиши нужна своя команда `Console.WriteLine`.",
+        "Вторая команда: `Console.WriteLine(\"Начало в 19:00\");`. Третью напишите так же."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "афиша целиком",
+            "stdin": "",
+            "expected": "Концерт\nНачало в 19:00\nВход свободный\n"
+          }
+        ]
+      }
+    }
+  ]
+}

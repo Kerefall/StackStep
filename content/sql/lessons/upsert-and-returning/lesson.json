@@ -1,0 +1,66 @@
+{
+  "title": "Вставить или обновить",
+  "summary": "ON CONFLICT и RETURNING.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "upsert",
+      "type": "theory",
+      "title": "UPSERT",
+      "file": "upsert.md"
+    },
+    {
+      "key": "upsert-prices",
+      "type": "code",
+      "title": "Прайс поставщика",
+      "file": "upsert-prices.md",
+      "starter": "upsert-prices.start.sql",
+      "solution": "upsert-prices.solution.sql",
+      "hints": [
+        "Конфликт возникает по `id`.",
+        "`ON CONFLICT (id) DO UPDATE SET price = excluded.price`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT id, name, price, stock FROM products ORDER BY id;"
+      }
+    },
+    {
+      "key": "returning",
+      "type": "theory",
+      "title": "RETURNING",
+      "file": "returning.md"
+    },
+    {
+      "key": "upsert-key",
+      "type": "quiz",
+      "title": "Нужен ключ",
+      "question": "Запрос с `ON CONFLICT (email) DO NOTHING` завершился ошибкой: подходящего ограничения нет. Чего не хватает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Столбец `email` должен быть обязательным.",
+          "correct": false,
+          "explanation": "Обязательность не делает значения уникальными."
+        },
+        {
+          "text": "Нужно добавить `WHERE email IS NOT NULL`.",
+          "correct": false,
+          "explanation": "Условие не создаёт уникальности."
+        },
+        {
+          "text": "`DO NOTHING` работает только с `id`.",
+          "correct": false,
+          "explanation": "Подойдёт любой уникальный столбец."
+        },
+        {
+          "text": "На столбце `email` нет ограничения `UNIQUE`.",
+          "correct": true,
+          "explanation": "Верно: конфликт определяется только по уникальному ключу."
+        }
+      ]
+    }
+  ]
+}

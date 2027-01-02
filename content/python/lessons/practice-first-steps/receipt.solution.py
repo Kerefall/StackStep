@@ -1,0 +1,6 @@
+name = input()
+price = int(input())
+count = int(input())
+print("Товар:", name)
+print(price, "x", count)
+print("Итого:", price * count, "руб.")

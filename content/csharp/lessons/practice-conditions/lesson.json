@@ -1,0 +1,110 @@
+{
+  "title": "Практика: касса кинотеатра",
+  "summary": "Соединяем арифметику и условия в одной задаче.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "recap",
+      "type": "quiz",
+      "title": "Проверьте себя",
+      "question": "Что напечатает код?\n\n```csharp\nint n = 15;\nstring r = n % 3 == 0 && n % 5 == 0 ? \"оба\" : n % 3 == 0 ? \"три\" : \"нет\";\nConsole.WriteLine(r);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`три`",
+          "correct": false,
+          "explanation": "До этой ветки дело не дойдёт: первое условие истинно."
+        },
+        {
+          "text": "`оба`",
+          "correct": true,
+          "explanation": "15 делится и на 3, и на 5."
+        },
+        {
+          "text": "`нет`",
+          "correct": false,
+          "explanation": "Оба остатка равны нулю."
+        }
+      ]
+    },
+    {
+      "key": "ticket-price",
+      "type": "code",
+      "title": "Цена билета",
+      "file": "ticket-price.md",
+      "starter": "ticket-price.start.cs",
+      "solution": "ticket-price.solution.cs",
+      "hints": [
+        "Скидки независимы: нужны два отдельных `if`, а не `else if`.",
+        "Порядок важен: сначала половина цены, потом минус 50."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "ребёнок утром",
+            "stdin": "8\n10\n",
+            "expected": "150\n"
+          },
+          {
+            "name": "взрослый вечером",
+            "stdin": "30\n19\n",
+            "expected": "400\n"
+          },
+          {
+            "name": "взрослый утром",
+            "stdin": "30\n9\n",
+            "expected": "350\n"
+          },
+          {
+            "name": "ровно 12 лет, ровно полдень",
+            "stdin": "12\n12\n",
+            "expected": "400\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "triangle",
+      "type": "code",
+      "title": "Существует ли треугольник",
+      "file": "triangle.md",
+      "starter": "triangle.start.cs",
+      "solution": "triangle.solution.cs",
+      "hints": [
+        "Начните с проверки «нельзя»: она главнее остальных.",
+        "Ветка «все равны» должна стоять раньше ветки «равны две»."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "разные стороны",
+            "stdin": "3\n4\n5\n",
+            "expected": "разносторонний\n"
+          },
+          {
+            "name": "все равны",
+            "stdin": "7\n7\n7\n",
+            "expected": "равносторонний\n"
+          },
+          {
+            "name": "равны первая и третья",
+            "stdin": "5\n8\n5\n",
+            "expected": "равнобедренный\n"
+          },
+          {
+            "name": "вытянулся в линию",
+            "stdin": "1\n2\n3\n",
+            "expected": "нельзя\n"
+          },
+          {
+            "name": "две равные, но не сложить",
+            "stdin": "2\n2\n9\n",
+            "expected": "нельзя\n"
+          }
+        ]
+      }
+    }
+  ]
+}

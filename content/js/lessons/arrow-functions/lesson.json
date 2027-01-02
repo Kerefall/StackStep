@@ -1,0 +1,57 @@
+{
+  "title": "Запишите функцию короче",
+  "summary": "Стрелочные функции и неявный возврат.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "arrow",
+      "type": "theory",
+      "title": "Стрелочная функция",
+      "file": "arrow.md"
+    },
+    {
+      "key": "return",
+      "type": "quiz",
+      "title": "Что вернёт функция",
+      "question": "Что выведет код?\n\n```js\nconst addTax = (price) => {\n  price * 1.2;\n};\nconsole.log(addTax(100));\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`120`",
+          "correct": false,
+          "explanation": "Автоматический возврат работает только без фигурных скобок."
+        },
+        {
+          "text": "`undefined`",
+          "correct": true,
+          "explanation": "В теле со скобками нужен явный `return`, а его здесь нет."
+        },
+        {
+          "text": "`100`",
+          "correct": false,
+          "explanation": "Функция не возвращает свой параметр сама по себе."
+        },
+        {
+          "text": "Ошибка: результат умножения не используется",
+          "correct": false,
+          "explanation": "Такой код допустим, результат просто пропадает."
+        }
+      ]
+    },
+    {
+      "key": "convert",
+      "type": "code",
+      "title": "Перепишите стрелкой",
+      "file": "convert.md",
+      "starter": "convert.start.js",
+      "solution": "convert.solution.js",
+      "hints": [
+        "Уберите фигурные скобки или добавьте `return`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "convert.test.js"
+      }
+    }
+  ]
+}

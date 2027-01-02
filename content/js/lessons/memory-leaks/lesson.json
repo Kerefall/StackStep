@@ -1,0 +1,58 @@
+{
+  "title": "Найдите утечку памяти",
+  "summary": "Типичные причины утечек и вкладка Memory.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "causes",
+      "type": "theory",
+      "title": "Откуда берутся утечки",
+      "file": "causes.md"
+    },
+    {
+      "key": "leak",
+      "type": "quiz",
+      "title": "Где утечка",
+      "question": "Окно чата при открытии вызывает `setInterval(refresh, 1000)`, а при закрытии только удаляет свой элемент со страницы. Что останется в памяти?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, элемент удалён",
+          "correct": false,
+          "explanation": "Интервал продолжает работать, он не связан с элементом."
+        },
+        {
+          "text": "Функция `refresh` и всё, на что она ссылается, с каждым открытием снова",
+          "correct": true,
+          "explanation": "При закрытии нужен `clearInterval`."
+        },
+        {
+          "text": "Только число 1000",
+          "correct": false,
+          "explanation": "Таймер удерживает функцию вместе с её замыканием."
+        }
+      ]
+    },
+    {
+      "key": "snapshots",
+      "type": "theory",
+      "title": "Снимки памяти",
+      "file": "snapshots.md"
+    },
+    {
+      "key": "limited-cache",
+      "type": "code",
+      "title": "Кеш с пределом",
+      "file": "limited-cache.md",
+      "starter": "limited-cache.start.js",
+      "solution": "limited-cache.solution.js",
+      "hints": [
+        "`Map` хранит ключи в порядке добавления, самый старый — первый в `keys()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "limited-cache.test.js"
+      }
+    }
+  ]
+}

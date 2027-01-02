@@ -1,0 +1,58 @@
+{
+  "title": "Кирпичики itertools",
+  "summary": "Познакомитесь с готовыми итераторами для комбинаций, склейки и групп.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "itertools-tour",
+      "type": "theory",
+      "title": "Четыре полезные функции",
+      "file": "itertools-tour.md"
+    },
+    {
+      "key": "comb-count",
+      "type": "quiz",
+      "title": "Сколько матчей",
+      "question": "Что напечатает программа?\n\n```python\nfrom itertools import combinations\n\nprint(len(list(combinations(range(4), 2))))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`6`",
+          "correct": true,
+          "explanation": "Четыре команды, каждая играет с каждой один раз: 4 · 3 / 2."
+        },
+        {
+          "text": "`16`",
+          "correct": false,
+          "explanation": "Столько даст `product` с повтором: в нём есть и пары вида (1, 1)."
+        },
+        {
+          "text": "`8`",
+          "correct": false,
+          "explanation": "Сочетания считаются не простым умножением количества на размер."
+        },
+        {
+          "text": "`12`",
+          "correct": false,
+          "explanation": "Столько даст `permutations`, где порядок в паре важен."
+        }
+      ]
+    },
+    {
+      "key": "gift-pair",
+      "type": "code",
+      "title": "Два подарка на всю сумму",
+      "file": "gift-pair.md",
+      "starter": "gift-pair.start.py",
+      "solution": "gift-pair.solution.py",
+      "hints": [
+        "Переберите `combinations(prices, 2)`, распаковывая пару в две переменные.",
+        "При первом совпадении сразу `return`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "gift-pair.test.py"
+      }
+    }
+  ]
+}

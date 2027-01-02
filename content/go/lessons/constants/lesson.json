@@ -1,0 +1,65 @@
+{
+  "title": "Дать имя неизменному значению",
+  "summary": "Константы, группы констант и нумерация через iota.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "const",
+      "type": "theory",
+      "title": "Константы",
+      "file": "const.md"
+    },
+    {
+      "key": "const-what",
+      "type": "quiz",
+      "title": "Что может быть константой",
+      "question": "Какое объявление не скомпилируется?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`const limit = 10 * 60`",
+          "correct": false,
+          "explanation": "Выражение из констант вычисляется при сборке, так можно."
+        },
+        {
+          "text": "`const title = \"Отчёт\"`",
+          "correct": false,
+          "explanation": "Строковые константы разрешены."
+        },
+        {
+          "text": "`const now = time.Now()`",
+          "correct": true,
+          "explanation": "Вызов функции выполняется во время работы программы, при сборке его значение неизвестно."
+        }
+      ]
+    },
+    {
+      "key": "iota",
+      "type": "theory",
+      "title": "Нумерация через iota",
+      "file": "iota.md"
+    },
+    {
+      "key": "weekdays",
+      "type": "code",
+      "title": "Пронумеровать статусы",
+      "file": "weekdays.md",
+      "starter": "weekdays.start.go",
+      "solution": "weekdays.solution.go",
+      "hints": [
+        "Сейчас нумерация начинается с нуля: изменить нужно только первую строку группы.",
+        "Остальные строки повторяют выражение первой: `New = iota + 1`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Номера",
+            "stdin": "",
+            "expected": "1 2 3 4\n"
+          }
+        ]
+      }
+    }
+  ]
+}

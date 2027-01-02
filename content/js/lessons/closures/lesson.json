@@ -1,0 +1,58 @@
+{
+  "title": "Дайте функции память",
+  "summary": "Замыкания и независимые счётчики.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "closure",
+      "type": "theory",
+      "title": "Замыкание",
+      "file": "closure.md"
+    },
+    {
+      "key": "independent",
+      "type": "quiz",
+      "title": "Независимые замыкания",
+      "question": "Используем `createCounter` из урока:\n\n```js\nconst a = createCounter();\nconst b = createCounter();\nconst c = a;\na();\na();\nb();\nconsole.log(c());\n```\n\nЧто будет напечатано?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`3`",
+          "correct": true,
+          "explanation": "`c` и `a` — одна и та же функция с общей переменной `count`. Она вызвана в третий раз."
+        },
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "Присваивание `c = a` не создаёт новый счётчик, для этого нужно снова вызвать `createCounter`."
+        },
+        {
+          "text": "`4`",
+          "correct": false,
+          "explanation": "Вызов `b()` увеличивает собственную переменную `count`, отдельную от `a`."
+        },
+        {
+          "text": "`2`",
+          "correct": false,
+          "explanation": "Два вызова `a()` уже были, `c()` — третий."
+        }
+      ]
+    },
+    {
+      "key": "sequence",
+      "type": "code",
+      "title": "Генератор номеров",
+      "file": "sequence.md",
+      "starter": "sequence.start.js",
+      "solution": "sequence.solution.js",
+      "hints": [
+        "Заведите внутри `createNumbering` переменную `let next = start`.",
+        "Возвращённая функция должна запомнить текущее значение, увеличить `next` и вернуть запомненное."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "sequence.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Строка по буквам",
+  "summary": "Достаём из строки отдельные символы и перебираем их.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "index",
+      "type": "theory",
+      "title": "Символы и номера",
+      "file": "index.md"
+    },
+    {
+      "key": "last",
+      "type": "quiz",
+      "title": "Где последний символ",
+      "question": "В строке `s` ровно 10 символов. Какие выражения вернут последний?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`s[9]`",
+          "correct": true,
+          "explanation": "Индексы идут от 0 до 9."
+        },
+        {
+          "text": "`s[10]`",
+          "correct": false,
+          "explanation": "Такого индекса нет, будет ошибка."
+        },
+        {
+          "text": "`s[^1]`",
+          "correct": true,
+          "explanation": "Первый с конца — это и есть последний."
+        },
+        {
+          "text": "`s[s.Length - 1]`",
+          "correct": true,
+          "explanation": "То же, что `s[9]`, но подходит для любой длины."
+        }
+      ]
+    },
+    {
+      "key": "vowels",
+      "type": "code",
+      "title": "Сколько гласных",
+      "file": "vowels.md",
+      "starter": "vowels.start.cs",
+      "solution": "vowels.solution.cs",
+      "hints": [
+        "Внутри `foreach` нужен `if` с проверкой `\"аеёиоуыэюя\".Contains(c)`.",
+        "Если условие верно, увеличьте `count`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "vowels.test.cs"
+      }
+    }
+  ]
+}

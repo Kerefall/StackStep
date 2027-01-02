@@ -1,0 +1,45 @@
+{
+  "title": "Практика: собираем программу из методов",
+  "summary": "Делим задачу на маленькие методы, которые пользуются друг другом.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "split",
+      "type": "theory",
+      "title": "Один метод — одно дело",
+      "file": "split.md"
+    },
+    {
+      "key": "time-format",
+      "type": "code",
+      "title": "Таймер",
+      "file": "time-format.md",
+      "starter": "time-format.start.cs",
+      "solution": "time-format.solution.cs",
+      "hints": [
+        "В `TwoDigits` проверьте, меньше ли число десяти, и тогда допишите впереди ноль.",
+        "Минуты — `seconds / 60`, секунды — `seconds % 60`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "time-format.test.cs"
+      }
+    },
+    {
+      "key": "gcd",
+      "type": "code",
+      "title": "Плитка без обрезков",
+      "file": "gcd.md",
+      "starter": "gcd.start.cs",
+      "solution": "gcd.solution.cs",
+      "hints": [
+        "Алгоритм Евклида коротко записывается рекурсией: простой случай — `b == 0`.",
+        "Плиток вдоль одной стороны `a / side`, вдоль другой `b / side`. Перемножьте."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "gcd.test.cs"
+      }
+    }
+  ]
+}

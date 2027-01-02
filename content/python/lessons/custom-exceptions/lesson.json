@@ -1,0 +1,54 @@
+{
+  "title": "Собственные исключения",
+  "summary": "Научитесь создавать свой тип ошибки и сохранять исходную причину.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "own-type",
+      "type": "theory",
+      "title": "Свой тип ошибки",
+      "file": "own-type.md"
+    },
+    {
+      "key": "except-order",
+      "type": "quiz",
+      "title": "Порядок веток",
+      "question": "Есть две ветки: `except Exception` и `except NotEnoughStock`. В каком порядке их поставить, чтобы сработали обе?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сначала `Exception`, потом `NotEnoughStock`",
+          "correct": false,
+          "explanation": "Общая ветка перехватит всё, до второй очередь не дойдёт."
+        },
+        {
+          "text": "Порядок не важен",
+          "correct": false,
+          "explanation": "Ветки проверяются сверху вниз, и срабатывает только одна."
+        },
+        {
+          "text": "Сначала `NotEnoughStock`, потом `Exception`",
+          "correct": true,
+          "explanation": "Python берёт первую подходящую ветку, поэтому частный случай идёт раньше общего."
+        }
+      ]
+    },
+    {
+      "key": "order-age",
+      "type": "code",
+      "title": "Проверка заявки",
+      "file": "order-age.md",
+      "starter": "order-age.start.py",
+      "solution": "order-age.solution.py",
+      "hints": [
+        "Исключение: `class InvalidOrder(Exception):` и docstring внутри.",
+        "Ключа может не быть, поэтому читайте через `get`.",
+        "`not order.get(\"item\")` верно и для отсутствующего ключа, и для пустой строки."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "order-age.test.py"
+      }
+    }
+  ]
+}

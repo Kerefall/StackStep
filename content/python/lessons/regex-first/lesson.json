@@ -1,0 +1,58 @@
+{
+  "title": "Ищем по шаблону",
+  "summary": "Научитесь находить в тексте фрагменты по описанию, а не по точному совпадению.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "search-findall",
+      "type": "theory",
+      "title": "Первое регулярное выражение",
+      "file": "search-findall.md"
+    },
+    {
+      "key": "raw-why",
+      "type": "quiz",
+      "title": "Зачем буква r",
+      "question": "Для чего перед шаблоном ставят `r`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Чтобы включить регулярные выражения",
+          "correct": false,
+          "explanation": "Это просто вид строки, модуль `re` о букве `r` не знает."
+        },
+        {
+          "text": "Чтобы поиск шёл без учёта регистра",
+          "correct": false,
+          "explanation": "Для этого есть флаг `re.IGNORECASE`."
+        },
+        {
+          "text": "Чтобы Python не обрабатывал `\\b`, `\\d` и похожие сочетания сам",
+          "correct": true,
+          "explanation": "В обычной строке `\\b` — это особый символ, и до `re` дошло бы не то."
+        },
+        {
+          "text": "Чтобы ускорить поиск",
+          "correct": false,
+          "explanation": "На скорость она не влияет."
+        }
+      ]
+    },
+    {
+      "key": "find-years",
+      "type": "code",
+      "title": "Годы в тексте",
+      "file": "find-years.md",
+      "starter": "find-years.start.py",
+      "solution": "find-years.solution.py",
+      "hints": [
+        "Одна цифра — `\\d`, нужны четыре подряд.",
+        "`findall` вернёт строки, переведите их в `int`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "find-years.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Продолжите работу позже",
+  "summary": "Асинхронные операции и колбэки.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "async",
+      "type": "theory",
+      "title": "Почему нельзя просто подождать",
+      "file": "async.md"
+    },
+    {
+      "key": "result-too-early",
+      "type": "quiz",
+      "title": "Результат раньше времени",
+      "question": "Что напечатает код?\n\n```js\nlet name = 'пусто';\nloadName(1, (value) => { name = value; });\nconsole.log(name);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`пусто`",
+          "correct": true,
+          "explanation": "Колбэк сработает позже, а печать выполняется сразу."
+        },
+        {
+          "text": "`Пользователь 1`",
+          "correct": false,
+          "explanation": "Чтобы увидеть имя, печатать нужно внутри колбэка."
+        },
+        {
+          "text": "`undefined`",
+          "correct": false,
+          "explanation": "Переменная получила начальное значение до запроса."
+        }
+      ]
+    },
+    {
+      "key": "error-first",
+      "type": "code",
+      "title": "Ошибка первым аргументом",
+      "file": "error-first.md",
+      "starter": "error-first.start.js",
+      "solution": "error-first.solution.js",
+      "hints": [
+        "Весь разбор с `try` и `catch` поместите в функцию для `setTimeout`.",
+        "Вызов `done(null, data)` оставьте вне `try`, чтобы не поймать чужую ошибку из колбэка."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "error-first.test.js"
+      }
+    }
+  ]
+}

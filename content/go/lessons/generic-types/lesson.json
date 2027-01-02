@@ -1,0 +1,54 @@
+{
+  "title": "Создать обобщённый тип",
+  "summary": "Структуры и интерфейсы с параметрами типа.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "gtypes",
+      "type": "theory",
+      "title": "Тип с параметром",
+      "file": "gtypes.md"
+    },
+    {
+      "key": "method-param",
+      "type": "quiz",
+      "title": "Метод с параметром типа",
+      "question": "Для `type Box[T any] struct{ v T }` хочется метод, который превращает содержимое в другой тип `R`. Как лучше поступить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Написать `func (b Box[T]) Map[R any](f func(T) R) Box[R]`",
+          "correct": false,
+          "explanation": "Собственные параметры типа у метода в Go 1.25 запрещены."
+        },
+        {
+          "text": "Написать обычную функцию `mapBox[T, R any](b Box[T], f func(T) R) Box[R]`",
+          "correct": true,
+          "explanation": "У функций параметров может быть сколько нужно."
+        },
+        {
+          "text": "Использовать `any` вместо `R`",
+          "correct": false,
+          "explanation": "Сработает, но вызвавшему коду придётся угадывать тип."
+        }
+      ]
+    },
+    {
+      "key": "cache",
+      "type": "code",
+      "title": "Кеш с ограничением",
+      "file": "cache.md",
+      "starter": "cache.start.go",
+      "solution": "cache.solution.go",
+      "hints": [
+        "`Get` — это чтение из отображения в форме `v, ok := c.data[key]`.",
+        "В срезе `order` храните ключи по порядку добавления: самый старый — `c.order[0]`.",
+        "В `Set` проверьте, есть ли ключ. Только для нового ключа удаляйте старую запись и дополняйте `order`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "cache.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+test("Обычное число", lambda: assert_equal(to_int("42"), 42))
+test("Не число", lambda: assert_equal(to_int("много"), 0))
+test("Своя замена", lambda: assert_equal(to_int("много", -1), -1))
+test("Пустая строка", lambda: assert_equal(to_int("", 7), 7))
+test("Отрицательное", lambda: assert_equal(to_int(" -5 "), -5))

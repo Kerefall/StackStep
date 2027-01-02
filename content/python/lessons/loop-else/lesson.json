@@ -1,0 +1,79 @@
+{
+  "title": "Поиск в цикле и ветка else",
+  "summary": "Узнаете, как понять, что цикл перебрал всё и ничего не нашёл.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "for-else",
+      "type": "theory",
+      "title": "Ветка else у цикла",
+      "file": "for-else.md"
+    },
+    {
+      "key": "else-when",
+      "type": "quiz",
+      "title": "Когда сработает else",
+      "question": "В каком случае выполнится ветка `else` у цикла `for`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Цикл прерван через `break`",
+          "correct": false,
+          "explanation": "Наоборот: `break` отменяет `else`."
+        },
+        {
+          "text": "Цикл дошёл до конца, и `break` не сработал",
+          "correct": true,
+          "explanation": "Именно это условие и проверяет `else`."
+        },
+        {
+          "text": "Условие последнего `if` внутри оказалось ложным",
+          "correct": false,
+          "explanation": "Ветка относится к циклу, условия внутри на неё не влияют."
+        },
+        {
+          "text": "Только если цикл не сделал ни одного шага",
+          "correct": false,
+          "explanation": "При пустом цикле она тоже выполнится, но это лишь частный случай."
+        }
+      ]
+    },
+    {
+      "key": "first-divisor",
+      "type": "code",
+      "title": "Наименьший делитель",
+      "file": "first-divisor.md",
+      "starter": "first-divisor.start.py",
+      "solution": "first-divisor.solution.py",
+      "hints": [
+        "Сейчас печатаются все делители. После первого нужно остановиться.",
+        "Добавьте `else` на уровне `for`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Составное",
+            "stdin": "35\n",
+            "expected": "5\n"
+          },
+          {
+            "name": "Простое",
+            "stdin": "13\n",
+            "expected": "простое\n"
+          },
+          {
+            "name": "Чётное",
+            "stdin": "48\n",
+            "expected": "2\n"
+          },
+          {
+            "name": "Самое маленькое",
+            "stdin": "2\n",
+            "expected": "простое\n"
+          }
+        ]
+      }
+    }
+  ]
+}

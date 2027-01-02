@@ -1,0 +1,52 @@
+{
+  "title": "Передавайте параметры по имени",
+  "summary": "Деструктуризация в параметрах функции.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "options",
+      "type": "theory",
+      "title": "Объект вместо длинного списка параметров",
+      "file": "options.md"
+    },
+    {
+      "key": "options-default",
+      "type": "quiz",
+      "title": "Зачем = {}",
+      "question": "Функция объявлена как `function open({ size = 10 }) {}`. Что будет при вызове `open()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`size` станет 10",
+          "correct": false,
+          "explanation": "До запасного значения дело не дойдёт: сам объект не передан."
+        },
+        {
+          "text": "Ошибка `TypeError`",
+          "correct": true,
+          "explanation": "Деструктурировать `undefined` нельзя. Поможет `{ size = 10 } = {}`."
+        },
+        {
+          "text": "`size` станет `undefined`",
+          "correct": false,
+          "explanation": "Разбор объекта завершится ошибкой раньше."
+        }
+      ]
+    },
+    {
+      "key": "ad",
+      "type": "code",
+      "title": "Объявление",
+      "file": "ad.md",
+      "starter": "ad.start.js",
+      "solution": "ad.solution.js",
+      "hints": [
+        "Фигурные скобки с образцом пишут прямо в списке параметров."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "ad.test.js"
+      }
+    }
+  ]
+}

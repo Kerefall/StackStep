@@ -1,0 +1,52 @@
+{
+  "title": "Сообщите об ошибке сами",
+  "summary": "Инструкция throw и объекты ошибок.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "throw",
+      "type": "theory",
+      "title": "throw и виды ошибок",
+      "file": "throw.md"
+    },
+    {
+      "key": "throw-string",
+      "type": "quiz",
+      "title": "Что можно выбросить",
+      "question": "Почему не пишут `throw 'Ошибка'`, хотя язык это разрешает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Строку нельзя поймать через `catch`",
+          "correct": false,
+          "explanation": "Поймать можно любое значение."
+        },
+        {
+          "text": "У строки нет `name`, `message` и стека вызовов",
+          "correct": true,
+          "explanation": "Объект `Error` хранит место возникновения, и обработчики рассчитывают на его поля."
+        },
+        {
+          "text": "Программа не остановится",
+          "correct": false,
+          "explanation": "Остановится, как и при любой непойманной ошибке."
+        }
+      ]
+    },
+    {
+      "key": "price",
+      "type": "code",
+      "title": "Проверка цены",
+      "file": "price.md",
+      "starter": "price.start.js",
+      "solution": "price.solution.js",
+      "hints": [
+        "Проверка: `Number.isNaN(price)`, затем `throw new TypeError(...)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "price.test.js"
+      }
+    }
+  ]
+}

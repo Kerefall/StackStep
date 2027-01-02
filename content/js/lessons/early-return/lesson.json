@@ -1,0 +1,28 @@
+{
+  "title": "Отсекайте особые случаи",
+  "summary": "Ранний выход из функции.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "early",
+      "type": "theory",
+      "title": "Ранний выход",
+      "file": "early.md"
+    },
+    {
+      "key": "parcel",
+      "type": "code",
+      "title": "Цена посылки",
+      "file": "parcel.md",
+      "starter": "parcel.start.js",
+      "solution": "parcel.solution.js",
+      "hints": [
+        "Сначала отсейте вес `<= 0` и `> 10`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parcel.test.js"
+      }
+    }
+  ]
+}

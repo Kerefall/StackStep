@@ -1,0 +1,65 @@
+{
+  "title": "Вычисляемые столбцы и псевдонимы",
+  "summary": "Считаем прямо в запросе и даём результату имя.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "expressions",
+      "type": "theory",
+      "title": "Выражения в SELECT",
+      "file": "expressions.md"
+    },
+    {
+      "key": "expression-order",
+      "type": "quiz",
+      "title": "Порядок действий",
+      "question": "Товар стоит 1000, скидка — 200 рублей, куплено 3 штуки. Какое выражение даст 2400?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`price - discount * quantity`",
+          "correct": false,
+          "explanation": "Умножение выполнится первым: 1000 − 600 = 400."
+        },
+        {
+          "text": "`(price - discount) * quantity`",
+          "correct": true,
+          "explanation": "Верно: скобки заставляют сначала вычесть скидку."
+        },
+        {
+          "text": "`price * quantity - discount`",
+          "correct": false,
+          "explanation": "Скидка вычтется один раз со всей суммы: 2800."
+        },
+        {
+          "text": "`price - (discount * quantity)`",
+          "correct": false,
+          "explanation": "Скобки стоят там, где умножение и так выполняется первым. Получится 400."
+        }
+      ]
+    },
+    {
+      "key": "aliases",
+      "type": "theory",
+      "title": "Псевдонимы",
+      "file": "aliases.md"
+    },
+    {
+      "key": "order-lines",
+      "type": "code",
+      "title": "Сумма по позициям",
+      "file": "order-lines.md",
+      "starter": "order-lines.start.sql",
+      "solution": "order-lines.solution.sql",
+      "hints": [
+        "Стоимость — это выражение `quantity * price`. Имя ему даёт `AS line_total`.",
+        "В `WHERE` псевдоним использовать нельзя, повторите там выражение. В `ORDER BY` псевдоним допустим."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

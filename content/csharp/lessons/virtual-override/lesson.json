@@ -1,0 +1,53 @@
+{
+  "title": "Одна команда, разное поведение",
+  "summary": "Меняем поведение базового класса с помощью virtual и override.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "polymorphism",
+      "type": "theory",
+      "title": "Кто ответит на вызов",
+      "file": "polymorphism.md"
+    },
+    {
+      "key": "which",
+      "type": "quiz",
+      "title": "Чей метод",
+      "question": "Что напечатает код?\n\n```csharp\nAnimal pet = new Cat();\nConsole.WriteLine(pet.Voice());\n\nclass Animal { public virtual string Voice() => \"...\"; }\nclass Cat : Animal { public override string Voice() => \"мяу\"; }\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`...`, потому что переменная типа `Animal`",
+          "correct": false,
+          "explanation": "Тип переменной определяет, **что** можно вызвать, а не чья версия сработает."
+        },
+        {
+          "text": "`мяу`",
+          "correct": true,
+          "explanation": "Объект создан как `Cat`, и его версия заменила базовую."
+        },
+        {
+          "text": "Не скомпилируется",
+          "correct": false,
+          "explanation": "Наследника можно хранить в переменной базового типа."
+        }
+      ]
+    },
+    {
+      "key": "tariffs",
+      "type": "code",
+      "title": "Тарифы такси",
+      "file": "tariffs.md",
+      "starter": "tariffs.start.cs",
+      "solution": "tariffs.solution.cs",
+      "hints": [
+        "Ночной тариф считайте от обычного: `base.Cost(km) * 3 / 2`.",
+        "Не забудьте слово `override`, иначе последний тест не пройдёт."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "tariffs.test.cs"
+      }
+    }
+  ]
+}

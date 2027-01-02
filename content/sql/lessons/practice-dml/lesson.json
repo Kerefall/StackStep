@@ -1,0 +1,43 @@
+{
+  "title": "Практика: приводим данные в порядок",
+  "summary": "Обновления и удаления с подзапросами.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "extend-loans",
+      "type": "code",
+      "title": "Продлить срок",
+      "file": "extend-loans.md",
+      "starter": "extend-loans.start.sql",
+      "solution": "extend-loans.solution.sql",
+      "hints": [
+        "Дату двигает `DATE(due_on, '+14 days')`.",
+        "Нужны два условия: на `returned_on` и на `loaned_on`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false,
+        "verify": "SELECT id, due_on FROM loans ORDER BY id;"
+      }
+    },
+    {
+      "key": "drop-duplicates",
+      "type": "code",
+      "title": "Повторные просмотры",
+      "file": "drop-duplicates.md",
+      "starter": "drop-duplicates.start.sql",
+      "solution": "drop-duplicates.solution.sql",
+      "hints": [
+        "Запрос из заготовки находит повторы. Какие строки нужно **оставить**?",
+        "Оставить нужно `MIN(id)` каждой группы, остальное удалить через `NOT IN`. Значения `id` не бывают `NULL`, поэтому `NOT IN` здесь безопасен."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": false,
+        "verify": "SELECT id FROM views ORDER BY id;"
+      }
+    }
+  ]
+}

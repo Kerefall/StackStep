@@ -1,0 +1,71 @@
+{
+  "title": "Читаем сообщение об ошибке",
+  "summary": "Научитесь находить причину падения программы по тексту traceback.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "traceback",
+      "type": "theory",
+      "title": "Снизу вверх",
+      "file": "traceback.md"
+    },
+    {
+      "key": "which-error",
+      "type": "quiz",
+      "title": "Назовите ошибку",
+      "question": "Какая ошибка возникнет при выполнении `int(\"12 руб.\")`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`NameError`",
+          "correct": false,
+          "explanation": "Все имена здесь известны."
+        },
+        {
+          "text": "`ValueError`",
+          "correct": true,
+          "explanation": "Строку передавать можно, но именно эта на целое число не похожа."
+        },
+        {
+          "text": "`TypeError`",
+          "correct": false,
+          "explanation": "Тип аргумента подходит: `int` умеет работать со строками."
+        },
+        {
+          "text": "`SyntaxError`",
+          "correct": false,
+          "explanation": "Запись программы верная, сбой происходит во время работы."
+        }
+      ]
+    },
+    {
+      "key": "none-attribute",
+      "type": "quiz",
+      "title": "Подсказка в тексте",
+      "question": "Программа упала с сообщением `AttributeError: 'NoneType' object has no attribute 'upper'`. С чего начать поиск?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Заменить `upper` на `lower`",
+          "correct": false,
+          "explanation": "У `None` нет и этого метода."
+        },
+        {
+          "text": "Выяснить, почему значение оказалось `None`",
+          "correct": true,
+          "explanation": "Метод вызван у `None`. Вероятно, какая-то функция ничего не вернула."
+        },
+        {
+          "text": "Установить недостающий метод `upper`",
+          "correct": false,
+          "explanation": "Метод у строк есть, но в переменной не строка."
+        },
+        {
+          "text": "Добавить `import upper`",
+          "correct": false,
+          "explanation": "Методы не импортируют, они принадлежат значению."
+        }
+      ]
+    }
+  ]
+}

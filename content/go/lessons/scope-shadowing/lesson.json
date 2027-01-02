@@ -1,0 +1,45 @@
+{
+  "title": "Не потерять значение в блоке",
+  "summary": "Где видна переменная и чем опасно := внутри фигурных скобок.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "if-init",
+      "type": "theory",
+      "title": "Переменная внутри if",
+      "file": "if-init.md"
+    },
+    {
+      "key": "fix-shadow",
+      "type": "code",
+      "title": "Потерянная скидка",
+      "file": "fix-shadow.md",
+      "starter": "fix-shadow.start.go",
+      "solution": "fix-shadow.solution.go",
+      "hints": [
+        "Сколько переменных с именем `price` в программе?",
+        "Внутри блока замените `:=` на `=` и уберите отладочную печать."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Со скидкой",
+            "stdin": "5000\n",
+            "expected": "4500\n"
+          },
+          {
+            "name": "Ровно 3000",
+            "stdin": "3000\n",
+            "expected": "2700\n"
+          },
+          {
+            "name": "Без скидки",
+            "stdin": "2990\n",
+            "expected": "2990\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Превратите данные в текст",
+  "summary": "JSON.stringify и JSON.parse.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "json-theory",
+      "type": "theory",
+      "title": "JSON: данные в виде текста",
+      "file": "json-theory.md"
+    },
+    {
+      "key": "json-format",
+      "type": "theory",
+      "title": "Отступы и отбор полей",
+      "file": "json-format.md"
+    },
+    {
+      "key": "valid-json",
+      "type": "quiz",
+      "title": "Правильный JSON",
+      "question": "Какая строка — правильный JSON?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`{name: \"Ия\"}`",
+          "correct": false,
+          "explanation": "Ключи в JSON обязательно в двойных кавычках."
+        },
+        {
+          "text": "`{'name': 'Ия'}`",
+          "correct": false,
+          "explanation": "Одинарные кавычки не допускаются."
+        },
+        {
+          "text": "`{\"name\": \"Ия\", \"age\": null}`",
+          "correct": true,
+          "explanation": "Двойные кавычки у ключей и строк, `null` разрешён."
+        },
+        {
+          "text": "`{\"name\": \"Ия\",}`",
+          "correct": false,
+          "explanation": "Запятая после последнего поля запрещена."
+        }
+      ]
+    },
+    {
+      "key": "total-json",
+      "type": "code",
+      "title": "Сумма из JSON",
+      "file": "total-json.md",
+      "starter": "total-json.start.js",
+      "solution": "total-json.solution.js",
+      "hints": [
+        "Три шага: `JSON.parse`, изменение объекта, `JSON.stringify`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "total-json.test.js"
+      }
+    }
+  ]
+}

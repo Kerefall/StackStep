@@ -1,0 +1,58 @@
+{
+  "title": "Расставьте скобки",
+  "summary": "Порядок операторов и итоговая задача модуля.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "order",
+      "type": "theory",
+      "title": "Кто выполняется первым",
+      "file": "order.md"
+    },
+    {
+      "key": "not",
+      "type": "quiz",
+      "title": "Отрицание и сравнение",
+      "question": "Нужно проверить, что `role` не равна `'admin'`. Почему `!role === 'admin'` не подходит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нужно писать `role =! 'admin'`",
+          "correct": false,
+          "explanation": "Это присваивание: в `role` попадёт `false`."
+        },
+        {
+          "text": "`!` выполнится раньше, и с `'admin'` сравнится логическое значение",
+          "correct": true,
+          "explanation": "Правильно: `role !== 'admin'`."
+        },
+        {
+          "text": "Строки нельзя сравнивать через `===`",
+          "correct": false,
+          "explanation": "Можно, для строк сравнивается содержимое."
+        }
+      ]
+    },
+    {
+      "key": "table",
+      "type": "code",
+      "title": "Практика: строка из файла",
+      "file": "table.md",
+      "starter": "table.start.js",
+      "solution": "table.solution.js",
+      "hints": [
+        "Сначала получите числа: `const x = Number(a);`.",
+        "Сравнение `flag !== ''` даёт логическое значение, приведите его к числу."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Все преобразования выполнены",
+            "expected": "15\n12-3\n1\n1100\n"
+          }
+        ]
+      }
+    }
+  ]
+}

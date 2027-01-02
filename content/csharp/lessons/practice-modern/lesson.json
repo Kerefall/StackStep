@@ -1,0 +1,29 @@
+{
+  "title": "Практика: вычисляем выражение",
+  "summary": "Соединяем записи, сопоставление с образцом и рекурсию.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "tree",
+      "type": "theory",
+      "title": "Выражение как дерево",
+      "file": "tree.md"
+    },
+    {
+      "key": "evaluate",
+      "type": "code",
+      "title": "Калькулятор-дерево",
+      "file": "evaluate.md",
+      "starter": "evaluate.start.cs",
+      "solution": "evaluate.solution.cs",
+      "hints": [
+        "Для `Add` и `Mul` вызовите `Eval` на обеих частях и соедините ответы.",
+        "`Show` устроен так же, только ответы соединяются в строку со скобками."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "evaluate.test.cs"
+      }
+    }
+  ]
+}

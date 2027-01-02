@@ -1,0 +1,53 @@
+{
+  "title": "Задайте значения по умолчанию",
+  "summary": "Необязательные параметры функции.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "defaults",
+      "type": "theory",
+      "title": "Параметры по умолчанию",
+      "file": "defaults.md"
+    },
+    {
+      "key": "null-default",
+      "type": "quiz",
+      "title": "null вместо значения",
+      "question": "Функция: `const wait = (sec = 5) => sec;`. Что вернёт `wait(null)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`null`",
+          "correct": true,
+          "explanation": "Запасное значение подставляется только вместо `undefined`."
+        },
+        {
+          "text": "`5`",
+          "correct": false,
+          "explanation": "Так было бы при `wait()` или `wait(undefined)`."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Приведения к числу здесь не происходит."
+        }
+      ]
+    },
+    {
+      "key": "duration",
+      "type": "code",
+      "title": "Формат времени",
+      "file": "duration.md",
+      "starter": "duration.start.js",
+      "solution": "duration.solution.js",
+      "hints": [
+        "Часы — деление на 60 с округлением вниз, минуты — остаток.",
+        "Минуты дополните нулём: `String(...).padStart(2, '0')`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "duration.test.js"
+      }
+    }
+  ]
+}

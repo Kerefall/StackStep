@@ -1,0 +1,52 @@
+{
+  "title": "Отправьте данные на сервер",
+  "summary": "Параметры адреса, заголовки и тело запроса.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "post",
+      "type": "theory",
+      "title": "POST и параметры адреса",
+      "file": "post.md"
+    },
+    {
+      "key": "cors",
+      "type": "quiz",
+      "title": "Ошибка CORS",
+      "question": "Браузер не даёт прочитать ответ чужого сервера из-за CORS. Что поможет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Изменить метод на `POST`",
+          "correct": false,
+          "explanation": "Правило действует и для него."
+        },
+        {
+          "text": "Разрешающий заголовок в ответе этого сервера",
+          "correct": true,
+          "explanation": "Доступ разрешает владелец сервера. Другой вариант — запрашивать данные через свой сервер."
+        },
+        {
+          "text": "Обернуть запрос в `try/catch`",
+          "correct": false,
+          "explanation": "Ошибка будет обработана, но ответ прочитать всё равно нельзя."
+        }
+      ]
+    },
+    {
+      "key": "build-url",
+      "type": "code",
+      "title": "Адрес с фильтрами",
+      "file": "build-url.md",
+      "starter": "build-url.start.js",
+      "solution": "build-url.solution.js",
+      "hints": [
+        "Создайте пустой `URLSearchParams` и добавляйте нужные поля через `set`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "build-url.test.js"
+      }
+    }
+  ]
+}

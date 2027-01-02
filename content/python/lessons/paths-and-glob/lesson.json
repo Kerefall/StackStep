@@ -1,0 +1,64 @@
+{
+  "title": "Пути и поиск файлов: pathlib и glob",
+  "summary": "Научитесь собирать пути и находить файлы по шаблону.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "pathlib",
+      "type": "theory",
+      "title": "Путь как объект",
+      "file": "pathlib.md"
+    },
+    {
+      "key": "glob-patterns",
+      "type": "theory",
+      "title": "Поиск по шаблону",
+      "file": "glob-patterns.md"
+    },
+    {
+      "key": "glob-star",
+      "type": "quiz",
+      "title": "Что найдёт шаблон",
+      "question": "В папке лежат `report.txt`, `report1.txt`, `report12.txt`. Что найдёт `glob(\"report?.txt\")`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только `report1.txt`",
+          "correct": true,
+          "explanation": "Знак `?` заменяет ровно один символ."
+        },
+        {
+          "text": "`report1.txt` и `report12.txt`",
+          "correct": false,
+          "explanation": "Два символа одному `?` не соответствуют."
+        },
+        {
+          "text": "`report.txt` и `report1.txt`",
+          "correct": false,
+          "explanation": "Ноль символов для `?` не подходит."
+        },
+        {
+          "text": "Все три файла",
+          "correct": false,
+          "explanation": "Для этого нужна звёздочка: `report*.txt`."
+        }
+      ]
+    },
+    {
+      "key": "total-size",
+      "type": "code",
+      "title": "Размер всех логов",
+      "file": "total-size.md",
+      "starter": "total-size.start.py",
+      "solution": "total-size.solution.py",
+      "hints": [
+        "Превратите аргумент в путь: `Path(folder)`.",
+        "Вложенные папки просматривает `rglob`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "total-size.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Даты и время",
+  "summary": "Научитесь разбирать даты, считать разницу и выводить их в нужном виде.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "datetime-basics",
+      "type": "theory",
+      "title": "Модуль datetime",
+      "file": "datetime-basics.md"
+    },
+    {
+      "key": "days-left",
+      "type": "code",
+      "title": "Сколько дней до события",
+      "file": "days-left.md",
+      "starter": "days-left.start.py",
+      "solution": "days-left.solution.py",
+      "hints": [
+        "Разберите обе строки через `datetime.strptime` с шаблоном `\"%d.%m.%Y\"`.",
+        "Разность двух дат — `timedelta`, число дней лежит в `.days`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "days-left.test.py"
+      }
+    }
+  ]
+}

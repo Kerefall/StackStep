@@ -1,0 +1,53 @@
+{
+  "title": "Обобщённый метод: один код для любых типов",
+  "summary": "Пишем метод, который работает с числами, строками и чем угодно ещё.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "generic",
+      "type": "theory",
+      "title": "Тип как параметр",
+      "file": "generic.md"
+    },
+    {
+      "key": "infer",
+      "type": "quiz",
+      "title": "Какой тип подставится",
+      "question": "Вызван метод `bool Same<T>(T a, T b)` как `Same(5, 7)`. Чему равен `T`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`object`",
+          "correct": false,
+          "explanation": "Компилятор выбирает самый точный подходящий тип."
+        },
+        {
+          "text": "`int`",
+          "correct": true,
+          "explanation": "Оба аргумента — целые числа."
+        },
+        {
+          "text": "`T` определится при запуске",
+          "correct": false,
+          "explanation": "Типы известны уже при компиляции."
+        }
+      ]
+    },
+    {
+      "key": "pairs",
+      "type": "code",
+      "title": "Соединить в пары",
+      "file": "pairs.md",
+      "starter": "pairs.start.cs",
+      "solution": "pairs.solution.cs",
+      "hints": [
+        "Идите по индексу до длины более длинного списка.",
+        "Перед каждым `Add` проверяйте, что индекс ещё внутри списка."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "pairs.test.cs"
+      }
+    }
+  ]
+}

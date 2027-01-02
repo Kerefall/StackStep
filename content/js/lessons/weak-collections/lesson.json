@@ -1,0 +1,52 @@
+{
+  "title": "Храните данные, не удерживая объекты",
+  "summary": "WeakMap и WeakSet.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "weak",
+      "type": "theory",
+      "title": "Слабые ссылки",
+      "file": "weak.md"
+    },
+    {
+      "key": "weak-key",
+      "type": "quiz",
+      "title": "Ключ WeakMap",
+      "question": "Почему `new WeakMap().set('id-5', data)` вызовет ошибку?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Второй аргумент должен быть строкой",
+          "correct": false,
+          "explanation": "Значением может быть что угодно."
+        },
+        {
+          "text": "Ключом должен быть объект, за временем жизни которого можно следить",
+          "correct": true,
+          "explanation": "У строки нет своей личности: такая же строка может появиться снова."
+        },
+        {
+          "text": "Сначала нужно указать размер",
+          "correct": false,
+          "explanation": "У слабых коллекций размера нет вообще."
+        }
+      ]
+    },
+    {
+      "key": "memo-object",
+      "type": "code",
+      "title": "Запомните результат",
+      "file": "memo-object.md",
+      "starter": "memo-object.start.js",
+      "solution": "memo-object.solution.js",
+      "hints": [
+        "Наличие записи проверяйте через `has`, а не по значению."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "memo-object.test.js"
+      }
+    }
+  ]
+}

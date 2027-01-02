@@ -1,0 +1,66 @@
+{
+  "title": "Связи под контролем: FOREIGN KEY",
+  "summary": "Запрещаем ссылки в пустоту и решаем, что делать при удалении.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "fk",
+      "type": "theory",
+      "title": "REFERENCES",
+      "file": "fk.md"
+    },
+    {
+      "key": "fk-null",
+      "type": "quiz",
+      "title": "Ссылка и NULL",
+      "question": "Столбец `category_id INTEGER REFERENCES categories(id)`. Какие значения можно записать, если в `categories` есть только номера 1 и 2? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "2",
+          "correct": true,
+          "explanation": "Такая категория есть."
+        },
+        {
+          "text": "`NULL`",
+          "correct": true,
+          "explanation": "Столбец необязательный, `NULL` означает «без категории»."
+        },
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "Категории 3 нет."
+        },
+        {
+          "text": "0",
+          "correct": false,
+          "explanation": "Ноль — обычное значение, а категории с таким номером нет."
+        }
+      ]
+    },
+    {
+      "key": "on-delete",
+      "type": "theory",
+      "title": "Что делать при удалении",
+      "file": "on-delete.md"
+    },
+    {
+      "key": "playlists",
+      "type": "code",
+      "title": "Списки просмотра",
+      "file": "playlists.md",
+      "starter": "playlists.start.sql",
+      "solution": "playlists.solution.sql",
+      "hints": [
+        "Ссылка пишется после типа: `REFERENCES users(id)`.",
+        "Автоматическое удаление задаёт `ON DELETE CASCADE` у столбца `playlist_id`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": false,
+        "verify": "INSERT INTO playlists VALUES (1, 1, 'Вечер'), (2, 2, 'Выходные');\nINSERT INTO playlist_items VALUES (1, 1), (1, 2), (2, 1);\nINSERT OR IGNORE INTO playlist_items VALUES (2, 1);\nDELETE FROM playlists WHERE id = 1;\nSELECT 'строка', CAST(playlist_id AS TEXT), CAST(show_id AS TEXT) FROM playlist_items\nUNION ALL SELECT 'playlists', lower(\"table\"), lower(\"from\") FROM pragma_foreign_key_list('playlists')\nUNION ALL SELECT 'playlist_items', lower(\"table\"), lower(\"from\") FROM pragma_foreign_key_list('playlist_items');"
+      }
+    }
+  ]
+}

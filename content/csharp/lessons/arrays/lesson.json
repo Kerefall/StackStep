@@ -1,0 +1,53 @@
+{
+  "title": "Массив: много значений под одним именем",
+  "summary": "Храним несколько значений одного типа и обращаемся к ним по номеру.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "array",
+      "type": "theory",
+      "title": "Ячейки с номерами",
+      "file": "array.md"
+    },
+    {
+      "key": "reference",
+      "type": "quiz",
+      "title": "Две переменные, один массив",
+      "question": "Что напечатает код?\n\n```csharp\nint[] a = [1, 2, 3];\nint[] b = a;\nb[0] = 100;\nConsole.WriteLine(a[0]);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "Так было бы, если бы массив скопировался, но копируется только ссылка на него."
+        },
+        {
+          "text": "`100`",
+          "correct": true,
+          "explanation": "Обе переменные указывают на один и тот же массив. Копию делают явно: `[.. a]`."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Ячейка содержала 1, затем в неё записали 100."
+        }
+      ]
+    },
+    {
+      "key": "best-day",
+      "type": "code",
+      "title": "Самый активный день",
+      "file": "best-day.md",
+      "starter": "best-day.start.cs",
+      "solution": "best-day.solution.cs",
+      "hints": [
+        "Храните в `best` не само значение, а его индекс, и сравнивайте `steps[i] > steps[best]`.",
+        "Индекс начинается с нуля, а день — с единицы."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "best-day.test.cs"
+      }
+    }
+  ]
+}

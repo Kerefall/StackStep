@@ -1,0 +1,59 @@
+{
+  "title": "Когда итоги завышены",
+  "summary": "Две независимые связи умножают строки друг друга.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "fan-out",
+      "type": "theory",
+      "title": "Ловушка размножения",
+      "file": "fan-out.md"
+    },
+    {
+      "key": "fan-out-count",
+      "type": "quiz",
+      "title": "Размножение строк",
+      "question": "У книги 3 автора и 5 выдач. `books` соединена с `book_authors` и отдельно с `loans`. Сколько строк получится для этой книги до группировки?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "5",
+          "correct": false,
+          "explanation": "Каждая выдача повторится для каждого автора."
+        },
+        {
+          "text": "8",
+          "correct": false,
+          "explanation": "Строки не складываются, а перемножаются."
+        },
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "Каждый автор соединится со всеми выдачами."
+        },
+        {
+          "text": "15",
+          "correct": true,
+          "explanation": "Верно: 3 × 5. Поэтому `COUNT(*)` и `SUM` завышены."
+        }
+      ]
+    },
+    {
+      "key": "user-activity",
+      "type": "code",
+      "title": "Просмотры и платежи",
+      "file": "user-activity.md",
+      "starter": "user-activity.start.sql",
+      "solution": "user-activity.solution.sql",
+      "hints": [
+        "Запустите заготовку: оба счётчика одинаковы и слишком велики.",
+        "Считайте разные номера: `COUNT(DISTINCT v.id)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

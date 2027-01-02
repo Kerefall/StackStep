@@ -1,0 +1,47 @@
+{
+  "title": "Практика: разбор анкеты",
+  "summary": "Соединяем null, TryParse и исключения в одной задаче.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Исключение или null",
+      "question": "Метод ищет клиента по номеру телефона. Клиента может не быть, и это обычное дело. Как сообщить об этом?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вернуть `null`, а тип результата записать как `Client?`",
+          "correct": true,
+          "explanation": "Отсутствие клиента — ожидаемый ответ, а `?` напомнит его проверить."
+        },
+        {
+          "text": "Бросить исключение",
+          "correct": false,
+          "explanation": "Исключения нужны для нарушений, а не для обычных ответов."
+        },
+        {
+          "text": "Вернуть клиента с пустым именем",
+          "correct": false,
+          "explanation": "Такого «клиента» легко принять за настоящего."
+        }
+      ]
+    },
+    {
+      "key": "form",
+      "type": "code",
+      "title": "Анкета",
+      "file": "form.md",
+      "starter": "form.start.cs",
+      "solution": "form.solution.cs",
+      "hints": [
+        "Каждое правило — отдельный `if` с `throw` в начале метода.",
+        "Возраст: `!int.TryParse(parts[1], out int age) || age < 0 || age > 150`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "form.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Прочитайте старый модуль Node.js",
+  "summary": "CommonJS и отличия от ES-модулей.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "cjs",
+      "type": "theory",
+      "title": "require и module.exports",
+      "file": "cjs.md"
+    },
+    {
+      "key": "cjs-browser",
+      "type": "quiz",
+      "title": "CommonJS в браузере",
+      "question": "Почему `require('./a.js')` не работает на обычной странице?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нужен атрибут `defer`",
+          "correct": false,
+          "explanation": "Он управляет моментом запуска, а не набором функций."
+        },
+        {
+          "text": "`require` предоставляет Node.js, в языке и браузере такой функции нет",
+          "correct": true,
+          "explanation": "Программы-сборщики умеют преобразовать такой код для браузера."
+        },
+        {
+          "text": "Путь должен быть без `./`",
+          "correct": false,
+          "explanation": "Проблема не в пути: не существует сама функция."
+        }
+      ]
+    },
+    {
+      "key": "mini-module",
+      "type": "code",
+      "title": "Устройство require",
+      "file": "mini-module.md",
+      "starter": "mini-module.start.js",
+      "solution": "mini-module.solution.js",
+      "hints": [
+        "Храните созданные `module` в `Map`.",
+        "Внутреннюю функцию загрузки передайте модулю вторым аргументом: она и есть `require`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mini-module.test.js"
+      }
+    }
+  ]
+}

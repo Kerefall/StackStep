@@ -1,0 +1,74 @@
+{
+  "title": "Повторяем, пока нужно: while",
+  "summary": "Научитесь повторять действия, пока условие верно, и не зависать в бесконечном цикле.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "while-basics",
+      "type": "theory",
+      "title": "Цикл с условием",
+      "file": "while-basics.md"
+    },
+    {
+      "key": "while-count",
+      "type": "quiz",
+      "title": "Сколько шагов",
+      "question": "Что напечатает программа?\n\n```python\nn = 3\nwhile n > 0:\n    n -= 1\nprint(n)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`0`",
+          "correct": true,
+          "explanation": "При `n = 1` блок ещё выполнится, `n` станет нулём, и условие `0 > 0` окажется неверным."
+        },
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "При `n = 1` условие верно, поэтому будет ещё один шаг."
+        },
+        {
+          "text": "`-1`",
+          "correct": false,
+          "explanation": "При нуле условие уже неверно, лишнего шага не будет."
+        },
+        {
+          "text": "`3`",
+          "correct": false,
+          "explanation": "Переменная меняется на каждом шаге."
+        }
+      ]
+    },
+    {
+      "key": "halving",
+      "type": "code",
+      "title": "Сколько раз сложить лист",
+      "file": "halving.md",
+      "starter": "halving.start.py",
+      "solution": "halving.solution.py",
+      "hints": [
+        "Условие цикла повторяет условие задачи: `while length > 10:`.",
+        "В блоке две строки: уменьшить длину и увеличить счётчик."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Длинный лист",
+            "stdin": "100\n",
+            "expected": "4\n"
+          },
+          {
+            "name": "Складывать не нужно",
+            "stdin": "10\n",
+            "expected": "0\n"
+          },
+          {
+            "name": "Один раз",
+            "stdin": "11\n",
+            "expected": "1\n"
+          }
+        ]
+      }
+    }
+  ]
+}

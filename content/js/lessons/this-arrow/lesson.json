@@ -1,0 +1,67 @@
+{
+  "title": "Используйте стрелку внутри метода",
+  "summary": "Почему у стрелок нет своего this и что происходит в обработчиках событий.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "arrow-this",
+      "type": "theory",
+      "title": "Стрелка берёт this снаружи",
+      "file": "arrow-this.md"
+    },
+    {
+      "key": "arrow-method",
+      "type": "quiz",
+      "title": "Метод-стрелка",
+      "question": "Почему `const cat = { name: 'Мур', say: () => this.name };` не вернёт `'Мур'` при вызове `cat.say()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "У стрелки нет своего `this`, точка перед вызовом на неё не влияет",
+          "correct": true,
+          "explanation": "Она берёт `this` снаружи литерала, а это не `cat`."
+        },
+        {
+          "text": "Стрелка не может быть полем объекта",
+          "correct": false,
+          "explanation": "Может, но методом с `this` она работать не будет."
+        },
+        {
+          "text": "Нужны фигурные скобки и `return`",
+          "correct": false,
+          "explanation": "Возврат здесь верный, проблема в `this`."
+        }
+      ]
+    },
+    {
+      "key": "handlers",
+      "type": "theory",
+      "title": "this в обработчиках событий",
+      "file": "handlers.md"
+    },
+    {
+      "key": "handler",
+      "type": "quiz",
+      "title": "Чей this",
+      "question": "`link.addEventListener('click', menu.open)`, где `open() { this.isOpen = true; }`. Куда запишется `isOpen`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В объект `menu`",
+          "correct": false,
+          "explanation": "Метод передан без объекта, связь с `menu` потеряна."
+        },
+        {
+          "text": "В элемент `link`",
+          "correct": true,
+          "explanation": "Браузер вызывает обработчик с `this`, равным элементу."
+        },
+        {
+          "text": "Никуда, будет ошибка",
+          "correct": false,
+          "explanation": "Элемент — тоже объект, поле молча появится на нём."
+        }
+      ]
+    }
+  ]
+}

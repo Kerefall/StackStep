@@ -1,0 +1,65 @@
+{
+  "title": "Итог для каждой группы: GROUP BY",
+  "summary": "Считаем отдельно по отделам, товарам, статусам.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "grouping",
+      "type": "theory",
+      "title": "Строки по стопкам",
+      "file": "grouping.md"
+    },
+    {
+      "key": "items-sold",
+      "type": "code",
+      "title": "Популярность товаров",
+      "file": "items-sold.md",
+      "starter": "items-sold.start.sql",
+      "solution": "items-sold.solution.sql",
+      "hints": [
+        "Одна строка в `order_items` — это один товар в одном заказе. Число строк в группе и есть число заказов.",
+        "Единицы считает `SUM(quantity)`, а не `COUNT(quantity)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "select-list",
+      "type": "theory",
+      "title": "Что можно писать в SELECT",
+      "file": "select-list.md"
+    },
+    {
+      "key": "bare-column",
+      "type": "quiz",
+      "title": "Лишний столбец",
+      "question": "Какой запрос корректен с точки зрения стандарта SQL и выполнится в PostgreSQL?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`SELECT department, name, MAX(salary) FROM employees GROUP BY department`",
+          "correct": false,
+          "explanation": "Столбца `name` нет ни в `GROUP BY`, ни внутри агрегата. SQLite такое простит, PostgreSQL — нет."
+        },
+        {
+          "text": "`SELECT department, salary FROM employees GROUP BY department`",
+          "correct": false,
+          "explanation": "В группе много зарплат, и непонятно, какую показать."
+        },
+        {
+          "text": "`SELECT department, MAX(salary) FROM employees GROUP BY department`",
+          "correct": true,
+          "explanation": "Верно: один столбец указан в группировке, второй — агрегат."
+        },
+        {
+          "text": "`SELECT * FROM employees GROUP BY department`",
+          "correct": false,
+          "explanation": "Звёздочка включает столбцы, которых нет в группировке."
+        }
+      ]
+    }
+  ]
+}

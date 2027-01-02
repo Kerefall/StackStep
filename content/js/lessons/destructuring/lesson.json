@@ -1,0 +1,62 @@
+{
+  "title": "Разберите объект на переменные",
+  "summary": "Деструктуризация объектов, имена и запасные значения.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "object-pattern",
+      "type": "theory",
+      "title": "Образец слева от равно",
+      "file": "object-pattern.md"
+    },
+    {
+      "key": "rename",
+      "type": "quiz",
+      "title": "Чтение образца",
+      "question": "Какие переменные создаст эта строка?\n\n```js\nconst { price: cost, seller: { city = 'Омск' } } = product;\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`price`, `seller` и `city`",
+          "correct": false,
+          "explanation": "`price` и `seller` здесь — имена полей. Для первого указана другая переменная, второе только раскрывается."
+        },
+        {
+          "text": "`cost` и `city`",
+          "correct": true,
+          "explanation": "Поле `price` попадёт в `cost`, а из вложенного `seller` берётся `city` с запасным значением."
+        },
+        {
+          "text": "`cost`, `seller` и `city`",
+          "correct": false,
+          "explanation": "Переменная `seller` не создаётся: после двоеточия стоит вложенный образец, а не имя."
+        },
+        {
+          "text": "Только `cost`",
+          "correct": false,
+          "explanation": "Вложенный образец тоже создаёт переменные, в данном случае `city`."
+        }
+      ]
+    },
+    {
+      "key": "ticket",
+      "type": "code",
+      "title": "Данные билета",
+      "file": "ticket.md",
+      "starter": "ticket.start.js",
+      "solution": "ticket.solution.js",
+      "hints": [
+        "Переименование записывают через двоеточие: `to: destination`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Билет разобран",
+            "expected": "Пермь → Казань, место: любое\n"
+          }
+        ]
+      }
+    }
+  ]
+}

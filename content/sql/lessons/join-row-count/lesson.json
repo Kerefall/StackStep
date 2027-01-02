@@ -1,0 +1,65 @@
+{
+  "title": "Сколько строк даст соединение",
+  "summary": "Почему строки пропадают и почему их становится больше.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "lost-rows",
+      "type": "theory",
+      "title": "Строки без пары",
+      "file": "lost-rows.md"
+    },
+    {
+      "key": "inner-rows",
+      "type": "quiz",
+      "title": "Статьи и авторы",
+      "question": "Есть 5 авторов и 8 статей: у 6 статей указан существующий автор, у 2 в `author_id` стоит `NULL`. Сколько строк вернёт внутреннее соединение по `author_id`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "8",
+          "correct": false,
+          "explanation": "Статьи без автора не находят пары и в ответ не попадают."
+        },
+        {
+          "text": "6",
+          "correct": true,
+          "explanation": "Верно: каждая из шести статей находит ровно одного автора."
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "explanation": "Столько авторов, но один автор может повториться для нескольких статей."
+        },
+        {
+          "text": "40",
+          "correct": false,
+          "explanation": "Это все сочетания, они получились бы без условия соединения."
+        }
+      ]
+    },
+    {
+      "key": "multiplied",
+      "type": "theory",
+      "title": "Строк становится больше",
+      "file": "multiplied.md"
+    },
+    {
+      "key": "promo-buyers",
+      "type": "code",
+      "title": "Кто воспользовался промокодом",
+      "file": "promo-buyers.md",
+      "starter": "promo-buyers.start.sql",
+      "solution": "promo-buyers.solution.sql",
+      "hints": [
+        "Условия на заказ поместите в `WHERE`.",
+        "Покупатель с двумя такими заказами займёт две строки. Повторы уберёт `DISTINCT`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

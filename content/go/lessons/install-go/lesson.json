@@ -1,0 +1,48 @@
+{
+  "title": "Запустить Go на своём компьютере",
+  "summary": "Установка и три команды, без которых не обойтись: go version, go run и go build.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "setup",
+      "type": "theory",
+      "title": "Установка и проверка",
+      "file": "setup.md"
+    },
+    {
+      "key": "run-build",
+      "type": "theory",
+      "title": "go run и go build",
+      "file": "run-build.md"
+    },
+    {
+      "key": "run-or-build",
+      "type": "quiz",
+      "title": "Какая команда",
+      "question": "Коллеге без установленного Go нужна ваша программа. Что сделать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отправить ему `main.go` и попросить выполнить `go run .`",
+          "correct": false,
+          "explanation": "Для `go run` нужен установленный Go."
+        },
+        {
+          "text": "Выполнить `go build` и отправить получившийся файл",
+          "correct": true,
+          "explanation": "Исполняемый файл самостоятелен. Собирать его нужно под операционную систему коллеги."
+        },
+        {
+          "text": "Отправить результат `go version`",
+          "correct": false,
+          "explanation": "Это только сведения об установленной версии."
+        },
+        {
+          "text": "Отправить `go.mod`",
+          "correct": false,
+          "explanation": "Там лежит описание проекта, а не программа."
+        }
+      ]
+    }
+  ]
+}

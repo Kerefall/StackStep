@@ -1,0 +1,53 @@
+{
+  "title": "Вызовите функцию из неё самой",
+  "summary": "Базовый случай и шаг рекурсии.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "base-step",
+      "type": "theory",
+      "title": "Базовый случай и шаг",
+      "file": "base-step.md"
+    },
+    {
+      "key": "base",
+      "type": "quiz",
+      "title": "Базовый случай",
+      "question": "Что произойдёт при вызове `sum(-1)`?\n\n```js\nfunction sum(n) {\n  if (n === 0) return 0;\n  return n + sum(n - 1);\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вернётся 0",
+          "correct": false,
+          "explanation": "Условие для -1 ложно, и следующие значения только уходят от нуля."
+        },
+        {
+          "text": "Ошибка `RangeError`: стек переполнится",
+          "correct": true,
+          "explanation": "Числа идут -1, -2, -3… и никогда не равны нулю. Помогло бы условие `n <= 0`."
+        },
+        {
+          "text": "Программа зависнет навсегда",
+          "correct": false,
+          "explanation": "Бесконечный цикл завис бы, но память стека конечна."
+        }
+      ]
+    },
+    {
+      "key": "digits",
+      "type": "code",
+      "title": "Сумма цифр",
+      "file": "digits.md",
+      "starter": "digits.start.js",
+      "solution": "digits.solution.js",
+      "hints": [
+        "Базовый случай: число меньше 10.",
+        "Последняя цифра — `n % 10`, остальные — `Math.floor(n / 10)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "digits.test.js"
+      }
+    }
+  ]
+}

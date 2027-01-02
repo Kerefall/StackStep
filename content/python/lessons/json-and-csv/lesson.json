@@ -1,0 +1,60 @@
+{
+  "title": "Обмен данными: JSON и CSV",
+  "summary": "Научитесь читать и записывать два самых распространённых формата.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "json-module",
+      "type": "theory",
+      "title": "JSON",
+      "file": "json-module.md"
+    },
+    {
+      "key": "csv-module",
+      "type": "theory",
+      "title": "CSV",
+      "file": "csv-module.md"
+    },
+    {
+      "key": "int-keys",
+      "type": "quiz",
+      "title": "Ключи после JSON",
+      "question": "Что напечатает программа?\n\n```python\nimport json\n\nprint(json.loads(json.dumps({1: \"a\"})))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Числовой ключ `dumps` молча сделает строкой."
+        },
+        {
+          "text": "`{'1': 'a'}`",
+          "correct": true,
+          "explanation": "В JSON ключи бывают только строками, обратно в число они не превращаются."
+        },
+        {
+          "text": "`{1: 'a'}`",
+          "correct": false,
+          "explanation": "Тип ключа при сохранении потерялся."
+        }
+      ]
+    },
+    {
+      "key": "csv-to-json",
+      "type": "code",
+      "title": "Из таблицы в JSON",
+      "file": "csv-to-json.md",
+      "starter": "csv-to-json.start.py",
+      "solution": "csv-to-json.solution.py",
+      "hints": [
+        "Оберните текст в `io.StringIO` и передайте в `csv.DictReader`.",
+        "Соберите новый словарь, переводя цену в `int`.",
+        "Верните `json.dumps(..., ensure_ascii=False)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "csv-to-json.test.py"
+      }
+    }
+  ]
+}

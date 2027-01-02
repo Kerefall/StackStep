@@ -1,0 +1,59 @@
+{
+  "title": "Запрос вместо списка",
+  "summary": "Подзапрос-столбец вместе с IN.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "column",
+      "type": "theory",
+      "title": "Список из запроса",
+      "file": "column.md"
+    },
+    {
+      "key": "readers-of-fantasy",
+      "type": "code",
+      "title": "Любители фантастики",
+      "file": "readers-of-fantasy.md",
+      "starter": "readers-of-fantasy.start.sql",
+      "solution": "readers-of-fantasy.solution.sql",
+      "hints": [
+        "Внутри подзапроса можно соединять таблицы и писать условия.",
+        "Соедините `loans` с `books` и отберите жанр."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "in-or-join",
+      "type": "quiz",
+      "title": "IN или JOIN",
+      "question": "Нужен список покупателей, у которых есть доставленный заказ, — только имена, без повторов. Почему `IN` с подзапросом удобнее, чем `JOIN`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`IN` всегда работает быстрее.",
+          "correct": false,
+          "explanation": "Скорость зависит от данных и планировщика, часто она одинакова."
+        },
+        {
+          "text": "`JOIN` не умеет отбирать по статусу.",
+          "correct": false,
+          "explanation": "Умеет, условие пишут в `WHERE`."
+        },
+        {
+          "text": "Подзапрос видит отменённые заказы, а `JOIN` нет.",
+          "correct": false,
+          "explanation": "Оба способа видят одни и те же строки."
+        },
+        {
+          "text": "`IN` не размножает строки покупателя с несколькими заказами.",
+          "correct": true,
+          "explanation": "Верно, поэтому `DISTINCT` не нужен."
+        }
+      ]
+    }
+  ]
+}

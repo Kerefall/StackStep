@@ -1,0 +1,69 @@
+{
+  "title": "Склеить число с текстом",
+  "summary": "Пакет strconv и ловушка string(65).",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "itoa",
+      "type": "theory",
+      "title": "Числа и строки",
+      "file": "itoa.md"
+    },
+    {
+      "key": "string-int",
+      "type": "quiz",
+      "title": "Преобразование или перевод",
+      "question": "Чему равно `string(rune(65))`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`\"65\"`",
+          "correct": false,
+          "explanation": "Десятичную запись даёт `strconv.Itoa(65)`."
+        },
+        {
+          "text": "`\"A\"`",
+          "correct": true,
+          "explanation": "Номер 65 в Unicode принадлежит латинской букве A."
+        },
+        {
+          "text": "`65`",
+          "correct": false,
+          "explanation": "Результат преобразования — строка, а не число."
+        }
+      ]
+    },
+    {
+      "key": "digits",
+      "type": "code",
+      "title": "Сколько цифр",
+      "file": "digits.md",
+      "starter": "digits.start.go",
+      "solution": "digits.solution.go",
+      "hints": [
+        "Переведите число в строку через `strconv.Itoa`: цифры занимают по одному байту, и `len` даст их количество.",
+        "Строки склеиваются знаком `+`: `\"№\" + text`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "2048\n",
+            "expected": "4 №2048\n"
+          },
+          {
+            "name": "Ноль",
+            "stdin": "0\n",
+            "expected": "1 №0\n"
+          },
+          {
+            "name": "Миллиард",
+            "stdin": "1000000000\n",
+            "expected": "10 №1000000000\n"
+          }
+        ]
+      }
+    }
+  ]
+}

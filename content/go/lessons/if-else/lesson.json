@@ -1,0 +1,79 @@
+{
+  "title": "Выбрать действие через if",
+  "summary": "Сравнения, ветки if и else и порядок проверок.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "if-chain",
+      "type": "theory",
+      "title": "Выбор через if",
+      "file": "if-chain.md"
+    },
+    {
+      "key": "order-matters",
+      "type": "quiz",
+      "title": "Порядок веток",
+      "question": "Что напечатает код, если `score` равно 95?\n\n```go\nif score >= 50 {\n\tfmt.Println(\"Зачёт\")\n} else if score >= 90 {\n\tfmt.Println(\"Отлично\")\n} else {\n\tfmt.Println(\"Пересдача\")\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Отлично`",
+          "correct": false,
+          "explanation": "До второго условия программа не дойдёт: первое уже истинно."
+        },
+        {
+          "text": "`Зачёт` и `Отлично`",
+          "correct": false,
+          "explanation": "В цепочке `if`/`else if` выполняется не больше одной ветки."
+        },
+        {
+          "text": "`Зачёт`",
+          "correct": true,
+          "explanation": "95 ≥ 50, поэтому сработала первая ветка. Чтобы исправить код, нужно проверять 90 раньше."
+        },
+        {
+          "text": "Ничего, условия противоречат друг другу",
+          "correct": false,
+          "explanation": "Пересекающиеся условия допустимы, побеждает первое истинное."
+        }
+      ]
+    },
+    {
+      "key": "parking",
+      "type": "code",
+      "title": "Плата за парковку",
+      "file": "parking.md",
+      "starter": "parking.start.go",
+      "solution": "parking.solution.go",
+      "hints": [
+        "Нужны две ветки: `if ... { } else { }`.",
+        "«15 включительно» — это `minutes <= 15`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Долгая стоянка",
+            "stdin": "40\n",
+            "expected": "100 руб.\n"
+          },
+          {
+            "name": "Ровно 15",
+            "stdin": "15\n",
+            "expected": "Бесплатно\n"
+          },
+          {
+            "name": "Сразу после границы",
+            "stdin": "16\n",
+            "expected": "100 руб.\n"
+          },
+          {
+            "name": "Ноль",
+            "stdin": "0\n",
+            "expected": "Бесплатно\n"
+          }
+        ]
+      }
+    }
+  ]
+}

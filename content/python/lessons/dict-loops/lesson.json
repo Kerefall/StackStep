@@ -1,0 +1,69 @@
+{
+  "title": "Перебор словаря и get",
+  "summary": "Научитесь проходить по парам и спокойно работать с отсутствующими ключами.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "items-and-get",
+      "type": "theory",
+      "title": "Пары и значения по умолчанию",
+      "file": "items-and-get.md"
+    },
+    {
+      "key": "get-or-brackets",
+      "type": "quiz",
+      "title": "Скобки или get",
+      "question": "В настройках программы обязательно должен быть адрес сервера. Без него продолжать нет смысла. Как его прочитать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`settings.get(\"host\", \"\")`",
+          "correct": false,
+          "explanation": "Пустой адрес так же спрячет проблему."
+        },
+        {
+          "text": "`settings[\"host\"]`",
+          "correct": true,
+          "explanation": "Если ключа нет, программа сразу остановится с понятной ошибкой `KeyError`."
+        },
+        {
+          "text": "`settings.get(\"host\")`",
+          "correct": false,
+          "explanation": "Вернётся `None`, и ошибка всплывёт позже, далеко от настоящей причины."
+        }
+      ]
+    },
+    {
+      "key": "winner",
+      "type": "code",
+      "title": "Победитель голосования",
+      "file": "winner.md",
+      "starter": "winner.start.py",
+      "solution": "winner.solution.py",
+      "hints": [
+        "Сначала заполните словарь, переводя голоса в `int`.",
+        "Затем пройдите по `votes.items()` и запоминайте лучшего, как при поиске максимума."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Три варианта",
+            "stdin": "3\nпарк 12\nсквер 27\nпляж 9\n",
+            "expected": "сквер\n"
+          },
+          {
+            "name": "Сравнение чисел, а не строк",
+            "stdin": "2\nчай 9\nкофе 10\n",
+            "expected": "кофе\n"
+          },
+          {
+            "name": "Один вариант без голосов",
+            "stdin": "1\nлес 0\n",
+            "expected": "лес\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Практика: функции работают вместе",
+  "summary": "Разбейте задачу на маленькие функции.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "choose-form",
+      "type": "theory",
+      "title": "Какой вид функции выбрать",
+      "file": "choose-form.md"
+    },
+    {
+      "key": "pipe",
+      "type": "code",
+      "title": "Конвейер функций",
+      "file": "pipe.md",
+      "starter": "pipe.start.js",
+      "solution": "pipe.solution.js",
+      "hints": [
+        "`steps` хранит функции. Переберите их через `for...of`.",
+        "Накапливайте результат: `result = step(result)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "pipe.test.js"
+      }
+    }
+  ]
+}

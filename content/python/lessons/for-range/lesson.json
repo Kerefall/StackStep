@@ -1,0 +1,97 @@
+{
+  "title": "Повторить нужное число раз: for и range",
+  "summary": "Научитесь перебирать числа и повторять действия известное число раз.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "range-basics",
+      "type": "theory",
+      "title": "Числа по порядку",
+      "file": "range-basics.md"
+    },
+    {
+      "key": "range-end",
+      "type": "quiz",
+      "title": "Последнее число",
+      "question": "Что напечатает программа?\n\n```python\nfor i in range(2, 5):\n    print(i, end=\" \")\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2 3 4`",
+          "correct": true,
+          "explanation": "Правая граница не входит."
+        },
+        {
+          "text": "`2 5`",
+          "correct": false,
+          "explanation": "Это границы, а перебираются все числа между ними."
+        },
+        {
+          "text": "`2 3 4 5`",
+          "correct": false,
+          "explanation": "Чтобы получить пятёрку, нужно `range(2, 6)`."
+        },
+        {
+          "text": "`0 1 2 3 4`",
+          "correct": false,
+          "explanation": "Так работает `range(5)`, без начала."
+        }
+      ]
+    },
+    {
+      "key": "table",
+      "type": "code",
+      "title": "Таблица умножения",
+      "file": "table.md",
+      "starter": "table.start.py",
+      "solution": "table.solution.py",
+      "hints": [
+        "Отсчёт должен начинаться с 1, а 5 — войти. Какие границы дать `range`?",
+        "В `print` передайте пять значений: `n`, `\"x\"`, `i`, `\"=\"` и произведение."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "На семь",
+            "stdin": "7\n",
+            "expected": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n"
+          },
+          {
+            "name": "На ноль",
+            "stdin": "0\n",
+            "expected": "0 x 1 = 0\n0 x 2 = 0\n0 x 3 = 0\n0 x 4 = 0\n0 x 5 = 0\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "countdown",
+      "type": "code",
+      "title": "Обратный отсчёт",
+      "file": "countdown.md",
+      "starter": "countdown.start.py",
+      "solution": "countdown.solution.py",
+      "hints": [
+        "Нужен отрицательный шаг: третье число в `range`.",
+        "Правая граница не входит. Чтобы закончить на 1, укажите 0.",
+        "`Пуск` печатается один раз, после цикла, без отступа."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "От трёх",
+            "stdin": "3\n",
+            "expected": "3\n2\n1\nПуск\n"
+          },
+          {
+            "name": "От одного",
+            "stdin": "1\n",
+            "expected": "1\nПуск\n"
+          }
+        ]
+      }
+    }
+  ]
+}

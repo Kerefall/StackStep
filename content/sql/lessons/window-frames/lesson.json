@@ -1,0 +1,65 @@
+{
+  "title": "Рамка окна",
+  "summary": "Скользящее среднее, FIRST_VALUE и LAST_VALUE.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "frames",
+      "type": "theory",
+      "title": "Сколько соседей учитывать",
+      "file": "frames.md"
+    },
+    {
+      "key": "moving-average",
+      "type": "code",
+      "title": "Скользящие минуты",
+      "file": "moving-average.md",
+      "starter": "moving-average.start.sql",
+      "solution": "moving-average.solution.sql",
+      "hints": [
+        "Рамка пишется после `ORDER BY` внутри `OVER`.",
+        "`ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "first-last",
+      "type": "theory",
+      "title": "FIRST_VALUE и LAST_VALUE",
+      "file": "first-last.md"
+    },
+    {
+      "key": "frame-default",
+      "type": "quiz",
+      "title": "Рамка по умолчанию",
+      "question": "В окне есть `ORDER BY`, а рамка не указана. По каким строкам считается `SUM`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "От начала окна до текущей строки вместе с равными ей по ключу.",
+          "correct": true,
+          "explanation": "Верно, поэтому получается нарастающий итог."
+        },
+        {
+          "text": "По всему окну.",
+          "correct": false,
+          "explanation": "Так считается окно без `ORDER BY`."
+        },
+        {
+          "text": "Только по текущей строке.",
+          "correct": false,
+          "explanation": "Для этого рамку нужно задать явно."
+        },
+        {
+          "text": "По текущей строке и двум соседним.",
+          "correct": false,
+          "explanation": "Такую рамку тоже задают явно."
+        }
+      ]
+    }
+  ]
+}

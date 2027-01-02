@@ -1,0 +1,59 @@
+{
+  "title": "Группируем по месяцу и категории",
+  "summary": "Группы по вычисленному значению.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "by-expression",
+      "type": "theory",
+      "title": "Группировка по выражению",
+      "file": "by-expression.md"
+    },
+    {
+      "key": "monthly-delivery",
+      "type": "code",
+      "title": "Доставка по месяцам",
+      "file": "monthly-delivery.md",
+      "starter": "monthly-delivery.start.sql",
+      "solution": "monthly-delivery.solution.sql",
+      "hints": [
+        "Месяц даёт `STRFTIME('%Y-%m', created_at)`. Это выражение нужно и в `SELECT`, и в `GROUP BY`.",
+        "Срок одного заказа — `JULIANDAY(delivered_at) - JULIANDAY(created_at)`. Возьмите от него `AVG`, а результат округлите."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "month-groups",
+      "type": "quiz",
+      "title": "Сколько групп",
+      "question": "Заказы есть за март 2023, март 2024 и апрель 2024 года. Сколько строк вернёт запрос с `GROUP BY STRFTIME('%m', created_at)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "2",
+          "correct": true,
+          "explanation": "Верно: в группе «03» смешались два разных марта. Чтобы их разделить, нужен год: `'%Y-%m'`."
+        },
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "Так было бы с форматом `'%Y-%m'`."
+        },
+        {
+          "text": "12, по числу месяцев в году",
+          "correct": false,
+          "explanation": "Группы без строк не появляются."
+        },
+        {
+          "text": "По одной на каждый заказ",
+          "correct": false,
+          "explanation": "Заказы одного месяца попадут в общую группу."
+        }
+      ]
+    }
+  ]
+}

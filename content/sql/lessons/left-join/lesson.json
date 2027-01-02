@@ -1,0 +1,59 @@
+{
+  "title": "Сохраняем все строки: LEFT JOIN",
+  "summary": "Покупатели без заказов и товары без продаж.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "left-join",
+      "type": "theory",
+      "title": "LEFT JOIN",
+      "file": "left-join.md"
+    },
+    {
+      "key": "left-rows",
+      "type": "quiz",
+      "title": "Сколько строк",
+      "question": "Есть 3 покупателя. У первого 2 заказа, у второго 1, у третьего ни одного. Сколько строк вернёт `customers LEFT JOIN orders`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "3",
+          "correct": false,
+          "explanation": "Первый покупатель займёт две строки: у него два заказа."
+        },
+        {
+          "text": "4",
+          "correct": true,
+          "explanation": "Верно: 2 + 1 + 1. Третий остался в ответе с `NULL` вместо заказа."
+        },
+        {
+          "text": "3, но у третьего пустая строка",
+          "correct": false,
+          "explanation": "У третьего действительно будет `NULL` в столбцах заказа, но у первого строк две."
+        },
+        {
+          "text": "9",
+          "correct": false,
+          "explanation": "Это все сочетания, `CROSS JOIN`."
+        }
+      ]
+    },
+    {
+      "key": "products-with-category",
+      "type": "code",
+      "title": "Каталог без потерь",
+      "file": "products-with-category.md",
+      "starter": "products-with-category.start.sql",
+      "solution": "products-with-category.solution.sql",
+      "hints": [
+        "Слева должны стоять товары: их нужно сохранить все.",
+        "Пустое название замените через `COALESCE`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

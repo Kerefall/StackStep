@@ -1,0 +1,76 @@
+{
+  "title": "Измените страницу из кода",
+  "summary": "Дерево DOM: поиск, изменение и создание элементов.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "tree",
+      "type": "theory",
+      "title": "Страница как дерево объектов",
+      "file": "tree.md"
+    },
+    {
+      "key": "inner-html",
+      "type": "quiz",
+      "title": "Текст комментария",
+      "question": "Как безопасно вывести комментарий пользователя?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`box.innerHTML = comment`",
+          "correct": false,
+          "explanation": "Разметка из комментария попадёт на страницу, возможно, с вредным кодом."
+        },
+        {
+          "text": "`box.textContent = comment`",
+          "correct": true,
+          "explanation": "Строка будет показана как текст, теги не сработают."
+        },
+        {
+          "text": "`document.write(comment)`",
+          "correct": false,
+          "explanation": "Это устаревший способ, который тоже вставляет разметку."
+        }
+      ]
+    },
+    {
+      "key": "not-found",
+      "type": "quiz",
+      "title": "Элемент не найден",
+      "question": "`document.querySelector('#menu').classList.add('open')` вызвал `TypeError`. Вероятная причина?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Элемента с таким id нет, и метод вернул `null`",
+          "correct": true,
+          "explanation": "Возможна опечатка в селекторе или слишком ранний запуск скрипта."
+        },
+        {
+          "text": "У `classList` нет метода `add`",
+          "correct": false,
+          "explanation": "Есть, это обычный способ добавить класс."
+        },
+        {
+          "text": "`querySelector` не ищет по id",
+          "correct": false,
+          "explanation": "Ищет по любому селектору CSS."
+        }
+      ]
+    },
+    {
+      "key": "escape",
+      "type": "code",
+      "title": "Обезвредьте разметку",
+      "file": "escape.md",
+      "starter": "escape.start.js",
+      "solution": "escape.solution.js",
+      "hints": [
+        "Амперсанд заменяйте первым, иначе испортите уже вставленные коды."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "escape.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Есть ли хоть одна строка: EXISTS",
+  "summary": "Проверка существования и безопасная замена NOT IN.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "exists",
+      "type": "theory",
+      "title": "EXISTS",
+      "file": "exists.md"
+    },
+    {
+      "key": "long-viewers",
+      "type": "code",
+      "title": "Любители длинного",
+      "file": "long-viewers.md",
+      "starter": "long-viewers.start.sql",
+      "solution": "long-viewers.solution.sql",
+      "hints": [
+        "Заготовка возвращает всех: подзапрос не связан с пользователем.",
+        "Добавьте `v.user_id = u.id`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "not-exists",
+      "type": "theory",
+      "title": "NOT EXISTS вместо NOT IN",
+      "file": "not-exists.md"
+    },
+    {
+      "key": "exists-null",
+      "type": "quiz",
+      "title": "Что внутри EXISTS",
+      "question": "Подзапрос внутри `EXISTS` вернул одну строку, в которой единственное значение — `NULL`. Чему равен `EXISTS`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ложь: значения нет.",
+          "correct": false,
+          "explanation": "Значения не проверяются, важна сама строка."
+        },
+        {
+          "text": "«Неизвестно», как при сравнении с `NULL`.",
+          "correct": false,
+          "explanation": "`EXISTS` всегда отвечает истиной или ложью."
+        },
+        {
+          "text": "Ошибка: нужно вернуть 1.",
+          "correct": false,
+          "explanation": "`SELECT 1` — лишь привычка, столбцы могут быть любыми."
+        },
+        {
+          "text": "Истина: строка есть.",
+          "correct": true,
+          "explanation": "Верно. Поэтому `EXISTS` и надёжен при пустых значениях."
+        }
+      ]
+    }
+  ]
+}

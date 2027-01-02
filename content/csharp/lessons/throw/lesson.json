@@ -1,0 +1,53 @@
+{
+  "title": "Сообщаем об ошибке: throw",
+  "summary": "Отказываемся работать с неправильными данными и создаём своё исключение.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "throw",
+      "type": "theory",
+      "title": "Остановиться вовремя",
+      "file": "throw.md"
+    },
+    {
+      "key": "which",
+      "type": "quiz",
+      "title": "Какое исключение выбрать",
+      "question": "Метод `SetAge(int age)` получил `-5`. Что бросить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`new Exception(\"ошибка\")`",
+          "correct": false,
+          "explanation": "Слишком общий тип: вызывающий не поймёт, что случилось."
+        },
+        {
+          "text": "`new ArgumentOutOfRangeException(nameof(age))`",
+          "correct": true,
+          "explanation": "Аргумент вне допустимого диапазона — именно эта ситуация."
+        },
+        {
+          "text": "`new NullReferenceException()`",
+          "correct": false,
+          "explanation": "Этот тип бросает сама среда при обращении к `null`, вручную его не используют."
+        }
+      ]
+    },
+    {
+      "key": "booking",
+      "type": "code",
+      "title": "Бронирование столика",
+      "file": "booking.md",
+      "starter": "booking.start.cs",
+      "solution": "booking.solution.cs",
+      "hints": [
+        "Проверки ставьте в начале метода, до вычислений.",
+        "Текст сообщения передают в конструктор: `new InvalidOperationException($\"...\")`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "booking.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Выбор по условию: CASE",
+  "summary": "Раскладываем значения по категориям.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "case",
+      "type": "theory",
+      "title": "Ветвление в запросе",
+      "file": "case.md"
+    },
+    {
+      "key": "case-order",
+      "type": "quiz",
+      "title": "Порядок веток",
+      "question": "Что вернёт выражение для товара с ценой 6900?\n\n```sql\nCASE\n  WHEN price > 1000 THEN 'средний'\n  WHEN price > 5000 THEN 'дорогой'\n  ELSE 'дешёвый'\nEND\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`'средний'`",
+          "correct": true,
+          "explanation": "Верно. Первое условие истинно, и до второго дело не дойдёт. Ветку с большей границей нужно ставить раньше."
+        },
+        {
+          "text": "`'дорогой'`",
+          "correct": false,
+          "explanation": "Второе условие тоже истинно, но сработает первое подходящее."
+        },
+        {
+          "text": "Ошибку: подходят сразу две ветки",
+          "correct": false,
+          "explanation": "Это не ошибка. `CASE` просто берёт первую подходящую ветку."
+        },
+        {
+          "text": "`'дешёвый'`",
+          "correct": false,
+          "explanation": "`ELSE` срабатывает, только когда не подошло ни одно условие."
+        }
+      ]
+    },
+    {
+      "key": "price-segment",
+      "type": "code",
+      "title": "Ценовые сегменты",
+      "file": "price-segment.md",
+      "starter": "price-segment.start.sql",
+      "solution": "price-segment.solution.sql",
+      "hints": [
+        "Добавьте ещё одну ветку `WHEN` и `ELSE`.",
+        "Товары дешевле 1000 до второй ветки не дойдут, поэтому в ней достаточно проверить верхнюю границу: `price <= 3000`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

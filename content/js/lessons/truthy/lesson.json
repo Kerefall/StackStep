@@ -1,0 +1,67 @@
+{
+  "title": "Узнайте, что считается ложью",
+  "summary": "Истинные и ложные значения в условиях.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "falsy-list",
+      "type": "theory",
+      "title": "Истинные и ложные значения",
+      "file": "falsy-list.md"
+    },
+    {
+      "key": "falsy",
+      "type": "quiz",
+      "title": "Ложные значения",
+      "question": "Какие значения в условии `if (value)` приведут в ветку `else`? Отметьте все подходящие.",
+      "multiple": true,
+      "options": [
+        {
+          "text": "`''`",
+          "correct": true,
+          "explanation": "Пустая строка ложна."
+        },
+        {
+          "text": "`'false'`",
+          "correct": false,
+          "explanation": "Это непустая строка, значит, она истинна. Её содержание не важно."
+        },
+        {
+          "text": "`NaN`",
+          "correct": true,
+          "explanation": "`NaN` входит в список ложных значений."
+        },
+        {
+          "text": "`-1`",
+          "correct": false,
+          "explanation": "Из обычных чисел ложен только ноль."
+        },
+        {
+          "text": "`null`",
+          "correct": true,
+          "explanation": "`null` и `undefined` ложны."
+        }
+      ]
+    },
+    {
+      "key": "anonymous",
+      "type": "code",
+      "title": "Подпись к отзыву",
+      "file": "anonymous.md",
+      "starter": "anonymous.start.js",
+      "solution": "anonymous.solution.js",
+      "hints": [
+        "Пустая строка ложна, поэтому `!author` истинно."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Имя не указано",
+            "expected": "Автор: Аноним\n"
+          }
+        ]
+      }
+    }
+  ]
+}

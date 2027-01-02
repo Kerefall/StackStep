@@ -1,0 +1,24 @@
+{
+  "title": "Практика: способы оплаты",
+  "summary": "Типы с общим интерфейсом и разным поведением.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "payments",
+      "type": "code",
+      "title": "Касса",
+      "file": "payments.md",
+      "starter": "payments.start.go",
+      "solution": "payments.solution.go",
+      "hints": [
+        "В `Pay` сначала проверки с ранним выходом, потом изменение баланса.",
+        "В `payAny` не важно, какой тип внутри: вызовите `p.Pay(sum)` и проверьте ошибку.",
+        "После первого успеха сразу возвращайте номер, иначе деньги спишутся дважды."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "payments.test.go"
+      }
+    }
+  ]
+}

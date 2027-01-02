@@ -1,0 +1,65 @@
+{
+  "title": "Практика: программа, которая не падает",
+  "summary": "Соедините обработку и вызов исключений в небольших задачах.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "calculator",
+      "type": "code",
+      "title": "Калькулятор с понятными ответами",
+      "file": "calculator.md",
+      "starter": "calculator.start.py",
+      "solution": "calculator.solution.py",
+      "hints": [
+        "У одного `try` может быть несколько веток `except`.",
+        "Неизвестный знак — не исключение, это обычная ветка `else` в условии."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Деление",
+            "stdin": "7 / 2\n",
+            "expected": "3.5\n"
+          },
+          {
+            "name": "На ноль",
+            "stdin": "7 / 0\n",
+            "expected": "деление на ноль\n"
+          },
+          {
+            "name": "Не число",
+            "stdin": "семь + 2\n",
+            "expected": "не число\n"
+          },
+          {
+            "name": "Неизвестный знак",
+            "stdin": "2 ^ 3\n",
+            "expected": "неизвестный знак\n"
+          },
+          {
+            "name": "Вычитание",
+            "stdin": "1 - 4\n",
+            "expected": "-3.0\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "retry",
+      "type": "code",
+      "title": "Повторить при сбое",
+      "file": "retry.md",
+      "starter": "retry.start.py",
+      "solution": "retry.solution.py",
+      "hints": [
+        "Вызов стоит в `try` внутри цикла. `return` при успехе закончит и цикл, и функцию.",
+        "В `except` проверьте, последняя ли это попытка. Если да — одиночный `raise`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "retry.test.py"
+      }
+    }
+  ]
+}

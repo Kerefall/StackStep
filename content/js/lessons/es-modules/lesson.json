@@ -1,0 +1,61 @@
+{
+  "title": "Разделите программу на файлы",
+  "summary": "import и export.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "esm",
+      "type": "theory",
+      "title": "Модули ES",
+      "file": "esm.md"
+    },
+    {
+      "key": "import-form",
+      "type": "quiz",
+      "title": "Какой импорт верный",
+      "question": "В `math.js` написано `export const sum = (a, b) => a + b;`. Как импортировать функцию?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`import sum from './math.js';`",
+          "correct": false,
+          "explanation": "Так берут экспорт по умолчанию, а его здесь нет."
+        },
+        {
+          "text": "`import { sum } from './math.js';`",
+          "correct": true,
+          "explanation": "Именованный экспорт берётся в фигурных скобках."
+        },
+        {
+          "text": "`import './math.js';`",
+          "correct": false,
+          "explanation": "Модуль выполнится, но имя `sum` не появится."
+        }
+      ]
+    },
+    {
+      "key": "module-scope",
+      "type": "quiz",
+      "title": "Видимость",
+      "question": "Переменная `const LIMIT = 5` объявлена в модуле без `export`. Где она видна?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только в этом файле",
+          "correct": true,
+          "explanation": "У каждого модуля своя область видимости."
+        },
+        {
+          "text": "Во всех модулях страницы",
+          "correct": false,
+          "explanation": "Для этого её нужно экспортировать и импортировать."
+        },
+        {
+          "text": "В глобальном объекте `window`",
+          "correct": false,
+          "explanation": "Объявления модуля туда не попадают."
+        }
+      ]
+    }
+  ]
+}

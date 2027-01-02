@@ -1,0 +1,62 @@
+{
+  "title": "Найдите подстроку",
+  "summary": "Методы includes, startsWith, endsWith и indexOf.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "search",
+      "type": "theory",
+      "title": "Поиск в строке",
+      "file": "search.md"
+    },
+    {
+      "key": "index-of",
+      "type": "quiz",
+      "title": "Что вернёт indexOf",
+      "question": "Чему равно `'банан'.indexOf('ан')`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1`",
+          "correct": true,
+          "explanation": "Возвращается индекс первого вхождения, счёт идёт с нуля."
+        },
+        {
+          "text": "`2`",
+          "correct": false,
+          "explanation": "Это число вхождений, `indexOf` возвращает место первого."
+        },
+        {
+          "text": "`3`",
+          "correct": false,
+          "explanation": "Там начинается второе вхождение, а находится первое."
+        },
+        {
+          "text": "`true`",
+          "correct": false,
+          "explanation": "Логическое значение вернул бы метод `includes`."
+        }
+      ]
+    },
+    {
+      "key": "domain",
+      "type": "code",
+      "title": "Это картинка?",
+      "file": "domain.md",
+      "starter": "domain.start.js",
+      "solution": "domain.solution.js",
+      "hints": [
+        "Перед проверкой расширения вызовите `toLowerCase()`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Имя файла проверено",
+            "expected": "PNG: true\nДефис: false\n"
+          }
+        ]
+      }
+    }
+  ]
+}

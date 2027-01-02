@@ -1,0 +1,53 @@
+{
+  "title": "Превращайте строку в массив и обратно",
+  "summary": "split и join.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "split",
+      "type": "theory",
+      "title": "Строка и массив",
+      "file": "split.md"
+    },
+    {
+      "key": "split-empty",
+      "type": "quiz",
+      "title": "Длина результата",
+      "question": "Сколько элементов в `'а,,б'.split(',')`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "2",
+          "correct": false,
+          "explanation": "Между двумя запятыми тоже есть место, хоть и пустое."
+        },
+        {
+          "text": "3",
+          "correct": true,
+          "explanation": "Получится `['а', '', 'б']`."
+        },
+        {
+          "text": "4",
+          "correct": false,
+          "explanation": "Разделителей два, частей на одну больше."
+        }
+      ]
+    },
+    {
+      "key": "csv",
+      "type": "code",
+      "title": "Сумма из строки",
+      "file": "csv.md",
+      "starter": "csv.start.js",
+      "solution": "csv.solution.js",
+      "hints": [
+        "После `split` в массиве лежат строки. Без `Number` оператор `+` их склеит.",
+        "Уберите пробелы через `trim()`, пустую строку пропустите с помощью `continue`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "csv.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "slug": "sql",
+  "title": "SQL с нуля до уверенного уровня",
+  "description": "От первого SELECT до оконных функций, проектирования таблиц, индексов и транзакций. Короткие уроки с задачами на данных интернет-магазина, библиотеки и видеосервиса. Запросы выполняются в SQLite прямо в браузере, отличия PostgreSQL разобраны по ходу курса.",
+  "language": "sql",
+  "level": "С нуля до среднего",
+  "modules": [
+    {
+      "slug": "first-queries",
+      "title": "Первые запросы",
+      "lessons": [
+        "relational-database",
+        "why-rdbms",
+        "sql-vs-nosql",
+        "first-select",
+        "distinct",
+        "practice-first-queries"
+      ]
+    },
+    {
+      "slug": "filtering",
+      "title": "Отбор строк",
+      "lessons": [
+        "where",
+        "text-conditions",
+        "date-conditions",
+        "and-or",
+        "in-and-between",
+        "like",
+        "practice-filtering"
+      ]
+    },
+    {
+      "slug": "null-values",
+      "title": "Пустые значения",
+      "lessons": [
+        "is-null",
+        "null-comparison",
+        "null-in-list",
+        "coalesce",
+        "practice-null"
+      ]
+    },
+    {
+      "slug": "sorting",
+      "title": "Сортировка и страницы",
+      "lessons": [
+        "order-by",
+        "order-by-many",
+        "limit",
+        "pagination",
+        "keyset-pagination",
+        "practice-sorting"
+      ]
+    },
+    {
+      "slug": "expressions",
+      "title": "Вычисления и CASE",
+      "lessons": [
+        "computed-columns",
+        "integer-division",
+        "case",
+        "case-simple",
+        "practice-expressions"
+      ]
+    },
+    {
+      "slug": "functions",
+      "title": "Функции для текста, чисел и дат",
+      "lessons": [
+        "concat",
+        "substring",
+        "clean-text",
+        "rounding",
+        "floor-ceiling-mod",
+        "date-types",
+        "date-math",
+        "date-parts",
+        "practice-functions"
+      ]
+    },
+    {
+      "slug": "aggregation",
+      "title": "Итоги по таблице",
+      "lessons": [
+        "count",
+        "sum-avg-min-max",
+        "aggregates-and-null",
+        "conditional-count",
+        "practice-aggregates"
+      ]
+    },
+    {
+      "slug": "grouping",
+      "title": "Группировка",
+      "lessons": [
+        "group-by",
+        "group-by-expression",
+        "group-by-many",
+        "having",
+        "query-order",
+        "practice-grouping"
+      ]
+    },
+    {
+      "slug": "joins",
+      "title": "Соединяем таблицы",
+      "lessons": [
+        "inner-join",
+        "join-row-count",
+        "join-and-group",
+        "many-to-many",
+        "join-fan-out",
+        "practice-joins"
+      ]
+    },
+    {
+      "slug": "outer-joins",
+      "title": "Внешние и особые соединения",
+      "lessons": [
+        "left-join",
+        "rows-without-pair",
+        "count-with-zeros",
+        "on-or-where",
+        "right-and-full-join",
+        "cross-join",
+        "self-join",
+        "practice-outer-joins"
+      ]
+    },
+    {
+      "slug": "combining-results",
+      "title": "Складываем и разворачиваем результаты",
+      "lessons": [
+        "union",
+        "intersect-and-except",
+        "pivot",
+        "unpivot",
+        "practice-combining"
+      ]
+    },
+    {
+      "slug": "subqueries",
+      "title": "Подзапросы",
+      "lessons": [
+        "scalar-subquery",
+        "column-subquery",
+        "row-subquery",
+        "derived-table",
+        "nested-subqueries",
+        "correlated-subquery",
+        "exists",
+        "practice-subqueries"
+      ]
+    },
+    {
+      "slug": "cte-and-views",
+      "title": "CTE, представления и рекурсия",
+      "lessons": [
+        "cte",
+        "cte-chain",
+        "create-view",
+        "change-view",
+        "recursive-cte",
+        "recursive-tree",
+        "practice-cte"
+      ]
+    },
+    {
+      "slug": "window-functions",
+      "title": "Оконные функции",
+      "lessons": [
+        "over",
+        "row-number",
+        "rank",
+        "top-n-per-group",
+        "lag-and-lead",
+        "running-total",
+        "window-frames",
+        "practice-window"
+      ]
+    },
+    {
+      "slug": "modifying-data",
+      "title": "Меняем данные",
+      "lessons": [
+        "insert",
+        "update",
+        "delete",
+        "upsert-and-returning",
+        "practice-dml"
+      ]
+    },
+    {
+      "slug": "schema",
+      "title": "Создаём таблицы",
+      "lessons": [
+        "create-table",
+        "data-types",
+        "alter-table",
+        "drop-and-truncate",
+        "practice-schema"
+      ]
+    },
+    {
+      "slug": "data-integrity",
+      "title": "Ограничения и нормализация",
+      "lessons": [
+        "primary-key",
+        "unique-and-check",
+        "foreign-key",
+        "normalization",
+        "practice-constraints"
+      ]
+    },
+    {
+      "slug": "transactions",
+      "title": "Транзакции",
+      "lessons": [
+        "begin-and-commit",
+        "savepoint",
+        "acid",
+        "isolation-levels",
+        "practice-transactions"
+      ]
+    },
+    {
+      "slug": "performance",
+      "title": "Индексы и скорость запросов",
+      "lessons": [
+        "what-is-index",
+        "manage-indexes",
+        "composite-index",
+        "index-friendly-queries",
+        "query-analysis",
+        "optimizing-joins",
+        "lighter-queries",
+        "practice-performance"
+      ]
+    },
+    {
+      "slug": "security-and-procedures",
+      "title": "Безопасность и код в базе",
+      "lessons": [
+        "sql-injection",
+        "grant-and-revoke",
+        "security-practices",
+        "functions-and-procedures",
+        "triggers",
+        "dynamic-sql"
+      ]
+    },
+    {
+      "slug": "final-project",
+      "title": "Итоговый проект",
+      "lessons": [
+        "project-overview",
+        "project-activity",
+        "project-revenue",
+        "project-retention",
+        "project-catalog"
+      ]
+    }
+  ]
+}

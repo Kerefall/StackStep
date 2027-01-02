@@ -1,0 +1,52 @@
+{
+  "title": "Отреагируйте на действия",
+  "summary": "События, всплытие и отмена стандартного действия.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "events",
+      "type": "theory",
+      "title": "Событие и обработчик",
+      "file": "events.md"
+    },
+    {
+      "key": "delegation",
+      "type": "quiz",
+      "title": "Зачем делегирование",
+      "question": "В чём выигрыш одного обработчика на списке вместо обработчиков на каждой кнопке?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "Он работает для кнопок, добавленных позже",
+          "correct": true,
+          "explanation": "Событие новой кнопки тоже всплывёт до списка."
+        },
+        {
+          "text": "Не нужно создавать и снимать сотни обработчиков",
+          "correct": true,
+          "explanation": "Достаточно одного."
+        },
+        {
+          "text": "Событие не всплывает дальше",
+          "correct": false,
+          "explanation": "Всплытие продолжается. Остановить его может `event.stopPropagation()`."
+        }
+      ]
+    },
+    {
+      "key": "closest",
+      "type": "code",
+      "title": "Как работает closest",
+      "file": "closest.md",
+      "starter": "closest.start.js",
+      "solution": "closest.solution.js",
+      "hints": [
+        "Цикл `while` идёт вверх: `current = current.parent`, пока не встретит `null`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "closest.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "События: сообщить всем, кому интересно",
+  "summary": "Подписываемся на события и уведомляем подписчиков.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "event",
+      "type": "theory",
+      "title": "Издатель и подписчики",
+      "file": "event.md"
+    },
+    {
+      "key": "event-rule",
+      "type": "quiz",
+      "title": "Чем событие лучше открытого поля",
+      "question": "Почему пишут `public event Action? Done;`, а не просто `public Action? Done;`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Без `event` нельзя использовать `+=`",
+          "correct": false,
+          "explanation": "`+=` работает и с обычным полем-делегатом."
+        },
+        {
+          "text": "Снаружи можно только подписаться или отписаться",
+          "correct": true,
+          "explanation": "Открытое поле любой код мог бы перезаписать, стерев чужих подписчиков, или вызвать сам."
+        },
+        {
+          "text": "Событие работает быстрее",
+          "correct": false,
+          "explanation": "Разница не в скорости, а в доступе."
+        }
+      ]
+    },
+    {
+      "key": "stock-alert",
+      "type": "code",
+      "title": "Товар заканчивается",
+      "file": "stock-alert.md",
+      "starter": "stock-alert.start.cs",
+      "solution": "stock-alert.solution.cs",
+      "hints": [
+        "Запомните, хватало ли товара **до** списания, и сравните с состоянием после.",
+        "Событие нужно только при переходе: раньше хватало, теперь меньше `limit`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "stock-alert.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Читайте старый код с var",
+  "summary": "Отличия var и глобальный объект.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "var",
+      "type": "theory",
+      "title": "var не замечает блоков",
+      "file": "var.md"
+    },
+    {
+      "key": "fix-var",
+      "type": "code",
+      "title": "Функции из цикла",
+      "file": "fix-var.md",
+      "starter": "fix-var.start.js",
+      "solution": "fix-var.solution.js",
+      "hints": [
+        "`let` в заголовке `for` создаёт новую переменную на каждой итерации."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fix-var.test.js"
+      }
+    },
+    {
+      "key": "global",
+      "type": "theory",
+      "title": "Глобальный объект",
+      "file": "global.md"
+    },
+    {
+      "key": "global-name",
+      "type": "quiz",
+      "title": "Глобальный объект",
+      "question": "Как обратиться к глобальному объекту так, чтобы код работал и в браузере, и в Node.js?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`window`",
+          "correct": false,
+          "explanation": "Такого имени нет в Node.js и в воркерах."
+        },
+        {
+          "text": "`global`",
+          "correct": false,
+          "explanation": "Это имя есть в Node.js, но не в браузере."
+        },
+        {
+          "text": "`globalThis`",
+          "correct": true,
+          "explanation": "Стандартное имя, одинаковое во всех окружениях."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Не испортите чужой массив",
+  "summary": "Почему два имени могут указывать на один массив.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "shared",
+      "type": "theory",
+      "title": "Одно содержимое, два имени",
+      "file": "shared.md"
+    },
+    {
+      "key": "reference",
+      "type": "quiz",
+      "title": "Общий массив",
+      "question": "Что выведет код?\n\n```js\nfunction addGuest(list) {\n  list.push('Глеб');\n}\nconst guests = ['Аня'];\naddGuest(guests);\naddGuest(guests.slice());\nconsole.log(guests.length);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "Первый вызов получил сам массив `guests`, и `push` изменил его."
+        },
+        {
+          "text": "`3`",
+          "correct": false,
+          "explanation": "Второй вызов получил копию, оригинал при этом не изменился."
+        },
+        {
+          "text": "`2`",
+          "correct": true,
+          "explanation": "Первый вызов добавил гостя в оригинал, второй — только в копию."
+        }
+      ]
+    }
+  ]
+}

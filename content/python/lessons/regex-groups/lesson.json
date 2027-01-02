@@ -1,0 +1,55 @@
+{
+  "title": "Группы: достаём части совпадения",
+  "summary": "Научитесь выделять нужные куски найденного текста и проверять строку целиком.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "groups",
+      "type": "theory",
+      "title": "Круглые скобки",
+      "file": "groups.md"
+    },
+    {
+      "key": "findall-groups",
+      "type": "quiz",
+      "title": "Что вернёт findall",
+      "question": "Что напечатает программа?\n\n```python\nimport re\n\nprint(re.findall(r\"(\\d+) кг\", \"5 кг и 12 кг\"))\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`['5 кг', '12 кг']`",
+          "correct": false,
+          "explanation": "Так было бы без скобок."
+        },
+        {
+          "text": "`[5, 12]`",
+          "correct": false,
+          "explanation": "Регулярные выражения всегда возвращают строки."
+        },
+        {
+          "text": "`['5', '12']`",
+          "correct": true,
+          "explanation": "Есть группа, поэтому возвращается её содержимое."
+        }
+      ]
+    },
+    {
+      "key": "parse-duration",
+      "type": "code",
+      "title": "Разбор длительности",
+      "file": "parse-duration.md",
+      "starter": "parse-duration.start.py",
+      "solution": "parse-duration.solution.py",
+      "hints": [
+        "Обе части необязательны: оберните каждую в `(?:...)?`.",
+        "Используйте `fullmatch`, чтобы лишние символы не прошли.",
+        "Если группа не участвовала, в ней `None`. Запись `hours or 0` заменит его нулём.",
+        "Пустая строка подойдёт под шаблон, её проверьте отдельно."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-duration.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Число, которого может не быть",
+  "summary": "Отличаем ноль от отсутствия числа с помощью int?.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "nullable",
+      "type": "theory",
+      "title": "Ноль и «неизвестно» — разное",
+      "file": "nullable.md"
+    },
+    {
+      "key": "compare",
+      "type": "quiz",
+      "title": "Сравнение с пустотой",
+      "question": "`int? a = null;` Чему равны `a > 0` и `a <= 0`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`false` и `true`",
+          "correct": false,
+          "explanation": "`null` не считается нулём."
+        },
+        {
+          "text": "Оба `false`",
+          "correct": true,
+          "explanation": "Любое сравнение на больше-меньше с `null` ложно, даже если проверки взаимно обратные."
+        },
+        {
+          "text": "Возникнет ошибка",
+          "correct": false,
+          "explanation": "Сравнивать можно, просто результат `false`."
+        }
+      ]
+    },
+    {
+      "key": "average",
+      "type": "code",
+      "title": "Средняя оценка",
+      "file": "average.md",
+      "starter": "average.start.cs",
+      "solution": "average.solution.cs",
+      "hints": [
+        "`if (mark is int value)` отсеет пропуски и даст обычное число.",
+        "Делить нужно только при `count > 0`, причём одно из чисел — как `double`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "average.test.cs"
+      }
+    }
+  ]
+}

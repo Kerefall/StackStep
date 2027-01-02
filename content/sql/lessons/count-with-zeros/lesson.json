@@ -1,0 +1,59 @@
+{
+  "title": "Считаем с нулями",
+  "summary": "COUNT по столбцу правой таблицы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "zeros",
+      "type": "theory",
+      "title": "COUNT(*) даёт единицу вместо нуля",
+      "file": "zeros.md"
+    },
+    {
+      "key": "categories-count",
+      "type": "code",
+      "title": "Сколько товаров в категории",
+      "file": "categories-count.md",
+      "starter": "categories-count.start.sql",
+      "solution": "categories-count.solution.sql",
+      "hints": [
+        "Слева должна стоять таблица, все строки которой нужно сохранить.",
+        "Считайте `COUNT(p.id)`, сумму оберните в `COALESCE(…, 0)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "lost-again",
+      "type": "quiz",
+      "title": "Куда делись строки",
+      "question": "В цепочке `customers AS c LEFT JOIN orders AS o ON … JOIN order_items AS i ON i.order_id = o.id` покупателей без заказов в ответе нет. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Второе соединение внутреннее: `i.order_id = NULL` пары не находит, и строка отбрасывается.",
+          "correct": true,
+          "explanation": "Верно. Чтобы сохранить покупателей, `LEFT JOIN` должен идти до конца цепочки."
+        },
+        {
+          "text": "`LEFT JOIN` действует только на первые 100 строк.",
+          "correct": false,
+          "explanation": "Такого ограничения нет."
+        },
+        {
+          "text": "Таблицу `customers` нужно поставить последней.",
+          "correct": false,
+          "explanation": "Дело не в месте таблицы, а во втором, внутреннем соединении."
+        },
+        {
+          "text": "В одном запросе нельзя сочетать `LEFT JOIN` и `JOIN`.",
+          "correct": false,
+          "explanation": "Можно, но внутреннее соединение отбросит строки без пары."
+        }
+      ]
+    }
+  ]
+}

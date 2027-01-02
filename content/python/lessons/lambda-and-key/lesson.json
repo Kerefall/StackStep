@@ -1,0 +1,59 @@
+{
+  "title": "Сортируем по своему правилу",
+  "summary": "Научитесь передавать функцию как значение и писать короткие lambda.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "key-function",
+      "type": "theory",
+      "title": "Функция как аргумент",
+      "file": "key-function.md"
+    },
+    {
+      "key": "key-call",
+      "type": "quiz",
+      "title": "Лишние скобки",
+      "question": "Почему `sorted(words, key=len())` не работает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`len` нельзя использовать в `key`",
+          "correct": false,
+          "explanation": "Можно: `key=len` сортирует по длине."
+        },
+        {
+          "text": "В `key` можно передать только `lambda`",
+          "correct": false,
+          "explanation": "Подойдёт любая функция одного аргумента."
+        },
+        {
+          "text": "Нужно писать `key=\"len\"`",
+          "correct": false,
+          "explanation": "Строка — не функция, её нельзя вызвать."
+        },
+        {
+          "text": "`len()` вызывает функцию сразу, да ещё без аргумента",
+          "correct": true,
+          "explanation": "Нужно передать саму функцию: `key=len`."
+        }
+      ]
+    },
+    {
+      "key": "leaderboard",
+      "type": "code",
+      "title": "Таблица лидеров",
+      "file": "leaderboard.md",
+      "starter": "leaderboard.start.py",
+      "solution": "leaderboard.solution.py",
+      "hints": [
+        "Ключ сортировки — кортеж из двух частей.",
+        "Минус перед очками меняет порядок на убывающий: `(-p[1], p[0])`.",
+        "После сортировки соберите отдельный список имён."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "leaderboard.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Склеиваем строки",
+  "summary": "Оператор ||, функция CONCAT и пустые значения.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "concat",
+      "type": "theory",
+      "title": "Оператор || и CONCAT",
+      "file": "concat.md"
+    },
+    {
+      "key": "concat-null",
+      "type": "quiz",
+      "title": "Пропавшая подпись",
+      "question": "Запрос `SELECT name || ', ' || city FROM customers` для одного покупателя вернул `NULL`, хотя имя у него есть. Что произошло?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В имени есть пробел, и `||` его не поддерживает.",
+          "correct": false,
+          "explanation": "Пробелы в строках склейке не мешают."
+        },
+        {
+          "text": "Город равен `NULL`, а склейка с `NULL` даёт `NULL`.",
+          "correct": true,
+          "explanation": "Верно. Исправит это `COALESCE(city, '…')`."
+        },
+        {
+          "text": "Строка получилась слишком длинной.",
+          "correct": false,
+          "explanation": "Ограничение на длину есть, но до него далеко, и проявилось бы оно ошибкой."
+        },
+        {
+          "text": "Оператор `||` означает «или» и вернул второе значение.",
+          "correct": false,
+          "explanation": "В стандартном SQL `||` — склейка строк. Смысл «или» он имеет в MySQL с настройками по умолчанию."
+        }
+      ]
+    },
+    {
+      "key": "mailing-label",
+      "type": "code",
+      "title": "Подписи для рассылки",
+      "file": "mailing-label.md",
+      "starter": "mailing-label.start.sql",
+      "solution": "mailing-label.solution.sql",
+      "hints": [
+        "Склеивайте части оператором `||`: имя, затем строку `' <'`, затем почту, затем `'>'`.",
+        "Без условия для покупателей без почты получится `NULL`. Отберите строки через `WHERE email IS NOT NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false
+      }
+    }
+  ]
+}

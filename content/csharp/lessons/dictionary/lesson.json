@@ -1,0 +1,53 @@
+{
+  "title": "Словарь: находим по ключу",
+  "summary": "Связываем ключ со значением и быстро находим нужное.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "dict",
+      "type": "theory",
+      "title": "Ключ и значение",
+      "file": "dict.md"
+    },
+    {
+      "key": "missing",
+      "type": "quiz",
+      "title": "Нет такого ключа",
+      "question": "В словаре `prices` нет ключа `\"соль\"`. Что сделает `int p = prices[\"соль\"];`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Запишет в `p` ноль",
+          "correct": false,
+          "explanation": "Ноль даст `TryGetValue`, а не чтение через скобки."
+        },
+        {
+          "text": "Добавит ключ со значением 0",
+          "correct": false,
+          "explanation": "Добавляет только **запись**, а здесь чтение."
+        },
+        {
+          "text": "Остановит программу с ошибкой",
+          "correct": true,
+          "explanation": "Возникнет `KeyNotFoundException`."
+        }
+      ]
+    },
+    {
+      "key": "basket",
+      "type": "code",
+      "title": "Сумма покупок",
+      "file": "basket.md",
+      "starter": "basket.start.cs",
+      "solution": "basket.solution.cs",
+      "hints": [
+        "Для каждого товара вызовите `prices.TryGetValue(item, out int price)`.",
+        "Прибавляйте цену только внутри `if`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "basket.test.cs"
+      }
+    }
+  ]
+}

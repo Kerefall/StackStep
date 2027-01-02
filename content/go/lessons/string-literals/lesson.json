@@ -1,0 +1,64 @@
+{
+  "title": "Записать строку в коде",
+  "summary": "Кавычки двойные и обратные, спецсимволы и многострочный текст.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "literals",
+      "type": "theory",
+      "title": "Два вида литералов",
+      "file": "literals.md"
+    },
+    {
+      "key": "literal-quiz",
+      "type": "quiz",
+      "title": "Что напечатает",
+      "question": "Что выведет `` fmt.Print(`a\\tb`) ``?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`a`, табуляцию и `b`",
+          "correct": false,
+          "explanation": "Так было бы в двойных кавычках: `\"a\\tb\"`."
+        },
+        {
+          "text": "Ровно `a\\tb`, четыре символа",
+          "correct": true,
+          "explanation": "В обратных кавычках черта — обычный символ."
+        },
+        {
+          "text": "`atb`",
+          "correct": false,
+          "explanation": "Символы из строки никуда не пропадают."
+        },
+        {
+          "text": "Ошибку компиляции",
+          "correct": false,
+          "explanation": "Любые символы, кроме обратной кавычки, внутри разрешены."
+        }
+      ]
+    },
+    {
+      "key": "help-text",
+      "type": "code",
+      "title": "Справка программы",
+      "file": "help-text.md",
+      "starter": "help-text.start.go",
+      "solution": "help-text.solution.go",
+      "hints": [
+        "Откройте обратную кавычку, вставьте текст целиком и закройте её в конце последней строки.",
+        "Строки внутри литерала начинайте ровно с тех пробелов, которые нужны в выводе, без табуляции от редактора."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Справка",
+            "stdin": "",
+            "expected": "Использование: backup [папка]\n  -o \"имя\"   файл архива\n  \\\\server\\share — можно сетевой путь\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Читайте вложенные поля безопасно",
+  "summary": "Оператор ?. и запасные значения.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "optional-theory",
+      "type": "theory",
+      "title": "Опциональная цепочка",
+      "file": "optional-theory.md"
+    },
+    {
+      "key": "optional",
+      "type": "quiz",
+      "title": "Запасное значение",
+      "question": "У товара поле `discount` может отсутствовать, содержать `null` или число, включая 0. Поле `price` у товара есть всегда, но сам `product` бывает `undefined`. Какое выражение вернёт скидку, а при её отсутствии — 5?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`product.discount ?? 5`",
+          "correct": false,
+          "explanation": "Если `product` — `undefined`, чтение поля вызовет `TypeError`."
+        },
+        {
+          "text": "`product?.discount || 5`",
+          "correct": false,
+          "explanation": "Скидка 0 превратится в 5, потому что 0 — ложное значение."
+        },
+        {
+          "text": "`product?.discount`",
+          "correct": false,
+          "explanation": "Ошибки не будет, но вместо 5 получится `undefined` или `null`."
+        },
+        {
+          "text": "`product?.discount ?? 5`",
+          "correct": true,
+          "explanation": "`?.` защищает от отсутствия товара, `??` сохраняет ноль и заменяет только `null` и `undefined`."
+        }
+      ]
+    },
+    {
+      "key": "theme",
+      "type": "code",
+      "title": "Тема оформления",
+      "file": "theme.md",
+      "starter": "theme.start.js",
+      "solution": "theme.solution.js",
+      "hints": [
+        "`?.` нужен после каждого звена, которое может отсутствовать."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "theme.test.js"
+      }
+    }
+  ]
+}

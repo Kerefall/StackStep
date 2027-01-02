@@ -1,0 +1,83 @@
+{
+  "title": "Уровни изоляции",
+  "summary": "Какие странности видны при одновременной работе и как от них защититься.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "anomalies",
+      "type": "theory",
+      "title": "Что может пойти не так",
+      "file": "anomalies.md"
+    },
+    {
+      "key": "name-anomaly",
+      "type": "quiz",
+      "title": "Назовите эффект",
+      "question": "Отчёт дважды считает заказы за сегодня внутри одной транзакции. Между подсчётами кто-то добавил и подтвердил новый заказ, и числа не совпали. Что это?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Грязное чтение",
+          "correct": false,
+          "explanation": "Новый заказ был подтверждён, значит, чтение не грязное."
+        },
+        {
+          "text": "Потерянное обновление",
+          "correct": false,
+          "explanation": "Отчёт ничего не записывает."
+        },
+        {
+          "text": "Фантом",
+          "correct": true,
+          "explanation": "Верно: под условие попала новая строка."
+        },
+        {
+          "text": "Неповторяющееся чтение",
+          "correct": false,
+          "explanation": "Оно о новых значениях уже прочитанной строки, а здесь строка появилась."
+        }
+      ]
+    },
+    {
+      "key": "levels",
+      "type": "theory",
+      "title": "Четыре уровня",
+      "file": "levels.md"
+    },
+    {
+      "key": "locks",
+      "type": "theory",
+      "title": "Блокировки",
+      "file": "locks.md"
+    },
+    {
+      "key": "choose-level",
+      "type": "quiz",
+      "title": "Отчёт по нескольким запросам",
+      "question": "Отчёт в PostgreSQL состоит из пяти запросов, и все числа должны относиться к одному моменту. Данные отчёт не меняет. Какого уровня достаточно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`READ COMMITTED`",
+          "correct": false,
+          "explanation": "Каждый запрос увидит свой момент, числа могут разойтись."
+        },
+        {
+          "text": "`REPEATABLE READ`",
+          "correct": true,
+          "explanation": "Верно: вся транзакция видит один снимок данных."
+        },
+        {
+          "text": "`READ UNCOMMITTED`",
+          "correct": false,
+          "explanation": "В PostgreSQL он ведёт себя как `READ COMMITTED`."
+        },
+        {
+          "text": "Никакого: достаточно выполнить запросы быстро.",
+          "correct": false,
+          "explanation": "Между любыми двумя запросами данные могут измениться."
+        }
+      ]
+    }
+  ]
+}

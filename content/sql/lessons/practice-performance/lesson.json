@@ -1,0 +1,42 @@
+{
+  "title": "Практика: разобрать медленный отчёт",
+  "summary": "Индексы и переписанный запрос.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "index-plan",
+      "type": "code",
+      "title": "Индексы под запросы магазина",
+      "file": "index-plan.md",
+      "starter": "index-plan.start.sql",
+      "solution": "index-plan.solution.sql",
+      "hints": [
+        "Во втором запросе есть равенство и сортировка, поэтому индекс составной.",
+        "Порядок во втором индексе: `(status, created_at)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": false,
+        "verify": "SELECT l.name, i.seqno, i.name FROM pragma_index_list('order_items') AS l, pragma_index_info(l.name) AS i WHERE l.origin = 'c'\nUNION ALL SELECT l.name, i.seqno, i.name FROM pragma_index_list('orders') AS l, pragma_index_info(l.name) AS i WHERE l.origin = 'c'\nUNION ALL SELECT l.name, i.seqno, i.name FROM pragma_index_list('products') AS l, pragma_index_info(l.name) AS i WHERE l.origin = 'c';"
+      }
+    },
+    {
+      "key": "rewrite-report",
+      "type": "code",
+      "title": "Отчёт без повторов",
+      "file": "rewrite-report.md",
+      "starter": "rewrite-report.start.sql",
+      "solution": "rewrite-report.solution.sql",
+      "hints": [
+        "Условие на год поставьте в `ON` как диапазон дат, иначе пропадут книги без выдач.",
+        "У книги без выдач `returned_on` тоже равен `NULL`. Поэтому в счётчике проверьте ещё и `l.id IS NOT NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

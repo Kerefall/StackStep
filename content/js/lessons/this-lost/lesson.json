@@ -1,0 +1,52 @@
+{
+  "title": "Не потеряйте this",
+  "summary": "Вызов без объекта и this вне функций.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "lost",
+      "type": "theory",
+      "title": "Функция без объекта",
+      "file": "lost.md"
+    },
+    {
+      "key": "callback-this",
+      "type": "quiz",
+      "title": "Метод в роли колбэка",
+      "question": "Почему `names.forEach(list.add)` может сломаться, хотя `list.add('Ян')` работает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`forEach` не принимает методы",
+          "correct": false,
+          "explanation": "Ему подходит любая функция."
+        },
+        {
+          "text": "`forEach` вызывает функцию без объекта `list` перед точкой",
+          "correct": true,
+          "explanation": "Передана только функция, связь с `list` потеряна."
+        },
+        {
+          "text": "`add` вызывается слишком рано",
+          "correct": false,
+          "explanation": "Без скобок вызова при передаче нет."
+        }
+      ]
+    },
+    {
+      "key": "wrap",
+      "type": "code",
+      "title": "Сохраните связь",
+      "file": "wrap.md",
+      "starter": "wrap.start.js",
+      "solution": "wrap.solution.js",
+      "hints": [
+        "Оберните вызов в стрелочную функцию, чтобы перед точкой снова стоял `list`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "wrap.test.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "title": "Считать с дробными числами",
+  "summary": "Почему 0.1 + 0.2 не равно 0.3 и что с этим делать.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "binary-fractions",
+      "type": "theory",
+      "title": "Дробные числа приближённые",
+      "file": "binary-fractions.md"
+    },
+    {
+      "key": "money",
+      "type": "quiz",
+      "title": "Хранение денег",
+      "question": "Интернет-магазин складывает тысячи цен. Как хранить суммы?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В `float64`, округляя при печати",
+          "correct": false,
+          "explanation": "Погрешности копятся при сложении, и итог может разойтись на копейку."
+        },
+        {
+          "text": "В копейках, целым числом `int`",
+          "correct": true,
+          "explanation": "Целые складываются точно, а рубли и копейки разделяют при печати."
+        },
+        {
+          "text": "В `float32`, он занимает меньше места",
+          "correct": false,
+          "explanation": "Его точность ещё ниже, около семи значащих цифр."
+        }
+      ]
+    },
+    {
+      "key": "math-package",
+      "type": "theory",
+      "title": "Пакет math",
+      "file": "math-package.md"
+    },
+    {
+      "key": "distance",
+      "type": "code",
+      "title": "Расстояние до метро",
+      "file": "distance.md",
+      "starter": "distance.start.go",
+      "solution": "distance.solution.go",
+      "hints": [
+        "Квадрат числа проще всего записать умножением: `x*x`.",
+        "Корень вычисляет `math.Sqrt`, пакет `math` нужно добавить в импорт."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Пример из условия",
+            "stdin": "3 4\n",
+            "expected": "5.00 км\n"
+          },
+          {
+            "name": "Отрицательные координаты",
+            "stdin": "-1 1\n",
+            "expected": "1.41 км\n"
+          },
+          {
+            "name": "На месте",
+            "stdin": "0 0\n",
+            "expected": "0.00 км\n"
+          },
+          {
+            "name": "Дробные",
+            "stdin": "0.5 1.2\n",
+            "expected": "1.30 км\n"
+          }
+        ]
+      }
+    }
+  ]
+}

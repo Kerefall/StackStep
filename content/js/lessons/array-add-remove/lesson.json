@@ -1,0 +1,57 @@
+{
+  "title": "Добавляйте и удаляйте элементы",
+  "summary": "push, pop, unshift и shift.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "ends",
+      "type": "theory",
+      "title": "Операции с концами массива",
+      "file": "ends.md"
+    },
+    {
+      "key": "pop",
+      "type": "quiz",
+      "title": "Что вернул pop",
+      "question": "Что хранит `x` после `const x = ['а', 'б', 'в'].pop();`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`'в'`",
+          "correct": true,
+          "explanation": "`pop` удаляет последний элемент и возвращает его."
+        },
+        {
+          "text": "`['а', 'б']`",
+          "correct": false,
+          "explanation": "Массив действительно стал таким, но вернулся удалённый элемент."
+        },
+        {
+          "text": "`2`",
+          "correct": false,
+          "explanation": "Новую длину возвращают `push` и `unshift`."
+        }
+      ]
+    },
+    {
+      "key": "queue",
+      "type": "code",
+      "title": "Очередь в кассу",
+      "file": "queue.md",
+      "starter": "queue.start.js",
+      "solution": "queue.solution.js",
+      "hints": [
+        "Первый элемент удаляет и возвращает `shift`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Очередь сдвинулась",
+            "expected": "Обслужен: Ира\nОчередь: Юля, Лев\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Не попасться на nil в интерфейсе",
+  "summary": "Почему интерфейс с nil-указателем не равен nil.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "typed-nil",
+      "type": "theory",
+      "title": "Две части интерфейса",
+      "file": "typed-nil.md"
+    },
+    {
+      "key": "nil-eq",
+      "type": "quiz",
+      "title": "Равен ли nil",
+      "question": "`var p *bytes.Buffer` и `var r io.Reader = p`. Что верно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`r == nil`, ведь внутри `nil`",
+          "correct": false,
+          "explanation": "У интерфейса заполнена часть с типом."
+        },
+        {
+          "text": "`r != nil`: известен тип `*bytes.Buffer`",
+          "correct": true,
+          "explanation": "Пустым интерфейс был бы без присваивания."
+        },
+        {
+          "text": "Такое присваивание не скомпилируется",
+          "correct": false,
+          "explanation": "`*bytes.Buffer` реализует `io.Reader`, присваивание верное."
+        }
+      ]
+    },
+    {
+      "key": "fix-nil",
+      "type": "code",
+      "title": "Исправить проверку",
+      "file": "fix-nil.md",
+      "starter": "fix-nil.start.go",
+      "solution": "fix-nil.solution.go",
+      "hints": [
+        "Переменная типа `*AgeError` не нужна: возвращайте ошибку прямо из ветки.",
+        "В конце функции напишите `return nil`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fix-nil.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Читаем файл",
+  "summary": "Научитесь открывать текстовый файл и проходить по его строкам.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "open-read",
+      "type": "theory",
+      "title": "open и with",
+      "file": "open-read.md"
+    },
+    {
+      "key": "count-lines",
+      "type": "code",
+      "title": "Непустые строки",
+      "file": "count-lines.md",
+      "starter": "count-lines.start.py",
+      "solution": "count-lines.solution.py",
+      "hints": [
+        "`line.strip()` для пустой строки даст `\"\"`, а это ложь.",
+        "Отсутствие файла ловит `except FileNotFoundError`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "count-lines.test.py"
+      }
+    },
+    {
+      "key": "second-read",
+      "type": "quiz",
+      "title": "Читаем дважды",
+      "question": "Внутри одного `with open(...) as f` вызвали `a = f.read()`, затем `b = f.read()`. Что в `b`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Возникнет ошибка",
+          "correct": false,
+          "explanation": "Читать в конце файла можно, просто данных уже нет."
+        },
+        {
+          "text": "`None`",
+          "correct": false,
+          "explanation": "`read` всегда возвращает строку, пусть и пустую."
+        },
+        {
+          "text": "Пустая строка",
+          "correct": true,
+          "explanation": "Первое чтение дошло до конца файла, дальше читать нечего."
+        },
+        {
+          "text": "То же, что в `a`",
+          "correct": false,
+          "explanation": "Файл помнит позицию и сам к началу не возвращается. Для этого есть `f.seek(0)`."
+        }
+      ]
+    }
+  ]
+}

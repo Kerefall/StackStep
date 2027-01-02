@@ -1,0 +1,56 @@
+{
+  "title": "Практика: обёртки в деле",
+  "summary": "Примените замыкания, декораторы и менеджеры в связанных задачах.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "register",
+      "type": "code",
+      "title": "Реестр команд",
+      "file": "register.md",
+      "starter": "register.start.py",
+      "solution": "register.solution.py",
+      "hints": [
+        "Обёртка здесь не нужна: декоратор запоминает функцию и возвращает её же.",
+        "`command(name)` возвращает декоратор, значит внутри метода два уровня."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "register.test.py"
+      }
+    },
+    {
+      "key": "validate-decorator",
+      "type": "code",
+      "title": "Проверка аргументов",
+      "file": "validate-decorator.md",
+      "starter": "validate-decorator.start.py",
+      "solution": "validate-decorator.solution.py",
+      "hints": [
+        "Значения именованных аргументов лежат в `kwargs.values()`.",
+        "Проверить «хотя бы один» помогает `any` с генераторным выражением."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "validate-decorator.test.py"
+      }
+    },
+    {
+      "key": "transaction",
+      "type": "code",
+      "title": "Всё или ничего",
+      "file": "transaction.md",
+      "starter": "transaction.start.py",
+      "solution": "transaction.solution.py",
+      "hints": [
+        "При входе сохраните копию: `dict(data)`.",
+        "Здесь нужен `except`, а не `finally`: при успехе откатывать нечего.",
+        "Верните содержимое через `data.clear()` и `data.update(backup)`, затем одиночный `raise`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "transaction.test.py"
+      }
+    }
+  ]
+}

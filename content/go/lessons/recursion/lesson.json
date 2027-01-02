@@ -1,0 +1,53 @@
+{
+  "title": "Решить задачу через саму себя",
+  "summary": "Рекурсивная функция, её остановка и цена.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "recursion-idea",
+      "type": "theory",
+      "title": "Функция вызывает саму себя",
+      "file": "recursion-idea.md"
+    },
+    {
+      "key": "base-case",
+      "type": "quiz",
+      "title": "Чего не хватает",
+      "question": "Что произойдёт при вызове `count(5)`?\n\n```go\nfunc count(n int) int {\n\treturn 1 + count(n-1)\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вернётся 5",
+          "correct": false,
+          "explanation": "Чтобы остановиться на нуле, функция должна его проверить."
+        },
+        {
+          "text": "Программа упадёт: вызовы никогда не закончатся",
+          "correct": true,
+          "explanation": "Нет случая, который решается без рекурсии."
+        },
+        {
+          "text": "Вернётся 0",
+          "correct": false,
+          "explanation": "До возврата значения дело не дойдёт."
+        }
+      ]
+    },
+    {
+      "key": "digit-sum",
+      "type": "code",
+      "title": "Сумма цифр",
+      "file": "digit-sum.md",
+      "starter": "digit-sum.start.go",
+      "solution": "digit-sum.solution.go",
+      "hints": [
+        "Последняя цифра — `n % 10`, число без неё — `n / 10`.",
+        "Остановка: если `n < 10`, цифра одна, и она же ответ."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "digit-sum.test.go"
+      }
+    }
+  ]
+}

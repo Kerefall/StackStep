@@ -1,0 +1,53 @@
+{
+  "title": "Верните результат",
+  "summary": "Чем return отличается от печати.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "return-or-log",
+      "type": "theory",
+      "title": "Вернуть или напечатать",
+      "file": "return-or-log.md"
+    },
+    {
+      "key": "no-return",
+      "type": "quiz",
+      "title": "Что вернёт функция",
+      "question": "Что напечатает `console.log(double(4));`, если функция такая?\n\n```js\nfunction double(n) {\n  const result = n * 2;\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`8`",
+          "correct": false,
+          "explanation": "Результат вычислен, но наружу не передан."
+        },
+        {
+          "text": "`undefined`",
+          "correct": true,
+          "explanation": "Без `return` функция возвращает `undefined`."
+        },
+        {
+          "text": "`4`",
+          "correct": false,
+          "explanation": "Функция не возвращает свой аргумент сама."
+        }
+      ]
+    },
+    {
+      "key": "leap",
+      "type": "code",
+      "title": "Високосный год",
+      "file": "leap.md",
+      "starter": "leap.start.js",
+      "solution": "leap.solution.js",
+      "hints": [
+        "Начните с исключения: если год делится на 400, сразу верните `true`.",
+        "Оставшееся правило — одно выражение с `&&`. Сравнение уже даёт `true` или `false`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "leap.test.js"
+      }
+    }
+  ]
+}

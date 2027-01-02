@@ -1,0 +1,14 @@
+package main
+
+import "fmt"
+
+func main() {
+	var year int
+	fmt.Scan(&year)
+
+	if year%4 == 0 {
+		fmt.Println(366)
+	} else {
+		fmt.Println(365)
+	}
+}

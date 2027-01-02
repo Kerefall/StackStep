@@ -1,0 +1,53 @@
+{
+  "title": "Создать ошибку с подробностями",
+  "summary": "Интерфейс error, fmt.Errorf и собственный тип ошибки.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "error-type",
+      "type": "theory",
+      "title": "error — обычный интерфейс",
+      "file": "error-type.md"
+    },
+    {
+      "key": "err-style",
+      "type": "quiz",
+      "title": "Текст ошибки",
+      "question": "Какой текст лучше соответствует принятому в Go стилю?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`\"Ошибка!\"`",
+          "correct": false,
+          "explanation": "Непонятно, что случилось, и восклицание не помогает."
+        },
+        {
+          "text": "`\"Не удалось открыть файл.\"`",
+          "correct": false,
+          "explanation": "Заглавная буква и точка мешают, когда текст вставят в середину другого. И неясно, какой файл."
+        },
+        {
+          "text": "`\"открытие config.json: нет доступа\"`",
+          "correct": true,
+          "explanation": "Строчная буква, нет точки, названы действие, объект и причина."
+        }
+      ]
+    },
+    {
+      "key": "quantity-error",
+      "type": "code",
+      "title": "Проверка количества",
+      "file": "quantity-error.md",
+      "starter": "quantity-error.start.go",
+      "solution": "quantity-error.solution.go",
+      "hints": [
+        "Для неизвестного товара `stock[item]` вернёт 0, отдельная проверка не нужна.",
+        "Ошибку своего типа возвращают указателем: `&StockError{Item: item, Want: n, Have: have}`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "quantity-error.test.go"
+      }
+    }
+  ]
+}

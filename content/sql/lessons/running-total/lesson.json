@@ -1,0 +1,65 @@
+{
+  "title": "Нарастающий итог",
+  "summary": "SUM с ORDER BY внутри окна и ловушка одинаковых дат.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "running-total",
+      "type": "theory",
+      "title": "Сумма от начала до текущей строки",
+      "file": "running-total.md"
+    },
+    {
+      "key": "user-minutes",
+      "type": "code",
+      "title": "Минуты нарастающим итогом",
+      "file": "user-minutes.md",
+      "starter": "user-minutes.start.sql",
+      "solution": "user-minutes.solution.sql",
+      "hints": [
+        "В заготовке у всех строк пользователя одинаковая полная сумма.",
+        "Добавьте внутрь окна `ORDER BY watched_on, id`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/streaming.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "ties",
+      "type": "theory",
+      "title": "Ловушка одинаковых дат",
+      "file": "ties.md"
+    },
+    {
+      "key": "running-order",
+      "type": "quiz",
+      "title": "Что изменит ORDER BY",
+      "question": "Чем отличаются `SUM(x) OVER ()` и `SUM(x) OVER (ORDER BY d)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничем: сортировка влияет только на вид ответа.",
+          "correct": false,
+          "explanation": "На вид ответа влияет общий `ORDER BY`. Внутри окна он меняет само вычисление."
+        },
+        {
+          "text": "Второе выражение сортирует таблицу.",
+          "correct": false,
+          "explanation": "Строки ответа оно не упорядочивает."
+        },
+        {
+          "text": "Первое даёт общую сумму, второе — нарастающий итог по `d`.",
+          "correct": true,
+          "explanation": "Верно."
+        },
+        {
+          "text": "Второе считает сумму только для последней даты.",
+          "correct": false,
+          "explanation": "Оно считается для каждой строки отдельно."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Считаем: деление, остаток, степень",
+  "summary": "Освоите арифметические операторы и научитесь раскладывать число на части.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "operators",
+      "type": "theory",
+      "title": "Знаки действий",
+      "file": "operators.md"
+    },
+    {
+      "key": "remainder",
+      "type": "quiz",
+      "title": "Последняя цифра",
+      "question": "Что напечатает программа?\n\n```python\nprint(238 % 10)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`8`",
+          "correct": true,
+          "explanation": "Остаток от деления на 10 — это последняя цифра числа."
+        },
+        {
+          "text": "`23.8`",
+          "correct": false,
+          "explanation": "Так ответит обычное деление `/`."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Ноль был бы, если бы 238 делилось на 10 без остатка."
+        },
+        {
+          "text": "`23`",
+          "correct": false,
+          "explanation": "Это `238 // 10`, то есть число без последней цифры."
+        }
+      ]
+    },
+    {
+      "key": "split-minutes",
+      "type": "code",
+      "title": "Длина фильма",
+      "file": "split-minutes.md",
+      "starter": "split-minutes.start.py",
+      "solution": "split-minutes.solution.py",
+      "hints": [
+        "Сколько полных часов помещается в минутах? Это деление нацело на 60.",
+        "Оставшиеся минуты — остаток `% 60`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "Обычный фильм",
+            "stdin": "135\n",
+            "expected": "2 ч 15 мин\n"
+          },
+          {
+            "name": "Короткометражка",
+            "stdin": "40\n",
+            "expected": "0 ч 40 мин\n"
+          },
+          {
+            "name": "Ровно два часа",
+            "stdin": "120\n",
+            "expected": "2 ч 0 мин\n"
+          }
+        ]
+      }
+    }
+  ]
+}

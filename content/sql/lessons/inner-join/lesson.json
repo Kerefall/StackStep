@@ -1,0 +1,53 @@
+{
+  "title": "Две таблицы в одном ответе: JOIN",
+  "summary": "Как показать заказ вместе с именем покупателя.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "why-join",
+      "type": "theory",
+      "title": "Зачем нужны соединения",
+      "file": "why-join.md"
+    },
+    {
+      "key": "loan-readers",
+      "type": "code",
+      "title": "Кто взял книгу",
+      "file": "loan-readers.md",
+      "starter": "loan-readers.start.sql",
+      "solution": "loan-readers.solution.sql",
+      "hints": [
+        "В `loans.reader_id` хранится значение `readers.id`.",
+        "Добавьте `JOIN readers ON readers.id = loans.reader_id`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/library.sql",
+        "ordered": false
+      }
+    },
+    {
+      "key": "join-aliases",
+      "type": "theory",
+      "title": "Псевдонимы таблиц",
+      "file": "join-aliases.md"
+    },
+    {
+      "key": "product-category",
+      "type": "code",
+      "title": "Товары с категориями",
+      "file": "product-category.md",
+      "starter": "product-category.start.sql",
+      "solution": "product-category.solution.sql",
+      "hints": [
+        "`products.category_id` хранит значение `categories.id`.",
+        "`JOIN` стоит между `FROM` и `WHERE`. Столбец `name` есть в обеих таблицах, поэтому нужны `c.name` и `p.name`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}
