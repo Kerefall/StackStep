@@ -1,0 +1,58 @@
+{
+  "title": "Честные зависимости",
+  "summary": "В массив попадает всё, что эффект читает, иначе он работает с устаревшими данными.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "deps",
+      "type": "theory",
+      "title": "Зависимости не выбирают",
+      "file": "deps.md"
+    },
+    {
+      "key": "object-dep",
+      "type": "quiz",
+      "title": "Эффект без остановки",
+      "question": "```jsx\nconst options = { room, secure: true };\nuseEffect(() => {\n  const chat = connect(options);\n  return () => chat.close();\n}, [options]);\n```\n\nЧат переподключается при каждом рендере. Как исправить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Убрать функцию очистки",
+          "correct": false,
+          "explanation": "Соединений станет ещё больше: старые не закроются."
+        },
+        {
+          "text": "Создавать `options` внутри эффекта и указать зависимость `[room]`",
+          "correct": true,
+          "explanation": "Строка `room` сравнивается по значению, лишних запусков не будет."
+        },
+        {
+          "text": "Убрать массив зависимостей совсем",
+          "correct": false,
+          "explanation": "Эффект будет запускаться после каждого рендера."
+        },
+        {
+          "text": "Оставить пустой массив `[]`",
+          "correct": false,
+          "explanation": "Тогда смена комнаты не приведёт к переподключению."
+        }
+      ]
+    },
+    {
+      "key": "step-timer",
+      "type": "code",
+      "title": "Таймер с шагом",
+      "file": "step-timer.md",
+      "starter": "step-timer.start.jsx",
+      "solution": "step-timer.solution.jsx",
+      "hints": [
+        "Чтобы не читать `count`, передайте в `setCount` функцию.",
+        "После этого эффект читает только `step`. Укажите его в массиве."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "step-timer.test.jsx"
+      }
+    }
+  ]
+}

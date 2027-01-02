@@ -1,0 +1,58 @@
+{
+  "title": "Компонент-поставщик",
+  "summary": "Состояние, контекст и свой хук прячут в одном удобном месте.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "provider",
+      "type": "theory",
+      "title": "Поставщик и хук к нему",
+      "file": "provider.md"
+    },
+    {
+      "key": "why-hook",
+      "type": "quiz",
+      "title": "Зачем ошибка в хуке",
+      "question": "Почему `useLang` бросает ошибку, если контекст равен `null`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Чтобы сразу показать причину: компонент вне поставщика",
+          "correct": true,
+          "explanation": "Иначе ошибка появилась бы позже, например «Cannot destructure property 'lang' of null»."
+        },
+        {
+          "text": "Чтобы контекст создался автоматически",
+          "correct": false,
+          "explanation": "Ошибка ничего не создаёт, она останавливает рендер."
+        },
+        {
+          "text": "Иначе React не разрешит вызвать хук",
+          "correct": false,
+          "explanation": "React разрешает читать контекст и без поставщика."
+        },
+        {
+          "text": "Чтобы компонент не обновлялся лишний раз",
+          "correct": false,
+          "explanation": "На число обновлений проверка не влияет."
+        }
+      ]
+    },
+    {
+      "key": "theme",
+      "type": "code",
+      "title": "Переключатель темы",
+      "file": "theme.md",
+      "starter": "theme.start.jsx",
+      "solution": "theme.solution.jsx",
+      "hints": [
+        "В `ThemeProvider` заведите состояние и оберните `children` в `<ThemeContext value={…}>`.",
+        "`ThemeButton` и `Status` берут нужное из `useTheme()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "theme.test.jsx"
+      }
+    }
+  ]
+}

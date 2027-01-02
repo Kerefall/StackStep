@@ -1,0 +1,59 @@
+{
+  "title": "Форма без состояния на каждое поле",
+  "summary": "Неуправляемые поля хранит браузер, а FormData собирает их при отправке.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "uncontrolled",
+      "type": "theory",
+      "title": "Читаем поля при отправке",
+      "file": "uncontrolled.md"
+    },
+    {
+      "key": "lost-name",
+      "type": "quiz",
+      "title": "Поле пропало",
+      "question": "В `FormData` нет почты, хотя пользователь её ввёл. Поле: `<input id=\"email\" type=\"email\" />`. В чём дело?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`FormData` не поддерживает `type=\"email\"`",
+          "correct": false,
+          "explanation": "Поддерживает, почта приходит обычной строкой."
+        },
+        {
+          "text": "Поле нужно связать с `label`",
+          "correct": false,
+          "explanation": "Подпись важна для доступности, но на данные не влияет."
+        },
+        {
+          "text": "Нет атрибута `name`",
+          "correct": true,
+          "explanation": "`FormData` собирает поля по имени, `id` ей не нужен."
+        },
+        {
+          "text": "Нет `value` и `onChange`",
+          "correct": false,
+          "explanation": "Для неуправляемого поля они не нужны."
+        }
+      ]
+    },
+    {
+      "key": "order-form",
+      "type": "code",
+      "title": "Форма заказа",
+      "file": "order-form.md",
+      "starter": "order-form.start.jsx",
+      "solution": "order-form.solution.jsx",
+      "hints": [
+        "Дайте полям имена: `product`, `count`, `gift`.",
+        "В обработчике: `event.preventDefault()`, затем `new FormData(event.currentTarget)`.",
+        "Флажок проверяйте через `data.has(\"gift\")`, количество оберните в `Number`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "order-form.test.jsx"
+      }
+    }
+  ]
+}

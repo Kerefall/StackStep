@@ -1,0 +1,58 @@
+{
+  "title": "Когда состояние сбрасывается",
+  "summary": "Состояние привязано к месту в дереве, а key позволяет начать с чистого листа.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "position",
+      "type": "theory",
+      "title": "Место в дереве",
+      "file": "position.md"
+    },
+    {
+      "key": "toggle",
+      "type": "quiz",
+      "title": "Сохранится ли текст",
+      "question": "`{dark ? <div><Note /></div> : <section><Note /></section>}`. В `Note` есть поле с введённым текстом. Что произойдёт при смене `dark`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "React выдаст ошибку из-за разных тегов",
+          "correct": false,
+          "explanation": "Это разрешено, просто состояние теряется."
+        },
+        {
+          "text": "Текст сохранится, если `Note` хранит его в `useState`",
+          "correct": false,
+          "explanation": "Состояние удаляется вместе с компонентом."
+        },
+        {
+          "text": "Текст сохранится: `Note` в обоих случаях одинаков",
+          "correct": false,
+          "explanation": "Сравнение идёт сверху. Раз обёртка другая, внутрь React не смотрит."
+        },
+        {
+          "text": "Текст пропадёт: обёртка сменила тип, и всё внутри создаётся заново",
+          "correct": true,
+          "explanation": "`div` и `section` — разные типы, поэтому React заменяет всё поддерево."
+        }
+      ]
+    },
+    {
+      "key": "chat",
+      "type": "code",
+      "title": "Черновик для каждого",
+      "file": "chat.md",
+      "starter": "chat.start.jsx",
+      "solution": "chat.solution.jsx",
+      "hints": [
+        "React считает форму одной и той же, потому что место и тип не меняются.",
+        "Дайте `ChatForm` ключ, который зависит от собеседника."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "chat.test.jsx"
+      }
+    }
+  ]
+}

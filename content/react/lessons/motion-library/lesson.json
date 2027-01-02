@@ -1,0 +1,71 @@
+{
+  "title": "Motion, она же Framer Motion",
+  "summary": "Анимации описывают props, а AnimatePresence дожидается исчезновения.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "motion",
+      "type": "theory",
+      "title": "Анимация через props",
+      "file": "motion.md"
+    },
+    {
+      "key": "exit-fails",
+      "type": "quiz",
+      "title": "exit не срабатывает",
+      "question": "У `motion.div` указан `exit`, но элемент `{open && <motion.div exit={{ opacity: 0 }} />}` исчезает мгновенно. Чего не хватает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Хука `useEffect` с таймером",
+          "correct": false,
+          "explanation": "Библиотека управляет временем сама."
+        },
+        {
+          "text": "Prop `layout`",
+          "correct": false,
+          "explanation": "Он отвечает за перемещение."
+        },
+        {
+          "text": "`AnimatePresence` вокруг условия",
+          "correct": true,
+          "explanation": "Он удерживает элемент на странице до конца анимации. Сам он должен оставаться на экране."
+        },
+        {
+          "text": "Импорта из `framer-motion`",
+          "correct": false,
+          "explanation": "Это прежнее имя той же библиотеки."
+        }
+      ]
+    },
+    {
+      "key": "layout-prop",
+      "type": "quiz",
+      "title": "Плавная перестановка",
+      "question": "Список задач сортируется, и строки должны плавно переехать на новые места. Что использовать в Motion?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`<motion.li key={index} layout>`",
+          "correct": false,
+          "explanation": "С индексом React не узнает переехавшую строку."
+        },
+        {
+          "text": "`<motion.li animate={{ opacity: 1 }}>`",
+          "correct": false,
+          "explanation": "Изменится только прозрачность."
+        },
+        {
+          "text": "`AnimatePresence` без `motion.li`",
+          "correct": false,
+          "explanation": "Он управляет появлением и уходом, а не перестановкой."
+        },
+        {
+          "text": "`<motion.li layout key={task.id}>`",
+          "correct": true,
+          "explanation": "Библиотека сравнит положение до и после и анимирует разницу. Постоянный ключ обязателен."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Практика: форма профиля",
+  "summary": "Действие формы, проверка и сохранение введённого при ошибке.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "keep",
+      "type": "theory",
+      "title": "Не теряем введённое",
+      "file": "keep.md"
+    },
+    {
+      "key": "three",
+      "type": "quiz",
+      "title": "Где проверять пустое имя",
+      "question": "В какой момент лучше проверить, что имя не пустое?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только на сервере",
+          "correct": false,
+          "explanation": "Данные защищены, но пользователь зря ждёт ответа."
+        },
+        {
+          "text": "После успешного сохранения",
+          "correct": false,
+          "explanation": "Неверные данные к этому моменту уже ушли."
+        },
+        {
+          "text": "В начале действия, до запроса, и ещё раз на сервере",
+          "correct": true,
+          "explanation": "Пользователь получит ответ сразу, а сервер защитит данные."
+        },
+        {
+          "text": "В эффекте, который следит за состоянием формы",
+          "correct": false,
+          "explanation": "Это реакция на отправку, ей место в действии."
+        }
+      ]
+    },
+    {
+      "key": "profile-form",
+      "type": "code",
+      "title": "Форма профиля",
+      "file": "profile-form.md",
+      "starter": "profile-form.start.jsx",
+      "solution": "profile-form.solution.jsx",
+      "hints": [
+        "Начальное состояние: `{ values: profile }`, в `defaultValue` берите `state.values`.",
+        "Из действия возвращайте `{ values, error }` или `{ values, saved: true }`.",
+        "Проверку имени сделайте до вызова `save` и верните результат раньше."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "profile-form.test.jsx"
+      }
+    }
+  ]
+}

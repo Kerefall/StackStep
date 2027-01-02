@@ -1,0 +1,58 @@
+{
+  "title": "Переход из кода и параметры поиска",
+  "summary": "useNavigate меняет адрес, useSearchParams хранит фильтры в нём.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "navigate",
+      "type": "theory",
+      "title": "Состояние в адресе",
+      "file": "navigate.md"
+    },
+    {
+      "key": "where-filter",
+      "type": "quiz",
+      "title": "Где хранить фильтр",
+      "question": "Пользователь выбрал в каталоге «Книги, по цене» и хочет отправить ссылку другу. Где хранить выбор?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В `useState` страницы каталога",
+          "correct": false,
+          "explanation": "Друг увидит каталог без фильтров."
+        },
+        {
+          "text": "В параметрах адреса: `?type=books&sort=price`",
+          "correct": true,
+          "explanation": "Ссылка передаст выбор, а «Назад» вернёт прежний."
+        },
+        {
+          "text": "В контексте приложения",
+          "correct": false,
+          "explanation": "Контекст живёт в памяти и по ссылке не передаётся."
+        },
+        {
+          "text": "В `localStorage`",
+          "correct": false,
+          "explanation": "Он есть только в браузере самого пользователя."
+        }
+      ]
+    },
+    {
+      "key": "search-params",
+      "type": "code",
+      "title": "Фильтр в адресе",
+      "file": "search-params.md",
+      "starter": "search-params.start.jsx",
+      "solution": "search-params.solution.jsx",
+      "hints": [
+        "Жанр не копируйте в состояние: `searchParams.get(\"genre\")` при каждом рендере.",
+        "Измените копию прежних параметров: `new URLSearchParams(previous)`, затем `set` или `delete`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "search-params.test.jsx"
+      }
+    }
+  ]
+}

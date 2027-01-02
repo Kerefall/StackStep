@@ -1,0 +1,58 @@
+{
+  "title": "Чистые компоненты",
+  "summary": "Компонент вычисляет разметку и ничего не меняет снаружи.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "pure",
+      "type": "theory",
+      "title": "Одинаковый вход — одинаковый результат",
+      "file": "pure.md"
+    },
+    {
+      "key": "impure",
+      "type": "quiz",
+      "title": "Найдите нечистый компонент",
+      "question": "Какой компонент нарушает правило чистоты?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`function C({ n }) { return <p>{n * 2}</p>; }`",
+          "correct": false,
+          "explanation": "Чистое вычисление по props."
+        },
+        {
+          "text": "`function D({ list }) { return <p>{list.toSorted().join(\", \")}</p>; }`",
+          "correct": false,
+          "explanation": "`toSorted` возвращает новый массив и не трогает исходный."
+        },
+        {
+          "text": "`function A({ list }) { list.push(\"ещё\"); return <p>{list.length}</p>; }`",
+          "correct": true,
+          "explanation": "Он меняет массив, который принадлежит родителю. Каждый повторный вызов добавит ещё элемент."
+        },
+        {
+          "text": "`function B({ list }) { const copy = [...list]; copy.push(\"ещё\"); return <p>{copy.length}</p>; }`",
+          "correct": false,
+          "explanation": "Копия создана внутри вызова, менять её можно."
+        }
+      ]
+    },
+    {
+      "key": "ranking",
+      "type": "code",
+      "title": "Таблица результатов",
+      "file": "ranking.md",
+      "starter": "ranking.start.jsx",
+      "solution": "ranking.solution.jsx",
+      "hints": [
+        "Номер места можно вычислить из индекса, второго аргумента колбэка `map`.",
+        "Замените `sort` на `toSorted` и сохраните результат в новую константу."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "ranking.test.jsx"
+      }
+    }
+  ]
+}

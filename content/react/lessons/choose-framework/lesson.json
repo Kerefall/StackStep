@@ -1,0 +1,71 @@
+{
+  "title": "Как выбрать основу проекта",
+  "summary": "Сопоставляем задачу и инструмент, не выбирая лишнего.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "decision",
+      "type": "theory",
+      "title": "Вопросы перед началом",
+      "file": "decision.md"
+    },
+    {
+      "key": "pick-stack",
+      "type": "quiz",
+      "title": "Подберите основу",
+      "question": "Стартап делает сервис бронирования: страницы отелей должны находиться в поиске, есть кабинет, своего сервера пока нет. Что взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "React Native",
+          "correct": false,
+          "explanation": "Он создаёт приложения для телефонов, а задача начинается с поиска в интернете."
+        },
+        {
+          "text": "Next.js или React Router Framework",
+          "correct": true,
+          "explanation": "Нужны и рендер на сервере, и место для серверного кода."
+        },
+        {
+          "text": "Vite без сервера",
+          "correct": false,
+          "explanation": "Страницы отелей поиск увидит хуже, а серверную часть всё равно придётся где-то писать."
+        },
+        {
+          "text": "Astro со всем интерфейсом в одном большом острове",
+          "correct": false,
+          "explanation": "Теряется главный смысл Astro."
+        }
+      ]
+    },
+    {
+      "key": "keep-simple",
+      "type": "quiz",
+      "title": "Нужен ли Next.js",
+      "question": "Внутренняя система учёта: вход по паролю, таблицы, готовый API на Go. Коллега предлагает Next.js «на вырост». Разумное возражение?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Поиск и первый экран тут не важны, а второй сервер усложнит запуск",
+          "correct": true,
+          "explanation": "Vite и роутера достаточно."
+        },
+        {
+          "text": "С Go можно использовать только чистый JavaScript",
+          "correct": false,
+          "explanation": "API на Go одинаково отвечает любому клиенту."
+        },
+        {
+          "text": "Next.js платный",
+          "correct": false,
+          "explanation": "Он открыт и бесплатен."
+        },
+        {
+          "text": "Next.js не умеет обращаться к чужому API",
+          "correct": false,
+          "explanation": "Умеет."
+        }
+      ]
+    }
+  ]
+}

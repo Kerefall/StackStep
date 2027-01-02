@@ -1,0 +1,58 @@
+{
+  "title": "Ваш первый собственный хук",
+  "summary": "Повторяющуюся логику с хуками выносят в функцию use….",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "custom",
+      "type": "theory",
+      "title": "Логика отдельно от разметки",
+      "file": "custom.md"
+    },
+    {
+      "key": "shared",
+      "type": "quiz",
+      "title": "Общее ли состояние",
+      "question": "Компоненты `Header` и `Sidebar` вызывают `useToggle()`. В `Header` нажали переключатель. Что произойдёт в `Sidebar`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "React выдаст ошибку о повторном использовании хука",
+          "correct": false,
+          "explanation": "Хуки для того и пишут, чтобы использовать много раз."
+        },
+        {
+          "text": "Ничего: у каждого вызова своё состояние",
+          "correct": true,
+          "explanation": "Хук — это просто функция, `useState` внутри неё принадлежит вызвавшему компоненту."
+        },
+        {
+          "text": "Переключится, если компоненты стоят рядом",
+          "correct": false,
+          "explanation": "Расположение на это не влияет."
+        },
+        {
+          "text": "Тоже переключится: хук один на всех",
+          "correct": false,
+          "explanation": "Общий здесь код, но не данные."
+        }
+      ]
+    },
+    {
+      "key": "counter-hook",
+      "type": "code",
+      "title": "Хук счётчика",
+      "file": "counter-hook.md",
+      "starter": "counter-hook.start.jsx",
+      "solution": "counter-hook.solution.jsx",
+      "hints": [
+        "Умолчания внутри объекта и для самого аргумента: `({ min = 0, … } = {})`.",
+        "Считайте от прежнего значения: `setCount((n) => Math.min(max, n + 1))`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "counter-hook.test.jsx"
+      }
+    }
+  ]
+}

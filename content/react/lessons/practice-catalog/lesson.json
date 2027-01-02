@@ -1,0 +1,59 @@
+{
+  "title": "Практика: каталог товаров",
+  "summary": "Собираем каталог из карточек: props, условия, списки и ключи вместе.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "flow",
+      "type": "theory",
+      "title": "Данные идут сверху вниз",
+      "file": "flow.md"
+    },
+    {
+      "key": "key-place",
+      "type": "quiz",
+      "title": "Где ставить key",
+      "question": "Куда нужно добавить `key` в этом коде?\n\n```jsx\nfunction Item({ text }) {\n  return <li>{text}</li>;\n}\nconst list = texts.map((t) => <Item text={t.text} />);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "На `<Item>` внутри `map`",
+          "correct": true,
+          "explanation": "Именно эти элементы составляют массив."
+        },
+        {
+          "text": "На `<li>` внутри `Item`",
+          "correct": false,
+          "explanation": "Там возвращается один элемент, сравнивать его не с чем."
+        },
+        {
+          "text": "И на `<Item>`, и на `<li>`",
+          "correct": false,
+          "explanation": "Второй ключ ничего не даст."
+        },
+        {
+          "text": "Никуда, достаточно `text`",
+          "correct": false,
+          "explanation": "React не угадывает ключ по другим props."
+        }
+      ]
+    },
+    {
+      "key": "catalog",
+      "type": "code",
+      "title": "Каталог",
+      "file": "catalog.md",
+      "starter": "catalog.start.jsx",
+      "solution": "catalog.solution.jsx",
+      "hints": [
+        "Удобное значение по умолчанию для верхней границы — `Infinity`.",
+        "Проверка `if (maxPrice)` не подойдёт: она пропустит ноль.",
+        "`key` ставится на `<ProductCard>` внутри `map`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "catalog.test.jsx"
+      }
+    }
+  ]
+}

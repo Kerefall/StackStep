@@ -1,0 +1,58 @@
+{
+  "title": "Типы для props",
+  "summary": "TypeScript проверяет, что компоненту передали верные данные.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "props-types",
+      "type": "theory",
+      "title": "Описываем props",
+      "file": "props-types.md"
+    },
+    {
+      "key": "union",
+      "type": "quiz",
+      "title": "Зачем объединение строк",
+      "question": "Prop описан как `status: \"new\" | \"done\"`. Чем это лучше, чем `status: string`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Значение будет проверено в браузере",
+          "correct": false,
+          "explanation": "При работе типов нет, сервер может прислать что угодно."
+        },
+        {
+          "text": "React станет быстрее сравнивать props",
+          "correct": false,
+          "explanation": "Типы на скорость не влияют, в сборке их нет."
+        },
+        {
+          "text": "Опечатку вроде `\"dnoe\"` TypeScript найдёт до запуска",
+          "correct": true,
+          "explanation": "К тому же редактор подскажет допустимые значения."
+        },
+        {
+          "text": "Prop станет необязательным",
+          "correct": false,
+          "explanation": "Для этого нужен знак вопроса: `status?`."
+        }
+      ]
+    },
+    {
+      "key": "typed-badge",
+      "type": "code",
+      "title": "Кнопка с типами",
+      "file": "typed-badge.md",
+      "starter": "typed-badge.start.jsx",
+      "solution": "typed-badge.solution.jsx",
+      "hints": [
+        "Необязательное поле помечают вопросительным знаком: `currency?: \"RUB\" | \"EUR\"`.",
+        "Знак валюты удобно взять из объекта по ключу."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "typed-badge.test.jsx"
+      }
+    }
+  ]
+}

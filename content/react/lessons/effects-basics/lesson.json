@@ -1,0 +1,58 @@
+{
+  "title": "Эффект: связь с внешним миром",
+  "summary": "useEffect выполняет код после обновления экрана, чтобы согласовать с ним что-то снаружи.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "effect",
+      "type": "theory",
+      "title": "Когда рендера и обработчиков мало",
+      "file": "effect.md"
+    },
+    {
+      "key": "run-count",
+      "type": "quiz",
+      "title": "Сколько раз сработает",
+      "question": "Эффект записан как `useEffect(() => { log(\"старт\"); }, [userId])`. Компонент показан с `userId` равным 1, затем два раза обновился с тем же `userId`, затем `userId` стал 2. Сколько раз выполнится эффект в собранной версии?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Три",
+          "correct": false,
+          "explanation": "Обновления с прежним `userId` эффект пропускает."
+        },
+        {
+          "text": "Два",
+          "correct": true,
+          "explanation": "После первого показа и после смены `userId`."
+        },
+        {
+          "text": "Четыре",
+          "correct": false,
+          "explanation": "Столько раз сработал бы эффект без массива зависимостей."
+        },
+        {
+          "text": "Один",
+          "correct": false,
+          "explanation": "Одного хватило бы при пустом массиве зависимостей."
+        }
+      ]
+    },
+    {
+      "key": "title",
+      "type": "code",
+      "title": "Заголовок вкладки",
+      "file": "title.md",
+      "starter": "title.start.jsx",
+      "solution": "title.solution.jsx",
+      "hints": [
+        "Внутри эффекта присвойте `document.title` значение тернарного оператора.",
+        "Эффект читает `playing` и `track`, значит, обе переменные должны быть в массиве."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "title.test.jsx"
+      }
+    }
+  ]
+}

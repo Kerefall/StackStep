@@ -1,0 +1,59 @@
+{
+  "title": "Практика: надёжная загрузка",
+  "summary": "Suspense, use и граница ошибок вместе: ожидание, сбой и повтор.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "retry",
+      "type": "theory",
+      "title": "Повтор — это новый промис",
+      "file": "retry.md"
+    },
+    {
+      "key": "order-b",
+      "type": "quiz",
+      "title": "Кто что покажет",
+      "question": "Граница ошибок снаружи, `Suspense` внутри, в нём компонент с `use(promise)`. Промис отклонён. Что увидит пользователь?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только заглушку `Suspense`, навсегда",
+          "correct": false,
+          "explanation": "Отказ завершает ожидание, `use` бросает ошибку."
+        },
+        {
+          "text": "Пустую страницу",
+          "correct": false,
+          "explanation": "Так было бы без границы ошибок."
+        },
+        {
+          "text": "Сначала заглушку `Suspense`, потом запасную разметку границы ошибок",
+          "correct": true,
+          "explanation": "Пока промис ждёт, работает `Suspense`, после отказа — граница ошибок."
+        },
+        {
+          "text": "Сразу запасную разметку, без заглушки",
+          "correct": false,
+          "explanation": "До отказа исход неизвестен, и React ждёт."
+        }
+      ]
+    },
+    {
+      "key": "loader",
+      "type": "code",
+      "title": "Галерея с повтором",
+      "file": "loader.md",
+      "starter": "loader.start.jsx",
+      "solution": "loader.solution.jsx",
+      "hints": [
+        "`Photos` читает `use(promise)` и выводит список.",
+        "Промис храните в состоянии: `useState(() => load())`.",
+        "В `retry` создайте новый промис и смените `key` границы, увеличив счётчик попыток."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "loader.test.jsx"
+      }
+    }
+  ]
+}

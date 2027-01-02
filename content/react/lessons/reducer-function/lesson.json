@@ -1,0 +1,58 @@
+{
+  "title": "Редьюсер: правила в одном месте",
+  "summary": "Функция получает состояние и действие, а возвращает новое состояние.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "reducer",
+      "type": "theory",
+      "title": "Состояние плюс действие",
+      "file": "reducer.md"
+    },
+    {
+      "key": "pure-reducer",
+      "type": "quiz",
+      "title": "Ошибка в редьюсере",
+      "question": "Что не так с веткой?\n\n```js\ncase \"toggled\":\n  state.done = !state.done;\n  return state;\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Тип действия нужно писать заглавными буквами",
+          "correct": false,
+          "explanation": "Это всего лишь договорённость, имя может быть любым."
+        },
+        {
+          "text": "Редьюсер не должен ничего возвращать",
+          "correct": false,
+          "explanation": "Возвращаемое значение и есть новое состояние."
+        },
+        {
+          "text": "После `return` не хватает `break`",
+          "correct": false,
+          "explanation": "`return` уже завершает функцию, `break` не нужен."
+        },
+        {
+          "text": "Она меняет прежнее состояние и возвращает тот же объект",
+          "correct": true,
+          "explanation": "React не увидит изменений. Нужно `return { ...state, done: !state.done }`."
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "type": "code",
+      "title": "Редьюсер плеера",
+      "file": "player.md",
+      "starter": "player.start.jsx",
+      "solution": "player.solution.jsx",
+      "hints": [
+        "Начните со `switch (action.type)`, в каждой ветке `return { ...state, … }`.",
+        "Ограничить число можно так: `Math.min(100, Math.max(0, value))`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "player.test.jsx"
+      }
+    }
+  ]
+}

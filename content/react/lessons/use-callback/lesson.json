@@ -1,0 +1,59 @@
+{
+  "title": "Запоминаем функцию",
+  "summary": "useCallback сохраняет ссылку на обработчик, чтобы memo мог сработать.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "callback",
+      "type": "theory",
+      "title": "Стабильная функция",
+      "file": "callback.md"
+    },
+    {
+      "key": "alone",
+      "type": "quiz",
+      "title": "Есть ли польза",
+      "question": "`const handleClick = useCallback(() => setOpen(true), []);` и дальше `<button onClick={handleClick}>`. Что даёт хук?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего заметного: обычной кнопке стабильная ссылка не нужна",
+          "correct": true,
+          "explanation": "Сравнивать props здесь некому."
+        },
+        {
+          "text": "Функция создастся только один раз за всё время",
+          "correct": false,
+          "explanation": "JavaScript создаёт её при каждом рендере, хук возвращает прежнюю."
+        },
+        {
+          "text": "Клик будет обрабатываться быстрее",
+          "correct": false,
+          "explanation": "Скорость вызова не меняется."
+        },
+        {
+          "text": "Кнопка перестанет обновляться",
+          "correct": false,
+          "explanation": "`button` — встроенный элемент, React сравнит его атрибуты в любом случае."
+        }
+      ]
+    },
+    {
+      "key": "rows",
+      "type": "code",
+      "title": "Обновляется одна строка",
+      "file": "rows.md",
+      "starter": "rows.start.jsx",
+      "solution": "rows.solution.jsx",
+      "hints": [
+        "Причин две: функция новая при каждом рендере, и `map` копирует все задачи.",
+        "Оберните обработчик в `useCallback` и считайте от прежнего состояния, тогда зависимостей не останется.",
+        "Неизменённые задачи возвращайте как есть: `task.id === id ? {…} : task`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "rows.test.jsx"
+      }
+    }
+  ]
+}

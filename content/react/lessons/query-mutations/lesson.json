@@ -1,0 +1,58 @@
+{
+  "title": "Изменяем данные и обновляем кеш",
+  "summary": "useMutation отправляет изменение, invalidateQueries просит перечитать список.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "mutation",
+      "type": "theory",
+      "title": "Мутация",
+      "file": "mutation.md"
+    },
+    {
+      "key": "invalidate",
+      "type": "quiz",
+      "title": "Что перезагрузится",
+      "question": "Вызвано `invalidateQueries({ queryKey: [\"todos\"] })`. На экране запрос `[\"todos\", \"active\"]`, в кеше ещё лежит `[\"todos\", \"done\"]`, он сейчас не показан. Что произойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Первый загрузится сразу, второй — при следующем показе",
+          "correct": true,
+          "explanation": "Оба помечены устаревшими, но невидимый запрос ждёт."
+        },
+        {
+          "text": "Ничего: ни один ключ не равен `[\"todos\"]`",
+          "correct": false,
+          "explanation": "Сравнивается начало ключа, точное совпадение не нужно."
+        },
+        {
+          "text": "Оба удалятся из кеша",
+          "correct": false,
+          "explanation": "Данные остаются и показываются, пока идёт обновление."
+        },
+        {
+          "text": "Загрузятся оба сразу",
+          "correct": false,
+          "explanation": "По умолчанию перечитываются только активные запросы."
+        }
+      ]
+    },
+    {
+      "key": "mutation-task",
+      "type": "code",
+      "title": "Добавление в список",
+      "file": "mutation-task.md",
+      "starter": "mutation-task.start.jsx",
+      "solution": "mutation-task.solution.jsx",
+      "hints": [
+        "`useMutation({ mutationFn: (text) => addNote(text), onSuccess: … })` возвращает `mutate`, `isPending`, `isError`.",
+        "В `onSuccess` верните `queryClient.invalidateQueries({ queryKey: [\"notes\"] })`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mutation-task.test.jsx"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Несрочные обновления",
+  "summary": "useTransition сохраняет отзывчивость и старый экран, пока готовится новый.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "transition",
+      "type": "theory",
+      "title": "Срочное и несрочное",
+      "file": "transition.md"
+    },
+    {
+      "key": "urgent",
+      "type": "quiz",
+      "title": "Что сделать переходом",
+      "question": "В поле вводят запрос, под ним перерисовывается таблица на десять тысяч строк, и ввод подтормаживает. Как применить переход?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Обернуть только обновление поля",
+          "correct": false,
+          "explanation": "Тогда тормозить будет как раз то, что должно быть быстрым."
+        },
+        {
+          "text": "Текст поля обновлять сразу, а фильтр таблицы — внутри `startTransition`",
+          "correct": true,
+          "explanation": "Ввод остаётся мгновенным, а таблица догонит."
+        },
+        {
+          "text": "Сделать таблицу ленивой через `lazy`",
+          "correct": false,
+          "explanation": "Это ускорит загрузку кода, но не рендер строк."
+        },
+        {
+          "text": "Обернуть в `startTransition` оба обновления",
+          "correct": false,
+          "explanation": "Поле тоже станет несрочным, и буквы появятся с задержкой."
+        }
+      ]
+    },
+    {
+      "key": "save",
+      "type": "code",
+      "title": "Асинхронное действие",
+      "file": "save.md",
+      "starter": "save.start.jsx",
+      "solution": "save.solution.jsx",
+      "hints": [
+        "`const [isPending, startTransition] = useTransition()` — флаг ожидания React ведёт сам.",
+        "Передайте асинхронную функцию: `startTransition(async () => { await save(); … })`.",
+        "После `await` увеличьте счётчик внутри ещё одного `startTransition`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "save.test.jsx"
+      }
+    }
+  ]
+}

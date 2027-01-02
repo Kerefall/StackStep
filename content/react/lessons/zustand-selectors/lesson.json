@@ -1,0 +1,58 @@
+{
+  "title": "Подписка только на нужное",
+  "summary": "Селектор решает, когда компонент обновится.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "selectors",
+      "type": "theory",
+      "title": "Точные селекторы",
+      "file": "selectors.md"
+    },
+    {
+      "key": "selector-choice",
+      "type": "quiz",
+      "title": "Какой селектор точнее",
+      "question": "Значку в шапке нужно показать число товаров. Какой вариант обновит его только при изменении этого числа?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`useCart((s) => s.items.length)`",
+          "correct": true,
+          "explanation": "Результат — число. Смена названия товара его не изменит."
+        },
+        {
+          "text": "`useCart((s) => ({ n: s.items.length })).n`",
+          "correct": false,
+          "explanation": "Каждый раз новый объект, такой селектор приведёт к ошибке."
+        },
+        {
+          "text": "`useCart().items.length`",
+          "correct": false,
+          "explanation": "Без селектора компонент подписан на всё хранилище."
+        },
+        {
+          "text": "`useCart((s) => s.items).length`",
+          "correct": false,
+          "explanation": "Подписка идёт на весь массив, а он новый при любом изменении товара."
+        }
+      ]
+    },
+    {
+      "key": "precise",
+      "type": "code",
+      "title": "Лишние обновления",
+      "file": "precise.md",
+      "starter": "precise.start.jsx",
+      "solution": "precise.solution.jsx",
+      "hints": [
+        "Передайте хуку селектор, который возвращает ровно то, что нужно компоненту.",
+        "`Badge` нужно число: `useCart((state) => state.items.length)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "precise.test.jsx"
+      }
+    }
+  ]
+}

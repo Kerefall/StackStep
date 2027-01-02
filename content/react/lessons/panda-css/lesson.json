@@ -1,0 +1,71 @@
+{
+  "title": "Panda CSS и стили в JavaScript",
+  "summary": "Стили пишут объектами, а в CSS они превращаются при сборке.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "css-in-js",
+      "type": "theory",
+      "title": "От styled-components к сборке",
+      "file": "css-in-js.md"
+    },
+    {
+      "key": "build-time",
+      "type": "quiz",
+      "title": "Когда создаётся CSS",
+      "question": "Чем Panda CSS отличается от Emotion и styled-components?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Она требует писать стили в отдельных файлах `.css`",
+          "correct": false,
+          "explanation": "Стили описывают объектами в коде."
+        },
+        {
+          "text": "Она не поддерживает варианты компонентов",
+          "correct": false,
+          "explanation": "Для вариантов есть функция `cva`."
+        },
+        {
+          "text": "Она создаёт CSS при сборке, а не во время работы страницы",
+          "correct": true,
+          "explanation": "Браузер получает готовый файл стилей."
+        },
+        {
+          "text": "Она работает без шага сборки",
+          "correct": false,
+          "explanation": "Сборка как раз обязательна."
+        }
+      ]
+    },
+    {
+      "key": "styled-legacy",
+      "type": "quiz",
+      "title": "Что делать со styled-components",
+      "question": "Большой рабочий проект написан на styled-components. Как поступить разумно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Добавить рядом ещё три подхода к стилям",
+          "correct": false,
+          "explanation": "Разнобой усложнит поддержку."
+        },
+        {
+          "text": "Удалить библиотеку: React 19 с ней не запускается",
+          "correct": false,
+          "explanation": "Запускается, вопрос лишь в выборе для будущего."
+        },
+        {
+          "text": "Оставить как есть, а для нового проекта выбрать другой инструмент",
+          "correct": true,
+          "explanation": "Библиотека поддерживается, срочной причины переписывать нет."
+        },
+        {
+          "text": "Немедленно переписать все компоненты",
+          "correct": false,
+          "explanation": "Это дорого и рискованно, а пользы пользователи не заметят."
+        }
+      ]
+    }
+  ]
+}

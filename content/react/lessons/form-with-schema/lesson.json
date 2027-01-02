@@ -1,0 +1,58 @@
+{
+  "title": "Форма и схема вместе",
+  "summary": "zodResolver передаёт правила из схемы в React Hook Form.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "resolver",
+      "type": "theory",
+      "title": "Одна схема на всё",
+      "file": "resolver.md"
+    },
+    {
+      "key": "refine-path",
+      "type": "quiz",
+      "title": "Зачем path",
+      "question": "Что будет, если в `refine` для совпадения паролей не указать `path`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Схема не скомпилируется",
+          "correct": false,
+          "explanation": "`path` необязателен."
+        },
+        {
+          "text": "Проверка не выполнится",
+          "correct": false,
+          "explanation": "Она выполнится, и форма не отправится."
+        },
+        {
+          "text": "Ошибка не привяжется к полю `repeat`, и `errors.repeat` останется пустым",
+          "correct": true,
+          "explanation": "Она попадёт в корень формы, и под полем ничего не появится."
+        },
+        {
+          "text": "Ошибка появится у обоих полей",
+          "correct": false,
+          "explanation": "Zod не угадывает, какие поля вы сравнивали."
+        }
+      ]
+    },
+    {
+      "key": "rhf-zod",
+      "type": "code",
+      "title": "Смена пароля",
+      "file": "rhf-zod.md",
+      "starter": "rhf-zod.start.jsx",
+      "solution": "rhf-zod.solution.jsx",
+      "hints": [
+        "Передайте в `useForm` настройку `resolver: zodResolver(schema)`.",
+        "К схеме объекта добавьте `.refine(…, { path: [\"repeat\"], message: \"…\" })`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "rhf-zod.test.jsx"
+      }
+    }
+  ]
+}

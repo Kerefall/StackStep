@@ -1,0 +1,30 @@
+{
+  "title": "Итоговый проект: логика привычек",
+  "summary": "Пишем редьюсер и вычисления трекера привычек отдельно от интерфейса.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "project",
+      "type": "theory",
+      "title": "Что мы строим",
+      "file": "project.md"
+    },
+    {
+      "key": "habits-reducer",
+      "type": "code",
+      "title": "Редьюсер и серия",
+      "file": "habits-reducer.md",
+      "starter": "habits-reducer.start.jsx",
+      "solution": "habits-reducer.solution.jsx",
+      "hints": [
+        "Редьюсер собирается из рецептов урока о массивах: spread, `map`, `filter`.",
+        "Для серии начните с сегодняшнего дня или, если он не отмечен, со вчерашнего и идите назад циклом.",
+        "`new Set(days)` избавит от забот о порядке чисел."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "habits-reducer.test.jsx"
+      }
+    }
+  ]
+}

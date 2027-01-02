@@ -1,0 +1,58 @@
+{
+  "title": "Данные вместе с маршрутом",
+  "summary": "Загрузчик маршрута получает данные до показа страницы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "loader",
+      "type": "theory",
+      "title": "loader и action",
+      "file": "loader.md"
+    },
+    {
+      "key": "loader-benefit",
+      "type": "quiz",
+      "title": "Зачем загрузчик",
+      "question": "Что выигрывает страница, если перенести загрузку из `useEffect` в `loader`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Страница может обойтись без обработки ошибок",
+          "correct": false,
+          "explanation": "Ошибки остаются, их показывает `ErrorBoundary` маршрута."
+        },
+        {
+          "text": "Данные сохраняются между перезагрузками",
+          "correct": false,
+          "explanation": "Загрузчик выполнится снова, это не хранилище."
+        },
+        {
+          "text": "Сервер отвечает быстрее",
+          "correct": false,
+          "explanation": "Время ответа прежнее, раньше лишь начинается запрос."
+        },
+        {
+          "text": "Запрос начинается при переходе, а компонент сразу получает готовые данные",
+          "correct": true,
+          "explanation": "Не нужны состояния загрузки и защита от гонок внутри компонента."
+        }
+      ]
+    },
+    {
+      "key": "loader-task",
+      "type": "code",
+      "title": "Загрузчик заметки",
+      "file": "loader-task.md",
+      "starter": "loader-task.start.jsx",
+      "solution": "loader-task.solution.jsx",
+      "hints": [
+        "Загрузчик: `loader: ({ params }) => loadNote(params.id)`.",
+        "`NotePage` получает данные из `useLoaderData()`, а компонент для ошибки указывают в `ErrorBoundary`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "loader-task.test.jsx"
+      }
+    }
+  ]
+}

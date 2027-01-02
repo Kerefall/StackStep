@@ -1,0 +1,58 @@
+{
+  "title": "Результат и ожидание действия",
+  "summary": "useActionState хранит ответ действия и флаг ожидания.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "state",
+      "type": "theory",
+      "title": "Состояние из действия",
+      "file": "state.md"
+    },
+    {
+      "key": "arguments",
+      "type": "quiz",
+      "title": "Где данные формы",
+      "question": "Разработчик написал `useActionState(async (formData) => { formData.get(\"email\") … }, null)` и получил ошибку «Cannot read properties of null». Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Первым аргументом приходит прежнее состояние, здесь `null`",
+          "correct": true,
+          "explanation": "Нужна сигнатура `(previousState, formData)`."
+        },
+        {
+          "text": "`formData.get` работает только в `onSubmit`",
+          "correct": false,
+          "explanation": "`FormData` устроен одинаково везде."
+        },
+        {
+          "text": "Вместо `null` нужно передать пустой `FormData`",
+          "correct": false,
+          "explanation": "Второй аргумент хука — начальное состояние, к данным формы оно не относится."
+        },
+        {
+          "text": "Действие не может быть асинхронным",
+          "correct": false,
+          "explanation": "Может, для этого и нужен флаг ожидания."
+        }
+      ]
+    },
+    {
+      "key": "promo",
+      "type": "code",
+      "title": "Промокод",
+      "file": "promo.md",
+      "starter": "promo.start.jsx",
+      "solution": "promo.solution.jsx",
+      "hints": [
+        "Функция действия принимает `(previous, formData)` и возвращает новое состояние.",
+        "Вернуть удобно объект: результат проверки вместе с кодом. Начальное состояние — `null`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "promo.test.jsx"
+      }
+    }
+  ]
+}

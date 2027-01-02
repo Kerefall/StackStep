@@ -1,0 +1,87 @@
+{
+  "title": "Где создаётся страница",
+  "summary": "CSR, SSR и SSG отличаются тем, где и когда появляется HTML.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "modes",
+      "type": "theory",
+      "title": "Три места для рендера",
+      "file": "modes.md"
+    },
+    {
+      "key": "choose-mode",
+      "type": "quiz",
+      "title": "Подберите способ",
+      "question": "Документация библиотеки меняется раз в неделю, важны скорость и поиск. Какой способ подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "SSR при каждом запросе",
+          "correct": false,
+          "explanation": "Сработает, но сервер будет зря повторять одну и ту же работу."
+        },
+        {
+          "text": "Гидратация без HTML",
+          "correct": false,
+          "explanation": "Гидратация оживляет готовую разметку, без неё нечего оживлять."
+        },
+        {
+          "text": "SSG: собрать страницы заранее",
+          "correct": true,
+          "explanation": "Содержимое одинаково для всех и меняется редко, готовый HTML отдаётся мгновенно."
+        },
+        {
+          "text": "CSR",
+          "correct": false,
+          "explanation": "Первый экран появится позже, а поиску достанется почти пустая страница."
+        }
+      ]
+    },
+    {
+      "key": "mismatch",
+      "type": "quiz",
+      "title": "Ошибка гидратации",
+      "question": "Компонент выводит `<p>{new Date().toLocaleTimeString()}</p>` и при SSR вызывает предупреждение о несовпадении. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нужно добавить `useMemo`",
+          "correct": false,
+          "explanation": "Он не сделает значения на сервере и в браузере одинаковыми."
+        },
+        {
+          "text": "Время на сервере и в браузере разное, и разметка отличается",
+          "correct": true,
+          "explanation": "Время нужно получить после появления, в эффекте."
+        },
+        {
+          "text": "Сервер не умеет работать с датами",
+          "correct": false,
+          "explanation": "Умеет, но его значение уже устарело к моменту гидратации."
+        },
+        {
+          "text": "Не хватает `key` у абзаца",
+          "correct": false,
+          "explanation": "Ключ к совпадению текста отношения не имеет."
+        }
+      ]
+    },
+    {
+      "key": "client-only",
+      "type": "code",
+      "title": "Дата без расхождений",
+      "file": "client-only.md",
+      "starter": "client-only.start.jsx",
+      "solution": "client-only.solution.jsx",
+      "hints": [
+        "Храните отформатированный текст в состоянии, сначала там `null`.",
+        "Эффект вызывает `setText(format(timestamp))`, а до него показан `toISOString()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "client-only.test.jsx"
+      }
+    }
+  ]
+}

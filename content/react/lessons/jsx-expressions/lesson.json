@@ -1,0 +1,59 @@
+{
+  "title": "Данные внутри разметки",
+  "summary": "Фигурные скобки подставляют в JSX любое выражение JavaScript.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "braces",
+      "type": "theory",
+      "title": "Фигурные скобки",
+      "file": "braces.md"
+    },
+    {
+      "key": "values",
+      "type": "quiz",
+      "title": "Что появится на странице",
+      "question": "Что покажет `<p>{[1, 2].length}{true}{null}</p>`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ошибку: `null` нельзя выводить",
+          "correct": false,
+          "explanation": "`null` — допустимое содержимое, оно означает «ничего»."
+        },
+        {
+          "text": "`2`",
+          "correct": true,
+          "explanation": "Число выводится, а `true` и `null` React пропускает."
+        },
+        {
+          "text": "`1, 2`",
+          "correct": false,
+          "explanation": "В скобках вычисляется `length`, а не сам массив."
+        },
+        {
+          "text": "`2truenull`",
+          "correct": false,
+          "explanation": "Логические значения и `null` не превращаются в текст."
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "type": "code",
+      "title": "Карточка товара",
+      "file": "product.md",
+      "starter": "product.start.jsx",
+      "solution": "product.solution.jsx",
+      "hints": [
+        "Название подставляется так: `<h2>{product.title}</h2>`.",
+        "Скидку удобно посчитать до `return` и сохранить в константу.",
+        "Формула: `Math.round(product.price * (1 - product.discount / 100))`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "product.test.jsx"
+      }
+    }
+  ]
+}

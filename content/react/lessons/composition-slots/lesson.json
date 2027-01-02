@@ -1,0 +1,58 @@
+{
+  "title": "Композиция вместо десятка props",
+  "summary": "Вместо множества настроек компонент принимает готовые куски разметки.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "slots",
+      "type": "theory",
+      "title": "Слоты",
+      "file": "slots.md"
+    },
+    {
+      "key": "flags",
+      "type": "quiz",
+      "title": "Признак для композиции",
+      "question": "`Modal` принимает `showCloseButton`, `showHelpLink`, `helpLinkText`, `footerAlign`, `footerButtonText`. Какое изменение сделает его гибче?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Добавить `secondFooterButtonText` для редких случаев",
+          "correct": false,
+          "explanation": "Это продолжение той же проблемы."
+        },
+        {
+          "text": "Создать копию `ModalWithHelp` и править её отдельно",
+          "correct": false,
+          "explanation": "Две копии придётся менять вместе."
+        },
+        {
+          "text": "Заменить настройки подвала одним prop `footer`, куда передают разметку",
+          "correct": true,
+          "explanation": "Вызывающий соберёт любой подвал, а `Modal` отвечает лишь за место."
+        },
+        {
+          "text": "Унаследовать `HelpModal` от `Modal` через классы",
+          "correct": false,
+          "explanation": "В React так не делают, композиция решает задачу проще."
+        }
+      ]
+    },
+    {
+      "key": "media",
+      "type": "code",
+      "title": "Строка списка со слотами",
+      "file": "media.md",
+      "starter": "media.start.jsx",
+      "solution": "media.solution.jsx",
+      "hints": [
+        "Показывайте обёртку слота через `&&`, сравнивая prop с `null`.",
+        "В `after` передаётся обычный JSX: `after={<button>Позвонить</button>}`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "media.test.jsx"
+      }
+    }
+  ]
+}

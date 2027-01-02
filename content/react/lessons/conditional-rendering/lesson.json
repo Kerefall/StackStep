@@ -1,0 +1,58 @@
+{
+  "title": "Показываем по условию",
+  "summary": "if, тернарный оператор и && выбирают, что попадёт на страницу.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "ways",
+      "type": "theory",
+      "title": "Три способа выбрать разметку",
+      "file": "ways.md"
+    },
+    {
+      "key": "zero",
+      "type": "quiz",
+      "title": "Лишний ноль",
+      "question": "На странице пустой корзины появился символ `0`. Какая строка виновата?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`{count ? <p>Товаров: {count}</p> : null}`",
+          "correct": false,
+          "explanation": "При нуле выбирается `null`, на странице пусто."
+        },
+        {
+          "text": "`{count && <p>Товаров: {count}</p>}`",
+          "correct": true,
+          "explanation": "При `count` равном 0 выражение равно `0`, и React его печатает. Нужно `count > 0 && …`."
+        },
+        {
+          "text": "`{count > 0 && <p>Товаров: {count}</p>}`",
+          "correct": false,
+          "explanation": "Слева `false`, а его React не выводит."
+        },
+        {
+          "text": "`{Boolean(count) && <p>Товаров: {count}</p>}`",
+          "correct": false,
+          "explanation": "Ноль превращён в `false`, вывода не будет."
+        }
+      ]
+    },
+    {
+      "key": "order-status",
+      "type": "code",
+      "title": "Статус заказа",
+      "file": "order-status.md",
+      "starter": "order-status.start.jsx",
+      "solution": "order-status.solution.jsx",
+      "hints": [
+        "Два ранних `return` для двух известных статусов, в конце `return null`.",
+        "Строку с трек-номером добавьте через `trackNumber && <p>…</p>`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "order-status.test.jsx"
+      }
+    }
+  ]
+}

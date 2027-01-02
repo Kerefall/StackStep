@@ -1,0 +1,59 @@
+{
+  "title": "Практика: меню действий",
+  "summary": "Собираем доступное выпадающее меню и видим, что делают библиотеки.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "menu",
+      "type": "theory",
+      "title": "Что должно уметь меню",
+      "file": "menu.md"
+    },
+    {
+      "key": "focus-return",
+      "type": "quiz",
+      "title": "Зачем возвращать фокус",
+      "question": "Меню закрылось, а фокус никуда не перенесли. Что почувствует человек с клавиатурой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Потеряет место: следующий Tab начнётся с начала страницы",
+          "correct": true,
+          "explanation": "Элемент с фокусом исчез, поэтому его нужно вернуть на кнопку."
+        },
+        {
+          "text": "Меню откроется снова",
+          "correct": false,
+          "explanation": "Без действия пользователя оно не откроется."
+        },
+        {
+          "text": "Страница перезагрузится",
+          "correct": false,
+          "explanation": "Потеря фокуса страницу не перезагружает."
+        },
+        {
+          "text": "Ничего, браузер сам вернёт фокус на кнопку",
+          "correct": false,
+          "explanation": "Браузер не знает, откуда открыли меню."
+        }
+      ]
+    },
+    {
+      "key": "menu-task",
+      "type": "code",
+      "title": "Меню действий",
+      "file": "menu-task.md",
+      "starter": "menu-task.start.jsx",
+      "solution": "menu-task.solution.jsx",
+      "hints": [
+        "Фокус при открытии ставит эффект с зависимостью `[open]`.",
+        "Закрытие вынесите в функцию `close`: она меняет состояние и вызывает `buttonRef.current.focus()`.",
+        "Индекс по кругу: `(index + step + length) % length`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "menu-task.test.jsx"
+      }
+    }
+  ]
+}

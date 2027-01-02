@@ -1,0 +1,59 @@
+{
+  "title": "Контекст вместо цепочки props",
+  "summary": "Значение доступно любому компоненту внутри, без передачи через каждый уровень.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "context",
+      "type": "theory",
+      "title": "Передаём сквозь уровни",
+      "file": "context.md"
+    },
+    {
+      "key": "nearest",
+      "type": "quiz",
+      "title": "Какое значение прочитает",
+      "question": "```jsx\n<LevelContext value={1}>\n  <LevelContext value={2}>\n    <Title />\n  </LevelContext>\n  <Footer />\n</LevelContext>\n```\n\nЧто получат `Title` и `Footer` через `useContext(LevelContext)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Оба — 1, потому что он первый",
+          "correct": false,
+          "explanation": "Для `Title` ближе внутренний поставщик."
+        },
+        {
+          "text": "`Title` — 2, `Footer` — 1",
+          "correct": true,
+          "explanation": "Каждый берёт значение у ближайшего поставщика выше себя."
+        },
+        {
+          "text": "`Title` — 3: значения складываются",
+          "correct": false,
+          "explanation": "Контекст ничего не складывает."
+        },
+        {
+          "text": "Оба — 2, потому что он последний",
+          "correct": false,
+          "explanation": "`Footer` лежит вне внутреннего поставщика."
+        }
+      ]
+    },
+    {
+      "key": "user",
+      "type": "code",
+      "title": "Имя пользователя",
+      "file": "user.md",
+      "starter": "user.start.jsx",
+      "solution": "user.solution.jsx",
+      "hints": [
+        "Импортируйте `createContext` и `useContext`, контекст создайте на верхнем уровне файла.",
+        "В `App`: `<UserContext value={user}><Page /></UserContext>`.",
+        "В `UserMenu` сначала обработайте случай, когда пользователя нет."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "user.test.jsx"
+      }
+    }
+  ]
+}

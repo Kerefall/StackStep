@@ -1,0 +1,239 @@
+{
+  "slug": "react",
+  "title": "React с нуля",
+  "description": "От первого компонента до уверенной работы с React 19: состояние, эффекты, формы, маршруты, данные с сервера, тесты и фреймворки. Короткие уроки, задачи проверяются прямо в браузере. Нужны основы JavaScript.",
+  "language": "react",
+  "level": "От основ до уверенного среднего",
+  "modules": [
+    {
+      "slug": "start",
+      "title": "Первые шаги",
+      "lessons": [
+        "what-is-react",
+        "first-component",
+        "jsx-rules",
+        "jsx-expressions",
+        "local-project",
+        "project-files",
+        "practice-business-card"
+      ]
+    },
+    {
+      "slug": "components",
+      "title": "Компоненты и props",
+      "lessons": [
+        "props-basics",
+        "props-defaults",
+        "children",
+        "conditional-rendering",
+        "lists",
+        "list-keys",
+        "pure-components",
+        "practice-catalog"
+      ]
+    },
+    {
+      "slug": "state",
+      "title": "События и состояние",
+      "lessons": [
+        "events",
+        "state-basics",
+        "state-updater",
+        "object-state",
+        "array-state",
+        "controlled-inputs",
+        "props-vs-state",
+        "lifting-state",
+        "practice-todo"
+      ]
+    },
+    {
+      "slug": "data-flow",
+      "title": "Рендер, редьюсер и контекст",
+      "lessons": [
+        "render-and-commit",
+        "reset-state",
+        "reducer-function",
+        "use-reducer",
+        "context-basics",
+        "context-provider",
+        "practice-cart"
+      ]
+    },
+    {
+      "slug": "effects",
+      "title": "Ref и эффекты",
+      "lessons": [
+        "use-ref",
+        "dom-refs",
+        "ref-as-prop",
+        "effects-basics",
+        "effect-cleanup",
+        "effect-deps",
+        "lifecycle",
+        "no-effect-needed",
+        "effect-event",
+        "effect-fetch",
+        "practice-pomodoro"
+      ]
+    },
+    {
+      "slug": "hooks-patterns",
+      "title": "Свои хуки и композиция",
+      "lessons": [
+        "hooks-rules",
+        "first-custom-hook",
+        "hook-with-effect",
+        "composition-slots",
+        "compound-components",
+        "render-props",
+        "higher-order-components",
+        "class-components",
+        "practice-storage-hook"
+      ]
+    },
+    {
+      "slug": "async-ui",
+      "title": "Порталы, ошибки и ожидание",
+      "lessons": [
+        "portals",
+        "error-boundaries",
+        "suspense-lazy",
+        "use-promise",
+        "transitions",
+        "deferred-value",
+        "activity-transitions",
+        "practice-gallery"
+      ]
+    },
+    {
+      "slug": "forms",
+      "title": "Формы",
+      "lessons": [
+        "form-data",
+        "form-validation",
+        "form-actions",
+        "use-action-state",
+        "form-status",
+        "optimistic",
+        "react-hook-form",
+        "zod-schema",
+        "form-with-schema",
+        "other-form-tools",
+        "practice-profile-form"
+      ]
+    },
+    {
+      "slug": "performance",
+      "title": "Производительность",
+      "lessons": [
+        "why-rerender",
+        "use-memo",
+        "use-callback",
+        "react-compiler",
+        "state-placement",
+        "practice-performance"
+      ]
+    },
+    {
+      "slug": "routing",
+      "title": "Маршруты",
+      "lessons": [
+        "router-basics",
+        "route-params",
+        "nested-routes",
+        "navigation-search",
+        "router-data",
+        "tanstack-router",
+        "practice-router"
+      ]
+    },
+    {
+      "slug": "global-state",
+      "title": "Общее состояние",
+      "lessons": [
+        "state-kinds",
+        "zustand-basics",
+        "zustand-selectors",
+        "jotai",
+        "mobx",
+        "choose-state",
+        "practice-zustand"
+      ]
+    },
+    {
+      "slug": "server-data",
+      "title": "Данные с сервера",
+      "lessons": [
+        "fetch-and-axios",
+        "query-basics",
+        "query-mutations",
+        "swr",
+        "rtk-query",
+        "graphql-clients",
+        "relay",
+        "practice-data"
+      ]
+    },
+    {
+      "slug": "ui",
+      "title": "Стили и библиотеки интерфейса",
+      "lessons": [
+        "styling-basics",
+        "css-modules",
+        "tailwind",
+        "panda-css",
+        "headless-components",
+        "radix-base-ui",
+        "aria-ark",
+        "mui-chakra",
+        "shadcn",
+        "practice-ui"
+      ]
+    },
+    {
+      "slug": "quality",
+      "title": "TypeScript и тесты",
+      "lessons": [
+        "typescript-props",
+        "typescript-hooks",
+        "testing-basics",
+        "testing-library",
+        "e2e-testing"
+      ]
+    },
+    {
+      "slug": "animation",
+      "title": "Анимация",
+      "lessons": [
+        "animation-basics",
+        "motion-library",
+        "react-spring",
+        "gsap"
+      ]
+    },
+    {
+      "slug": "platform",
+      "title": "Сервер, фреймворки и мобильные приложения",
+      "lessons": [
+        "rendering-modes",
+        "server-apis",
+        "server-components",
+        "nextjs-basics",
+        "server-functions",
+        "astro",
+        "react-router-framework",
+        "react-native",
+        "choose-framework"
+      ]
+    },
+    {
+      "slug": "final",
+      "title": "Итоговый проект",
+      "lessons": [
+        "final-logic",
+        "final-app"
+      ]
+    }
+  ]
+}

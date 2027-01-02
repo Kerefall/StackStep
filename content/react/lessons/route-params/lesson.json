@@ -1,0 +1,58 @@
+{
+  "title": "Данные из адреса",
+  "summary": "Часть пути с двоеточием превращается в параметр.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "params",
+      "type": "theory",
+      "title": "Динамическая часть пути",
+      "file": "params.md"
+    },
+    {
+      "key": "string-id",
+      "type": "quiz",
+      "title": "Товар не находится",
+      "question": "`products.find((p) => p.id === useParams().id)` возвращает `undefined` для адреса `/products/7`, хотя товар с `id: 7` есть. В чём главная ошибка сравнения?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Параметр содержит весь путь `/products/7`",
+          "correct": false,
+          "explanation": "В параметр попадает только помеченная часть."
+        },
+        {
+          "text": "`find` не работает с объектами",
+          "correct": false,
+          "explanation": "Работает, он вызывает колбэк для каждого элемента."
+        },
+        {
+          "text": "Параметр — строка `\"7\"`, а `id` — число",
+          "correct": true,
+          "explanation": "Строгое равенство разных типов ложно. К тому же хук нельзя вызывать внутри колбэка."
+        },
+        {
+          "text": "Нужно писать `:7` в адресе",
+          "correct": false,
+          "explanation": "Двоеточие нужно лишь в описании маршрута."
+        }
+      ]
+    },
+    {
+      "key": "course-page",
+      "type": "code",
+      "title": "Страница курса",
+      "file": "course-page.md",
+      "starter": "course-page.start.jsx",
+      "solution": "course-page.solution.jsx",
+      "hints": [
+        "`const { id } = useParams()`, затем `Number(id)` при поиске.",
+        "Адрес ссылки соберите шаблонной строкой: ``to={`/courses/${course.id}`}``."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "course-page.test.jsx"
+      }
+    }
+  ]
+}

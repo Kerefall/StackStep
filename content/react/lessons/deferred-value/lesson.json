@@ -1,0 +1,58 @@
+{
+  "title": "Отстающая копия значения",
+  "summary": "useDeferredValue позволяет тяжёлой части экрана догонять ввод.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "deferred",
+      "type": "theory",
+      "title": "Когда set вам не принадлежит",
+      "file": "deferred.md"
+    },
+    {
+      "key": "compare",
+      "type": "quiz",
+      "title": "Задержка или отложенное значение",
+      "question": "Нужно уменьшить число запросов к серверу при вводе. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`useTransition` вокруг обновления поля",
+          "correct": false,
+          "explanation": "Поле начнёт отставать, а запросы останутся."
+        },
+        {
+          "text": "`useDeferredValue`",
+          "correct": false,
+          "explanation": "Он откладывает рендер, но значение всё равно пройдёт почти через каждую букву, и запросов меньше не станет."
+        },
+        {
+          "text": "Задержку по таймеру, как в `useDebouncedValue`",
+          "correct": true,
+          "explanation": "Запрос уйдёт один раз, после паузы в наборе."
+        },
+        {
+          "text": "`memo` вокруг поля ввода",
+          "correct": false,
+          "explanation": "На запросы это не влияет."
+        }
+      ]
+    },
+    {
+      "key": "stale",
+      "type": "code",
+      "title": "Пометка об обновлении",
+      "file": "stale.md",
+      "starter": "stale.start.jsx",
+      "solution": "stale.solution.jsx",
+      "hints": [
+        "`const deferredQuery = useDeferredValue(query)`, в список передайте именно его.",
+        "Сравнение `query !== deferredQuery` покажет, что список ещё догоняет."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "stale.test.jsx"
+      }
+    }
+  ]
+}

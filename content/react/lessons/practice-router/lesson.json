@@ -1,0 +1,59 @@
+{
+  "title": "Практика: мини-магазин с адресами",
+  "summary": "Вложенные маршруты, параметры, поиск и переход из кода вместе.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "guard",
+      "type": "theory",
+      "title": "Закрытые страницы",
+      "file": "guard.md"
+    },
+    {
+      "key": "guard-security",
+      "type": "quiz",
+      "title": "Надёжна ли проверка",
+      "question": "`RequireUser` переадресует гостей со страницы заказов. Достаточно ли этого, чтобы защитить данные?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет, нужна ещё проверка в `useEffect`",
+          "correct": false,
+          "explanation": "Это тоже код в браузере, надёжнее не станет."
+        },
+        {
+          "text": "Да, компонент `Orders` не загрузится",
+          "correct": false,
+          "explanation": "Его код может быть в общей сборке, а запрос легко отправить вручную."
+        },
+        {
+          "text": "Да, если указан `replace`",
+          "correct": false,
+          "explanation": "`replace` влияет только на историю переходов."
+        },
+        {
+          "text": "Нет, сервер обязан сам проверять права при каждом запросе",
+          "correct": true,
+          "explanation": "Всё, что выполняется в браузере, пользователь может изменить."
+        }
+      ]
+    },
+    {
+      "key": "shop-router",
+      "type": "code",
+      "title": "Мини-магазин",
+      "file": "shop-router.md",
+      "starter": "shop-router.start.jsx",
+      "solution": "shop-router.solution.jsx",
+      "hints": [
+        "Рамка — маршрут без `path` с `element={<Layout />}` и `<Outlet />` внутри.",
+        "В `handleBuy` сначала вызовите `onBuy(product)`, затем `navigate(\"/orders\")`.",
+        "Закрытый маршрут вложите в ещё один, который выводит `<Outlet />` или `<Navigate to=\"/login\" replace />`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "shop-router.test.jsx"
+      }
+    }
+  ]
+}

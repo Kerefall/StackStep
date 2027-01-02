@@ -1,0 +1,71 @@
+{
+  "title": "React Aria и Ark UI",
+  "summary": "Ещё два подхода к доступным компонентам: от Adobe и от авторов Chakra.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "aria",
+      "type": "theory",
+      "title": "React Aria и Ark UI",
+      "file": "aria.md"
+    },
+    {
+      "key": "pick-aria",
+      "type": "quiz",
+      "title": "Приложение для многих стран",
+      "question": "Сервис бронирования: выбор дат в разных календарях, касание и клавиатура, строгие требования доступности. С чего начать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "С CSS Modules",
+          "correct": false,
+          "explanation": "Это способ писать стили, поведения он не даёт."
+        },
+        {
+          "text": "С React Aria",
+          "correct": true,
+          "explanation": "Календари, языки и способы ввода — её сильная сторона."
+        },
+        {
+          "text": "С Framer Motion",
+          "correct": false,
+          "explanation": "Это библиотека анимации."
+        },
+        {
+          "text": "С собственного календаря на `div`",
+          "correct": false,
+          "explanation": "Повторить такой объём проверок самостоятельно очень трудно."
+        }
+      ]
+    },
+    {
+      "key": "pick-ark",
+      "type": "quiz",
+      "title": "Особенность Ark UI",
+      "question": "Компания поддерживает продукты на React и Vue. Чем ей интересен Ark UI?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он не требует JavaScript",
+          "correct": false,
+          "explanation": "Поведение компонентов работает на JavaScript."
+        },
+        {
+          "text": "Одинаковые компоненты есть для обоих фреймворков",
+          "correct": true,
+          "explanation": "Поведение описано отдельно от фреймворка."
+        },
+        {
+          "text": "В нём уже задан дизайн Google",
+          "correct": false,
+          "explanation": "Ark UI не задаёт внешний вид."
+        },
+        {
+          "text": "Он автоматически переводит код с Vue на React",
+          "correct": false,
+          "explanation": "Такого он не делает."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Хук с эффектом внутри",
+  "summary": "Прячем подписку и таймер за понятным именем.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "debounce",
+      "type": "theory",
+      "title": "useDebouncedValue",
+      "file": "debounce.md"
+    },
+    {
+      "key": "typing",
+      "type": "quiz",
+      "title": "Сколько обновлений",
+      "question": "Задержка 300 мс. Пользователь вводит «чай» по букве каждые 100 мс и останавливается. Сколько раз изменится `debouncedQuery`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сразу при первой букве, затем ещё раз в конце",
+          "correct": false,
+          "explanation": "Первое изменение тоже ждёт своей паузы, и его отменяет вторая буква."
+        },
+        {
+          "text": "Ни разу, потому что таймеры отменены",
+          "correct": false,
+          "explanation": "Последний таймер отменять некому, он сработает."
+        },
+        {
+          "text": "Три раза, каждый с опозданием 300 мс",
+          "correct": false,
+          "explanation": "Так было бы без `clearTimeout`."
+        },
+        {
+          "text": "Один раз, через 300 мс после последней буквы",
+          "correct": true,
+          "explanation": "Первые два таймера отменит очистка."
+        }
+      ]
+    },
+    {
+      "key": "key-hook",
+      "type": "code",
+      "title": "Хук для клавиши",
+      "file": "key-hook.md",
+      "starter": "key-hook.start.jsx",
+      "solution": "key-hook.solution.jsx",
+      "hints": [
+        "Внутри `useEffect` объявите обработчик, подпишитесь и верните отписку.",
+        "В зависимостях — `key` и `onPress`: тогда новая функция заменит старую."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "key-hook.test.jsx"
+      }
+    }
+  ]
+}

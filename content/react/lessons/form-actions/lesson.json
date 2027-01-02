@@ -1,0 +1,58 @@
+{
+  "title": "Действие формы",
+  "summary": "В React 19 форме передают функцию в action, а React сам ведёт переход.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "action",
+      "type": "theory",
+      "title": "action вместо onSubmit",
+      "file": "action.md"
+    },
+    {
+      "key": "reset",
+      "type": "quiz",
+      "title": "Что станет с полем",
+      "question": "Форма с `action={save}` и полем `<input name=\"title\" defaultValue=\"Без названия\" />`. Пользователь ввёл «Отчёт», `save` успешно завершилась. Что в поле?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Без названия`",
+          "correct": true,
+          "explanation": "После успешного действия React сбрасывает неуправляемые поля к начальному значению."
+        },
+        {
+          "text": "Страница перезагрузится",
+          "correct": false,
+          "explanation": "React сам предотвращает обычную отправку."
+        },
+        {
+          "text": "Пусто",
+          "correct": false,
+          "explanation": "Сброс возвращает `defaultValue`, а не пустую строку."
+        },
+        {
+          "text": "`Отчёт`",
+          "correct": false,
+          "explanation": "Так было бы с `onSubmit` без ручного сброса."
+        }
+      ]
+    },
+    {
+      "key": "guestbook",
+      "type": "code",
+      "title": "Гостевая книга",
+      "file": "guestbook.md",
+      "starter": "guestbook.start.jsx",
+      "solution": "guestbook.solution.jsx",
+      "hints": [
+        "Функция для `action` получает `FormData`: читайте `formData.get(\"name\")`.",
+        "Добавляйте от прежнего состояния: `setEntries((current) => [entry, ...current])`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "guestbook.test.jsx"
+      }
+    }
+  ]
+}

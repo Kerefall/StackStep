@@ -1,0 +1,58 @@
+{
+  "title": "Реагируем на действия",
+  "summary": "Обработчик передают в onClick как функцию, а не вызывают.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "handlers",
+      "type": "theory",
+      "title": "Обработчики событий",
+      "file": "handlers.md"
+    },
+    {
+      "key": "call",
+      "type": "quiz",
+      "title": "Клик срабатывает сам",
+      "question": "Сообщение «Удалено» появляется сразу при открытии страницы, без клика. Код: `<button onClick={showMessage(\"Удалено\")}>Удалить</button>`. Как исправить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`onClick=\"showMessage('Удалено')\"`",
+          "correct": false,
+          "explanation": "Строки React не принимает, нужна функция."
+        },
+        {
+          "text": "`onClick={() => showMessage(\"Удалено\")}`",
+          "correct": true,
+          "explanation": "Теперь передаётся функция, React вызовет её при клике."
+        },
+        {
+          "text": "`onclick={showMessage(\"Удалено\")}`",
+          "correct": false,
+          "explanation": "Функция по-прежнему вызывается сразу, к тому же атрибут пишется `onClick`."
+        },
+        {
+          "text": "`onClick={showMessage}(\"Удалено\")`",
+          "correct": false,
+          "explanation": "Это синтаксическая ошибка: после значения атрибута скобок быть не может."
+        }
+      ]
+    },
+    {
+      "key": "rating",
+      "type": "code",
+      "title": "Кнопки оценки",
+      "file": "rating.md",
+      "starter": "rating.start.jsx",
+      "solution": "rating.solution.jsx",
+      "hints": [
+        "Функции нужен аргумент, поэтому понадобится обёртка `() => …`.",
+        "Для первой кнопки: `onClick={() => onRate(1)}`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "rating.test.jsx"
+      }
+    }
+  ]
+}

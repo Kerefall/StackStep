@@ -1,0 +1,77 @@
+{
+  "title": "Formik, Valibot и Formisch",
+  "summary": "Что ещё встречается для форм и когда это выбирать.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "formik",
+      "type": "theory",
+      "title": "Formik в старых проектах",
+      "file": "formik.md"
+    },
+    {
+      "key": "valibot",
+      "type": "theory",
+      "title": "Valibot и Formisch",
+      "file": "valibot.md"
+    },
+    {
+      "key": "choose-form",
+      "type": "quiz",
+      "title": "Что выбрать",
+      "question": "Новый проект, команда уже проверяет ответы сервера схемами Zod, впереди большая анкета. Что взять для формы?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, писать `useState` на каждое поле",
+          "correct": false,
+          "explanation": "Для большой анкеты это много однообразного кода."
+        },
+        {
+          "text": "Formik, он самый известный",
+          "correct": false,
+          "explanation": "Известный, но развивается медленно, а большую форму обновляет на каждой букве."
+        },
+        {
+          "text": "Formisch со схемами Zod",
+          "correct": false,
+          "explanation": "Formisch принимает только схемы Valibot."
+        },
+        {
+          "text": "React Hook Form с `zodResolver`",
+          "correct": true,
+          "explanation": "Схемы используются повторно, а ввод не вызывает рендер всей анкеты."
+        }
+      ]
+    },
+    {
+      "key": "valibot-why",
+      "type": "quiz",
+      "title": "Чем интересен Valibot",
+      "question": "Главная причина рассмотреть Valibot вместо Zod?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он единственный работает с React Hook Form",
+          "correct": false,
+          "explanation": "Адаптеры в `@hookform/resolvers` есть для многих библиотек, включая Zod."
+        },
+        {
+          "text": "Он проверяет типы без запуска программы",
+          "correct": false,
+          "explanation": "Это делает TypeScript. Valibot, как и Zod, проверяет данные во время работы."
+        },
+        {
+          "text": "Меньший размер кода в браузере благодаря отдельным функциям",
+          "correct": true,
+          "explanation": "Сборщик оставит только то, что вы импортировали и использовали."
+        },
+        {
+          "text": "Он заменяет проверку на сервере",
+          "correct": false,
+          "explanation": "Сервер должен проверять данные в любом случае."
+        }
+      ]
+    }
+  ]
+}

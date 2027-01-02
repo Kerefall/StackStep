@@ -1,0 +1,58 @@
+{
+  "title": "Компоненты без внешнего вида",
+  "summary": "Headless: библиотека берёт на себя поведение, вид остаётся за вами.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "headless",
+      "type": "theory",
+      "title": "Поведение отдельно от вида",
+      "file": "headless.md"
+    },
+    {
+      "key": "headless-choice",
+      "type": "quiz",
+      "title": "Когда брать headless",
+      "question": "Дизайнер нарисовал необычный интерфейс, нужны меню, вкладки и окна. Что подойдёт лучше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Написать всё с нуля на `div`",
+          "correct": false,
+          "explanation": "Клавиатуру и доступность легко сделать неверно."
+        },
+        {
+          "text": "Headless-библиотека и свои стили",
+          "correct": true,
+          "explanation": "Поведение и доступность готовы, а вид полностью ваш."
+        },
+        {
+          "text": "Готовый набор с чужим дизайном",
+          "correct": false,
+          "explanation": "Придётся бороться с его стилями."
+        },
+        {
+          "text": "Отказаться от клавиатурного управления",
+          "correct": false,
+          "explanation": "Часть людей не сможет пользоваться сайтом."
+        }
+      ]
+    },
+    {
+      "key": "select-hook",
+      "type": "code",
+      "title": "Хук для переключателя",
+      "file": "select-hook.md",
+      "starter": "select-hook.start.jsx",
+      "solution": "select-hook.solution.jsx",
+      "hints": [
+        "Внутри хука обычный `useState`, а `switchProps` — объект с атрибутами.",
+        "На кнопке разверните объект: `<button {...sound.switchProps}>`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "select-hook.test.jsx"
+      }
+    }
+  ]
+}

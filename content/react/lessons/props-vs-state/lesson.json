@@ -1,0 +1,58 @@
+{
+  "title": "Props или состояние",
+  "summary": "В состоянии хранят минимум, всё остальное вычисляют.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "minimal",
+      "type": "theory",
+      "title": "Что хранить, а что считать",
+      "file": "minimal.md"
+    },
+    {
+      "key": "copy",
+      "type": "quiz",
+      "title": "Устаревшая цена",
+      "question": "```jsx\nfunction Price({ value }) {\n  const [price] = useState(value);\n  return <p>{price} ₽</p>;\n}\n```\n\nРодитель передал `value={100}`, затем `value={80}`. Что на экране?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`100 ₽`: начальное значение берётся только при первом вызове",
+          "correct": true,
+          "explanation": "Состояние лишнее, достаточно вывести `value`."
+        },
+        {
+          "text": "`80 ₽`: состояние следит за prop",
+          "correct": false,
+          "explanation": "Связи между ними нет, `useState` читает аргумент только в начале."
+        },
+        {
+          "text": "Ошибка: prop нельзя передавать в `useState`",
+          "correct": false,
+          "explanation": "Можно, но нужно понимать последствия."
+        },
+        {
+          "text": "Сначала `100 ₽`, а через мгновение `80 ₽`",
+          "correct": false,
+          "explanation": "Ничто не обновляет состояние после смены prop."
+        }
+      ]
+    },
+    {
+      "key": "filter",
+      "type": "code",
+      "title": "Поиск без лишнего состояния",
+      "file": "filter.md",
+      "starter": "filter.start.jsx",
+      "solution": "filter.solution.jsx",
+      "hints": [
+        "`found` и `count` можно вычислить из `items` и `query` при каждом вызове.",
+        "Вычисляйте `found` в теле компонента, а не в обработчике: там `query` уже новый."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "filter.test.jsx"
+      }
+    }
+  ]
+}

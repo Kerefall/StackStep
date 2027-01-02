@@ -1,0 +1,58 @@
+{
+  "title": "Правила JSX",
+  "summary": "JSX похож на HTML, но строже: один корень, закрытые теги, className и htmlFor.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "rules",
+      "type": "theory",
+      "title": "Чем JSX отличается от HTML",
+      "file": "rules.md"
+    },
+    {
+      "key": "root",
+      "type": "quiz",
+      "title": "Ошибка в разметке",
+      "question": "Почему этот код не соберётся?\n\n```jsx\nreturn (\n  <h1>Каталог</h1>\n  <p>Сто товаров</p>\n);\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Возвращаются два соседних элемента без общей обёртки",
+          "correct": true,
+          "explanation": "Нужен один корень: подойдёт фрагмент `<>…</>` или подходящий по смыслу тег."
+        },
+        {
+          "text": "`p` нельзя ставить рядом с `h1`",
+          "correct": false,
+          "explanation": "Это разрешено и в HTML, и в JSX."
+        },
+        {
+          "text": "В скобках после `return` нельзя писать JSX",
+          "correct": false,
+          "explanation": "Можно, и для многострочной разметки это обычная запись."
+        },
+        {
+          "text": "Заголовку `h1` нужен атрибут `className`",
+          "correct": false,
+          "explanation": "Атрибуты не обязательны."
+        }
+      ]
+    },
+    {
+      "key": "fix",
+      "type": "code",
+      "title": "Исправьте разметку",
+      "file": "fix.md",
+      "starter": "fix.start.jsx",
+      "solution": "fix.solution.jsx",
+      "hints": [
+        "Начните с общего корня: оберните всё во фрагмент `<>…</>`.",
+        "Закройте `input` и замените `for` на `htmlFor`, `class` на `className`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fix.test.jsx"
+      }
+    }
+  ]
+}

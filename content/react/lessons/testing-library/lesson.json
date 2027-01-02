@@ -1,0 +1,58 @@
+{
+  "title": "React Testing Library",
+  "summary": "Компонент проверяют так, как им пользуется человек.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "rtl",
+      "type": "theory",
+      "title": "Роль, подпись, текст",
+      "file": "rtl.md"
+    },
+    {
+      "key": "query-kind",
+      "type": "quiz",
+      "title": "Проверка отсутствия",
+      "question": "Как проверить, что окна нет на странице?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`expect(document.dialog).toBe(undefined)`",
+          "correct": false,
+          "explanation": "Такого свойства нет, и проверка всегда успешна."
+        },
+        {
+          "text": "`expect(await screen.findByRole(\"dialog\")).toBe(null)`",
+          "correct": false,
+          "explanation": "`findBy` подождёт и тоже бросит ошибку."
+        },
+        {
+          "text": "`expect(screen.queryByRole(\"dialog\")).toBe(null)`",
+          "correct": true,
+          "explanation": "`queryBy` вернёт `null`, не бросая ошибку."
+        },
+        {
+          "text": "`expect(screen.getByRole(\"dialog\")).toBe(null)`",
+          "correct": false,
+          "explanation": "`getBy` бросит ошибку раньше сравнения."
+        }
+      ]
+    },
+    {
+      "key": "accessible",
+      "type": "code",
+      "title": "Сделайте форму проверяемой",
+      "file": "accessible.md",
+      "starter": "accessible.start.jsx",
+      "solution": "accessible.solution.jsx",
+      "hints": [
+        "Кликабельные `div` замените элементами `button`: они работают и от клавиатуры.",
+        "Поле оберните в `label`, крестику добавьте `aria-label`, сообщению — `role=\"status\"`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "accessible.test.jsx"
+      }
+    }
+  ]
+}

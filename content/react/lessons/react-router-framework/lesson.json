@@ -1,0 +1,71 @@
+{
+  "title": "React Router как фреймворк",
+  "summary": "Тот же роутер с рендером на сервере, загрузчиками и сборкой.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "framework-mode",
+      "type": "theory",
+      "title": "Модуль маршрута",
+      "file": "framework-mode.md"
+    },
+    {
+      "key": "loader-place",
+      "type": "quiz",
+      "title": "Где выполнится код",
+      "question": "В `loader` маршрута есть обращение к базе с паролем из переменной окружения. Попадёт ли пароль в браузер?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет, если его не вернуть из `loader`",
+          "correct": true,
+          "explanation": "В режиме Framework загрузчик выполняется на сервере и вырезается из кода для браузера. Возвращённые данные браузер увидит."
+        },
+        {
+          "text": "Да, поэтому базу можно вызывать только из отдельного API",
+          "correct": false,
+          "explanation": "Здесь загрузчик и есть серверный код."
+        },
+        {
+          "text": "Нет, даже если вернуть пароль из `loader`",
+          "correct": false,
+          "explanation": "Всё возвращённое уходит в браузер вместе со страницей."
+        },
+        {
+          "text": "Да, весь файл маршрута отправляется в браузер",
+          "correct": false,
+          "explanation": "Серверные экспорты сборка удаляет."
+        }
+      ]
+    },
+    {
+      "key": "three-modes",
+      "type": "quiz",
+      "title": "Какой режим выбрать",
+      "question": "Панель управления собрана на Vite и раздаётся как статические файлы, сервер на Go отдаёт JSON. Нужны загрузчики маршрутов. Какого режима достаточно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Framework с рендером на сервере",
+          "correct": false,
+          "explanation": "Понадобился бы ещё один сервер ради того, чего не просили."
+        },
+        {
+          "text": "Declarative: `BrowserRouter` с `Routes`",
+          "correct": false,
+          "explanation": "В этом режиме загрузчиков нет."
+        },
+        {
+          "text": "Никакого: с сервером на Go React Router не работает",
+          "correct": false,
+          "explanation": "Роутеру не важно, на чём написан API."
+        },
+        {
+          "text": "Data: `createBrowserRouter` с `loader`",
+          "correct": true,
+          "explanation": "Загрузчики работают в браузере, сервер на JavaScript не нужен."
+        }
+      ]
+    }
+  ]
+}

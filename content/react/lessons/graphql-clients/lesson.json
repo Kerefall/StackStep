@@ -1,0 +1,77 @@
+{
+  "title": "GraphQL: Apollo Client и urql",
+  "summary": "Клиент запрашивает ровно нужные поля и хранит ответы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "graphql",
+      "type": "theory",
+      "title": "Один адрес, свои поля",
+      "file": "graphql.md"
+    },
+    {
+      "key": "normalized",
+      "type": "theory",
+      "title": "Нормализованный кеш",
+      "file": "normalized.md"
+    },
+    {
+      "key": "why-id",
+      "type": "quiz",
+      "title": "Название не обновилось",
+      "question": "Мутация вернула курс с новым названием, но список на экране показывает старое. В мутации запрошены поля `title` и `author`. Чего не хватает Apollo?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Поля `id` в ответе",
+          "correct": true,
+          "explanation": "Без него кеш не поймёт, какую запись обновить."
+        },
+        {
+          "text": "Вызова `fetch` после мутации",
+          "correct": false,
+          "explanation": "При верном `id` повторный запрос не нужен."
+        },
+        {
+          "text": "Ещё одного `ApolloProvider`",
+          "correct": false,
+          "explanation": "Поставщик один на приложение."
+        },
+        {
+          "text": "Поля `loading`",
+          "correct": false,
+          "explanation": "Это состояние хука, а не данные сервера."
+        }
+      ]
+    },
+    {
+      "key": "graphql-when",
+      "type": "quiz",
+      "title": "Нужен ли GraphQL-клиент",
+      "question": "Сервер отдаёт обычный REST API. Стоит ли ставить Apollo Client?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет, для REST подойдут TanStack Query или SWR",
+          "correct": true,
+          "explanation": "Главные возможности Apollo рассчитаны на схему GraphQL."
+        },
+        {
+          "text": "Нет, Apollo работает только с Next.js",
+          "correct": false,
+          "explanation": "Он работает с любым приложением на React."
+        },
+        {
+          "text": "Да, он ускорит любой API",
+          "correct": false,
+          "explanation": "На скорость сервера клиент не влияет."
+        },
+        {
+          "text": "Да, без него в React нет кеша",
+          "correct": false,
+          "explanation": "Кеш дают и другие библиотеки."
+        }
+      ]
+    }
+  ]
+}

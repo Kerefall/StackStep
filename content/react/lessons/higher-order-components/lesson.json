@@ -1,0 +1,58 @@
+{
+  "title": "Компоненты высшего порядка",
+  "summary": "HOC принимает компонент и возвращает новый, с добавленным поведением.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "hoc",
+      "type": "theory",
+      "title": "Обёртка-функция",
+      "file": "hoc.md"
+    },
+    {
+      "key": "inside-render",
+      "type": "quiz",
+      "title": "HOC внутри компонента",
+      "question": "```jsx\nfunction Page() {\n  const SafeForm = withAuth(Form);\n  return <SafeForm />;\n}\n```\n\nЧем это плохо?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Form` получит лишний prop `SafeForm`",
+          "correct": false,
+          "explanation": "Переменная внутри `Page` на props не влияет."
+        },
+        {
+          "text": "HOC можно применять только к классам",
+          "correct": false,
+          "explanation": "Он работает с любыми компонентами."
+        },
+        {
+          "text": "При каждом рендере `Page` форма создаётся заново и теряет введённое",
+          "correct": true,
+          "explanation": "`SafeForm` каждый раз новая функция, то есть новый тип компонента. Вызов нужно вынести за пределы `Page`."
+        },
+        {
+          "text": "`withAuth` нельзя вызывать, так как имя не начинается с `use`",
+          "correct": false,
+          "explanation": "Это не хук, приставка `with` здесь уместна."
+        }
+      ]
+    },
+    {
+      "key": "with-role",
+      "type": "code",
+      "title": "Доступ по роли",
+      "file": "with-role.md",
+      "starter": "with-role.start.jsx",
+      "solution": "with-role.solution.jsx",
+      "hints": [
+        "Верните из `withRole` новую функцию-компонент, она получает `props`.",
+        "Проверьте `props.user?.role`, затем верните `<Component {...props} />`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "with-role.test.jsx"
+      }
+    }
+  ]
+}

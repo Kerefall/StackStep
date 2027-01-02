@@ -1,0 +1,40 @@
+const field = (name) => screen.getByLabelText(name);
+const send = () => click(screen.getByRole("button", { name: "Сохранить" }));
+const idle = () => waitFor(() => assertEqual(screen.getByRole("button").disabled, false));
+const profile = { name: "Анна", city: "Тула" };
+await test("успех", async () => {
+  const save = mockFn(async () => { await sleep(40); return { ok: true }; });
+  render(<ProfileForm profile={profile} save={save} />);
+  await clear(field("Город"));
+  await type(field("Город"), "Омск");
+  await send();
+  await waitFor(() => assertEqual(screen.getByRole("button").disabled, true));
+  assert(await screen.findByText("Сохранено"));
+  await idle();
+  assertEqual(save.calls, [[{ name: "Анна", city: "Омск" }]]);
+  assertEqual(field("Город").value, "Омск");
+});
+await test("пустое имя", async () => {
+  const save = mockFn(async () => ({ ok: true }));
+  render(<ProfileForm profile={profile} save={save} />);
+  await clear(field("Имя"));
+  await clear(field("Город"));
+  await type(field("Город"), "Псков");
+  await send();
+  assertEqual((await screen.findByRole("alert")).textContent, "Введите имя");
+  await idle();
+  assertEqual(save.calls.length, 0);
+  assertEqual(field("Город").value, "Псков");
+});
+await test("отказ сервера, затем успех", async () => {
+  let n = 0;
+  render(<ProfileForm profile={profile} save={async () => (++n === 1 ? { ok: false, message: "Имя занято" } : { ok: true })} />);
+  await type(field("Имя"), "2");
+  await send();
+  assertEqual((await screen.findByRole("alert")).textContent, "Имя занято");
+  await idle();
+  assertEqual(field("Имя").value, "Анна2");
+  await send();
+  assert(await screen.findByText("Сохранено"));
+  assertEqual(screen.queryByRole("alert"), null);
+});

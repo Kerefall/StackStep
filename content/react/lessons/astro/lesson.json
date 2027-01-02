@@ -1,0 +1,71 @@
+{
+  "title": "Astro: сайт с островами",
+  "summary": "HTML без JavaScript по умолчанию, React — только там, где он нужен.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "islands",
+      "type": "theory",
+      "title": "Острова интерактивности",
+      "file": "islands.md"
+    },
+    {
+      "key": "dead-button",
+      "type": "quiz",
+      "title": "Кнопка не реагирует",
+      "question": "На странице Astro стоит `<LikeButton />`, компонент React. Кнопка видна, но клик ничего не делает. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Не указана директива `client:*`",
+          "correct": true,
+          "explanation": "Без неё в браузер уходит только HTML, без обработчиков."
+        },
+        {
+          "text": "Нужно добавить `\"use client\"`",
+          "correct": false,
+          "explanation": "Это граница серверных компонентов, в Astro её роль играет директива."
+        },
+        {
+          "text": "В Astro нельзя использовать `onClick`",
+          "correct": false,
+          "explanation": "Внутри оживлённого компонента React всё работает как обычно."
+        },
+        {
+          "text": "Astro не поддерживает React",
+          "correct": false,
+          "explanation": "Поддерживает через официальную интеграцию."
+        }
+      ]
+    },
+    {
+      "key": "astro-fit",
+      "type": "quiz",
+      "title": "Для чего выбрать Astro",
+      "question": "Какой проект лучше всего подходит Astro?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Чат в реальном времени",
+          "correct": false,
+          "explanation": "Основная часть экрана постоянно меняется."
+        },
+        {
+          "text": "Редактор таблиц",
+          "correct": false,
+          "explanation": "Почти всё интерактивно, выигрыш от статики исчезнет."
+        },
+        {
+          "text": "Сайт с документацией и небольшим поиском",
+          "correct": true,
+          "explanation": "Много текста и один интерактивный участок."
+        },
+        {
+          "text": "Мобильное приложение для магазина приложений",
+          "correct": false,
+          "explanation": "Astro создаёт сайты."
+        }
+      ]
+    }
+  ]
+}

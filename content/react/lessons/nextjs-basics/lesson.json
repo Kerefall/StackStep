@@ -1,0 +1,71 @@
+{
+  "title": "Next.js: страницы из файлов",
+  "summary": "Самый распространённый фреймворк React: папки становятся адресами.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "next",
+      "type": "theory",
+      "title": "Структура папки app",
+      "file": "next.md"
+    },
+    {
+      "key": "next-file",
+      "type": "quiz",
+      "title": "Какой файл создать",
+      "question": "Нужна страница `/blog/<slug>` для любой статьи. Где её разместить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`app/blog/:slug.jsx`",
+          "correct": false,
+          "explanation": "Двоеточие — запись React Router."
+        },
+        {
+          "text": "`app/blog/[slug].jsx`",
+          "correct": false,
+          "explanation": "Такие имена работали в папке `pages`, в `app` нужна папка с `page`."
+        },
+        {
+          "text": "`app/blog/slug/index.jsx`",
+          "correct": false,
+          "explanation": "Это обычная папка `slug`, а `index` не создаёт страницу в `app`."
+        },
+        {
+          "text": "`app/blog/[slug]/page.jsx`",
+          "correct": true,
+          "explanation": "Квадратные скобки обозначают параметр, страницу всегда описывает `page`."
+        }
+      ]
+    },
+    {
+      "key": "next-hook",
+      "type": "quiz",
+      "title": "Ошибка с useState",
+      "question": "На странице `app/page.jsx` вы вызвали `useState`, и сборка остановилась. Что лучше сделать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вынести интерактивную часть в отдельный файл с `\"use client\"`",
+          "correct": true,
+          "explanation": "Страница останется серверной и сможет загружать данные."
+        },
+        {
+          "text": "Вызвать `useState` после `await`",
+          "correct": false,
+          "explanation": "Серверный компонент не может его вызывать ни до, ни после."
+        },
+        {
+          "text": "Перенести файл в папку `public`",
+          "correct": false,
+          "explanation": "Там лежат статические файлы, страницы в ней не работают."
+        },
+        {
+          "text": "Удалить `useState`: в Next.js его нет",
+          "correct": false,
+          "explanation": "Он есть, но только в клиентских компонентах."
+        }
+      ]
+    }
+  ]
+}

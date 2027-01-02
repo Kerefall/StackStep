@@ -1,0 +1,58 @@
+{
+  "title": "Свежие данные без перезапуска",
+  "summary": "useEffectEvent читает последние значения, не делая их зависимостями.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "event",
+      "type": "theory",
+      "title": "Событие внутри эффекта",
+      "file": "event.md"
+    },
+    {
+      "key": "which-dep",
+      "type": "quiz",
+      "title": "Что оставить в зависимостях",
+      "question": "Эффект отправляет в аналитику посещение страницы `url` и добавляет число товаров в корзине `cartCount`. Посещение должно учитываться один раз на страницу. Как поступить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Указать `[url, cartCount]`",
+          "correct": false,
+          "explanation": "Каждое добавление товара учтётся как новое посещение."
+        },
+        {
+          "text": "Оставить в массиве `url`, а `cartCount` читать в `useEffectEvent`",
+          "correct": true,
+          "explanation": "Новая страница — новое посещение, а изменение корзины повтора не вызовет."
+        },
+        {
+          "text": "Указать `[]`",
+          "correct": false,
+          "explanation": "Переход на другую страницу не попадёт в статистику, если компонент останется на экране."
+        },
+        {
+          "text": "Читать в `useEffectEvent` и `url`, и `cartCount`, массив оставить пустым",
+          "correct": false,
+          "explanation": "Эффект не узнает о смене адреса."
+        }
+      ]
+    },
+    {
+      "key": "interval",
+      "type": "code",
+      "title": "Таймер с актуальным сообщением",
+      "file": "interval.md",
+      "starter": "interval.start.jsx",
+      "solution": "interval.solution.jsx",
+      "hints": [
+        "Вынесите вызов `onRemind(text)` в `useEffectEvent`.",
+        "В массиве зависимостей останется только `delay`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "interval.test.jsx"
+      }
+    }
+  ]
+}

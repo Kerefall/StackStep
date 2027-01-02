@@ -1,0 +1,59 @@
+{
+  "title": "Порталы: выйти за пределы родителя",
+  "summary": "createPortal выводит разметку в другом месте страницы, сохраняя связь с компонентом.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "portal",
+      "type": "theory",
+      "title": "Место в DOM и место в дереве",
+      "file": "portal.md"
+    },
+    {
+      "key": "bubbling",
+      "type": "quiz",
+      "title": "Куда всплывёт клик",
+      "question": "`<div onClick={openCard}>` содержит портал с кнопкой, выведенный в `document.body`. Пользователь нажал эту кнопку. Вызовется ли `openCard`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет, в DOM кнопка лежит вне этого `div`",
+          "correct": false,
+          "explanation": "Обработчики React смотрят на дерево компонентов."
+        },
+        {
+          "text": "Да, но только если у кнопки нет своего `onClick`",
+          "correct": false,
+          "explanation": "Свой обработчик всплытию не мешает."
+        },
+        {
+          "text": "Да, события идут по дереву React, а не по DOM",
+          "correct": true,
+          "explanation": "Если это мешает, остановите событие внутри окна через `stopPropagation`."
+        },
+        {
+          "text": "Нет, порталы не передают события",
+          "correct": false,
+          "explanation": "События работают, всплывают они к родителям в дереве React."
+        }
+      ]
+    },
+    {
+      "key": "modal",
+      "type": "code",
+      "title": "Окно подтверждения",
+      "file": "modal.md",
+      "starter": "modal.start.jsx",
+      "solution": "modal.solution.jsx",
+      "hints": [
+        "Верните из `Modal` вызов `createPortal(разметка, document.body)`.",
+        "Подписка на Escape — эффект с очисткой внутри `Modal`.",
+        "В `DeleteButton` храните логическое состояние и показывайте `Modal` через `&&`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "modal.test.jsx"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Практика: быстрый список",
+  "summary": "Соединяем структуру, memo и стабильные ссылки.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "checklist",
+      "type": "theory",
+      "title": "Порядок действий",
+      "file": "checklist.md"
+    },
+    {
+      "key": "pass-less",
+      "type": "quiz",
+      "title": "Что передать строке",
+      "question": "Строке нужно знать, выбрана ли она. Какой prop лучше сочетается с `memo`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`selection={{ id: selectedId }}`",
+          "correct": false,
+          "explanation": "Новый объект при каждом рендере."
+        },
+        {
+          "text": "`isSelected={selectedId === item.id}`",
+          "correct": true,
+          "explanation": "При смене выбора значение изменится только у двух строк."
+        },
+        {
+          "text": "`selectedId={selectedId}`",
+          "correct": false,
+          "explanation": "Изменится у всех строк, и все обновятся."
+        },
+        {
+          "text": "`isSelected={() => selectedId === item.id}`",
+          "correct": false,
+          "explanation": "Новая функция при каждом рендере."
+        }
+      ]
+    },
+    {
+      "key": "favorites",
+      "type": "code",
+      "title": "Избранное без лишних рендеров",
+      "file": "favorites.md",
+      "starter": "favorites.start.jsx",
+      "solution": "favorites.solution.jsx",
+      "hints": [
+        "Карточке нужен не весь набор, а только `isFavorite`.",
+        "Оберните `Item` в `memo`, а `toggle` — в `useCallback` с функцией обновления."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "favorites.test.jsx"
+      }
+    }
+  ]
+}

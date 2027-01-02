@@ -1,0 +1,58 @@
+{
+  "title": "Ref для своего компонента",
+  "summary": "В React 19 ref — обычный prop, forwardRef остаётся в старом коде.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "prop",
+      "type": "theory",
+      "title": "Передаём ref внутрь",
+      "file": "prop.md"
+    },
+    {
+      "key": "legacy",
+      "type": "quiz",
+      "title": "Встретили forwardRef",
+      "question": "В проекте на React 19 вы нашли `forwardRef((props, ref) => <input ref={ref} {...props} />)`. Что верно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Код сломан: `forwardRef` удалён в React 19",
+          "correct": false,
+          "explanation": "Он не удалён, команда React лишь собирается признать его устаревшим."
+        },
+        {
+          "text": "`forwardRef` нужен, чтобы менять состояние родителя",
+          "correct": false,
+          "explanation": "Он только передаёт ref, состояние здесь ни при чём."
+        },
+        {
+          "text": "Без `forwardRef` ref не дойдёт до `input`",
+          "correct": false,
+          "explanation": "В React 19 обычный prop `ref` справляется."
+        },
+        {
+          "text": "Код работает, но новый компонент можно написать проще, приняв `ref` как prop",
+          "correct": true,
+          "explanation": "`forwardRef` сохранён для совместимости."
+        }
+      ]
+    },
+    {
+      "key": "text-field",
+      "type": "code",
+      "title": "Поле с ref",
+      "file": "text-field.md",
+      "starter": "text-field.start.jsx",
+      "solution": "text-field.solution.jsx",
+      "hints": [
+        "В параметрах `TextField` разберите `{ label, ref, ...rest }`.",
+        "В `LoginForm` создайте `loginRef` и передайте его в `TextField`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "text-field.test.jsx"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Быстрее без memo",
+  "summary": "Опустите состояние ниже или передайте тяжёлую часть через children.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "structure",
+      "type": "theory",
+      "title": "Сначала структура",
+      "file": "structure.md"
+    },
+    {
+      "key": "first-step",
+      "type": "quiz",
+      "title": "С чего начать",
+      "question": "Страница подтормаживает при вводе. Каков первый шаг?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Перенести состояние в глобальное хранилище",
+          "correct": false,
+          "explanation": "Тормоза это само по себе не убирает."
+        },
+        {
+          "text": "Записать действие в Profiler и найти компоненты, которые тратят время",
+          "correct": true,
+          "explanation": "Без измерений легко оптимизировать не то место."
+        },
+        {
+          "text": "Обернуть все компоненты в `memo`",
+          "correct": false,
+          "explanation": "Часть обёрток не сработает, а причина останется неизвестной."
+        },
+        {
+          "text": "Заменить поле на неуправляемое",
+          "correct": false,
+          "explanation": "Иногда помогает, но сначала нужно знать, что именно медленно."
+        }
+      ]
+    },
+    {
+      "key": "children-trick",
+      "type": "code",
+      "title": "Вынесите состояние",
+      "file": "children-trick.md",
+      "starter": "children-trick.start.jsx",
+      "solution": "children-trick.solution.jsx",
+      "hints": [
+        "Состояние нужно только полю и приветствию. Перенесите их вместе с `useState`.",
+        "В `Page` останутся `<Hello />` и `<HeavyFooter />`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "children-trick.test.jsx"
+      }
+    }
+  ]
+}

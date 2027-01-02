@@ -1,0 +1,59 @@
+{
+  "title": "Показываем успех заранее",
+  "summary": "useOptimistic рисует ожидаемый результат, пока сервер отвечает.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "optimistic",
+      "type": "theory",
+      "title": "Оптимистичное обновление",
+      "file": "optimistic.md"
+    },
+    {
+      "key": "rollback",
+      "type": "quiz",
+      "title": "Что после сбоя",
+      "question": "В примере `send` отклонила промис, ошибку поймали через `try…catch` и `setMessages` не вызвали. Что увидит пользователь?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сообщение исчезнет: действие закончилось, показано настоящее состояние",
+          "correct": true,
+          "explanation": "Поэтому рядом стоит вывести текст ошибки."
+        },
+        {
+          "text": "Список очистится полностью",
+          "correct": false,
+          "explanation": "`messages` не менялся, прежние сообщения на месте."
+        },
+        {
+          "text": "Нужно вызвать `addOptimistic(null)` для отката",
+          "correct": false,
+          "explanation": "Откат происходит сам."
+        },
+        {
+          "text": "Сообщение останется с пометкой об отправке",
+          "correct": false,
+          "explanation": "Временная версия живёт только во время действия."
+        }
+      ]
+    },
+    {
+      "key": "like",
+      "type": "code",
+      "title": "Мгновенный лайк",
+      "file": "like.md",
+      "starter": "like.start.jsx",
+      "solution": "like.solution.jsx",
+      "hints": [
+        "`const [shownLikes, addLike] = useOptimistic(likes, (current) => current + 1)`.",
+        "Вызовите `addLike()` первой строкой внутри `startTransition`, на экран выводите `shownLikes`.",
+        "Ошибку поймайте через `try…catch` вокруг `await sendLike()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "like.test.jsx"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "TanStack Query: кеш ответов",
+  "summary": "useQuery загружает данные, хранит их по ключу и следит за свежестью.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "use-query",
+      "type": "theory",
+      "title": "Ключ и функция",
+      "file": "use-query.md"
+    },
+    {
+      "key": "query-key",
+      "type": "quiz",
+      "title": "Что положить в ключ",
+      "question": "Запрос `getProducts(category, page)` использует `queryKey: [\"products\"]`. Пользователь сменил категорию, а товары прежние. Как исправить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Установить `staleTime: 0`",
+          "correct": false,
+          "explanation": "Это значение по умолчанию, к смене категории оно отношения не имеет."
+        },
+        {
+          "text": "Вызвать запрос в `useEffect` с зависимостью `category`",
+          "correct": false,
+          "explanation": "Библиотека сама следит за ключом, эффект лишний."
+        },
+        {
+          "text": "`queryKey: [\"products\", category, page]`",
+          "correct": true,
+          "explanation": "Ключ меняется вместе с параметрами, и для каждого сочетания есть своя запись."
+        },
+        {
+          "text": "Создать новый `QueryClient` для каждой категории",
+          "correct": false,
+          "explanation": "Кеш перестанет быть общим, а пользы не будет."
+        }
+      ]
+    },
+    {
+      "key": "query-task",
+      "type": "code",
+      "title": "Список городов",
+      "file": "query-task.md",
+      "starter": "query-task.start.jsx",
+      "solution": "query-task.solution.jsx",
+      "hints": [
+        "`useQuery({ queryKey: [\"cities\", country], queryFn: () => loadCities(country) })`.",
+        "Сначала обработайте `isPending`, затем `isError`, в конце выводите `data`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "query-task.test.jsx"
+      }
+    }
+  ]
+}

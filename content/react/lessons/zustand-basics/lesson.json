@@ -1,0 +1,58 @@
+{
+  "title": "Zustand: хранилище в одной функции",
+  "summary": "create возвращает хук, которым пользуются без поставщика.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "store",
+      "type": "theory",
+      "title": "Создаём хранилище",
+      "file": "store.md"
+    },
+    {
+      "key": "set-merge",
+      "type": "quiz",
+      "title": "Что останется в хранилище",
+      "question": "Состояние: `{ user: { name: \"Аня\", city: \"Тула\" }, theme: \"dark\" }`. Вызвали `set({ user: { name: \"Оля\" } })`. Что получится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`{ user: { name: \"Оля\" }, theme: \"dark\" }`",
+          "correct": true,
+          "explanation": "Поля верхнего уровня сливаются, а `user` заменён целиком."
+        },
+        {
+          "text": "`{ user: { name: \"Оля\", city: \"Тула\" }, theme: \"dark\" }`",
+          "correct": false,
+          "explanation": "Глубокого слияния нет, город нужно скопировать самому."
+        },
+        {
+          "text": "`{ user: { name: \"Оля\" } }`",
+          "correct": false,
+          "explanation": "Верхний уровень `set` сохраняет."
+        },
+        {
+          "text": "Ошибка: `set` принимает только функцию",
+          "correct": false,
+          "explanation": "Объект тоже подходит."
+        }
+      ]
+    },
+    {
+      "key": "theme-store",
+      "type": "code",
+      "title": "Хранилище плеера",
+      "file": "theme-store.md",
+      "starter": "theme-store.start.jsx",
+      "solution": "theme-store.solution.jsx",
+      "hints": [
+        "Действия лежат в том же объекте: `play: (track) => set({ track })`.",
+        "Громкость зависит от прежней: `set((state) => ({ volume: … }))`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "theme-store.test.jsx"
+      }
+    }
+  ]
+}

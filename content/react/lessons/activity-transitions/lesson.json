@@ -1,0 +1,64 @@
+{
+  "title": "Скрыть, не потеряв состояние",
+  "summary": "Activity сохраняет скрытую часть экрана, ViewTransition анимирует изменения.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "activity",
+      "type": "theory",
+      "title": "Activity",
+      "file": "activity.md"
+    },
+    {
+      "key": "view-transition",
+      "type": "theory",
+      "title": "ViewTransition",
+      "file": "view-transition.md"
+    },
+    {
+      "key": "hidden-effects",
+      "type": "quiz",
+      "title": "Что происходит в режиме hidden",
+      "question": "Во вкладке внутри `Activity` играет видео: эффект запускает его, очистка останавливает. Вкладку скрыли. Что будет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вкладка размонтируется, состояние пропадёт",
+          "correct": false,
+          "explanation": "Это поведение `{open && …}`, а не `Activity`."
+        },
+        {
+          "text": "Очистка остановит видео, а состояние вкладки сохранится",
+          "correct": true,
+          "explanation": "Эффекты в скрытом режиме очищаются, состояние остаётся."
+        },
+        {
+          "text": "Видео продолжит играть в фоне",
+          "correct": false,
+          "explanation": "Так случится, только если очистка не написана."
+        },
+        {
+          "text": "Ничего не изменится, `hidden` влияет только на стили",
+          "correct": false,
+          "explanation": "Меняются не только стили: эффекты тоже очищаются."
+        }
+      ]
+    },
+    {
+      "key": "tabs-activity",
+      "type": "code",
+      "title": "Вкладки с памятью",
+      "file": "tabs-activity.md",
+      "starter": "tabs-activity.start.jsx",
+      "solution": "tabs-activity.solution.jsx",
+      "hints": [
+        "Оберните каждую секцию в `<Activity mode={…}>` вместо `&&`.",
+        "`mode` принимает строки `\"visible\"` и `\"hidden\"`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "tabs-activity.test.jsx"
+      }
+    }
+  ]
+}

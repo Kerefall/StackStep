@@ -1,0 +1,58 @@
+{
+  "title": "Составные компоненты",
+  "summary": "Несколько компонентов делят состояние через контекст и работают как один.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "compound",
+      "type": "theory",
+      "title": "Как select и option",
+      "file": "compound.md"
+    },
+    {
+      "key": "why-context",
+      "type": "quiz",
+      "title": "Почему не props",
+      "question": "Почему `Tab` берёт активное значение из контекста, а не из props?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Потому что контекст быстрее props",
+          "correct": false,
+          "explanation": "Скорость здесь ни при чём, дело в удобстве."
+        },
+        {
+          "text": "Потому что `children` не поддерживает props",
+          "correct": false,
+          "explanation": "Элементы внутри `children` получают любые props."
+        },
+        {
+          "text": "Потому что кнопке нельзя передавать props",
+          "correct": false,
+          "explanation": "Можно, но пришлось бы повторять одно и то же для каждой."
+        },
+        {
+          "text": "Чтобы вызывающий не передавал состояние каждой вкладке вручную",
+          "correct": true,
+          "explanation": "Части сами находят общего родителя, где бы они ни лежали внутри него."
+        }
+      ]
+    },
+    {
+      "key": "disclosure",
+      "type": "code",
+      "title": "Раскрывающийся блок",
+      "file": "disclosure.md",
+      "starter": "disclosure.start.jsx",
+      "solution": "disclosure.solution.jsx",
+      "hints": [
+        "`Disclosure` хранит состояние и передаёт `{ open, toggle }` через контекст.",
+        "Кнопка и панель читают контекст, props о состоянии им не нужны."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "disclosure.test.jsx"
+      }
+    }
+  ]
+}

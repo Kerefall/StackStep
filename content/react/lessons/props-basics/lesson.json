@@ -1,0 +1,58 @@
+{
+  "title": "Передаём данные через props",
+  "summary": "Один компонент показывает разные данные, если передать их как атрибуты.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "props",
+      "type": "theory",
+      "title": "Аргументы компонента",
+      "file": "props.md"
+    },
+    {
+      "key": "types",
+      "type": "quiz",
+      "title": "Какого типа значение",
+      "question": "Компонент вызван как `<Timer seconds=\"30\" auto />`. Что он получит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`seconds` — число `30`, `auto` — `true`",
+          "correct": false,
+          "explanation": "Для числа нужны фигурные скобки: `seconds={30}`."
+        },
+        {
+          "text": "`seconds` — строка `\"30\"`, `auto` — `true`",
+          "correct": true,
+          "explanation": "В кавычках всегда строка, а атрибут без значения означает `true`."
+        },
+        {
+          "text": "`seconds` — строка `\"30\"`, `auto` — `undefined`",
+          "correct": false,
+          "explanation": "`undefined` был бы, если атрибут не указать совсем."
+        },
+        {
+          "text": "`seconds` — строка `\"30\"`, `auto` — пустая строка",
+          "correct": false,
+          "explanation": "Пустая строка так записывается в HTML. В JSX это `true`."
+        }
+      ]
+    },
+    {
+      "key": "badge",
+      "type": "code",
+      "title": "Карточка курса",
+      "file": "badge.md",
+      "starter": "badge.start.jsx",
+      "solution": "badge.solution.jsx",
+      "hints": [
+        "Объявите параметры деструктуризацией: `function CourseCard({ title, lessons })`.",
+        "Замените «Название» на `{title}`, а ноль на `{lessons}`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "badge.test.jsx"
+      }
+    }
+  ]
+}

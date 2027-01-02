@@ -1,0 +1,58 @@
+{
+  "title": "Читаем промис через use",
+  "summary": "Функция use приостанавливает компонент, пока данные не готовы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "use",
+      "type": "theory",
+      "title": "Данные без эффекта",
+      "file": "use.md"
+    },
+    {
+      "key": "infinite",
+      "type": "quiz",
+      "title": "Вечная загрузка",
+      "question": "Компонент `function Prices() { const list = use(loadPrices()); … }` навсегда застрял на заглушке. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`use` работает только с контекстом",
+          "correct": false,
+          "explanation": "Промисы — основное его применение."
+        },
+        {
+          "text": "Не хватает массива зависимостей",
+          "correct": false,
+          "explanation": "У `use` его нет."
+        },
+        {
+          "text": "`Suspense` нужно поставить внутрь `Prices`",
+          "correct": false,
+          "explanation": "Граница должна быть выше, и раз заглушка видна, она на месте."
+        },
+        {
+          "text": "При каждой попытке рендера создаётся новый промис, и React снова ждёт",
+          "correct": true,
+          "explanation": "Промис нужно создать один раз вне компонента и передать."
+        }
+      ]
+    },
+    {
+      "key": "reviews",
+      "type": "code",
+      "title": "Отзывы",
+      "file": "reviews.md",
+      "starter": "reviews.start.jsx",
+      "solution": "reviews.solution.jsx",
+      "hints": [
+        "`const reviews = use(reviewsPromise)` — дальше обычный массив.",
+        "`Suspense` ставится в `ReviewsSection` вокруг `Reviews`, но не вокруг заголовка."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "reviews.test.jsx"
+      }
+    }
+  ]
+}

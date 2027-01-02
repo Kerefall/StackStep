@@ -1,0 +1,58 @@
+{
+  "title": "Читаем классовые компоненты",
+  "summary": "Старый синтаксис: this.state, setState и методы жизненного цикла.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "class",
+      "type": "theory",
+      "title": "Тот же компонент в виде класса",
+      "file": "class.md"
+    },
+    {
+      "key": "merge",
+      "type": "quiz",
+      "title": "Слияние состояния",
+      "question": "В классе состояние равно `{ page: 1, query: \"чай\" }`. Выполнили `this.setState({ page: 2 })`. Каким оно станет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`{ page: 2, query: \"чай\" }`",
+          "correct": true,
+          "explanation": "`setState` в классах объединяет поля верхнего уровня."
+        },
+        {
+          "text": "`{ page: 2, query: undefined }`",
+          "correct": false,
+          "explanation": "Непереданные поля остаются прежними."
+        },
+        {
+          "text": "`{ page: 1, query: \"чай\" }`",
+          "correct": false,
+          "explanation": "Изменение применится при следующем рендере."
+        },
+        {
+          "text": "`{ page: 2 }`",
+          "correct": false,
+          "explanation": "Так поступила бы функция из `useState`."
+        }
+      ]
+    },
+    {
+      "key": "convert",
+      "type": "code",
+      "title": "Класс в функцию",
+      "file": "convert.md",
+      "starter": "convert.start.jsx",
+      "solution": "convert.solution.jsx",
+      "hints": [
+        "Три метода жизненного цикла сводятся к одному эффекту с очисткой.",
+        "Эффект читает `label` и `on` — обе переменные в зависимостях."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "convert.test.jsx"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "React Native: приложения для телефона",
+  "summary": "Те же компоненты и хуки, но вместо HTML — родные элементы системы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "native",
+      "type": "theory",
+      "title": "Без div и CSS",
+      "file": "native.md"
+    },
+    {
+      "key": "text-rule",
+      "type": "quiz",
+      "title": "Приложение упало",
+      "question": "В React Native написано `<View>Привет</View>`, и появилась ошибка. Как исправить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`<div>Привет</div>`",
+          "correct": false,
+          "explanation": "HTML-элементов в React Native нет."
+        },
+        {
+          "text": "`<View text=\"Привет\" />`",
+          "correct": false,
+          "explanation": "У `View` нет такого prop."
+        },
+        {
+          "text": "`<View><p>Привет</p></View>`",
+          "correct": false,
+          "explanation": "Тега `p` здесь тоже нет."
+        },
+        {
+          "text": "`<View><Text>Привет</Text></View>`",
+          "correct": true,
+          "explanation": "Строки можно выводить только внутри `Text`."
+        }
+      ]
+    },
+    {
+      "key": "reuse",
+      "type": "quiz",
+      "title": "Что перенести с сайта",
+      "question": "У вас есть сайт на React, нужен ещё и мобильный вариант. Что получится использовать повторно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только файлы CSS",
+          "correct": false,
+          "explanation": "Как раз они и не подойдут."
+        },
+        {
+          "text": "Всё без изменений",
+          "correct": false,
+          "explanation": "`div`, CSS и `document` в React Native отсутствуют."
+        },
+        {
+          "text": "Ничего, это другой язык",
+          "correct": false,
+          "explanation": "Язык и подход те же."
+        },
+        {
+          "text": "Хуки с логикой, запросы и проверку данных",
+          "correct": true,
+          "explanation": "Они не зависят от HTML. Разметку и стили придётся написать заново."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Память без обновления экрана",
+  "summary": "useRef хранит значение между рендерами, не вызывая новый.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "ref",
+      "type": "theory",
+      "title": "Коробка со свойством current",
+      "file": "ref.md"
+    },
+    {
+      "key": "screen",
+      "type": "quiz",
+      "title": "Почему число не растёт",
+      "question": "```jsx\nconst clicks = useRef(0);\nreturn <button onClick={() => { clicks.current++; }}>{clicks.current}</button>;\n```\n\nНа кнопке всегда 0. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`current` нельзя увеличивать через `++`",
+          "correct": false,
+          "explanation": "Можно, значение внутри действительно растёт."
+        },
+        {
+          "text": "`useRef(0)` обнуляет значение при каждом рендере",
+          "correct": false,
+          "explanation": "Аргумент используется только в первый раз."
+        },
+        {
+          "text": "Ref доступен только внутри эффектов",
+          "correct": false,
+          "explanation": "В обработчиках с ним тоже работают."
+        },
+        {
+          "text": "Изменение ref не вызывает рендер, и экран не обновляется",
+          "correct": true,
+          "explanation": "Число показывают пользователю, значит, нужно состояние."
+        }
+      ]
+    },
+    {
+      "key": "stopwatch",
+      "type": "code",
+      "title": "Остановите таймер",
+      "file": "stopwatch.md",
+      "starter": "stopwatch.start.jsx",
+      "solution": "stopwatch.solution.jsx",
+      "hints": [
+        "`setInterval` возвращает идентификатор: запишите его в `intervalId.current`.",
+        "В `stop` вызовите `clearInterval` и верните в ref `null`.",
+        "В начале `start` проверьте, что в ref лежит `null`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "stopwatch.test.jsx"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Кнопка, которая знает о форме",
+  "summary": "useFormStatus сообщает дочернему компоненту, что форма отправляется.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "status",
+      "type": "theory",
+      "title": "Статус без props",
+      "file": "status.md"
+    },
+    {
+      "key": "always-false",
+      "type": "quiz",
+      "title": "Флаг не меняется",
+      "question": "`const { pending } = useFormStatus()` вызван в том же компоненте, который возвращает `<form action={save}>`. `pending` всегда `false`. Что делать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Добавить кнопке `type=\"submit\"`",
+          "correct": false,
+          "explanation": "В форме это тип по умолчанию."
+        },
+        {
+          "text": "Сделать поля управляемыми",
+          "correct": false,
+          "explanation": "На статус формы это не влияет."
+        },
+        {
+          "text": "Вынести кнопку в отдельный компонент внутри формы и вызвать хук там",
+          "correct": true,
+          "explanation": "Хук ищет форму выше вызвавшего компонента."
+        },
+        {
+          "text": "Импортировать хук из `react`",
+          "correct": false,
+          "explanation": "Он находится именно в `react-dom`, неверный импорт дал бы ошибку."
+        }
+      ]
+    },
+    {
+      "key": "submit",
+      "type": "code",
+      "title": "Кнопка отправки",
+      "file": "submit.md",
+      "starter": "submit.start.jsx",
+      "solution": "submit.solution.jsx",
+      "hints": [
+        "Хук вызывайте в `SubmitButton`: он лежит внутри формы.",
+        "`const { pending } = useFormStatus()` — дальше `disabled={pending}` и тернарный оператор."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "submit.test.jsx"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Практика: настройки, которые не забываются",
+  "summary": "Собственный хук хранит состояние в localStorage и переживает перезагрузку.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "lazy-init",
+      "type": "theory",
+      "title": "Ленивое начальное значение",
+      "file": "lazy-init.md"
+    },
+    {
+      "key": "lazy",
+      "type": "quiz",
+      "title": "Функция или вызов",
+      "question": "Чем `useState(() => load())` отличается от `useState(load())`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В первом случае в состоянии окажется сама функция",
+          "correct": false,
+          "explanation": "React вызовет функцию и сохранит её результат."
+        },
+        {
+          "text": "Ничем, React сам запоминает вызов",
+          "correct": false,
+          "explanation": "Аргумент вычисляет JavaScript ещё до того, как React получит управление."
+        },
+        {
+          "text": "В первом случае `load` вызовется только при первом рендере",
+          "correct": true,
+          "explanation": "Во втором она вызывается каждый раз, хотя результат нужен лишь однажды."
+        },
+        {
+          "text": "Первый вариант выполнится асинхронно",
+          "correct": false,
+          "explanation": "Функция вызывается сразу, во время первого рендера."
+        }
+      ]
+    },
+    {
+      "key": "storage",
+      "type": "code",
+      "title": "Хук useStoredState",
+      "file": "storage.md",
+      "starter": "storage.start.jsx",
+      "solution": "storage.solution.jsx",
+      "hints": [
+        "Чтение вынесите в отдельную функцию с `try…catch`.",
+        "Проверяйте `saved === null`: проверка `if (saved)` здесь тоже сработает, а вот `JSON.parse(saved) || initial` потеряет `false` и `0`.",
+        "Запись — эффект с зависимостями `[key, value]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "storage.test.jsx"
+      }
+    }
+  ]
+}

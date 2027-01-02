@@ -1,0 +1,58 @@
+{
+  "title": "Компонент-обёртка",
+  "summary": "Prop children содержит всё, что написано между тегами компонента.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "children",
+      "type": "theory",
+      "title": "Содержимое между тегами",
+      "file": "children.md"
+    },
+    {
+      "key": "lost",
+      "type": "quiz",
+      "title": "Куда пропал текст",
+      "question": "`<Alert>Файл не найден</Alert>` показывает пустую рамку. Код компонента:\n\n```jsx\nfunction Alert({ text }) {\n  return <div className=\"alert\">{text}</div>;\n}\n```\n\nПочему текста нет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Компонент нужно закрывать одним тегом `<Alert />`",
+          "correct": false,
+          "explanation": "Тогда содержимое вообще негде было бы написать."
+        },
+        {
+          "text": "Класс `alert` скрывает содержимое",
+          "correct": false,
+          "explanation": "Сам по себе класс ничего не скрывает, а `text` здесь равен `undefined`."
+        },
+        {
+          "text": "Между тегами компонента можно писать только элементы, не текст",
+          "correct": false,
+          "explanation": "Текст разрешён, он тоже попадёт в `children`."
+        },
+        {
+          "text": "Содержимое между тегами приходит в `children`, а не в `text`",
+          "correct": true,
+          "explanation": "Нужно принять `children` либо вызвать `<Alert text=\"Файл не найден\" />`."
+        }
+      ]
+    },
+    {
+      "key": "panel",
+      "type": "code",
+      "title": "Панель с подвалом",
+      "file": "panel.md",
+      "starter": "panel.start.jsx",
+      "solution": "panel.solution.jsx",
+      "hints": [
+        "Добавьте в деструктуризацию `footer` и `children`.",
+        "Тег `<footer>` и переменная `footer` не мешают друг другу: `<footer>{footer}</footer>`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "panel.test.jsx"
+      }
+    }
+  ]
+}

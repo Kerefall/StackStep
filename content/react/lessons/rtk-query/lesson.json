@@ -1,0 +1,71 @@
+{
+  "title": "RTK Query: запросы внутри Redux",
+  "summary": "Если в проекте есть Redux Toolkit, кеш запросов уже рядом.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "rtk",
+      "type": "theory",
+      "title": "Описываем API целиком",
+      "file": "rtk.md"
+    },
+    {
+      "key": "tags",
+      "type": "quiz",
+      "title": "Список не обновился",
+      "question": "После `addTodo` на сервере запись есть, а список на экране прежний. Что проверить в описании API?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Обёрнут ли компонент в `memo`",
+          "correct": false,
+          "explanation": "На обновление данных это не влияет."
+        },
+        {
+          "text": "Указан ли `queryKey`",
+          "correct": false,
+          "explanation": "Ключи — из TanStack Query, здесь их создаёт сама библиотека."
+        },
+        {
+          "text": "Вызван ли `setState` после мутации",
+          "correct": false,
+          "explanation": "Данные лежат в хранилище, вручную их копировать не нужно."
+        },
+        {
+          "text": "Совпадают ли метки в `providesTags` и `invalidatesTags`",
+          "correct": true,
+          "explanation": "Именно они связывают мутацию с запросом."
+        }
+      ]
+    },
+    {
+      "key": "rtk-when",
+      "type": "quiz",
+      "title": "Когда брать RTK Query",
+      "question": "В каком проекте RTK Query — естественный выбор?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В приложении, где состояние уже живёт в Redux Toolkit",
+          "correct": true,
+          "explanation": "Кеш окажется в том же хранилище, новых зависимостей не нужно."
+        },
+        {
+          "text": "В приложении, где сервер отдаёт только GraphQL с общими фрагментами",
+          "correct": false,
+          "explanation": "Для такого лучше подходят специальные клиенты."
+        },
+        {
+          "text": "В проекте на Zustand без Redux",
+          "correct": false,
+          "explanation": "Пришлось бы добавить Redux ради запросов."
+        },
+        {
+          "text": "В странице с одним запросом",
+          "correct": false,
+          "explanation": "Хватит `fetch` или загрузчика маршрута."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Запоминаем вычисление",
+  "summary": "useMemo повторяет расчёт, только когда меняются его зависимости.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "memoize",
+      "type": "theory",
+      "title": "Две причины для useMemo",
+      "file": "memoize.md"
+    },
+    {
+      "key": "pointless",
+      "type": "quiz",
+      "title": "Лишний useMemo",
+      "question": "Где `useMemo` ничего не даёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Разбор текста на сотню тысяч слов, зависит от `text`",
+          "correct": false,
+          "explanation": "Долгий расчёт, повторять его зря не стоит."
+        },
+        {
+          "text": "Отфильтрованный массив, который уходит в компонент с `memo`",
+          "correct": false,
+          "explanation": "Сохранённая ссылка позволит пропустить рендер."
+        },
+        {
+          "text": "Объект настроек, стоящий в зависимостях эффекта",
+          "correct": false,
+          "explanation": "Без запоминания эффект запускался бы при каждом рендере."
+        },
+        {
+          "text": "`useMemo(() => price * count, [price, count])`",
+          "correct": true,
+          "explanation": "Умножение дешевле самой проверки, а число и так сравнивается по значению."
+        }
+      ]
+    },
+    {
+      "key": "words",
+      "type": "code",
+      "title": "Частые слова",
+      "file": "words.md",
+      "starter": "words.start.jsx",
+      "solution": "words.solution.jsx",
+      "hints": [
+        "`useMemo(() => topWords(text, limit), […])`.",
+        "В зависимостях перечислите всё, что читает функция: `text` и `limit`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "words.test.jsx"
+      }
+    }
+  ]
+}

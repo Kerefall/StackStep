@@ -1,0 +1,59 @@
+{
+  "title": "Практика: задачи с сервера",
+  "summary": "Загрузка, добавление и переключение через TanStack Query.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "plan-data",
+      "type": "theory",
+      "title": "Собираем слой данных",
+      "file": "plan-data.md"
+    },
+    {
+      "key": "layers",
+      "type": "quiz",
+      "title": "Где менять адрес",
+      "question": "API переехал с `/api/products` на `/api/v2/products`. Сколько мест придётся исправить при таком разделении?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Функции запросов, компоненты не изменятся",
+          "correct": true,
+          "explanation": "Адреса собраны в одном слое."
+        },
+        {
+          "text": "Каждый компонент, который выводит товары",
+          "correct": false,
+          "explanation": "Они вызывают хук и об адресе не знают."
+        },
+        {
+          "text": "Только `QueryClientProvider`",
+          "correct": false,
+          "explanation": "Поставщик передаёт кеш и об адресах не знает."
+        },
+        {
+          "text": "Ключи кеша во всех хуках",
+          "correct": false,
+          "explanation": "Ключ не обязан совпадать с адресом."
+        }
+      ]
+    },
+    {
+      "key": "todo-server",
+      "type": "code",
+      "title": "Задачи на сервере",
+      "file": "todo-server.md",
+      "starter": "todo-server.start.jsx",
+      "solution": "todo-server.solution.jsx",
+      "hints": [
+        "Начните с функции `request`, которая проверяет `response.ok`.",
+        "`mutate` принимает один аргумент: передайте объект `{ id, done }`.",
+        "После успеха: `queryClient.invalidateQueries({ queryKey: [\"todos\"] })`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "todo-server.test.jsx"
+      }
+    }
+  ]
+}

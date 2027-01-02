@@ -1,0 +1,58 @@
+{
+  "title": "Анимация: сначала CSS",
+  "summary": "Переходы в CSS покрывают простые случаи, библиотеки нужны для сложных.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "css-first",
+      "type": "theory",
+      "title": "Что умеет сам браузер",
+      "file": "css-first.md"
+    },
+    {
+      "key": "exit-problem",
+      "type": "quiz",
+      "title": "Почему не видно исчезновения",
+      "question": "`{open && <Panel />}`. Появление анимировано, а исчезает панель мгновенно. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`transition` не работает с `opacity`",
+          "correct": false,
+          "explanation": "Это как раз самое удобное для анимации свойство."
+        },
+        {
+          "text": "React удаляет узел сразу, и двигать больше нечего",
+          "correct": true,
+          "explanation": "Нужен инструмент, который задержит удаление до конца анимации."
+        },
+        {
+          "text": "В CSS нельзя анимировать исчезновение",
+          "correct": false,
+          "explanation": "Если элемент остаётся на странице, можно."
+        },
+        {
+          "text": "У `Panel` нет атрибута `key`",
+          "correct": false,
+          "explanation": "Ключ не задерживает удаление."
+        }
+      ]
+    },
+    {
+      "key": "reveal",
+      "type": "code",
+      "title": "Панель с data-open",
+      "file": "reveal.md",
+      "starter": "reveal.start.jsx",
+      "solution": "reveal.solution.jsx",
+      "hints": [
+        "Выводите панель всегда, без `&&`, и передайте ей `data-open={open}`.",
+        "React 19 понимает логический атрибут: `inert={!open}`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "reveal.test.jsx"
+      }
+    }
+  ]
+}

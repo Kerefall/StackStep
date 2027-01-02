@@ -1,0 +1,59 @@
+{
+  "title": "Границы ошибок",
+  "summary": "Ошибка в одном блоке не должна стирать всю страницу.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "boundary",
+      "type": "theory",
+      "title": "Ловим ошибку рендера",
+      "file": "boundary.md"
+    },
+    {
+      "key": "caught",
+      "type": "quiz",
+      "title": "Что поймает граница",
+      "question": "Какую ошибку перехватит граница вокруг компонента `Chart`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Chart` читает `data.points.length`, а `data` равно `null`",
+          "correct": true,
+          "explanation": "Ошибка возникла во время рендера дочернего компонента."
+        },
+        {
+          "text": "Ошибка в самой границе, в её методе `render`",
+          "correct": false,
+          "explanation": "Себя граница не защищает, ошибка уйдёт к границе выше."
+        },
+        {
+          "text": "В `onClick` внутри `Chart` вызвана несуществующая функция",
+          "correct": false,
+          "explanation": "Обработчики срабатывают вне рендера, граница их не видит."
+        },
+        {
+          "text": "`setTimeout` в `Chart` бросил ошибку через секунду",
+          "correct": false,
+          "explanation": "К этому моменту рендер давно закончен."
+        }
+      ]
+    },
+    {
+      "key": "boundary-task",
+      "type": "code",
+      "title": "Граница с повтором",
+      "file": "boundary-task.md",
+      "starter": "boundary-task.start.jsx",
+      "solution": "boundary-task.solution.jsx",
+      "hints": [
+        "Состояние `{ error: null }` и статический метод `getDerivedStateFromError`, который возвращает `{ error }`.",
+        "Кнопка вызывает `this.setState({ error: null })`.",
+        "В `Dashboard` нужны две границы, а не одна общая."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "boundary-task.test.jsx"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Почему компонент вызывается снова",
+  "summary": "memo пропускает рендер, если props не изменились.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "memo",
+      "type": "theory",
+      "title": "Четыре причины и один пропуск",
+      "file": "memo.md"
+    },
+    {
+      "key": "broken-memo",
+      "type": "quiz",
+      "title": "Почему memo не помогает",
+      "question": "`Row = memo(Row)`. Родитель выводит `<Row item={item} style={{ padding: 8 }} />`, `item` не меняется. Пропустит ли React вызов `Row`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет: `memo` работает только без props",
+          "correct": false,
+          "explanation": "С props он как раз и работает, если их значения стабильны."
+        },
+        {
+          "text": "Да: `item` прежний, а `style` выглядит так же",
+          "correct": false,
+          "explanation": "Сравниваются ссылки, а не содержимое."
+        },
+        {
+          "text": "Да: `memo` не учитывает `style`",
+          "correct": false,
+          "explanation": "Проверяются все props."
+        },
+        {
+          "text": "Нет: объект `style` создаётся заново при каждом рендере",
+          "correct": true,
+          "explanation": "Ссылки разные. Вынесите объект за пределы компонента."
+        }
+      ]
+    },
+    {
+      "key": "memo-task",
+      "type": "code",
+      "title": "Не трогайте график",
+      "file": "memo-task.md",
+      "starter": "memo-task.start.jsx",
+      "solution": "memo-task.solution.jsx",
+      "hints": [
+        "Оберните `Chart` в `memo`. Этого не хватит: посмотрите на второй prop.",
+        "Объект `{ label: \"Максимум\" }` не зависит от компонента, его можно вынести на верхний уровень файла."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "memo-task.test.jsx"
+      }
+    }
+  ]
+}

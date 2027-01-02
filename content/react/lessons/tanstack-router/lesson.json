@@ -1,0 +1,71 @@
+{
+  "title": "TanStack Router",
+  "summary": "Роутер, который проверяет адреса и параметры типами TypeScript.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "tanstack",
+      "type": "theory",
+      "title": "Типы от маршрута до ссылки",
+      "file": "tanstack.md"
+    },
+    {
+      "key": "choose-router",
+      "type": "quiz",
+      "title": "Какой роутер выбрать",
+      "question": "Команда пишет сложную панель на TypeScript: десятки фильтров в адресе, много ссылок. Почему ей может подойти TanStack Router?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он работает без сборки",
+          "correct": false,
+          "explanation": "Сборка нужна обоим, как и всему проекту с JSX."
+        },
+        {
+          "text": "React Router больше не развивается",
+          "correct": false,
+          "explanation": "Развивается, его восьмая версия вышла в 2026 году."
+        },
+        {
+          "text": "Адреса, параметры и фильтры проверяются типами при разработке",
+          "correct": true,
+          "explanation": "Это его главное отличие, и на таком проекте оно окупится."
+        },
+        {
+          "text": "Только он умеет вложенные маршруты",
+          "correct": false,
+          "explanation": "Их поддерживает и React Router."
+        }
+      ]
+    },
+    {
+      "key": "tanstack-param",
+      "type": "quiz",
+      "title": "Запись параметра",
+      "question": "Как в TanStack Router описать маршрут страницы пользователя?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`/users/[userId]`",
+          "correct": false,
+          "explanation": "Так называют папки в Next.js."
+        },
+        {
+          "text": "`/users/:userId`",
+          "correct": false,
+          "explanation": "Такая запись принята в React Router."
+        },
+        {
+          "text": "`/users/$userId`",
+          "correct": true,
+          "explanation": "Знак `$` помечает динамическую часть."
+        },
+        {
+          "text": "`/users/{userId:number}`",
+          "correct": false,
+          "explanation": "Такого синтаксиса в TanStack Router нет, тип задают при разборе параметра."
+        }
+      ]
+    }
+  ]
+}

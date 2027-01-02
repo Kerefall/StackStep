@@ -1,0 +1,71 @@
+{
+  "title": "MobX: наблюдаемые объекты",
+  "summary": "Меняете поле напрямую — компонент обновляется сам.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "observable",
+      "type": "theory",
+      "title": "Изменять можно",
+      "file": "observable.md"
+    },
+    {
+      "key": "no-observer",
+      "type": "quiz",
+      "title": "Экран не обновляется",
+      "question": "`cart.add(item)` срабатывает, в отладчике `cart.items` растёт, а компонент показывает прежнюю сумму. Вероятная причина?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Геттер `total` нужно вызвать как функцию",
+          "correct": false,
+          "explanation": "Геттер читают без скобок."
+        },
+        {
+          "text": "Не вызван `setState`",
+          "correct": false,
+          "explanation": "MobX обходится без него."
+        },
+        {
+          "text": "Компонент не обёрнут в `observer`",
+          "correct": true,
+          "explanation": "Без обёртки MobX не знает, что компонент читает `cart.total`."
+        },
+        {
+          "text": "`push` изменяет массив на месте",
+          "correct": false,
+          "explanation": "В MobX это нормально, массив наблюдаемый."
+        }
+      ]
+    },
+    {
+      "key": "mobx-trade",
+      "type": "quiz",
+      "title": "Чем отличается подход",
+      "question": "Чем MobX принципиально отличается от Zustand и `useReducer`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он запрещает вычисляемые значения",
+          "correct": false,
+          "explanation": "Наоборот, геттеры вычисляются и запоминаются сами."
+        },
+        {
+          "text": "Он работает только с классовыми компонентами",
+          "correct": false,
+          "explanation": "`observer` из `mobx-react-lite` рассчитан как раз на функции."
+        },
+        {
+          "text": "Данные меняют на месте, а зависимости отслеживаются при чтении",
+          "correct": true,
+          "explanation": "Копировать объекты и писать селекторы не нужно."
+        },
+        {
+          "text": "Он хранит данные на сервере",
+          "correct": false,
+          "explanation": "Это библиотека для состояния в браузере."
+        }
+      ]
+    }
+  ]
+}

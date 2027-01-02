@@ -1,0 +1,71 @@
+{
+  "title": "Как запускается приложение",
+  "summary": "Из чего состоит проект: точка входа, корневой компонент и StrictMode.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "entry",
+      "type": "theory",
+      "title": "От index.html до компонента",
+      "file": "entry.md"
+    },
+    {
+      "key": "twice",
+      "type": "quiz",
+      "title": "Двойной вывод",
+      "question": "При разработке `console.log` внутри компонента печатает каждое сообщение дважды. После `npm run build` — один раз. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Компонент случайно вставили в разметку два раза",
+          "correct": false,
+          "explanation": "Тогда он дублировался бы и в собранной версии."
+        },
+        {
+          "text": "Vite загружает каждый файл дважды",
+          "correct": false,
+          "explanation": "Сборщик здесь ни при чём, файл загружается один раз."
+        },
+        {
+          "text": "Это ошибка React, её исправят",
+          "correct": false,
+          "explanation": "Это задуманное поведение, оно описано в документации."
+        },
+        {
+          "text": "`StrictMode` намеренно вызывает компоненты повторно при разработке",
+          "correct": true,
+          "explanation": "Так заметнее компоненты, которые меняют что-то во время вызова."
+        }
+      ]
+    },
+    {
+      "key": "packages",
+      "type": "quiz",
+      "title": "Зачем два пакета",
+      "question": "За что отвечает `react-dom`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "За создание папок проекта",
+          "correct": false,
+          "explanation": "Это делает инструмент `create vite`."
+        },
+        {
+          "text": "За хранение данных между перезагрузками",
+          "correct": false,
+          "explanation": "Для этого нужны `localStorage` или сервер."
+        },
+        {
+          "text": "За перенос описания интерфейса на страницу браузера",
+          "correct": true,
+          "explanation": "Поэтому `createRoot` импортируют из `react-dom/client`."
+        },
+        {
+          "text": "За преобразование JSX в JavaScript",
+          "correct": false,
+          "explanation": "Это работа сборщика."
+        }
+      ]
+    }
+  ]
+}

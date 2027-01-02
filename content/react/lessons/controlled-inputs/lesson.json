@@ -1,0 +1,59 @@
+{
+  "title": "Поле ввода под управлением",
+  "summary": "Управляемое поле берёт значение из состояния и сообщает о каждом изменении.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "controlled",
+      "type": "theory",
+      "title": "value и onChange",
+      "file": "controlled.md"
+    },
+    {
+      "key": "frozen",
+      "type": "quiz",
+      "title": "Поле не печатает",
+      "question": "В `<input value={city} />` ничего не вводится. `city` равно `\"\"`. Что случилось?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нужен атрибут `type=\"text\"`",
+          "correct": false,
+          "explanation": "Это тип по умолчанию."
+        },
+        {
+          "text": "Пустая строка запрещает ввод",
+          "correct": false,
+          "explanation": "Пустая строка — обычное начальное значение."
+        },
+        {
+          "text": "Нет `onChange`, поэтому состояние не меняется и React сохраняет пустую строку",
+          "correct": true,
+          "explanation": "Добавьте `onChange={(e) => setCity(e.target.value)}`."
+        },
+        {
+          "text": "Полю не хватает `name`",
+          "correct": false,
+          "explanation": "`name` нужен для отправки формы, на ввод он не влияет."
+        }
+      ]
+    },
+    {
+      "key": "counter-field",
+      "type": "code",
+      "title": "Счётчик символов",
+      "file": "counter-field.md",
+      "starter": "counter-field.start.jsx",
+      "solution": "counter-field.solution.jsx",
+      "hints": [
+        "Понадобятся два состояния: строка для текста и логическое для флажка.",
+        "У флажка читайте `event.target.checked`, а не `value`.",
+        "Остаток и доступность кнопки вычисляйте из состояния, хранить их отдельно не нужно."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "counter-field.test.jsx"
+      }
+    }
+  ]
+}

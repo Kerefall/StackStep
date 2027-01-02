@@ -1,0 +1,59 @@
+{
+  "title": "Выводим списки",
+  "summary": "Массив данных превращается в разметку методом map.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "map",
+      "type": "theory",
+      "title": "Из массива в разметку",
+      "file": "map.md"
+    },
+    {
+      "key": "empty-list",
+      "type": "quiz",
+      "title": "Почему список пуст",
+      "question": "```jsx\n{users.map((user) => { <li key={user.id}>{user.name}</li> })}\n```\n\nВ `users` три человека, но на странице пусто. Что исправить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Заменить `map` на `forEach`",
+          "correct": false,
+          "explanation": "`forEach` всегда возвращает `undefined`, стало бы не лучше."
+        },
+        {
+          "text": "Вызвать `.join(\"\")` в конце",
+          "correct": false,
+          "explanation": "Элементы React — объекты, из них получится `[object Object]`."
+        },
+        {
+          "text": "Убрать `key`: он мешает выводу",
+          "correct": false,
+          "explanation": "`key` на вывод не влияет и в списке обязателен."
+        },
+        {
+          "text": "Добавить `return` или заменить фигурные скобки круглыми",
+          "correct": true,
+          "explanation": "Тело в фигурных скобках ничего не возвращает само, `map` собирает массив из `undefined`."
+        }
+      ]
+    },
+    {
+      "key": "users",
+      "type": "code",
+      "title": "Список команды",
+      "file": "users.md",
+      "starter": "users.start.jsx",
+      "solution": "users.solution.jsx",
+      "hints": [
+        "Сначала `filter`, затем `toSorted`, результат сохраните в константу.",
+        "Проверьте длину до основного `return` и верните абзац раньше.",
+        "В `map` верните `<li key={member.id}>{member.name}</li>`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "users.test.jsx"
+      }
+    }
+  ]
+}

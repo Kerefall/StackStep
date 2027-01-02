@@ -1,0 +1,59 @@
+{
+  "title": "Массивы в состоянии",
+  "summary": "Добавить, удалить и изменить элемент можно через spread, filter и map.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "recipes",
+      "type": "theory",
+      "title": "Три рецепта",
+      "file": "recipes.md"
+    },
+    {
+      "key": "push",
+      "type": "quiz",
+      "title": "Кнопка не добавляет",
+      "question": "```jsx\nfunction add() {\n  items.push(\"новый\");\n  setItems(items);\n}\n```\n\nСписок на экране не растёт. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В `setItems` можно передавать только функцию",
+          "correct": false,
+          "explanation": "Можно и значение, и функцию."
+        },
+        {
+          "text": "`setItems` получил тот же массив, React не увидел изменений",
+          "correct": true,
+          "explanation": "Ссылка прежняя. Нужно `setItems([...items, \"новый\"])`."
+        },
+        {
+          "text": "`setItems` нужно вызвать до `push`",
+          "correct": false,
+          "explanation": "Ссылка всё равно была бы той же."
+        },
+        {
+          "text": "`push` не добавляет элемент в массив из `useState`",
+          "correct": false,
+          "explanation": "Добавляет, и этим портит снимок состояния."
+        }
+      ]
+    },
+    {
+      "key": "tags",
+      "type": "code",
+      "title": "Редактор тегов",
+      "file": "tags.md",
+      "starter": "tags.start.jsx",
+      "solution": "tags.solution.jsx",
+      "hints": [
+        "Добавление: новый массив со spread, затем `setNextId(nextId + 1)`.",
+        "Удаление: `filter` оставляет все теги, кроме нужного.",
+        "Изменение: `map`, где для совпавшего `id` возвращается `{ ...tag, pinned: !tag.pinned }`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "tags.test.jsx"
+      }
+    }
+  ]
+}

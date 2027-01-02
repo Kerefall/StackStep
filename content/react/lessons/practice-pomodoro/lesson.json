@@ -1,0 +1,59 @@
+{
+  "title": "Практика: обратный отсчёт",
+  "summary": "Эффект с очисткой, вычисляемые значения и аккуратное управление таймером.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "design",
+      "type": "theory",
+      "title": "Эффект зависит от состояния",
+      "file": "design.md"
+    },
+    {
+      "key": "derived-run",
+      "type": "quiz",
+      "title": "Что хранить",
+      "question": "Какой набор состояний минимален для таймера с кнопками «Старт», «Пауза», «Сброс»?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только сколько осталось",
+          "correct": false,
+          "explanation": "Тогда не отличить паузу от работы."
+        },
+        {
+          "text": "Сколько осталось и нажат ли «Старт»",
+          "correct": true,
+          "explanation": "Признак окончания вычисляется как `left === 0`."
+        },
+        {
+          "text": "Осталось, нажат ли «Старт», закончен ли отсчёт",
+          "correct": false,
+          "explanation": "Третье следует из первого."
+        },
+        {
+          "text": "Осталось, прошло, нажат ли «Старт»",
+          "correct": false,
+          "explanation": "Прошедшее время — разница между началом и остатком."
+        }
+      ]
+    },
+    {
+      "key": "countdown",
+      "type": "code",
+      "title": "Обратный отсчёт",
+      "file": "countdown.md",
+      "starter": "countdown.start.jsx",
+      "solution": "countdown.solution.jsx",
+      "hints": [
+        "Заведите `started` и вычислите `running = started && left > 0`.",
+        "Эффект создаёт интервал, только если `running` истинно, и очищает его.",
+        "Действие одного тика вынесите в `useEffectEvent`: там видны свежие `left` и `onFinish`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "countdown.test.jsx"
+      }
+    }
+  ]
+}

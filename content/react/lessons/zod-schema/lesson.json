@@ -1,0 +1,58 @@
+{
+  "title": "Схемы данных с Zod",
+  "summary": "Схема описывает форму данных и проверяет их во время работы программы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "zod",
+      "type": "theory",
+      "title": "Проверка по описанию",
+      "file": "zod.md"
+    },
+    {
+      "key": "types-runtime",
+      "type": "quiz",
+      "title": "Зачем схема, если есть TypeScript",
+      "question": "Тип ответа описан: `const user = (await response.json()) as User`. Что добавит Zod?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, TypeScript уже проверил ответ сервера",
+          "correct": false,
+          "explanation": "Он проверяет код, а не данные, пришедшие по сети."
+        },
+        {
+          "text": "Заменит `response.json()`",
+          "correct": false,
+          "explanation": "Разобрать JSON всё равно нужно, схема проверяет уже готовый объект."
+        },
+        {
+          "text": "Ускорит загрузку ответа",
+          "correct": false,
+          "explanation": "Проверка занимает немного времени, скорости она не прибавит."
+        },
+        {
+          "text": "Проверку настоящих данных во время работы программы",
+          "correct": true,
+          "explanation": "Типы исчезают при сборке, и `as` лишь обещает компилятору то, чего никто не проверял."
+        }
+      ]
+    },
+    {
+      "key": "zod-task",
+      "type": "code",
+      "title": "Проверка брони",
+      "file": "zod-task.md",
+      "starter": "zod-task.start.jsx",
+      "solution": "zod-task.solution.jsx",
+      "hints": [
+        "Преобразование строки в число: `z.coerce.number()`.",
+        "Разберите `result.error.issues`: имя поля лежит в `issue.path[0]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "zod-task.test.jsx"
+      }
+    }
+  ]
+}

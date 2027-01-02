@@ -1,0 +1,71 @@
+{
+  "title": "Серверные API React",
+  "summary": "renderToPipeableStream, prerender и hydrateRoot — основа любого фреймворка.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "server-render",
+      "type": "theory",
+      "title": "Что внутри SSR",
+      "file": "server-render.md"
+    },
+    {
+      "key": "stream",
+      "type": "quiz",
+      "title": "Что даёт поток",
+      "question": "Страница товара готова за 50 мс, а блок отзывов — за две секунды, и он обёрнут в `Suspense`. Что увидит пользователь при потоковой отправке?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Пустую страницу в течение двух секунд",
+          "correct": false,
+          "explanation": "Так было бы без потока и `Suspense`."
+        },
+        {
+          "text": "Сначала отзывы, потом товар",
+          "correct": false,
+          "explanation": "Первым уходит то, что готово, то есть каркас."
+        },
+        {
+          "text": "Товар без отзывов, их нужно запросить отдельно",
+          "correct": false,
+          "explanation": "Дополнительный запрос не нужен, сервер допишет ответ."
+        },
+        {
+          "text": "Товар сразу с заглушкой, отзывы — когда будут готовы",
+          "correct": true,
+          "explanation": "Каркас уходит первым, остальное дописывается в тот же ответ."
+        }
+      ]
+    },
+    {
+      "key": "hydrate",
+      "type": "quiz",
+      "title": "createRoot или hydrateRoot",
+      "question": "Сервер прислал готовый HTML. Какая функция нужна в браузере?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`renderToString`",
+          "correct": false,
+          "explanation": "Это функция для сервера, она возвращает строку."
+        },
+        {
+          "text": "`hydrateRoot`: она привяжет обработчики к имеющимся узлам",
+          "correct": true,
+          "explanation": "Разметка сохранится и станет интерактивной."
+        },
+        {
+          "text": "Никакая: HTML уже работает",
+          "correct": false,
+          "explanation": "Без гидратации обработчики и состояние не появятся."
+        },
+        {
+          "text": "`createRoot`: она быстрее",
+          "correct": false,
+          "explanation": "Она построит содержимое заново, и работа сервера пропадёт."
+        }
+      ]
+    }
+  ]
+}

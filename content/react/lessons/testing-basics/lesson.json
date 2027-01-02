@@ -1,0 +1,71 @@
+{
+  "title": "Зачем и чем тестировать",
+  "summary": "Vitest и Jest запускают тесты, а пирамида подсказывает, сколько каких писать.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "runner",
+      "type": "theory",
+      "title": "Vitest и Jest",
+      "file": "runner.md"
+    },
+    {
+      "key": "tobe",
+      "type": "quiz",
+      "title": "Почему тест упал",
+      "question": "`expect({ a: 1 }).toBe({ a: 1 })` не проходит. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Не хватает `await`",
+          "correct": false,
+          "explanation": "Сравнение синхронное."
+        },
+        {
+          "text": "Объекты нельзя передавать в `expect`",
+          "correct": false,
+          "explanation": "Можно любые значения."
+        },
+        {
+          "text": "В Vitest нет метода `toBe`",
+          "correct": false,
+          "explanation": "Есть, он обычно используется для строк и чисел."
+        },
+        {
+          "text": "`toBe` сравнивает ссылки, а объекты разные",
+          "correct": true,
+          "explanation": "Для содержимого есть `toEqual`."
+        }
+      ]
+    },
+    {
+      "key": "runner-choice",
+      "type": "quiz",
+      "title": "Что выбрать для проекта",
+      "question": "Вы начинаете проект на Vite. Какой инструмент запуска тестов проще всего подключить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Никакой: React проверяет компоненты сам",
+          "correct": false,
+          "explanation": "React не знает, какое поведение вы ожидали."
+        },
+        {
+          "text": "Cypress, он заменяет любые тесты",
+          "correct": false,
+          "explanation": "Он запускает приложение в браузере, для проверки функций это слишком тяжело."
+        },
+        {
+          "text": "Vitest: он использует настройки Vite",
+          "correct": true,
+          "explanation": "Преобразование JSX и псевдонимы путей уже описаны."
+        },
+        {
+          "text": "Jest, потому что Vitest не умеет имитировать функции",
+          "correct": false,
+          "explanation": "Умеет: `vi.fn()`."
+        }
+      ]
+    }
+  ]
+}

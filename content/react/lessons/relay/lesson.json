@@ -1,0 +1,71 @@
+{
+  "title": "Relay: данные рядом с компонентом",
+  "summary": "Каждый компонент объявляет свои поля, компилятор собирает общий запрос.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "fragments",
+      "type": "theory",
+      "title": "Фрагменты",
+      "file": "fragments.md"
+    },
+    {
+      "key": "masking",
+      "type": "quiz",
+      "title": "Родитель не видит поле",
+      "question": "`CoursePage` включил `...AuthorCard_author` и пытается вывести `data.course.author.name`. Там `undefined`. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Relay скрывает поля чужих фрагментов",
+          "correct": true,
+          "explanation": "Если имя нужно и родителю, он запрашивает его сам. Так компоненты не зависят друг от друга незаметно."
+        },
+        {
+          "text": "Сервер не прислал имя",
+          "correct": false,
+          "explanation": "Прислал, его покажет `AuthorCard`."
+        },
+        {
+          "text": "`useFragment` нужно вызвать до запроса",
+          "correct": false,
+          "explanation": "Ему нужна ссылка на уже полученные данные."
+        },
+        {
+          "text": "Фрагменты загружаются отдельным запросом позже",
+          "correct": false,
+          "explanation": "Они входят в общий запрос."
+        }
+      ]
+    },
+    {
+      "key": "relay-fit",
+      "type": "quiz",
+      "title": "Кому подходит Relay",
+      "question": "Кому стоит всерьёз рассмотреть Relay?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Тому, кто хочет обойтись без сборки",
+          "correct": false,
+          "explanation": "Компилятор — обязательная часть Relay."
+        },
+        {
+          "text": "Крупной компании с GraphQL, сотнями компонентов и несколькими командами",
+          "correct": true,
+          "explanation": "Строгие правила не дают командам ломать запросы друг друга."
+        },
+        {
+          "text": "Автору блога с REST API",
+          "correct": false,
+          "explanation": "Relay работает только с GraphQL, а задача мала."
+        },
+        {
+          "text": "Команде, которой нужно хранилище для темы и корзины",
+          "correct": false,
+          "explanation": "Relay отвечает за данные сервера."
+        }
+      ]
+    }
+  ]
+}

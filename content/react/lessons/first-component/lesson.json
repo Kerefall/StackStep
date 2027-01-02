@@ -1,0 +1,74 @@
+{
+  "title": "Ваш первый компонент",
+  "summary": "Компонент — это функция с большой буквы, которая возвращает разметку.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "function",
+      "type": "theory",
+      "title": "Функция, которая возвращает разметку",
+      "file": "function.md"
+    },
+    {
+      "key": "capital",
+      "type": "quiz",
+      "title": "Почему не виден компонент",
+      "question": "В файле есть функция `function avatar() { return <b>АК</b>; }`. В разметке написано `<avatar />`, но букв «АК» на странице нет. В чём причина?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Компонент нельзя записывать самозакрывающимся тегом",
+          "correct": false,
+          "explanation": "Можно, `<Avatar />` — обычная запись для тега без содержимого."
+        },
+        {
+          "text": "Компонент должен возвращать только `div`",
+          "correct": false,
+          "explanation": "Вернуть можно любой элемент."
+        },
+        {
+          "text": "Функцию надо вызвать как `avatar()` до `return`",
+          "correct": false,
+          "explanation": "Вызывать компоненты самостоятельно не нужно, это делает React."
+        },
+        {
+          "text": "Тег со строчной буквы React принимает за HTML-элемент",
+          "correct": true,
+          "explanation": "Функцию нужно назвать `Avatar` и писать `<Avatar />`."
+        }
+      ]
+    },
+    {
+      "key": "greeting",
+      "type": "code",
+      "title": "Приветствие",
+      "file": "greeting.md",
+      "starter": "greeting.start.jsx",
+      "solution": "greeting.solution.jsx",
+      "hints": [
+        "Вместо `null` верните разметку: тег пишется прямо после `return`.",
+        "Нужен тег `<h1>…</h1>` с текстом внутри."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "greeting.test.jsx"
+      }
+    },
+    {
+      "key": "compose",
+      "type": "code",
+      "title": "Компонент внутри компонента",
+      "file": "compose.md",
+      "starter": "compose.start.jsx",
+      "solution": "compose.solution.jsx",
+      "hints": [
+        "Объявите функцию `Author` над `Article`, на верхнем уровне файла.",
+        "Внутри `article` после `h2` добавьте `<Author />`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "compose.test.jsx"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Итоговый проект: интерфейс",
+  "summary": "Соединяем редьюсер, компоненты и хранение в готовое приложение.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "assemble",
+      "type": "theory",
+      "title": "Собираем части",
+      "file": "assemble.md"
+    },
+    {
+      "key": "habits-app",
+      "type": "code",
+      "title": "Трекер привычек",
+      "file": "habits-app.md",
+      "starter": "habits-app.start.jsx",
+      "solution": "habits-app.solution.jsx",
+      "hints": [
+        "Состояние: `useReducer(habitsReducer, \"habits\", readHabits)`.",
+        "Сохранение — эффект с зависимостью `[habits]`.",
+        "`id` создавайте в обработчике: `crypto.randomUUID()`.",
+        "Соберите сначала форму и список, затем добавьте серии и счётчик."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "habits-app.test.jsx"
+      }
+    }
+  ]
+}

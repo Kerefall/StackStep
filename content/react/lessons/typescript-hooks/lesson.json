@@ -1,0 +1,58 @@
+{
+  "title": "Типы для хуков и событий",
+  "summary": "Чаще всего тип выводится сам, но есть места, где нужна подсказка.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "hooks-types",
+      "type": "theory",
+      "title": "Где типы нужны, а где нет",
+      "file": "hooks-types.md"
+    },
+    {
+      "key": "null-state",
+      "type": "quiz",
+      "title": "Какой тип указать",
+      "question": "Данные пользователя загрузятся позже. Как объявить состояние?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`useState({} as User)`",
+          "correct": false,
+          "explanation": "Вы обещаете, что поля есть, хотя их нет. Ошибка проявится при работе."
+        },
+        {
+          "text": "`useState<User | null>(null)`",
+          "correct": true,
+          "explanation": "Тип честно говорит, что данных может не быть, и заставит это проверить."
+        },
+        {
+          "text": "`useState<any>(null)`",
+          "correct": false,
+          "explanation": "Проверка отключена, опечатки пройдут незамеченными."
+        },
+        {
+          "text": "`useState(null)`",
+          "correct": false,
+          "explanation": "TypeScript решит, что там всегда `null`, и не позволит записать пользователя."
+        }
+      ]
+    },
+    {
+      "key": "typed-reducer",
+      "type": "code",
+      "title": "Редьюсер с типами",
+      "file": "typed-reducer.md",
+      "starter": "typed-reducer.start.jsx",
+      "solution": "typed-reducer.solution.jsx",
+      "hints": [
+        "Действие — объединение трёх объектных типов через `|`.",
+        "Следующий `id`: `Math.max(0, ...items.map((item) => item.id)) + 1`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "typed-reducer.test.jsx"
+      }
+    }
+  ]
+}

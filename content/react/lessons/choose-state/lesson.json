@@ -1,0 +1,71 @@
+{
+  "title": "Redux и выбор инструмента",
+  "summary": "Чем отличаются популярные библиотеки и как выбрать одну.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "redux",
+      "type": "theory",
+      "title": "Где здесь Redux",
+      "file": "redux.md"
+    },
+    {
+      "key": "pick",
+      "type": "quiz",
+      "title": "Подберите инструмент",
+      "question": "Новое приложение среднего размера. Общее состояние: корзина и боковая панель, меняются часто. Что взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Zustand",
+          "correct": true,
+          "explanation": "Мало кода, подписка на отдельные поля, поставщик не нужен."
+        },
+        {
+          "text": "`localStorage` без React",
+          "correct": false,
+          "explanation": "React не узнает об изменениях в нём."
+        },
+        {
+          "text": "Один контекст со всем состоянием",
+          "correct": false,
+          "explanation": "Каждое изменение корзины обновит и тех, кому нужна только панель."
+        },
+        {
+          "text": "Redux Toolkit вместе с MobX",
+          "correct": false,
+          "explanation": "Две системы сразу только усложнят проект."
+        }
+      ]
+    },
+    {
+      "key": "immer",
+      "type": "quiz",
+      "title": "Почему push разрешён",
+      "question": "В редьюсере Redux Toolkit написано `state.push(item)`. Почему это не ошибка?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Immer передаёт черновик и сам создаёт новое состояние из изменений",
+          "correct": true,
+          "explanation": "Исходный массив не меняется. В обычном `useReducer` так писать нельзя."
+        },
+        {
+          "text": "Массивы в Redux можно менять, а объекты нет",
+          "correct": false,
+          "explanation": "Правило одно для всех, разницу скрывает Immer."
+        },
+        {
+          "text": "Редьюсер Redux не обязан быть чистым",
+          "correct": false,
+          "explanation": "Обязан, и с Immer он таким остаётся."
+        },
+        {
+          "text": "Redux не сравнивает ссылки",
+          "correct": false,
+          "explanation": "Сравнивает, поэтому новый массив и нужен."
+        }
+      ]
+    }
+  ]
+}

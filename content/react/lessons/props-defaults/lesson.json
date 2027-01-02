@@ -1,0 +1,58 @@
+{
+  "title": "Значения по умолчанию и остальные props",
+  "summary": "Делаем props необязательными и передаём лишние дальше через spread.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "defaults",
+      "type": "theory",
+      "title": "Необязательные props",
+      "file": "defaults.md"
+    },
+    {
+      "key": "null-default",
+      "type": "quiz",
+      "title": "Когда сработает умолчание",
+      "question": "Дан компонент `function Box({ size = 10 }) { return <p>{size}</p>; }`. При каком вызове абзац окажется пустым?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`<Box size={null} />`",
+          "correct": true,
+          "explanation": "`null` считается переданным значением, умолчание не применяется, а сам `null` React не выводит."
+        },
+        {
+          "text": "`<Box size={undefined} />`",
+          "correct": false,
+          "explanation": "`undefined` включает значение по умолчанию, выведется 10."
+        },
+        {
+          "text": "`<Box />`",
+          "correct": false,
+          "explanation": "Prop не передан, выведется 10."
+        },
+        {
+          "text": "`<Box size={0} />`",
+          "correct": false,
+          "explanation": "Ноль — число, React его покажет."
+        }
+      ]
+    },
+    {
+      "key": "button",
+      "type": "code",
+      "title": "Кнопка с настройками",
+      "file": "button.md",
+      "starter": "button.start.jsx",
+      "solution": "button.solution.jsx",
+      "hints": [
+        "Умолчания пишутся в параметрах: `variant = \"primary\"`.",
+        "Добавьте `...rest` последним в параметры и `{...rest}` на элемент `button`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "button.test.jsx"
+      }
+    }
+  ]
+}

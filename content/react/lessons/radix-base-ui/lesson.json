@@ -1,0 +1,71 @@
+{
+  "title": "Radix UI и Base UI",
+  "summary": "Две библиотеки доступных примитивов из составных компонентов.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "primitives",
+      "type": "theory",
+      "title": "Окно из примитивов",
+      "file": "primitives.md"
+    },
+    {
+      "key": "radix-gives",
+      "type": "quiz",
+      "title": "Что остаётся сделать вам",
+      "question": "Вы подключили `Dialog` из Radix. Что нужно добавить самостоятельно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Удержание фокуса внутри окна",
+          "correct": false,
+          "explanation": "Тоже входит в поведение."
+        },
+        {
+          "text": "Внешний вид: размеры, фон, отступы",
+          "correct": true,
+          "explanation": "Библиотека не приносит стилей."
+        },
+        {
+          "text": "Закрытие по Escape",
+          "correct": false,
+          "explanation": "Уже работает."
+        },
+        {
+          "text": "Роль `dialog` для программ экранного доступа",
+          "correct": false,
+          "explanation": "Её ставит сама библиотека."
+        }
+      ]
+    },
+    {
+      "key": "base-package",
+      "type": "quiz",
+      "title": "Какой пакет ставить",
+      "question": "В статье 2025 года указано `npm install @base-ui-components/react`. Как поступить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Установить `@mui/material`: Base UI теперь внутри него",
+          "correct": false,
+          "explanation": "Material UI — отдельный набор с готовым дизайном."
+        },
+        {
+          "text": "Установить `@base-ui/react`: прежнее имя устарело",
+          "correct": true,
+          "explanation": "Пакет переименован, новые версии выходят под новым именем."
+        },
+        {
+          "text": "Последовать статье, это разные библиотеки",
+          "correct": false,
+          "explanation": "Библиотека одна и та же."
+        },
+        {
+          "text": "Установить оба пакета",
+          "correct": false,
+          "explanation": "В сборку попадут две копии."
+        }
+      ]
+    }
+  ]
+}

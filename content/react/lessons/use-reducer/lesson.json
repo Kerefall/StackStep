@@ -1,0 +1,58 @@
+{
+  "title": "Подключаем useReducer",
+  "summary": "Хук связывает редьюсер с компонентом и даёт функцию dispatch.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "hook",
+      "type": "theory",
+      "title": "dispatch вместо set",
+      "file": "hook.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "useState или useReducer",
+      "question": "Где `useReducer` принесёт больше пользы?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Игра: ход меняет поле, очередь и счёт, есть отмена и новая партия",
+          "correct": true,
+          "explanation": "Несколько связанных полей и много действий с правилами."
+        },
+        {
+          "text": "Флажок «Показать пароль»",
+          "correct": false,
+          "explanation": "Одно логическое значение, `useState` короче."
+        },
+        {
+          "text": "Текст в поле поиска",
+          "correct": false,
+          "explanation": "Простое присваивание, правил нет."
+        },
+        {
+          "text": "Сумма товаров корзины",
+          "correct": false,
+          "explanation": "Её вообще не нужно хранить, она вычисляется."
+        }
+      ]
+    },
+    {
+      "key": "booking",
+      "type": "code",
+      "title": "Бронирование мест",
+      "file": "booking.md",
+      "starter": "booking.start.jsx",
+      "solution": "booking.solution.jsx",
+      "hints": [
+        "Вызовите `useReducer(reducer, { seats: 1 })` и разберите результат на `state` и `dispatch`.",
+        "Обработчик: `onClick={() => dispatch({ type: \"added\" })}`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "booking.test.jsx"
+      }
+    }
+  ]
+}

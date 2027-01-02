@@ -1,0 +1,58 @@
+{
+  "title": "Обращаемся к элементу страницы",
+  "summary": "Атрибут ref даёт настоящий DOM-узел: для фокуса, прокрутки и измерений.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "dom",
+      "type": "theory",
+      "title": "Ref на элементе",
+      "file": "dom.md"
+    },
+    {
+      "key": "when-null",
+      "type": "quiz",
+      "title": "Ошибка при фокусе",
+      "question": "`inputRef.current.focus()` написано прямо в теле компонента, перед `return`. При первом показе возникает ошибка «Cannot read properties of null». Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Во время рендера элемента ещё нет на странице",
+          "correct": true,
+          "explanation": "React заполняет ref после фиксации. Вызов нужно перенести в обработчик или эффект."
+        },
+        {
+          "text": "Ref работает только с элементом `div`",
+          "correct": false,
+          "explanation": "Он работает с любым элементом."
+        },
+        {
+          "text": "Нужно писать `inputRef.focus()` без `current`",
+          "correct": false,
+          "explanation": "Узел лежит именно в `current`."
+        },
+        {
+          "text": "`focus` доступен только для полей формы с `name`",
+          "correct": false,
+          "explanation": "Имя поля на фокус не влияет."
+        }
+      ]
+    },
+    {
+      "key": "focus",
+      "type": "code",
+      "title": "Очистить и вернуть фокус",
+      "file": "focus.md",
+      "starter": "focus.start.jsx",
+      "solution": "focus.solution.jsx",
+      "hints": [
+        "Создайте `const inputRef = useRef(null)` и передайте его полю: `ref={inputRef}`.",
+        "В обработчике очистки после `setQuery(\"\")` вызовите `inputRef.current.focus()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "focus.test.jsx"
+      }
+    }
+  ]
+}

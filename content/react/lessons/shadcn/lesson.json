@@ -1,0 +1,71 @@
+{
+  "title": "shadcn/ui: код компонентов у вас",
+  "summary": "Не библиотека, а набор исходников, которые копируются в проект.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "copy",
+      "type": "theory",
+      "title": "Компонент как ваш файл",
+      "file": "copy.md"
+    },
+    {
+      "key": "shadcn-update",
+      "type": "quiz",
+      "title": "Исправили ошибку",
+      "question": "В shadcn/ui исправили ошибку в компоненте `Dialog`. Как исправление попадёт в ваш проект?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Никак, компонент изменить нельзя",
+          "correct": false,
+          "explanation": "Файл ваш, менять его можно свободно."
+        },
+        {
+          "text": "Через обновление браузера",
+          "correct": false,
+          "explanation": "Код лежит в вашей сборке."
+        },
+        {
+          "text": "Вы сами перенесёте изменение в свой файл",
+          "correct": true,
+          "explanation": "Код скопирован, связи с источником нет. Команда `add` может перезаписать файл, но потеряются ваши правки."
+        },
+        {
+          "text": "Само, после `npm update`",
+          "correct": false,
+          "explanation": "Обновятся примитивы внутри, но не скопированный файл."
+        }
+      ]
+    },
+    {
+      "key": "shadcn-what",
+      "type": "quiz",
+      "title": "Чем shadcn/ui не является",
+      "question": "Какое утверждение верно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Это набор картинок для дизайнеров",
+          "correct": false,
+          "explanation": "Это рабочий код на React."
+        },
+        {
+          "text": "Это замена Tailwind",
+          "correct": false,
+          "explanation": "Наоборот, он на нём построен."
+        },
+        {
+          "text": "Это исходники компонентов на Tailwind и headless-примитивах",
+          "correct": true,
+          "explanation": "Их копируют в проект и меняют как свои."
+        },
+        {
+          "text": "Это обычный пакет, из которого импортируют `Button`",
+          "correct": false,
+          "explanation": "Импорт идёт из вашей собственной папки."
+        }
+      ]
+    }
+  ]
+}

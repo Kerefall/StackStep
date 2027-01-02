@@ -1,0 +1,59 @@
+{
+  "title": "Проверяем ввод и показываем ошибки",
+  "summary": "Ошибки вычисляют из значений, а показывают вовремя и доступно.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "validation",
+      "type": "theory",
+      "title": "Когда и как сообщать об ошибке",
+      "file": "validation.md"
+    },
+    {
+      "key": "server",
+      "type": "quiz",
+      "title": "Можно ли не проверять на сервере",
+      "question": "Форма проверяет длину пароля. Нужна ли та же проверка на сервере?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, запрос можно отправить в обход формы",
+          "correct": true,
+          "explanation": "Клиентская проверка помогает честному пользователю, но ничего не гарантирует."
+        },
+        {
+          "text": "Нет, неверные данные форма не пропустит",
+          "correct": false,
+          "explanation": "Форму можно обойти, например, отправив запрос из консоли."
+        },
+        {
+          "text": "Только если форма неуправляемая",
+          "correct": false,
+          "explanation": "Вид полей на безопасность не влияет."
+        },
+        {
+          "text": "Нет, если есть атрибут `required`",
+          "correct": false,
+          "explanation": "Атрибуты тоже работают лишь в браузере."
+        }
+      ]
+    },
+    {
+      "key": "signup-check",
+      "type": "code",
+      "title": "Ошибки формы",
+      "file": "signup-check.md",
+      "starter": "signup-check.start.jsx",
+      "solution": "signup-check.solution.jsx",
+      "hints": [
+        "Ошибки не храните: `const errors = validate({ login, password })` при каждом рендере.",
+        "Достаточно флага `submitted`: пока он ложен, показывайте пустой набор ошибок.",
+        "`aria-invalid={Boolean(visible.login)}` даст строку `true` или `false`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "signup-check.test.jsx"
+      }
+    }
+  ]
+}

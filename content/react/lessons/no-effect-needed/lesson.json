@@ -1,0 +1,58 @@
+{
+  "title": "Когда эффект не нужен",
+  "summary": "Вычисления делают при рендере, а реакцию на клик — в обработчике.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "avoid",
+      "type": "theory",
+      "title": "Две частые ошибки",
+      "file": "avoid.md"
+    },
+    {
+      "key": "where-code",
+      "type": "quiz",
+      "title": "Где место коду",
+      "question": "Какое действие действительно стоит поместить в эффект?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отправку письма после клика «Отправить»",
+          "correct": false,
+          "explanation": "Причина — действие пользователя, место в обработчике."
+        },
+        {
+          "text": "Подписку на данные датчика, пока открыт экран графика",
+          "correct": true,
+          "explanation": "Внешний источник работает, пока компонент показан. Нужны и запуск, и очистка."
+        },
+        {
+          "text": "Подсчёт суммы заказа при изменении товаров",
+          "correct": false,
+          "explanation": "Это вычисление, его делают при рендере."
+        },
+        {
+          "text": "Очистку поля после добавления задачи",
+          "correct": false,
+          "explanation": "Тоже часть обработчика отправки."
+        }
+      ]
+    },
+    {
+      "key": "cleanup-effects",
+      "type": "code",
+      "title": "Уберите лишние эффекты",
+      "file": "cleanup-effects.md",
+      "starter": "cleanup-effects.start.jsx",
+      "solution": "cleanup-effects.solution.jsx",
+      "hints": [
+        "Сумму вычислите обычной константой через `reduce` в теле компонента.",
+        "В `onClick` вызовите `onPay(total)` напрямую, состояние `paid` удалите."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "cleanup-effects.test.jsx"
+      }
+    }
+  ]
+}

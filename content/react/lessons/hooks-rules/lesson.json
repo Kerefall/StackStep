@@ -1,0 +1,58 @@
+{
+  "title": "Правила хуков",
+  "summary": "Хуки вызывают на верхнем уровне компонента и всегда в одном порядке.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "rules",
+      "type": "theory",
+      "title": "Почему порядок важен",
+      "file": "rules.md"
+    },
+    {
+      "key": "valid",
+      "type": "quiz",
+      "title": "Где правила соблюдены",
+      "question": "Какой вызов допустим?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`items.map((item) => useState(item.done))`",
+          "correct": false,
+          "explanation": "Число вызовов зависит от длины массива. Нужен отдельный компонент для элемента."
+        },
+        {
+          "text": "`if (isOpen) useEffect(lockScroll, []);`",
+          "correct": false,
+          "explanation": "Вызов зависит от условия, порядок хуков меняется."
+        },
+        {
+          "text": "`onClick={() => { const [x, setX] = useState(0); }}`",
+          "correct": false,
+          "explanation": "Обработчик — не верхний уровень компонента."
+        },
+        {
+          "text": "`useEffect(() => { if (isOpen) lockScroll(); }, [isOpen]);` на верхнем уровне компонента",
+          "correct": true,
+          "explanation": "Хук вызывается всегда, а условие проверяется внутри."
+        }
+      ]
+    },
+    {
+      "key": "fix-hooks",
+      "type": "code",
+      "title": "Почините порядок",
+      "file": "fix-hooks.md",
+      "starter": "fix-hooks.start.jsx",
+      "solution": "fix-hooks.solution.jsx",
+      "hints": [
+        "Хук должен вызываться при каждом рендере, даже когда заказа ещё нет.",
+        "Поднимите оба `useState` выше раннего `return`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fix-hooks.test.jsx"
+      }
+    }
+  ]
+}

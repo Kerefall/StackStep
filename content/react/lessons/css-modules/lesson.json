@@ -1,0 +1,71 @@
+{
+  "title": "CSS Modules",
+  "summary": "Сборщик делает имена классов уникальными для каждого файла.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "modules",
+      "type": "theory",
+      "title": "Классы без столкновений",
+      "file": "modules.md"
+    },
+    {
+      "key": "class-name",
+      "type": "quiz",
+      "title": "Как обратиться к классу",
+      "question": "Файл `Menu.module.css` содержит `.item`. Как применить класс?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`<li style={styles.item}>`",
+          "correct": false,
+          "explanation": "`styles.item` — строка с именем класса, а `style` ждёт объект."
+        },
+        {
+          "text": "`<li className=\"item\">` после того же импорта",
+          "correct": false,
+          "explanation": "На странице класс называется иначе, правило не применится."
+        },
+        {
+          "text": "`<li class={styles.item}>`",
+          "correct": false,
+          "explanation": "В JSX атрибут пишется `className`."
+        },
+        {
+          "text": "`<li className={styles.item}>` после `import styles from \"./Menu.module.css\"`",
+          "correct": true,
+          "explanation": "В объекте лежит сгенерированное имя."
+        }
+      ]
+    },
+    {
+      "key": "module-benefit",
+      "type": "quiz",
+      "title": "Главная польза",
+      "question": "Какую проблему решают CSS Modules?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Стили, зависящие от данных сервера",
+          "correct": false,
+          "explanation": "Для вычисленных значений подходит `style` или CSS-переменные."
+        },
+        {
+          "text": "Долгую загрузку шрифтов",
+          "correct": false,
+          "explanation": "К шрифтам они отношения не имеют."
+        },
+        {
+          "text": "Случайные совпадения имён классов в разных файлах",
+          "correct": true,
+          "explanation": "Каждое имя становится уникальным."
+        },
+        {
+          "text": "Нехватку готовых компонентов",
+          "correct": false,
+          "explanation": "Модули дают только изоляцию, компоненты вы пишете сами."
+        }
+      ]
+    }
+  ]
+}

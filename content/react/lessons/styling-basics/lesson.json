@@ -1,0 +1,58 @@
+{
+  "title": "Классы и стили",
+  "summary": "className для правил, style для вычисленных значений.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "class-style",
+      "type": "theory",
+      "title": "Два базовых способа",
+      "file": "class-style.md"
+    },
+    {
+      "key": "style-limits",
+      "type": "quiz",
+      "title": "Чего не может style",
+      "question": "Какое требование нельзя выполнить одним атрибутом `style`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Задать ширину полосы в 37%",
+          "correct": false,
+          "explanation": "Это вычисленное значение, `style` подходит."
+        },
+        {
+          "text": "Сделать отступ в 8 пикселей",
+          "correct": false,
+          "explanation": "Можно, хотя постоянный отступ лучше держать в CSS."
+        },
+        {
+          "text": "Передать CSS-переменную",
+          "correct": false,
+          "explanation": "Можно: `style={{ \"--x\": \"10px\" }}`."
+        },
+        {
+          "text": "Менять цвет кнопки при наведении указателя",
+          "correct": true,
+          "explanation": "Псевдоклассы доступны только в CSS."
+        }
+      ]
+    },
+    {
+      "key": "progress",
+      "type": "code",
+      "title": "Полоса прогресса",
+      "file": "progress.md",
+      "starter": "progress.start.jsx",
+      "solution": "progress.solution.jsx",
+      "hints": [
+        "Соберите массив классов, примените `filter(Boolean)` и `join(\" \")`.",
+        "Ширина: ``style={{ width: `${value}%` }}``."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "progress.test.jsx"
+      }
+    }
+  ]
+}

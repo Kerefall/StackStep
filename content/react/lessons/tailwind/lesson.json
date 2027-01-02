@@ -1,0 +1,58 @@
+{
+  "title": "Tailwind CSS",
+  "summary": "Вид собирают из маленьких готовых классов прямо в разметке.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "utility",
+      "type": "theory",
+      "title": "Классы-кирпичики",
+      "file": "utility.md"
+    },
+    {
+      "key": "dynamic",
+      "type": "quiz",
+      "title": "Класс пропал из сборки",
+      "question": "Код: `className={\"text-\" + (error ? \"red\" : \"green\") + \"-600\"}`. Цвет не применяется. Как исправить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`className={error ? \"text-red-600\" : \"text-green-600\"}`",
+          "correct": true,
+          "explanation": "Tailwind находит в тексте файла полные имена."
+        },
+        {
+          "text": "Вызвать `useMemo` для строки класса",
+          "correct": false,
+          "explanation": "На поиск классов при сборке это не влияет."
+        },
+        {
+          "text": "Добавить `!important` в CSS",
+          "correct": false,
+          "explanation": "Самого правила в сборке нет, усиливать нечего."
+        },
+        {
+          "text": "Перенести строку в `style`",
+          "correct": false,
+          "explanation": "Это имя класса, а не свойство CSS."
+        }
+      ]
+    },
+    {
+      "key": "variants",
+      "type": "code",
+      "title": "Варианты без склейки",
+      "file": "variants.md",
+      "starter": "variants.start.jsx",
+      "solution": "variants.solution.jsx",
+      "hints": [
+        "В `colors` ключ — статус, значение — строка из двух классов.",
+        "Запасной вариант: `colors[status] ?? colors.ok`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "variants.test.jsx"
+      }
+    }
+  ]
+}

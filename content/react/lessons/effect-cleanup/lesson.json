@@ -1,0 +1,59 @@
+{
+  "title": "Прибираем за эффектом",
+  "summary": "Функция очистки отключает то, что эффект включил.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "cleanup",
+      "type": "theory",
+      "title": "Возвращаем функцию очистки",
+      "file": "cleanup.md"
+    },
+    {
+      "key": "cleanup-order",
+      "type": "quiz",
+      "title": "Порядок вызовов",
+      "question": "Эффект подключается к комнате: `connect(room)`, очистка — `disconnect(room)`. Пользователь перешёл из комнаты `A` в `B`, затем закрыл экран. Какой порядок вызовов в собранной версии?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "connect A, connect B, disconnect B",
+          "correct": false,
+          "explanation": "Перед вторым подключением React обязательно очистит первое."
+        },
+        {
+          "text": "connect A, connect B, disconnect A, disconnect B",
+          "correct": false,
+          "explanation": "Очистка идёт до нового запуска, а не после."
+        },
+        {
+          "text": "connect A, disconnect B, connect B, disconnect B",
+          "correct": false,
+          "explanation": "Старая очистка запомнила комнату `A`."
+        },
+        {
+          "text": "connect A, disconnect A, connect B, disconnect B",
+          "correct": true,
+          "explanation": "Очистка видит значения своего рендера, поэтому отключает именно `A`."
+        }
+      ]
+    },
+    {
+      "key": "online",
+      "type": "code",
+      "title": "Следим за сетью",
+      "file": "online.md",
+      "starter": "online.start.jsx",
+      "solution": "online.solution.jsx",
+      "hints": [
+        "Функции-обработчики сохраните в константы: `removeEventListener` нужна та же самая функция.",
+        "Из эффекта верните функцию с двумя вызовами `removeEventListener`.",
+        "Массив зависимостей пустой: подписка не зависит от props и состояния."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "online.test.jsx"
+      }
+    }
+  ]
+}

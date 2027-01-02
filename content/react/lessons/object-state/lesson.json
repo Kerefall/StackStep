@@ -1,0 +1,58 @@
+{
+  "title": "Объекты в состоянии",
+  "summary": "Объект заменяют новым, а не меняют на месте.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "replace",
+      "type": "theory",
+      "title": "Новый объект вместо правки",
+      "file": "replace.md"
+    },
+    {
+      "key": "lost-field",
+      "type": "quiz",
+      "title": "Куда делось имя",
+      "question": "Состояние: `{ name: \"Лена\", age: 30 }`. Выполнили `setUser({ age: 31 })`. Что теперь в состоянии?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`{ name: \"Лена\", age: 30 }`",
+          "correct": false,
+          "explanation": "Передан другой объект, React примет его."
+        },
+        {
+          "text": "`{ name: \"Лена\", age: 31 }`",
+          "correct": false,
+          "explanation": "Так вёл себя `setState` в классах, но `useState` поля не сливает."
+        },
+        {
+          "text": "`{ age: 31 }`",
+          "correct": true,
+          "explanation": "Новый объект целиком заменил старый. Сохранить имя можно так: `{ ...user, age: 31 }`."
+        },
+        {
+          "text": "`{ name: undefined, age: 31 }`",
+          "correct": false,
+          "explanation": "Ключа `name` в новом объекте просто нет."
+        }
+      ]
+    },
+    {
+      "key": "settings",
+      "type": "code",
+      "title": "Настройки профиля",
+      "file": "settings.md",
+      "starter": "settings.start.jsx",
+      "solution": "settings.solution.jsx",
+      "hints": [
+        "Для темы: `setSettings({ ...settings, theme: … })`.",
+        "Для звука нужны две копии: внешнего объекта и `settings.notifications`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "settings.test.jsx"
+      }
+    }
+  ]
+}

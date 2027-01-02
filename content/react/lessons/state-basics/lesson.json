@@ -1,0 +1,58 @@
+{
+  "title": "Состояние компонента",
+  "summary": "useState хранит данные между вызовами и просит React обновить экран.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "use-state",
+      "type": "theory",
+      "title": "Память компонента",
+      "file": "use-state.md"
+    },
+    {
+      "key": "variable",
+      "type": "quiz",
+      "title": "Почему экран не меняется",
+      "question": "```jsx\nfunction Lamp() {\n  let on = false;\n  return <button onClick={() => { on = !on; }}>{on ? \"Горит\" : \"Выключена\"}</button>;\n}\n```\n\nНадпись не меняется после клика. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Тернарный оператор вычисляется только один раз за всё время",
+          "correct": false,
+          "explanation": "Он вычисляется при каждом вызове компонента, но нового вызова не происходит."
+        },
+        {
+          "text": "React не узнаёт об изменении обычной переменной и не вызывает компонент снова",
+          "correct": true,
+          "explanation": "Нужно состояние: `const [on, setOn] = useState(false)`."
+        },
+        {
+          "text": "В обработчике нельзя писать `!on`",
+          "correct": false,
+          "explanation": "Выражение верное, переменная действительно меняется, но экран об этом не знает."
+        },
+        {
+          "text": "Нужно объявить `on` через `const`",
+          "correct": false,
+          "explanation": "Тогда присваивание вызвало бы ошибку."
+        }
+      ]
+    },
+    {
+      "key": "lamp",
+      "type": "code",
+      "title": "Выключатель",
+      "file": "lamp.md",
+      "starter": "lamp.start.jsx",
+      "solution": "lamp.solution.jsx",
+      "hints": [
+        "Хватит одного логического состояния: `const [on, setOn] = useState(false)`.",
+        "Оба текста выберите тернарным оператором по `on`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "lamp.test.jsx"
+      }
+    }
+  ]
+}

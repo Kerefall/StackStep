@@ -1,0 +1,64 @@
+{
+  "title": "Запросы к серверу: fetch и Axios",
+  "summary": "Функция запроса проверяет ответ и живёт отдельно от компонентов.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "fetch",
+      "type": "theory",
+      "title": "Один модуль для запросов",
+      "file": "fetch.md"
+    },
+    {
+      "key": "axios",
+      "type": "theory",
+      "title": "Чем помогает Axios",
+      "file": "axios.md"
+    },
+    {
+      "key": "not-ok",
+      "type": "quiz",
+      "title": "Почему catch молчит",
+      "question": "Сервер ответил 500. Код: `fetch(url).then((r) => r.json()).catch(showError)`. Сообщение об ошибке не появилось, сервер прислал корректный JSON. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Для `fetch` ответ 500 — успешно завершённый запрос",
+          "correct": true,
+          "explanation": "Нужно проверить `response.ok` и бросить ошибку самим."
+        },
+        {
+          "text": "`catch` ловит только синтаксические ошибки",
+          "correct": false,
+          "explanation": "Он ловит любой отклонённый промис, но здесь промис выполнен."
+        },
+        {
+          "text": "Ошибки сервера видны только в Axios",
+          "correct": false,
+          "explanation": "Axios бросает ошибку сам, но и с `fetch` её легко обнаружить."
+        },
+        {
+          "text": "`showError` нужно вызвать со скобками",
+          "correct": false,
+          "explanation": "Передана сама функция, это верно."
+        }
+      ]
+    },
+    {
+      "key": "api",
+      "type": "code",
+      "title": "Функции запросов",
+      "file": "api.md",
+      "starter": "api.start.jsx",
+      "solution": "api.solution.jsx",
+      "hints": [
+        "В `request` дождитесь ответа, проверьте `response.ok`, верните `response.json()`.",
+        "Для `POST` передайте `method`, `headers` и `body: JSON.stringify({ title })`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "api.test.jsx"
+      }
+    }
+  ]
+}

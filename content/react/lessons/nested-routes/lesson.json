@@ -1,0 +1,58 @@
+{
+  "title": "Общая рамка для страниц",
+  "summary": "Вложенные маршруты выводятся на месте Outlet.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "outlet",
+      "type": "theory",
+      "title": "Вложенные маршруты",
+      "file": "outlet.md"
+    },
+    {
+      "key": "no-outlet",
+      "type": "quiz",
+      "title": "Страница не появляется",
+      "question": "Адрес `/account/orders` показывает меню кабинета, но не список заказов. Маршруты описаны верно. Что проверить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Есть ли у рамки свой `Routes`",
+          "correct": false,
+          "explanation": "Вложенные маршруты описаны в общем `Routes`, второй не нужен."
+        },
+        {
+          "text": "Есть ли `<Outlet />` в рамке",
+          "correct": true,
+          "explanation": "Без него вложенному маршруту негде появиться, и ошибки при этом нет."
+        },
+        {
+          "text": "Указан ли `end` у ссылки",
+          "correct": false,
+          "explanation": "`end` влияет только на подсветку ссылки."
+        },
+        {
+          "text": "Начинается ли путь `orders` с косой черты",
+          "correct": false,
+          "explanation": "Как раз без неё он и работает."
+        }
+      ]
+    },
+    {
+      "key": "settings-layout",
+      "type": "code",
+      "title": "Раздел настроек",
+      "file": "settings-layout.md",
+      "starter": "settings-layout.start.jsx",
+      "solution": "settings-layout.solution.jsx",
+      "hints": [
+        "Вложите два `Route` внутрь маршрута `/settings`: один с `index`, другой с `path=\"alerts\"`.",
+        "В рамке нужен `<Outlet />`, а ссылке на `/settings` — prop `end`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "settings-layout.test.jsx"
+      }
+    }
+  ]
+}

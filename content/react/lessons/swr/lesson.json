@@ -1,0 +1,71 @@
+{
+  "title": "SWR: коротко о том же",
+  "summary": "Небольшая библиотека с тем же подходом «покажи кеш, затем обнови».",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "stale",
+      "type": "theory",
+      "title": "Устаревшее, пока обновляем",
+      "file": "stale.md"
+    },
+    {
+      "key": "swr-null",
+      "type": "quiz",
+      "title": "Зависимый запрос",
+      "question": "Нужно загрузить заказы, но `user` приходит из другого запроса и сначала `undefined`. Как записать это в SWR?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`if (user) useSWR(\"/api/orders/\" + user.id, fetcher)`",
+          "correct": false,
+          "explanation": "Хук в условии нарушает правила хуков."
+        },
+        {
+          "text": "`useSWR(\"/api/orders\", user && fetcher)`",
+          "correct": false,
+          "explanation": "В ключе нет пользователя: записи разных людей перепутаются."
+        },
+        {
+          "text": "`useSWR(user ? \"/api/orders/\" + user.id : null, fetcher)`",
+          "correct": true,
+          "explanation": "При ключе `null` запрос подождёт."
+        },
+        {
+          "text": "`useSWR(\"/api/orders/\" + user.id, fetcher)`",
+          "correct": false,
+          "explanation": "Обращение к `user.id` упадёт, пока пользователя нет."
+        }
+      ]
+    },
+    {
+      "key": "swr-meaning",
+      "type": "quiz",
+      "title": "Что увидит пользователь",
+      "question": "Пользователь открыл профиль, ушёл и через минуту вернулся. Что покажет SWR?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Надпись «Загрузка…», потом данные",
+          "correct": false,
+          "explanation": "`isLoading` истинно, только если данных ещё не было."
+        },
+        {
+          "text": "Сразу прежние данные, а затем обновлённые, если они изменились",
+          "correct": true,
+          "explanation": "В этом смысл подхода."
+        },
+        {
+          "text": "Прежние данные до перезагрузки страницы",
+          "correct": false,
+          "explanation": "При новом показе библиотека запросит свежие."
+        },
+        {
+          "text": "Ошибку: кеш устарел",
+          "correct": false,
+          "explanation": "Устаревание — повод обновить, а не ошибка."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Suspense и загрузка кода по частям",
+  "summary": "lazy откладывает загрузку компонента, а Suspense показывает замену на время ожидания.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "lazy",
+      "type": "theory",
+      "title": "Загружаем, когда понадобится",
+      "file": "lazy.md"
+    },
+    {
+      "key": "where-boundary",
+      "type": "quiz",
+      "title": "Куда поставить Suspense",
+      "question": "Страница товара показывает описание сразу, а отзывы подгружаются через `lazy`. Пока они грузятся, покупатель должен видеть описание. Где место границе?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Не нужна, `lazy` сам покажет пустое место",
+          "correct": false,
+          "explanation": "Без `Suspense` выше React остановится с ошибкой либо приостановит всё приложение."
+        },
+        {
+          "text": "Вокруг блока отзывов",
+          "correct": true,
+          "explanation": "На время ожидания заменится только он."
+        },
+        {
+          "text": "Внутри компонента отзывов",
+          "correct": false,
+          "explanation": "Граница должна стоять выше того, кто приостановлен. Сам компонент ещё не загружен."
+        },
+        {
+          "text": "Вокруг всей страницы",
+          "correct": false,
+          "explanation": "Вместо описания тоже появится заглушка."
+        }
+      ]
+    },
+    {
+      "key": "lazy-task",
+      "type": "code",
+      "title": "Справка по запросу",
+      "file": "lazy-task.md",
+      "starter": "lazy-task.start.jsx",
+      "solution": "lazy-task.solution.jsx",
+      "hints": [
+        "На верхнем уровне файла: `const Help = lazy(loadHelp)`.",
+        "Оберните `<Help />` в `<Suspense fallback={…}>`, сам `Suspense` разместите под кнопкой."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "lazy-task.test.jsx"
+      }
+    }
+  ]
+}

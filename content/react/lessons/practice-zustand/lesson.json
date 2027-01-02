@@ -1,0 +1,58 @@
+{
+  "title": "Практика: избранное на Zustand",
+  "summary": "Хранилище с действиями, точными селекторами и сохранением.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "persist",
+      "type": "theory",
+      "title": "Сохраняем между визитами",
+      "file": "persist.md"
+    },
+    {
+      "key": "version",
+      "type": "quiz",
+      "title": "Зачем version",
+      "question": "Раньше `persist` хранил `ids: [1, 2]`, в новой версии нужен объект `{ 1: true, 2: true }`. Что сделать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Попросить пользователей очистить браузер",
+          "correct": false,
+          "explanation": "Они об этом не узнают, а увидят ошибку."
+        },
+        {
+          "text": "Увеличить `version` и преобразовать старые данные в `migrate`",
+          "correct": true,
+          "explanation": "У вернувшихся пользователей в браузере лежит прежний вид."
+        },
+        {
+          "text": "Сменить порядок полей в хранилище",
+          "correct": false,
+          "explanation": "Порядок ничего не меняет."
+        },
+        {
+          "text": "Ничего, Zustand сам поймёт новую структуру",
+          "correct": false,
+          "explanation": "Он подставит старый массив, и код сломается."
+        }
+      ]
+    },
+    {
+      "key": "favorites-store",
+      "type": "code",
+      "title": "Избранное",
+      "file": "favorites-store.md",
+      "starter": "favorites-store.start.jsx",
+      "solution": "favorites-store.solution.jsx",
+      "hints": [
+        "Оберните функцию хранилища: `create(persist((set) => ({ … }), { name: \"favorites\" }))`.",
+        "`toggle`: если `id` уже есть, уберите через `filter`, иначе добавьте через spread."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "favorites-store.test.jsx"
+      }
+    }
+  ]
+}

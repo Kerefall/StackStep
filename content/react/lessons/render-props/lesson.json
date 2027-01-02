@@ -1,0 +1,58 @@
+{
+  "title": "Функция в роли содержимого",
+  "summary": "Render prop: компонент вычисляет данные, а разметку строит переданная функция.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "render-prop",
+      "type": "theory",
+      "title": "Передаём функцию, а не разметку",
+      "file": "render-prop.md"
+    },
+    {
+      "key": "slot-or-fn",
+      "type": "quiz",
+      "title": "Слот или функция",
+      "question": "Компонент `Table` сам сортирует строки и выводит их. Нужно разрешить вызывающему менять вид ячейки. Что передать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Собственный хук `useCell`",
+          "correct": false,
+          "explanation": "Хук делится логикой, а внутрь чужой таблицы разметку не вставит."
+        },
+        {
+          "text": "Функцию `renderCell(row)`, которая вернёт разметку",
+          "correct": true,
+          "explanation": "Разметка зависит от строки, а её знает только `Table`."
+        },
+        {
+          "text": "Готовый элемент `cell={<b>…</b>}`",
+          "correct": false,
+          "explanation": "Он один на все строки и не знает их данных."
+        },
+        {
+          "text": "Массив готовых ячеек в исходном порядке",
+          "correct": false,
+          "explanation": "После сортировки порядок изменится, соответствие нарушится."
+        }
+      ]
+    },
+    {
+      "key": "picker",
+      "type": "code",
+      "title": "Выбор из списка",
+      "file": "picker.md",
+      "starter": "picker.start.jsx",
+      "solution": "picker.solution.jsx",
+      "hints": [
+        "Функция приходит в `children`, вызывайте её как обычную: `children(item, isSelected)`.",
+        "Храните `id` выбранного элемента, для начала подойдёт `null`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "picker.test.jsx"
+      }
+    }
+  ]
+}
