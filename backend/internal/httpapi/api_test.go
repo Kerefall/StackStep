@@ -425,3 +425,33 @@ func TestAdminCourses(t *testing.T) {
 	a.do("DELETE", base, nil, 204)
 	a.do("GET", base, nil, 404)
 }
+
+func TestRateLimitShared(t *testing.T) {
+	e := newEnv(t)
+	other, err := New(e.st, Options{StaticDir: t.TempDir(), BcryptCost: bcrypt.MinCost})
+	if err != nil {
+		t.Fatal(err)
+	}
+	second := httptest.NewServer(other.Handler())
+	defer second.Close()
+	body := obj{"email": "a@b.ru", "password": "password1"}
+	c := e.client()
+	for range 10 {
+		c.do("POST", "/api/auth/login", body, 401)
+	}
+	e2 := *e
+	e2.srv = second
+	e2.client().do("POST", "/api/auth/login", body, 429)
+
+	var plain int
+	if err := e.db.QueryRow(context.Background(), `SELECT count(*) FROM rate_limits WHERE length(key) <> 32`).Scan(&plain); err != nil {
+		t.Fatal(err)
+	}
+	eq(t, plain, 0)
+
+	// Без счётчиков запрос не пропускается.
+	if _, err := e.db.Exec(context.Background(), `DROP TABLE rate_limits`); err != nil {
+		t.Fatal(err)
+	}
+	c.do("POST", "/api/auth/login", body, 500)
+}

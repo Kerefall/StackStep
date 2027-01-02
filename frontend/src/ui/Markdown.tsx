@@ -4,8 +4,9 @@ import { Link } from 'react-router'
 import remarkGfm from 'remark-gfm'
 import CodeBlock from './highlight'
 
-const Anchor = ({ href = '', children }: ComponentProps<'a'>) =>
-  href.startsWith('/') ? <Link to={href}>{children}</Link>
+// //host и /\host браузер считает адресом другого сайта.
+export const Anchor = ({ href = '', children }: ComponentProps<'a'>) =>
+  /^\/(?![/\\])/.test(href) ? <Link to={href}>{children}</Link>
     : href.startsWith('#') ? <a href={href}>{children}</a>
       : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 

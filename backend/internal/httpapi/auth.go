@@ -134,7 +134,7 @@ func (s *Server) startSession(w http.ResponseWriter, r *http.Request, userID int
 }
 
 func (s *Server) register(w http.ResponseWriter, r *http.Request) error {
-	if err := limited(w, s.limits.registerIP, ipKey(s.clientIP(r))); err != nil {
+	if err := s.limited(w, r, s.limits.registerIP, ipKey(s.clientIP(r))); err != nil {
 		return err
 	}
 	var in struct{ Email, Name, Password string }
@@ -152,7 +152,7 @@ func (s *Server) register(w http.ResponseWriter, r *http.Request) error {
 	if err := CheckPassword(in.Password); err != nil {
 		return err
 	}
-	if err := limited(w, s.limits.registerEmail, email); err != nil {
+	if err := s.limited(w, r, s.limits.registerEmail, email); err != nil {
 		return err
 	}
 	hash, err := s.hashPassword(r.Context(), in.Password)
@@ -173,7 +173,7 @@ func (s *Server) register(w http.ResponseWriter, r *http.Request) error {
 }
 
 func (s *Server) login(w http.ResponseWriter, r *http.Request) error {
-	if err := limited(w, s.limits.loginIP, ipKey(s.clientIP(r))); err != nil {
+	if err := s.limited(w, r, s.limits.loginIP, ipKey(s.clientIP(r))); err != nil {
 		return err
 	}
 	var in struct{ Email, Password string }
@@ -184,7 +184,7 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) error {
 	if len(email) > 254 {
 		return invalid("Неверный email")
 	}
-	if err := limited(w, s.limits.loginEmail, email); err != nil {
+	if err := s.limited(w, r, s.limits.loginEmail, email); err != nil {
 		return err
 	}
 	u, hash, err := s.store.UserByEmail(r.Context(), email)
@@ -222,7 +222,7 @@ func (s *Server) logout(w http.ResponseWriter, r *http.Request) error {
 }
 
 func (s *Server) resetPassword(w http.ResponseWriter, r *http.Request) error {
-	if err := limited(w, s.limits.resetIP, ipKey(s.clientIP(r))); err != nil {
+	if err := s.limited(w, r, s.limits.resetIP, ipKey(s.clientIP(r))); err != nil {
 		return err
 	}
 	var in struct{ Token, Password string }

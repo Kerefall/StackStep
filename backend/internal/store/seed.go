@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 
 	"github.com/jackc/pgx/v5"
@@ -118,7 +119,7 @@ func writeModules(ctx context.Context, tx pgx.Tx, courseID int64, modules []cont
 }
 
 // SyncDir загружает каталог контента. Ошибка в одном курсе не мешает остальным.
-func (s *Store) SyncDir(ctx context.Context, dir string) {
+func (s *Store) SyncDir(ctx context.Context, dir string) error {
 	courses, errs := content.LoadDir(dir)
 	for _, err := range errs {
 		slog.Error("курс пропущен", "err", err)
@@ -126,8 +127,7 @@ func (s *Store) SyncDir(ctx context.Context, dir string) {
 	// Неизменённые курсы отсеиваются одним чтением, без блокировок и записи.
 	known, err := s.contentHashes(ctx)
 	if err != nil {
-		slog.Error("контент не загружен", "err", err)
-		return
+		return fmt.Errorf("чтение хешей: %w", err)
 	}
 	for _, c := range courses {
 		if hash, err := c.Hash(); err == nil && known[c.Slug] == hash {
@@ -137,10 +137,12 @@ func (s *Store) SyncDir(ctx context.Context, dir string) {
 		result, err := s.SyncCourse(ctx, c)
 		if err != nil {
 			slog.Error("курс не загружен", "course", c.Slug, "err", err)
+			errs = append(errs, err)
 			continue
 		}
 		slog.Info("курс из файлов", "course", c.Slug, "result", result)
 	}
+	return errors.Join(errs...)
 }
 
 func (s *Store) contentHashes(ctx context.Context) (map[string]string, error) {

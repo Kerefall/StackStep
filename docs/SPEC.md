@@ -7,7 +7,7 @@
 
 | Путь | Что |
 |---|---|
-| `backend/` | Go 1.25, `net/http`, `pgx/v5`, PostgreSQL. Отдаёт API и собранный фронтенд |
+| `backend/` | Go 1.26, `net/http`, `pgx/v5`, PostgreSQL. Отдаёт API и собранный фронтенд |
 | `frontend/` | React + TypeScript + Vite |
 | `content/<go\|js\|sql\|git\|python\|react\|csharp>/` | Курсы в файлах, ими заполняется БД |
 | `tools/validate-content.mjs` | Проверка формата и запуск всех эталонных решений |

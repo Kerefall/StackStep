@@ -4,7 +4,22 @@ import { ApiError } from '../api/client'
 import type { Id, ProgressItem } from '../api/types'
 
 export const MAX_CODE_BYTES = 64 * 1024
-const MERGE_CHUNK = 2000
+const MERGE_ITEMS = 2000
+/** Vercel не принимает тела больше 4,5 МБ. */
+const MERGE_BYTES = 3_000_000
+
+export function mergeChunks(items: ProgressItem[]): ProgressItem[][] {
+  const out: ProgressItem[][] = []
+  let size = Infinity
+  for (const i of items) {
+    const n = new TextEncoder().encode(JSON.stringify(i)).length + 1
+    if (size + n > MERGE_BYTES || out.at(-1)!.length >= MERGE_ITEMS) { out.push([]); size = 0 }
+    out.at(-1)!.push(i)
+    size += n
+  }
+  return out
+}
+
 const GUEST_KEY = 'stackstep:guest'
 const outboxKey = (user: Id) => `stackstep:outbox:${user}`
 
@@ -92,7 +107,7 @@ export class ProgressStore {
     let loaded: ProgressItem[] = []
     try {
       if (guest.length) {
-        for (let i = 0; i < guest.length; i += MERGE_CHUNK) loaded = await this.remote.merge(guest.slice(i, i + MERGE_CHUNK))
+        for (const part of mergeChunks(guest)) loaded = await this.remote.merge(part)
         if (epoch === this.epoch) this.storage.removeItem(GUEST_KEY)
       } else loaded = await this.remote.list()
     } catch (e) {

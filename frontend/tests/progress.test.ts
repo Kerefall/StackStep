@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '../src/api/client'
 import type { ProgressItem } from '../src/api/types'
-import { keyOf, mergeItem, ProgressStore, type ProgressApi } from '../src/state/progress'
+import { mergeChunks, keyOf, mergeItem, ProgressStore, type ProgressApi } from '../src/state/progress'
 
 const item = (step: string, more: Partial<ProgressItem> = {}): ProgressItem =>
   ({ course: 'go', lesson: 'l', step, completed: false, code: null, updatedAt: '2027-01-01T10:00:00Z', ...more })
@@ -128,4 +128,12 @@ describe('ProgressStore', () => {
     await settle()
     expect(store.onUnauthorized).toHaveBeenCalled()
   })
+})
+
+it('гостевой прогресс режется на части до 3 МБ', () => {
+  const items = Array.from({ length: 100 }, (_, i) => ({ course: 'go', lesson: 'l', step: `s${i}`, completed: true, code: 'ы'.repeat(30_000), updatedAt: '2027-01-01T00:00:00Z' }))
+  const parts = mergeChunks(items)
+  expect(parts.flat()).toEqual(items)
+  for (const p of parts) expect(new TextEncoder().encode(JSON.stringify({ items: p })).length).toBeLessThan(4_000_000)
+  expect(mergeChunks([])).toEqual([])
 })

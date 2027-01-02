@@ -33,7 +33,7 @@ RUN find dist -type f -size +1k \
       \( -name '*.js' -o -name '*.mjs' -o -name '*.css' -o -name '*.html' -o -name '*.svg' -o -name '*.json' -o -name '*.wasm' -o -name '*.dat' \) \
       -exec sh -c 'for f; do [ -e "$f.gz" ] || gzip -9 -k "$f"; done' sh {} +
 
-FROM golang:1.25-bookworm AS server
+FROM golang:1.26.12-bookworm AS server
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
 WORKDIR /src/backend
 COPY backend/go.mod backend/go.sum ./

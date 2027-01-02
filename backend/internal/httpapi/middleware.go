@@ -59,8 +59,10 @@ func (s *Server) checkOrigin(next http.Handler) http.Handler {
 }
 
 func (s *Server) sameOrigin(r *http.Request) bool {
-	u, err := url.Parse(r.Header.Get("Origin"))
-	if err != nil || u.Host == "" {
+	origin := r.Header.Get("Origin")
+	u, err := url.Parse(origin)
+	// Origin — это только схема, хост и порт.
+	if err != nil || u.Host == "" || u.User != nil || u.Path != "" || strings.ContainsAny(origin, "?#") {
 		return false
 	}
 	if s.production {

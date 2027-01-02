@@ -104,7 +104,7 @@ func (s *Server) mergeProgress(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if err := limited(w, s.limits.mergeUser, u.Email); err != nil {
+	if err := s.limited(w, r, s.limits.mergeUser, u.Email); err != nil {
 		return err
 	}
 	var in struct{ Items []store.Progress }

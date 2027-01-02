@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"flag"
 	"log/slog"
 	"net"
 	"net/http"
@@ -20,13 +21,15 @@ import (
 )
 
 func main() {
-	if err := run(); err != nil {
+	syncOnly := flag.Bool("sync", false, "обновить схему, админа и курсы в БД и выйти")
+	flag.Parse()
+	if err := run(*syncOnly); err != nil {
 		slog.Error("сервер остановлен", "err", err)
 		os.Exit(1)
 	}
 }
 
-func run() error {
+func run(syncOnly bool) error {
 	cfg, err := config.Load()
 	if err != nil {
 		return err
@@ -42,13 +45,20 @@ func run() error {
 		return err
 	}
 	defer st.Close()
-	if err := st.Migrate(ctx); err != nil {
-		return err
+	// На Vercel БД готовит сборка (-sync), а экземпляры стартуют часто и должны делать это быстро.
+	prepare := syncOnly || !cfg.Serverless
+	if prepare {
+		if err := st.Migrate(ctx); err != nil {
+			return err
+		}
+		if err := ensureAdmin(ctx, st, cfg); err != nil {
+			return err
+		}
 	}
-	if err := ensureAdmin(ctx, st, cfg); err != nil {
-		return err
+	if syncOnly {
+		return st.SyncDir(ctx, cfg.ContentDir)
 	}
-	api, err := httpapi.New(st, httpapi.Options{Production: cfg.Production, StaticDir: cfg.StaticDir})
+	api, err := httpapi.New(st, httpapi.Options{Production: cfg.Production, Serverless: cfg.Serverless, StaticDir: cfg.StaticDir})
 	if err != nil {
 		return err
 	}
@@ -74,8 +84,13 @@ func run() error {
 	synced := make(chan struct{})
 	go func() {
 		defer close(synced)
+		if !prepare {
+			return
+		}
 		start := time.Now()
-		st.SyncDir(ctx, cfg.ContentDir)
+		if err := st.SyncDir(ctx, cfg.ContentDir); err != nil {
+			slog.Error("контент загружен не полностью", "err", err)
+		}
 		slog.Info("контент проверен", "ms", time.Since(start).Milliseconds())
 	}()
 

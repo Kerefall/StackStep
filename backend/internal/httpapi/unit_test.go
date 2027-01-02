@@ -10,7 +10,6 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-	"time"
 )
 
 func TestClientIP(t *testing.T) {
@@ -40,23 +39,32 @@ func TestClientIP(t *testing.T) {
 	}
 }
 
-func TestLimiterBounded(t *testing.T) {
-	l := newLimiter(1, time.Minute)
-	now := time.Now()
-	l.now = func() time.Time { return now }
-	for i := range maxLimitKeys * 3 {
-		l.allow(fmt.Sprint(i))
+func TestClientIPVercel(t *testing.T) {
+	s := &Server{production: true, serverless: true}
+	for header, want := range map[string]string{
+		"203.0.113.5":    "203.0.113.5",
+		"2a00:1450::7":   "2a00:1450::7",
+		"":               "10.0.0.1",
+		"мусор":          "10.0.0.1",
+		"6.6.6.6, мусор": "10.0.0.1",
+	} {
+		r := httptest.NewRequest("GET", "/", nil)
+		r.RemoteAddr = "10.0.0.1:1"
+		r.Header.Set("X-Forwarded-For", "6.6.6.6")
+		r.Header.Set("X-Real-IP", "7.7.7.7")
+		if header != "" {
+			r.Header.Set("X-Vercel-Forwarded-For", header)
+		}
+		if got := s.clientIP(r); got != want {
+			t.Errorf("%q: %s, ожидалось %s", header, got, want)
+		}
 	}
-	if len(l.hits) > maxLimitKeys {
-		t.Errorf("ключей %d", len(l.hits))
-	}
-	l.allow("k")
-	if l.allow("k") == 0 {
-		t.Error("лимит не сработал")
-	}
-	now = now.Add(time.Minute)
-	if l.allow("k") != 0 {
-		t.Error("окно не сбросилось")
+	// Вне Vercel этот заголовок присылает сам клиент, верить ему нельзя.
+	r := httptest.NewRequest("GET", "/", nil)
+	r.RemoteAddr = "198.51.100.1:1"
+	r.Header.Set("X-Vercel-Forwarded-For", "6.6.6.6")
+	if got := (&Server{production: true}).clientIP(r); got != "198.51.100.1" {
+		t.Errorf("вне Vercel: %s", got)
 	}
 }
 
@@ -182,6 +190,15 @@ func TestSameOrigin(t *testing.T) {
 		{prod, "https://evil.ru", "x.ru", false},
 		{prod, "http://localhost:5173", "localhost:8080", false},
 		{prod, "", "x.ru", false},
+		{prod, "https://user@x.ru", "x.ru", false},
+		{prod, "https://user:pass@x.ru", "x.ru", false},
+		{prod, "https://x.ru/", "x.ru", false},
+		{prod, "https://x.ru/path", "x.ru", false},
+		{prod, "https://x.ru?q=1", "x.ru", false},
+		{prod, "https://x.ru?", "x.ru", false},
+		{prod, "https://x.ru#f", "x.ru", false},
+		{prod, "https://x.ru#", "x.ru", false},
+		{dev, "http://u@localhost:5173", "localhost:8080", false},
 		{dev, "http://localhost:5173", "localhost:8080", true},
 		{dev, "http://evil.ru", "localhost:8080", false},
 	} {

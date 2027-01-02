@@ -12,6 +12,7 @@ type Config struct {
 	Port          int
 	DatabaseURL   string
 	Production    bool
+	Serverless    bool // Vercel: БД готовит сборка, а не запуск сервера
 	StaticDir     string
 	ContentDir    string
 	AdminEmail    string
@@ -20,6 +21,7 @@ type Config struct {
 
 func Load() (Config, error) {
 	c := Config{
+		Serverless:    os.Getenv("VERCEL") == "1",
 		DatabaseURL:   os.Getenv("DATABASE_URL"),
 		StaticDir:     env("STATIC_DIR", "../frontend/dist"),
 		ContentDir:    env("CONTENT_DIR", "../content"),
@@ -31,7 +33,11 @@ func Load() (Config, error) {
 		return c, errors.New("PORT должен быть числом от 1 до 65535")
 	}
 	c.Port = port
-	switch e := env("APP_ENV", "development"); e {
+	mode := "development"
+	if c.Serverless {
+		mode = "production"
+	}
+	switch e := env("APP_ENV", mode); e {
 	case "development":
 	case "production":
 		c.Production = true

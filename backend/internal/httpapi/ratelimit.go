@@ -1,87 +1,41 @@
 package httpapi
 
 import (
+	"crypto/sha256"
 	"net/http"
 	"strconv"
-	"sync"
 	"time"
 )
 
-const maxLimitKeys = 10_000
-
-// limiter — счётчик с фиксированным окном и ограниченным числом ключей.
+// limiter — окно с фиксированной длиной. Счётчики лежат в PostgreSQL и общие для всех экземпляров сервера.
 type limiter struct {
-	mu     sync.Mutex
+	name   string
 	max    int
 	window time.Duration
-	hits   map[string]hit
-	now    func() time.Time
-}
-
-type hit struct {
-	count int
-	reset time.Time
-}
-
-func newLimiter(max int, window time.Duration) *limiter {
-	return &limiter{max: max, window: window, hits: map[string]hit{}, now: time.Now}
-}
-
-// allow возвращает 0, если запрос разрешён, иначе время до сброса окна.
-func (l *limiter) allow(key string) time.Duration {
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	now := l.now()
-	h, found := l.hits[key]
-	if !found || !now.Before(h.reset) {
-		if !found && len(l.hits) >= maxLimitKeys {
-			l.evict(now)
-		}
-		h = hit{reset: now.Add(l.window)}
-	}
-	if h.count >= l.max {
-		return h.reset.Sub(now)
-	}
-	h.count++
-	l.hits[key] = h
-	return 0
-}
-
-// evict убирает просроченные ключи, а если таких мало — ещё и произвольные, освобождая десятую часть.
-func (l *limiter) evict(now time.Time) {
-	for k, h := range l.hits {
-		if !now.Before(h.reset) {
-			delete(l.hits, k)
-		}
-	}
-	for k := range l.hits {
-		if len(l.hits) <= maxLimitKeys*9/10 {
-			return
-		}
-		delete(l.hits, k)
-	}
 }
 
 type limits struct {
-	loginIP, loginEmail, registerIP, registerEmail, resetIP, mergeUser *limiter
+	loginIP, loginEmail, registerIP, registerEmail, resetIP, mergeUser limiter
 }
 
 // Лимиты по IP щедрые: класс учеников может сидеть за одним адресом.
 func newLimits() limits {
 	return limits{
-		loginIP:       newLimiter(60, 10*time.Minute),
-		loginEmail:    newLimiter(10, 15*time.Minute),
-		registerIP:    newLimiter(60, time.Hour),
-		registerEmail: newLimiter(10, 15*time.Minute),
-		resetIP:       newLimiter(20, 15*time.Minute),
-		mergeUser:     newLimiter(60, 10*time.Minute),
+		loginIP:       limiter{"login_ip", 60, 10 * time.Minute},
+		loginEmail:    limiter{"login_email", 10, 15 * time.Minute},
+		registerIP:    limiter{"register_ip", 60, time.Hour},
+		registerEmail: limiter{"register_email", 10, 15 * time.Minute},
+		resetIP:       limiter{"reset_ip", 20, 15 * time.Minute},
+		mergeUser:     limiter{"merge_user", 60, 10 * time.Minute},
 	}
 }
 
-func limited(w http.ResponseWriter, l *limiter, key string) error {
-	wait := l.allow(key)
-	if wait == 0 {
-		return nil
+func (s *Server) limited(w http.ResponseWriter, r *http.Request, l limiter, key string) error {
+	// Email и IP в таблицу не попадают, только хеш.
+	sum := sha256.Sum256([]byte(l.name + "\x00" + key))
+	wait, err := s.store.Hit(r.Context(), sum[:], l.max, l.window)
+	if err != nil || wait == 0 {
+		return err
 	}
 	w.Header().Set("Retry-After", strconv.Itoa(int(wait.Seconds())+1))
 	return &apiError{http.StatusTooManyRequests, "rate_limited", "Слишком много попыток, подождите несколько минут"}

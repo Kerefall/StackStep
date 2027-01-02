@@ -1,6 +1,8 @@
 module github.com/Kerefall/StackStep/backend
 
-go 1.25.0
+go 1.26
+
+toolchain go1.26.12
 
 require (
 	github.com/fergusstrange/embedded-postgres v1.34.0

@@ -18,6 +18,7 @@ import (
 
 type Options struct {
 	Production bool
+	Serverless bool // Vercel: адрес клиента берётся из заголовка платформы
 	StaticDir  string
 	BcryptCost int // 0 — значение по умолчанию (12)
 }
@@ -25,6 +26,7 @@ type Options struct {
 type Server struct {
 	store      *store.Store
 	production bool
+	serverless bool
 	static     *staticFiles
 	bcryptCost int
 	dummyHash  []byte
@@ -44,6 +46,7 @@ func New(st *store.Store, o Options) (*Server, error) {
 	return &Server{
 		store:      st,
 		production: o.Production,
+		serverless: o.Serverless,
 		static:     newStatic(o.StaticDir),
 		bcryptCost: o.BcryptCost,
 		dummyHash:  dummy,

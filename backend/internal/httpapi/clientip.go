@@ -35,10 +35,17 @@ func trustedHop(a netip.Addr) bool {
 	return false
 }
 
-// clientIP идёт по X-Forwarded-For справа налево и берёт первый адрес, который не принадлежит
+// clientIP на Vercel берёт X-Vercel-Forwarded-For: платформа перезаписывает его сама, клиент подменить
+// его не может. В остальных случаях идёт по X-Forwarded-For справа налево и берёт первый адрес, который не принадлежит
 // прокси: всё, что левее, мог подставить сам клиент.
 func (s *Server) clientIP(r *http.Request) string {
 	peer := parseHop(r.RemoteAddr)
+	if s.serverless {
+		if a := parseHop(strings.TrimSpace(r.Header.Get("X-Vercel-Forwarded-For"))); a.IsValid() {
+			return a.String()
+		}
+		return peer.String()
+	}
 	if !s.production || !peer.IsValid() || !trustedHop(peer) {
 		return peer.String()
 	}
