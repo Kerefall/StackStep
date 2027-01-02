@@ -1,0 +1,67 @@
+{
+  "title": "Ограничить время работы",
+  "summary": "WithTimeout, причины отмены и типичные применения контекста.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "timeout-ctx",
+      "type": "theory",
+      "title": "Срок вместо ручной отмены",
+      "file": "timeout-ctx.md"
+    },
+    {
+      "key": "ctx-usecases",
+      "type": "theory",
+      "title": "Где это применяют",
+      "file": "ctx-usecases.md"
+    },
+    {
+      "key": "child-timeout",
+      "type": "quiz",
+      "title": "Вложенные сроки",
+      "question": "У родительского контекста осталась 1 секунда. От него создали контекст с `WithTimeout(parent, 10*time.Second)`. Когда он отменится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Примерно через 1 секунду",
+          "correct": true,
+          "explanation": "Дочерний не может пережить родителя."
+        },
+        {
+          "text": "Через 10 секунд",
+          "correct": false,
+          "explanation": "Это предел сверху, но родитель отменится раньше."
+        },
+        {
+          "text": "Через 11 секунд",
+          "correct": false,
+          "explanation": "Сроки не складываются."
+        }
+      ]
+    },
+    {
+      "key": "ctx-value",
+      "type": "quiz",
+      "title": "Что класть в контекст",
+      "question": "Что уместно передать через `context.WithValue`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Подключение к базе данных",
+          "correct": false,
+          "explanation": "Это зависимость функции, ей место в параметрах или полях структуры."
+        },
+        {
+          "text": "Номер запроса для журнала",
+          "correct": true,
+          "explanation": "Он относится к запросу и нужен на всём его пути."
+        },
+        {
+          "text": "Размер страницы для выборки",
+          "correct": false,
+          "explanation": "Обычный параметр должен быть виден в объявлении функции."
+        }
+      ]
+    }
+  ]
+}

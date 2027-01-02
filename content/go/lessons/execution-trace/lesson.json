@@ -1,0 +1,37 @@
+{
+  "title": "Увидеть, чего ждут горутины",
+  "summary": "Трассировщик go tool trace.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "trace-tool",
+      "type": "theory",
+      "title": "Временная шкала",
+      "file": "trace-tool.md"
+    },
+    {
+      "key": "pprof-trace",
+      "type": "quiz",
+      "title": "Какой инструмент",
+      "question": "Сервис загружает процессор на 5%, но отвечает две секунды. С чего начать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "С профиля процессора",
+          "correct": false,
+          "explanation": "Процессор почти свободен, профиль мало что скажет."
+        },
+        {
+          "text": "С трассировки",
+          "correct": true,
+          "explanation": "Она покажет, чего ждут горутины всё это время."
+        },
+        {
+          "text": "С переписывания циклов",
+          "correct": false,
+          "explanation": "Вычисления здесь явно не узкое место."
+        }
+      ]
+    }
+  ]
+}

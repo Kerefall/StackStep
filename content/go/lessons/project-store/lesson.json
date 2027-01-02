@@ -1,0 +1,30 @@
+{
+  "title": "Шаг 2. Хранить ссылки",
+  "summary": "Хранилище в памяти, безопасное для горутин.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "store-contract",
+      "type": "theory",
+      "title": "Что обещает хранилище",
+      "file": "store-contract.md"
+    },
+    {
+      "key": "memory-store",
+      "type": "code",
+      "title": "Хранилище в памяти",
+      "file": "memory-store.md",
+      "starter": "memory-store.start.go",
+      "solution": "memory-store.solution.go",
+      "hints": [
+        "Ссылки не удаляются, поэтому следующий номер — `len(s.links) + 1`.",
+        "Каждый метод начинается с `s.mu.Lock()` и `defer s.mu.Unlock()`.",
+        "Раз в отображении указатели, `l.visits++` меняет саму запись."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "memory-store.test.go"
+      }
+    }
+  ]
+}

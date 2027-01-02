@@ -1,0 +1,53 @@
+{
+  "title": "Измерить скорость функции",
+  "summary": "Бенчмарки, b.Loop и чтение результатов.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "bench",
+      "type": "theory",
+      "title": "Сколько стоит один вызов",
+      "file": "bench.md"
+    },
+    {
+      "key": "bench-read",
+      "type": "quiz",
+      "title": "Что выгоднее",
+      "question": "Вариант А: `900 ns/op, 0 allocs/op`. Вариант Б: `850 ns/op, 12 allocs/op`. Какой вывод разумен?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Б всегда лучше: он быстрее",
+          "correct": false,
+          "explanation": "Разница мала, а выделения памяти добавят работы сборщику мусора."
+        },
+        {
+          "text": "А часто предпочтительнее: почти та же скорость без выделений",
+          "correct": true,
+          "explanation": "Но решает замер на настоящей нагрузке."
+        },
+        {
+          "text": "Сравнивать нельзя: разное число выделений",
+          "correct": false,
+          "explanation": "Бенчмарк как раз и показывает обе стороны."
+        }
+      ]
+    },
+    {
+      "key": "join-builder",
+      "type": "code",
+      "title": "Склейка без лишних копий",
+      "file": "join-builder.md",
+      "starter": "join-builder.start.go",
+      "solution": "join-builder.solution.go",
+      "hints": [
+        "Объявите `var b strings.Builder`, нулевое значение готово к работе.",
+        "Замените каждое `out +=` на `b.WriteString(...)`, в конце верните `b.String()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "join-builder.test.go"
+      }
+    }
+  ]
+}

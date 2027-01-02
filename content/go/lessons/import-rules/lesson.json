@@ -1,0 +1,61 @@
+{
+  "title": "Не запутаться в импортах",
+  "summary": "Псевдонимы, циклы, internal и импорт ради побочного действия.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "import-details",
+      "type": "theory",
+      "title": "Правила импорта",
+      "file": "import-details.md"
+    },
+    {
+      "key": "cycle",
+      "type": "quiz",
+      "title": "Разорвать цикл",
+      "question": "`order` вызывает `user.Find`, а `user` хочет вызвать `order.Count`. Какое решение рабочее?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Импортировать с псевдонимом",
+          "correct": false,
+          "explanation": "Псевдоним меняет имя, зависимость остаётся."
+        },
+        {
+          "text": "В `user` описать интерфейс с методом `Count`, а реализацию передать снаружи",
+          "correct": true,
+          "explanation": "Тогда `user` не импортирует `order`, связывает их `main`."
+        },
+        {
+          "text": "Перенести импорт внутрь функции",
+          "correct": false,
+          "explanation": "В Go импорты бывают только в начале файла."
+        }
+      ]
+    },
+    {
+      "key": "internal-quiz",
+      "type": "quiz",
+      "title": "Кому доступен internal",
+      "question": "Кто может импортировать `example.com/shop/internal/db`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Любой проект, если имена внутри с заглавной буквы",
+          "correct": false,
+          "explanation": "Папка `internal` ограничивает доступ дополнительно."
+        },
+        {
+          "text": "Пакеты внутри `example.com/shop`",
+          "correct": true,
+          "explanation": "Это проверяет сама команда `go`."
+        },
+        {
+          "text": "Только `main.go`",
+          "correct": false,
+          "explanation": "Подойдёт любой пакет этого модуля."
+        }
+      ]
+    }
+  ]
+}

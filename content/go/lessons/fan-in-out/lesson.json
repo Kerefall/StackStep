@@ -1,0 +1,53 @@
+{
+  "title": "Разделить и собрать потоки",
+  "summary": "Fan-out раздаёт работу, fan-in объединяет результаты.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "fan",
+      "type": "theory",
+      "title": "Веер в обе стороны",
+      "file": "fan.md"
+    },
+    {
+      "key": "fan-out-copy",
+      "type": "quiz",
+      "title": "Кому достанется",
+      "question": "Три горутины читают из одного канала через `range`. В канал отправили число 7. Сколько горутин его получат?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Все три",
+          "correct": false,
+          "explanation": "Канал не рассылает копии. Для рассылки нужен отдельный канал каждому."
+        },
+        {
+          "text": "Ровно одна",
+          "correct": true,
+          "explanation": "Поэтому общий канал работает как очередь задач."
+        },
+        {
+          "text": "Ни одной, пока канал не закрыт",
+          "correct": false,
+          "explanation": "Получить значение можно сразу."
+        }
+      ]
+    },
+    {
+      "key": "split-merge",
+      "type": "code",
+      "title": "Ускорить медленный этап",
+      "file": "split-merge.md",
+      "starter": "split-merge.start.go",
+      "solution": "split-merge.solution.go",
+      "hints": [
+        "Заготовка обрабатывает всё одной горутиной. Запустите `n` таких циклов через `wg.Go`.",
+        "Закрывать `out` внутри обработчика нельзя: остальные ещё отправляют. Сделайте это в отдельной горутине после `wg.Wait()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "split-merge.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Сравнить Zerolog и Zap",
+  "summary": "Быстрые библиотеки журналов и когда хватит slog.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "zerolog",
+      "type": "theory",
+      "title": "Zerolog: цепочка полей",
+      "file": "zerolog.md"
+    },
+    {
+      "key": "zap",
+      "type": "theory",
+      "title": "Zap: два вида журнала",
+      "file": "zap.md"
+    },
+    {
+      "key": "zerolog-msg",
+      "type": "quiz",
+      "title": "Пропавшая запись",
+      "question": "Почему `logger.Warn().Str(\"disk\", \"sda\")` ничего не вывела?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Уровень `Warn` выключен по умолчанию",
+          "correct": false,
+          "explanation": "По умолчанию он включён."
+        },
+        {
+          "text": "Цепочка не завершена вызовом `Msg` или `Send`",
+          "correct": true,
+          "explanation": "Без него событие только подготовлено."
+        },
+        {
+          "text": "Zerolog не принимает строки",
+          "correct": false,
+          "explanation": "Для строк и нужен метод `Str`."
+        }
+      ]
+    },
+    {
+      "key": "log-choice",
+      "type": "quiz",
+      "title": "Новый сервис",
+      "question": "Небольшой сервис начинают с нуля. Какой журнал взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`log/slog`",
+          "correct": true,
+          "explanation": "Он уже есть в Go, а скорости хватает большинству сервисов."
+        },
+        {
+          "text": "Zap, чтобы не упереться в скорость",
+          "correct": false,
+          "explanation": "Сначала измерьте. Лишняя зависимость ради предположения ни к чему."
+        },
+        {
+          "text": "`fmt.Println`",
+          "correct": false,
+          "explanation": "Нет ни уровней, ни полей, ни времени."
+        }
+      ]
+    }
+  ]
+}

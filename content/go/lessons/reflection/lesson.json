@@ -1,0 +1,54 @@
+{
+  "title": "Узнать тип во время работы",
+  "summary": "Пакет reflect: поля, теги и границы применения.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "reflect-basics",
+      "type": "theory",
+      "title": "Программа смотрит на себя",
+      "file": "reflect-basics.md"
+    },
+    {
+      "key": "reflect-need",
+      "type": "quiz",
+      "title": "Нужна ли рефлексия",
+      "question": "Функция печатает площадь для нескольких видов фигур. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Интерфейс с методом `Area`",
+          "correct": true,
+          "explanation": "Компилятор всё проверит, код останется простым."
+        },
+        {
+          "text": "`reflect`, чтобы найти поля ширины и высоты",
+          "correct": false,
+          "explanation": "Хрупко: переименуете поле — и ошибка всплывёт при работе."
+        },
+        {
+          "text": "`any` и цепочку проверок типа",
+          "correct": false,
+          "explanation": "Новую фигуру придётся добавлять в каждую такую функцию."
+        }
+      ]
+    },
+    {
+      "key": "required",
+      "type": "code",
+      "title": "Обязательные поля",
+      "file": "required.md",
+      "starter": "required.start.go",
+      "solution": "required.solution.go",
+      "hints": [
+        "`reflect.ValueOf(nil).Kind()` равно `reflect.Invalid`, проверка на `reflect.Struct` его отсеет.",
+        "Указатель: если `val.Kind() == reflect.Pointer`, замените `val = val.Elem()`.",
+        "В цикле по `t.NumField()` проверьте `f.Tag.Get(\"required\") == \"true\"` и `val.Field(i).IsZero()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "required.test.go"
+      }
+    }
+  ]
+}

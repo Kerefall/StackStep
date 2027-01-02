@@ -1,0 +1,53 @@
+{
+  "title": "Принять и отдать JSON",
+  "summary": "Чтение тела запроса, проверка и правильный код ответа.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "json-api",
+      "type": "theory",
+      "title": "Обработчик API",
+      "file": "json-api.md"
+    },
+    {
+      "key": "status-code",
+      "type": "quiz",
+      "title": "Какой код вернуть",
+      "question": "База данных не отвечает, запрос клиента корректный. Какой код?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "400 Bad Request",
+          "correct": false,
+          "explanation": "Клиент ничего не нарушил."
+        },
+        {
+          "text": "200 с текстом ошибки",
+          "correct": false,
+          "explanation": "Программы смотрят на код и решат, что всё удалось."
+        },
+        {
+          "text": "500 или 503",
+          "correct": true,
+          "explanation": "Неполадка на стороне сервера, запрос можно повторить позже."
+        }
+      ]
+    },
+    {
+      "key": "validate-note",
+      "type": "code",
+      "title": "Проверка запроса",
+      "file": "validate-note.md",
+      "starter": "validate-note.start.go",
+      "solution": "validate-note.solution.go",
+      "hints": [
+        "Ответ с ошибкой удобно собрать из `map[string]string{\"error\": \"...\"}`.",
+        "Не склеивайте JSON вручную: кавычка в тексте сломает ответ. Используйте `json.Marshal`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "validate-note.test.go"
+      }
+    }
+  ]
+}

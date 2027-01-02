@@ -1,0 +1,53 @@
+{
+  "title": "Дать каналу запас",
+  "summary": "Буфер, когда отправитель ждёт и зачем он нужен.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "buffer",
+      "type": "theory",
+      "title": "Канал с буфером",
+      "file": "buffer.md"
+    },
+    {
+      "key": "third-send",
+      "type": "quiz",
+      "title": "Третья отправка",
+      "question": "В канал `make(chan int, 2)` отправляют три значения подряд, никто не читает. Что случится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Третье значение потеряется",
+          "correct": false,
+          "explanation": "Каналы ничего не теряют."
+        },
+        {
+          "text": "Буфер увеличится",
+          "correct": false,
+          "explanation": "Размер задаётся при создании и не меняется."
+        },
+        {
+          "text": "Третья отправка будет ждать получателя",
+          "correct": true,
+          "explanation": "Если получателя нет ни в одной горутине, программа остановится с ошибкой блокировки."
+        }
+      ]
+    },
+    {
+      "key": "first-results",
+      "type": "code",
+      "title": "Сколько успели",
+      "file": "first-results.md",
+      "starter": "first-results.start.go",
+      "solution": "first-results.solution.go",
+      "hints": [
+        "Запуск: `go func() { ch <- job() }()`.",
+        "Получите ровно `len(jobs)` значений: `for range jobs { out = append(out, <-ch) }`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "first-results.test.go"
+      }
+    }
+  ]
+}

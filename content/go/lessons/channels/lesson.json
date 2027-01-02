@@ -1,0 +1,53 @@
+{
+  "title": "Передать данные между горутинами",
+  "summary": "Канал без буфера: отправка, получение и ожидание.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "channel-basics",
+      "type": "theory",
+      "title": "Отправка и получение",
+      "file": "channel-basics.md"
+    },
+    {
+      "key": "self-send",
+      "type": "quiz",
+      "title": "Сам себе",
+      "question": "Что произойдёт?\n\n```go\nfunc main() {\n\tch := make(chan int)\n\tch <- 1\n\tfmt.Println(<-ch)\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Напечатается 1",
+          "correct": false,
+          "explanation": "До получения дело не дойдёт."
+        },
+        {
+          "text": "Взаимная блокировка",
+          "correct": true,
+          "explanation": "`main` ждёт получателя на второй строке, а получать должна она сама."
+        },
+        {
+          "text": "Напечатается 0",
+          "correct": false,
+          "explanation": "Значение по умолчанию приходит только из закрытого канала."
+        }
+      ]
+    },
+    {
+      "key": "race-two",
+      "type": "code",
+      "title": "Сумма двух половин",
+      "file": "race-two.md",
+      "starter": "race-two.start.go",
+      "solution": "race-two.solution.go",
+      "hints": [
+        "Половины: `nums[:mid]` и `nums[mid:]`, где `mid := len(nums) / 2`.",
+        "Каждая горутина в конце отправляет сумму: `ch <- total`. Получить нужно ровно два значения."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "race-two.test.go"
+      }
+    }
+  ]
+}

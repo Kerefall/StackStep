@@ -1,0 +1,37 @@
+{
+  "title": "Познакомиться с Fiber",
+  "summary": "Фреймворк на fasthttp и цена его скорости.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "fiber-basics",
+      "type": "theory",
+      "title": "Другой движок",
+      "file": "fiber-basics.md"
+    },
+    {
+      "key": "fiber-memory",
+      "type": "quiz",
+      "title": "Странные данные",
+      "question": "Обработчик Fiber кладёт `c.Params(\"name\")` в общее отображение. Через минуту имена там перепутаны. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отображения в Go не хранят порядок",
+          "correct": false,
+          "explanation": "Порядок ни при чём, изменились сами строки."
+        },
+        {
+          "text": "Память строки использована для следующего запроса",
+          "correct": true,
+          "explanation": "Перед сохранением нужна копия: `strings.Clone`."
+        },
+        {
+          "text": "Fiber шифрует параметры",
+          "correct": false,
+          "explanation": "Ничего подобного он не делает."
+        }
+      ]
+    }
+  ]
+}

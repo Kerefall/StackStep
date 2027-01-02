@@ -1,0 +1,53 @@
+{
+  "title": "Ждать сразу несколько каналов",
+  "summary": "select, неблокирующая проверка и тайм-аут.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "select-basics",
+      "type": "theory",
+      "title": "Кто ответит первым",
+      "file": "select-basics.md"
+    },
+    {
+      "key": "default-select",
+      "type": "quiz",
+      "title": "Ветка default",
+      "question": "Что делает `select` с одной веткой `case v := <-ch` и `default`, если канал пуст?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ждёт значение",
+          "correct": false,
+          "explanation": "Так было бы без `default`."
+        },
+        {
+          "text": "Сразу выполняет `default`",
+          "correct": true,
+          "explanation": "Получается проверка «есть ли что-нибудь» без ожидания."
+        },
+        {
+          "text": "Получает нулевое значение",
+          "correct": false,
+          "explanation": "Нулевое приходит только из закрытого канала."
+        }
+      ]
+    },
+    {
+      "key": "first-answer",
+      "type": "code",
+      "title": "Ответ или тайм-аут",
+      "file": "first-answer.md",
+      "starter": "first-answer.start.go",
+      "solution": "first-answer.solution.go",
+      "hints": [
+        "Внутри `select` две ветки: чтение из `ch` и из `timeout`.",
+        "Закрытие канала видно в форме `case s, ok := <-ch:`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "first-answer.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Вызвать код на C",
+  "summary": "cgo: как это выглядит и чего стоит.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "cgo-basics",
+      "type": "theory",
+      "title": "Мост к библиотекам C",
+      "file": "cgo-basics.md"
+    },
+    {
+      "key": "cgo-cost",
+      "type": "quiz",
+      "title": "SQLite без компилятора C",
+      "question": "Сборка на сервере падает: драйверу SQLite нужен gcc, которого там нет. Какой выход проще?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отключить cgo и оставить драйвер",
+          "correct": false,
+          "explanation": "Драйвер на C без cgo работать не сможет."
+        },
+        {
+          "text": "Взять драйвер, написанный целиком на Go",
+          "correct": true,
+          "explanation": "Такие есть, и сборка снова станет простой."
+        },
+        {
+          "text": "Переписать сервис на C",
+          "correct": false,
+          "explanation": "Несоразмерно задаче."
+        }
+      ]
+    }
+  ]
+}

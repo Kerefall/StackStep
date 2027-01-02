@@ -1,0 +1,53 @@
+{
+  "title": "Проверить много случаев таблицей",
+  "summary": "Таблица примеров и подтесты t.Run.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "table",
+      "type": "theory",
+      "title": "Таблица вместо копий",
+      "file": "table.md"
+    },
+    {
+      "key": "cases",
+      "type": "quiz",
+      "title": "Чего не хватает",
+      "question": "Функция даёт скидку при сумме от 1000. В таблице есть 500 и 2000. Какой случай добавить первым?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "2500",
+          "correct": false,
+          "explanation": "Та же ветка, что и 2000."
+        },
+        {
+          "text": "1000",
+          "correct": true,
+          "explanation": "На границе легче всего ошибиться: `>` вместо `>=`."
+        },
+        {
+          "text": "501",
+          "correct": false,
+          "explanation": "Та же ветка, что и 500."
+        }
+      ]
+    },
+    {
+      "key": "find-bugs",
+      "type": "code",
+      "title": "Тест, который ловит ошибки",
+      "file": "find-bugs.md",
+      "starter": "find-bugs.start.go",
+      "solution": "find-bugs.solution.go",
+      "hints": [
+        "В описании две границы: между 0 и 1 и между 1999 и 2000. Проверьте обе стороны каждой.",
+        "Отдельно проверьте отрицательную сумму: реализация может сравнивать только с нулём."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "find-bugs.test.go"
+      }
+    }
+  ]
+}

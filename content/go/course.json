@@ -179,6 +179,7 @@
       "slug": "stdlib",
       "title": "Стандартная библиотека",
       "lessons": [
+        "stdlib-tour",
         "sorting",
         "time",
         "json-encode",
@@ -190,6 +191,122 @@
         "slog",
         "embed",
         "stdlib-practice"
+      ]
+    },
+    {
+      "slug": "packages-tools",
+      "title": "Пакеты, модули и команда go",
+      "lessons": [
+        "packages",
+        "import-rules",
+        "modules",
+        "dependencies",
+        "publish-module",
+        "go-commands",
+        "go-generate",
+        "build-tags",
+        "packages-practice"
+      ]
+    },
+    {
+      "slug": "testing",
+      "title": "Тестирование",
+      "lessons": [
+        "first-test",
+        "table-tests",
+        "mocks-stubs",
+        "coverage",
+        "benchmarks"
+      ]
+    },
+    {
+      "slug": "concurrency",
+      "title": "Конкурентность",
+      "lessons": [
+        "goroutines",
+        "waitgroup",
+        "channels",
+        "buffered-channels",
+        "closing-channels",
+        "select",
+        "context",
+        "deadlines",
+        "data-races",
+        "mutex",
+        "sync-package",
+        "worker-pool",
+        "pipeline",
+        "fan-in-out",
+        "concurrency-practice"
+      ]
+    },
+    {
+      "slug": "web",
+      "title": "Веб-сервисы",
+      "lessons": [
+        "http-server",
+        "http-routing",
+        "http-json",
+        "middleware",
+        "httptest",
+        "server-production",
+        "gin",
+        "echo",
+        "fiber",
+        "beego",
+        "websockets",
+        "centrifugo",
+        "protobuf",
+        "grpc"
+      ]
+    },
+    {
+      "slug": "data-cli-logs",
+      "title": "Базы данных, журналы и консоль",
+      "lessons": [
+        "pgx",
+        "transactions",
+        "gorm",
+        "zerolog-zap",
+        "cobra",
+        "urfave-cli",
+        "bubbletea"
+      ]
+    },
+    {
+      "slug": "code-quality",
+      "title": "Проверка качества кода",
+      "lessons": [
+        "vet-goimports",
+        "staticcheck-revive",
+        "golangci-lint",
+        "govulncheck"
+      ]
+    },
+    {
+      "slug": "internals",
+      "title": "Производительность и устройство Go",
+      "lessons": [
+        "pprof",
+        "execution-trace",
+        "escape-analysis",
+        "memory-depth",
+        "reflection",
+        "unsafe",
+        "cgo",
+        "linker-flags",
+        "plugins"
+      ]
+    },
+    {
+      "slug": "project",
+      "title": "Проект: сервис коротких ссылок",
+      "lessons": [
+        "project-design",
+        "project-codes",
+        "project-store",
+        "project-service",
+        "project-transport"
       ]
     }
   ]

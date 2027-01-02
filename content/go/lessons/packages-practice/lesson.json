@@ -1,0 +1,29 @@
+{
+  "title": "Практика: спрятать детали",
+  "summary": "Тип с закрытыми полями, который нельзя испортить снаружи.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "invariants",
+      "type": "theory",
+      "title": "Зачем прятать поля",
+      "file": "invariants.md"
+    },
+    {
+      "key": "playlist",
+      "type": "code",
+      "title": "Плейлист",
+      "file": "playlist.md",
+      "starter": "playlist.start.go",
+      "solution": "playlist.solution.go",
+      "hints": [
+        "Есть ли песня в списке, подскажет `slices.Contains(p.titles, title)`.",
+        "Копию возвращает `slices.Clone(p.titles)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "playlist.test.go"
+      }
+    }
+  ]
+}

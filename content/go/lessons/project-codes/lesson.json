@@ -1,0 +1,30 @@
+{
+  "title": "Шаг 1. Создать короткий код",
+  "summary": "Перевод номера в код из букв и цифр и проверка адреса.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "base62",
+      "type": "theory",
+      "title": "Номер в другой системе счисления",
+      "file": "base62.md"
+    },
+    {
+      "key": "encode-id",
+      "type": "code",
+      "title": "Код и проверка адреса",
+      "file": "encode-id.md",
+      "starter": "encode-id.start.go",
+      "solution": "encode-id.solution.go",
+      "hints": [
+        "Накапливайте символы в `[]byte`: `alphabet[id%62]`, затем `id /= 62`. В конце `slices.Reverse`.",
+        "Ноль обработайте отдельно.",
+        "`strings.CutPrefix(s, \"https://\")` возвращает остаток и признак, было ли такое начало."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "encode-id.test.go"
+      }
+    }
+  ]
+}

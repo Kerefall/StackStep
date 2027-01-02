@@ -1,0 +1,54 @@
+{
+  "title": "Сделать интерфейс в терминале",
+  "summary": "Bubble Tea: модель, обновление, показ.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "bubbletea-basics",
+      "type": "theory",
+      "title": "Три метода",
+      "file": "bubbletea-basics.md"
+    },
+    {
+      "key": "tea-blocking",
+      "type": "quiz",
+      "title": "Замерший экран",
+      "question": "`Update` при нажатии Enter скачивает файл и ждёт конца. Чем это плохо?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничем: так и задумано",
+          "correct": false,
+          "explanation": "Пока `Update` не вернётся, события не обрабатываются."
+        },
+        {
+          "text": "Интерфейс не реагирует на клавиши, даже на выход",
+          "correct": true,
+          "explanation": "Скачивание нужно вернуть как `tea.Cmd`."
+        },
+        {
+          "text": "`Update` нельзя вызывать при нажатии клавиш",
+          "correct": false,
+          "explanation": "Именно для этого она и нужна."
+        }
+      ]
+    },
+    {
+      "key": "counter-model",
+      "type": "code",
+      "title": "Модель без терминала",
+      "file": "counter-model.md",
+      "starter": "counter-model.start.go",
+      "solution": "counter-model.solution.go",
+      "hints": [
+        "Вниз можно, пока `m.Cursor < len(m.Items)-1`, вверх — пока `m.Cursor > 0`.",
+        "`maps.Clone(nil)` возвращает `nil`, а писать в него нельзя: создайте новое отображение.",
+        "Переключение: `done[m.Cursor] = !done[m.Cursor]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "counter-model.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Выбрать инструмент из sync",
+  "summary": "RWMutex, Once и атомарные счётчики.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "sync-tools",
+      "type": "theory",
+      "title": "Не только Mutex",
+      "file": "sync-tools.md"
+    },
+    {
+      "key": "choose-sync",
+      "type": "quiz",
+      "title": "Что взять",
+      "question": "Сервер считает сумму заказов и их количество, среднее вычисляется из обоих чисел. Чем защитить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Двумя `atomic.Int64`",
+          "correct": false,
+          "explanation": "Между чтением двух чисел одно успеет измениться, среднее получится неверным."
+        },
+        {
+          "text": "Одним `sync.Mutex` на оба числа",
+          "correct": true,
+          "explanation": "Они меняются и читаются вместе."
+        },
+        {
+          "text": "`sync.Once`",
+          "correct": false,
+          "explanation": "Она выполнит действие лишь один раз."
+        }
+      ]
+    },
+    {
+      "key": "lazy",
+      "type": "code",
+      "title": "Загрузить один раз",
+      "file": "lazy.md",
+      "starter": "lazy.start.go",
+      "solution": "lazy.solution.go",
+      "hints": [
+        "Добавьте поля `once sync.Once` и `value string`.",
+        "В `Get`: `l.once.Do(func() { l.value = l.load() })`, затем верните `l.value`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "lazy.test.go"
+      }
+    }
+  ]
+}

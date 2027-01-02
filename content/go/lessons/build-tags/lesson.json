@@ -1,0 +1,43 @@
+{
+  "title": "Собрать программу для другой системы",
+  "summary": "GOOS и GOARCH, условия сборки и имена файлов.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "cross",
+      "type": "theory",
+      "title": "Кросс-компиляция",
+      "file": "cross.md"
+    },
+    {
+      "key": "constraints-files",
+      "type": "theory",
+      "title": "Код не для всех",
+      "file": "constraints-files.md"
+    },
+    {
+      "key": "file-suffix",
+      "type": "quiz",
+      "title": "Исчезнувшая функция",
+      "question": "Функция объявлена в `store_linux.go`. На macOS сборка сообщает `undefined`. Что делать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Импортировать файл явно",
+          "correct": false,
+          "explanation": "Импортируют пакеты, а не файлы."
+        },
+        {
+          "text": "Добавить файл с версией функции для других систем",
+          "correct": true,
+          "explanation": "Окончание `_linux` исключает файл из сборки на macOS. Подойдёт файл с условием `//go:build !linux`."
+        },
+        {
+          "text": "Собрать с `-tags=linux`",
+          "correct": false,
+          "explanation": "Имена систем так не подменяют: для Linux задают `GOOS=linux`."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Сравнить с urfave/cli",
+  "summary": "Консольная программа одним описанием.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "urfave-basics",
+      "type": "theory",
+      "title": "Вся программа — одно значение",
+      "file": "urfave-basics.md"
+    },
+    {
+      "key": "cli-compare",
+      "type": "quiz",
+      "title": "Одно действие",
+      "question": "Программа сжимает картинку и принимает один флаг `-quality`. Что взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Пакет `flag`",
+          "correct": true,
+          "explanation": "Команд нет, зависимость не нужна."
+        },
+        {
+          "text": "Cobra",
+          "correct": false,
+          "explanation": "Её сила во вложенных командах, которых здесь нет."
+        },
+        {
+          "text": "`urfave/cli` с тремя вложенными командами",
+          "correct": false,
+          "explanation": "Лишняя сложность для одного действия."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Шаг 3. Соединить логику и хранилище",
+  "summary": "Сервис, который зависит от интерфейса.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "service-layer",
+      "type": "theory",
+      "title": "Сервис посередине",
+      "file": "service-layer.md"
+    },
+    {
+      "key": "link-service",
+      "type": "code",
+      "title": "Сервис ссылок",
+      "file": "link-service.md",
+      "starter": "link-service.start.go",
+      "solution": "link-service.solution.go",
+      "hints": [
+        "Порядок в `Shorten`: проверка адреса, поиск в `known`, сохранение, запись в `known`.",
+        "Следующий номер — `len(s.known) + 1`. Если записывать в `known` только после успешного сохранения, номер при ошибке не израсходуется.",
+        "Обёртка в `Resolve`: `fmt.Errorf(\"код %q: %w\", code, err)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "link-service.test.go"
+      }
+    }
+  ]
+}

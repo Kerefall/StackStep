@@ -1,0 +1,37 @@
+{
+  "title": "Найти нужное в стандартной библиотеке",
+  "summary": "Что уже есть в Go и как читать документацию.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "stdlib-map",
+      "type": "theory",
+      "title": "Сначала посмотрите рядом",
+      "file": "stdlib-map.md"
+    },
+    {
+      "key": "stdlib-first",
+      "type": "quiz",
+      "title": "Нужно разобрать CSV",
+      "question": "Программа читает таблицу в формате CSV. С чего начать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Написать разбор через `strings.Split(line, \",\")`",
+          "correct": false,
+          "explanation": "Запятая внутри кавычек сломает такой разбор."
+        },
+        {
+          "text": "Найти популярную библиотеку",
+          "correct": false,
+          "explanation": "Лишняя зависимость: решение уже установлено вместе с Go."
+        },
+        {
+          "text": "Посмотреть `go doc encoding/csv`",
+          "correct": true,
+          "explanation": "Пакет учитывает кавычки и переносы строк внутри полей."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Подключить статический анализ",
+  "summary": "Staticcheck ищет ошибки, revive следит за стилем.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "staticcheck-tool",
+      "type": "theory",
+      "title": "Staticcheck",
+      "file": "staticcheck-tool.md"
+    },
+    {
+      "key": "revive-tool",
+      "type": "theory",
+      "title": "Revive",
+      "file": "revive-tool.md"
+    },
+    {
+      "key": "which-analyzer",
+      "type": "quiz",
+      "title": "Договорённость команды",
+      "question": "Команда решила: у функции не больше пяти параметров. Чем это проверять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`go vet`",
+          "correct": false,
+          "explanation": "Он ищет вероятные ошибки, а не соблюдение договорённостей."
+        },
+        {
+          "text": "`gofmt`",
+          "correct": false,
+          "explanation": "Он меняет только расположение кода."
+        },
+        {
+          "text": "`revive` с правилом `argument-limit`",
+          "correct": true,
+          "explanation": "Настраиваемые правила стиля — его задача."
+        }
+      ]
+    }
+  ]
+}

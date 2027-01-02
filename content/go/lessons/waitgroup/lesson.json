@@ -1,0 +1,53 @@
+{
+  "title": "Дождаться всех горутин",
+  "summary": "sync.WaitGroup и запись результатов в свои ячейки.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "wg",
+      "type": "theory",
+      "title": "Счётчик незаконченной работы",
+      "file": "wg.md"
+    },
+    {
+      "key": "missing-done",
+      "type": "quiz",
+      "title": "Забыли Done",
+      "question": "Одна из горутин вышла через `return`, не вызвав `wg.Done()`. Что будет с `wg.Wait()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вернётся, когда горутина завершится",
+          "correct": false,
+          "explanation": "Счётчик ничего не знает о завершении, его уменьшает только `Done`."
+        },
+        {
+          "text": "Будет ждать вечно",
+          "correct": true,
+          "explanation": "Если других горутин нет, Go остановит программу: `all goroutines are asleep - deadlock!`"
+        },
+        {
+          "text": "Вернёт ошибку",
+          "correct": false,
+          "explanation": "У `Wait` нет результата."
+        }
+      ]
+    },
+    {
+      "key": "parallel-map",
+      "type": "code",
+      "title": "Обработать всё одновременно",
+      "file": "parallel-map.md",
+      "starter": "parallel-map.start.go",
+      "solution": "parallel-map.solution.go",
+      "hints": [
+        "Каждая горутина записывает результат в свою ячейку `out[i]`.",
+        "Запускайте через `wg.Go(func() { ... })`, после цикла вызовите `wg.Wait()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parallel-map.test.go"
+      }
+    }
+  ]
+}

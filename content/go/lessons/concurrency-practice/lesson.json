@@ -1,0 +1,30 @@
+{
+  "title": "Практика: первый успешный ответ",
+  "summary": "Горутины, каналы и контекст в одной функции.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "first-wins",
+      "type": "theory",
+      "title": "Спросить всех, взять первого",
+      "file": "first-wins.md"
+    },
+    {
+      "key": "fastest",
+      "type": "code",
+      "title": "Самый быстрый источник",
+      "file": "fastest.md",
+      "starter": "fastest.start.go",
+      "solution": "fastest.solution.go",
+      "hints": [
+        "Опишите `type answer struct { value string; err error }` и канал `make(chan answer, len(sources))`.",
+        "Получайте ответы циклом `for range sources`: при успехе сразу `return`, ошибки складывайте в срез.",
+        "Отмену проигравших обеспечит `defer cancel()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fastest.test.go"
+      }
+    }
+  ]
+}

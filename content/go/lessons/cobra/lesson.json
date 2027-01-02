@@ -1,0 +1,37 @@
+{
+  "title": "Собрать консольную программу на Cobra",
+  "summary": "Вложенные команды, флаги и справка.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "cobra-basics",
+      "type": "theory",
+      "title": "Команды как у git",
+      "file": "cobra-basics.md"
+    },
+    {
+      "key": "cobra-run",
+      "type": "quiz",
+      "title": "Run или RunE",
+      "question": "Команда читает файл и может не суметь. Что использовать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Run` и `panic` при ошибке",
+          "correct": false,
+          "explanation": "Пользователь увидит трассировку вместо объяснения."
+        },
+        {
+          "text": "`RunE` и возврат ошибки",
+          "correct": true,
+          "explanation": "Она дойдёт до `Execute`, и программа завершится с ненулевым кодом."
+        },
+        {
+          "text": "`Run` и печать текста ошибки",
+          "correct": false,
+          "explanation": "Код завершения останется нулевым, и другие программы решат, что всё удалось."
+        }
+      ]
+    }
+  ]
+}

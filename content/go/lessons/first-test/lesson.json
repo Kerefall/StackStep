@@ -1,0 +1,61 @@
+{
+  "title": "Написать первый тест",
+  "summary": "Файл _test.go, функция Test и команда go test.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "test-file",
+      "type": "theory",
+      "title": "Как устроен тест",
+      "file": "test-file.md"
+    },
+    {
+      "key": "error-fatal",
+      "type": "quiz",
+      "title": "Errorf или Fatalf",
+      "question": "Тест вызывает `user, err := Load()`, а потом проверяет поля `user`. Что использовать, если `err != nil`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`t.Errorf`",
+          "correct": false,
+          "explanation": "Тест продолжится и, скорее всего, упадёт на `nil`."
+        },
+        {
+          "text": "`t.Fatalf`",
+          "correct": true,
+          "explanation": "Проверять поля без пользователя нет смысла."
+        },
+        {
+          "text": "`panic`",
+          "correct": false,
+          "explanation": "Она прервёт и все остальные тесты пакета."
+        }
+      ]
+    },
+    {
+      "key": "not-run",
+      "type": "quiz",
+      "title": "Тест не запускается",
+      "question": "Функция `func testSum(t *testing.T)` лежит в `sum_test.go`, но `go test` её не видит. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Файл назван неверно",
+          "correct": false,
+          "explanation": "Имя файла правильное."
+        },
+        {
+          "text": "Имя должно начинаться с `Test`",
+          "correct": true,
+          "explanation": "Заглавная буква обязательна: `TestSum`."
+        },
+        {
+          "text": "Нужно добавить вызов в `main`",
+          "correct": false,
+          "explanation": "Тесты находит сама команда `go test`."
+        }
+      ]
+    }
+  ]
+}

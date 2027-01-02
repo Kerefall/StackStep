@@ -1,0 +1,53 @@
+{
+  "title": "Отменить ненужную работу",
+  "summary": "context.WithCancel и проверка отмены.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "cancel",
+      "type": "theory",
+      "title": "Сигнал «хватит»",
+      "file": "cancel.md"
+    },
+    {
+      "key": "cancel-force",
+      "type": "quiz",
+      "title": "Что делает cancel",
+      "question": "Горутина выполняет долгий цикл и ни разу не обращается к `ctx`. Что с ней сделает `cancel()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Немедленно остановит",
+          "correct": false,
+          "explanation": "Прервать горутину снаружи в Go нельзя."
+        },
+        {
+          "text": "Ничего: она доработает до конца",
+          "correct": true,
+          "explanation": "Отмена — это просьба, её нужно проверять самому."
+        },
+        {
+          "text": "Вызовет в ней панику",
+          "correct": false,
+          "explanation": "Отмена только закрывает канал `Done`."
+        }
+      ]
+    },
+    {
+      "key": "sum-until",
+      "type": "code",
+      "title": "Прерываемая сумма",
+      "file": "sum-until.md",
+      "starter": "sum-until.start.go",
+      "solution": "sum-until.solution.go",
+      "hints": [
+        "`ctx.Err()` возвращает `nil`, пока контекст действует.",
+        "Проверка ставится в начало тела цикла: `if err := ctx.Err(); err != nil { return sum, err }`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "sum-until.test.go"
+      }
+    }
+  ]
+}

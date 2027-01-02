@@ -1,0 +1,61 @@
+{
+  "title": "Создать модуль",
+  "summary": "go.mod, go mod init и go mod tidy.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "go-mod-file",
+      "type": "theory",
+      "title": "Описание проекта",
+      "file": "go-mod-file.md"
+    },
+    {
+      "key": "tidy",
+      "type": "quiz",
+      "title": "Лишняя зависимость",
+      "question": "Вы удалили из кода последний импорт библиотеки. Как убрать её из `go.mod`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Удалить `go.sum`",
+          "correct": false,
+          "explanation": "Он восстановится, а запись в `go.mod` останется."
+        },
+        {
+          "text": "Выполнить `go mod tidy`",
+          "correct": true,
+          "explanation": "Команда сверит `go.mod` с кодом."
+        },
+        {
+          "text": "Ничего: она исчезнет при следующей сборке",
+          "correct": false,
+          "explanation": "`go build` зависимости сам не удаляет."
+        }
+      ]
+    },
+    {
+      "key": "commit-sum",
+      "type": "quiz",
+      "title": "Что хранить в репозитории",
+      "question": "Какие файлы нужно сохранять в Git?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только `go.mod`, `go.sum` создаётся сам",
+          "correct": false,
+          "explanation": "Без `go.sum` у других не будет сумм для проверки."
+        },
+        {
+          "text": "И `go.mod`, и `go.sum`",
+          "correct": true,
+          "explanation": "Вместе они делают сборку повторяемой и проверяемой."
+        },
+        {
+          "text": "Ни один: это временные файлы",
+          "correct": false,
+          "explanation": "Без `go.mod` проект не соберётся."
+        }
+      ]
+    }
+  ]
+}

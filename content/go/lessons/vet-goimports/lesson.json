@@ -1,0 +1,43 @@
+{
+  "title": "Найти ошибки, которые пропустил компилятор",
+  "summary": "go vet и goimports.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "vet",
+      "type": "theory",
+      "title": "go vet",
+      "file": "vet.md"
+    },
+    {
+      "key": "goimports-tool",
+      "type": "theory",
+      "title": "goimports",
+      "file": "goimports-tool.md"
+    },
+    {
+      "key": "vet-scope",
+      "type": "quiz",
+      "title": "Кто это заметит",
+      "question": "Функция считает скидку, но вычитает вместо умножения. Какой инструмент поможет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`go vet`",
+          "correct": false,
+          "explanation": "Формула выглядит как обычный верный код."
+        },
+        {
+          "text": "`goimports`",
+          "correct": false,
+          "explanation": "Он занимается форматом и импортами."
+        },
+        {
+          "text": "Тест с известным ответом",
+          "correct": true,
+          "explanation": "Смысл вычислений знаете только вы, и записать его можно в тесте."
+        }
+      ]
+    }
+  ]
+}

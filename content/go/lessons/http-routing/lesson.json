@@ -1,0 +1,53 @@
+{
+  "title": "Развести запросы по адресам",
+  "summary": "Шаблоны с методом и параметрами пути, коды ответа.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "mux",
+      "type": "theory",
+      "title": "Маршруты",
+      "file": "mux.md"
+    },
+    {
+      "key": "missing-return",
+      "type": "quiz",
+      "title": "Два ответа",
+      "question": "В обработчике после `http.Error(w, \"нет прав\", 403)` забыли `return`. Что будет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Обработчик остановится сам",
+          "correct": false,
+          "explanation": "`http.Error` — обычная функция, после неё выполнение продолжается."
+        },
+        {
+          "text": "Дальнейший код выполнится, и к ответу добавится лишнее",
+          "correct": true,
+          "explanation": "А ещё может совершиться запрещённое действие."
+        },
+        {
+          "text": "Клиент получит код 200",
+          "correct": false,
+          "explanation": "Код уже отправлен, изменить его нельзя."
+        }
+      ]
+    },
+    {
+      "key": "path-param",
+      "type": "code",
+      "title": "Свой разбор пути",
+      "file": "path-param.md",
+      "starter": "path-param.start.go",
+      "solution": "path-param.solution.go",
+      "hints": [
+        "Разделите обе строки через `strings.Split(s, \"/\")` и сравните длины.",
+        "Имя параметра — часть без первого и последнего символа: `p[1:len(p)-1]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "path-param.test.go"
+      }
+    }
+  ]
+}

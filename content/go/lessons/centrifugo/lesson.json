@@ -1,0 +1,37 @@
+{
+  "title": "Вынести рассылку в отдельный сервер",
+  "summary": "Centrifugo и публикация сообщений из Go.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "centrifugo-basics",
+      "type": "theory",
+      "title": "Сервер сообщений",
+      "file": "centrifugo-basics.md"
+    },
+    {
+      "key": "melody-vs",
+      "type": "quiz",
+      "title": "Три сервера",
+      "question": "Чат работает на трёх экземплярах сервиса за балансировщиком. Сообщения видят лишь участники с того же экземпляра. Что поможет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Увеличить буфер в Melody",
+          "correct": false,
+          "explanation": "Экземпляры по-прежнему не знают друг о друге."
+        },
+        {
+          "text": "Общий посредник, например Centrifugo",
+          "correct": true,
+          "explanation": "Все экземпляры публикуют в него, а он доставляет каждому подписчику."
+        },
+        {
+          "text": "Заменить Melody на Gin",
+          "correct": false,
+          "explanation": "Веб-фреймворк задачу рассылки между серверами не решает."
+        }
+      ]
+    }
+  ]
+}

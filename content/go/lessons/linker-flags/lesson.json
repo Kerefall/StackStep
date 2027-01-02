@@ -1,0 +1,37 @@
+{
+  "title": "Управлять компилятором и сборкой",
+  "summary": "Флаги -ldflags, -gcflags и версия внутри программы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "build-flags",
+      "type": "theory",
+      "title": "Что можно передать сборке",
+      "file": "build-flags.md"
+    },
+    {
+      "key": "ldflags-x",
+      "type": "quiz",
+      "title": "Версия не подставилась",
+      "question": "Команда `-X main.version=2.0` не подействовала. В коде написано `const version = \"dev\"`. В чём дело?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нужно писать `-gcflags`",
+          "correct": false,
+          "explanation": "Значения подставляет компоновщик, флаг выбран верно."
+        },
+        {
+          "text": "`-X` меняет только переменные `var`",
+          "correct": true,
+          "explanation": "Константа уже вписана в код при компиляции."
+        },
+        {
+          "text": "Версия должна быть числом",
+          "correct": false,
+          "explanation": "Поддерживаются именно строки."
+        }
+      ]
+    }
+  ]
+}

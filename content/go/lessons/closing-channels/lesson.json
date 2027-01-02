@@ -1,0 +1,53 @@
+{
+  "title": "Сообщить, что данных больше не будет",
+  "summary": "close, range по каналу и правила закрытия.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "close-range",
+      "type": "theory",
+      "title": "Закрытие канала",
+      "file": "close-range.md"
+    },
+    {
+      "key": "who-closes",
+      "type": "quiz",
+      "title": "Кто закрывает",
+      "question": "Пять горутин отправляют результаты в общий канал, одна читает через `range`. Кто должен закрыть канал?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Каждая отправляющая, когда закончит",
+          "correct": false,
+          "explanation": "Второе закрытие и отправка в закрытый канал вызовут панику."
+        },
+        {
+          "text": "Читающая",
+          "correct": false,
+          "explanation": "Она не знает, все ли отправили."
+        },
+        {
+          "text": "Отдельная горутина после `wg.Wait()` по всем пяти",
+          "correct": true,
+          "explanation": "К этому моменту отправлять точно больше некому."
+        }
+      ]
+    },
+    {
+      "key": "generator",
+      "type": "code",
+      "title": "Генератор чётных",
+      "file": "generator.md",
+      "starter": "generator.start.go",
+      "solution": "generator.solution.go",
+      "hints": [
+        "Отправка в канал без буфера ждёт, поэтому цикл должен работать в отдельной горутине.",
+        "Первой строкой горутины напишите `defer close(ch)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "generator.test.go"
+      }
+    }
+  ]
+}

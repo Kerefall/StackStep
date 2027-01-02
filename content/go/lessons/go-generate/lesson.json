@@ -1,0 +1,37 @@
+{
+  "title": "Поручить программе писать код",
+  "summary": "Директива go:generate и правила для сгенерированных файлов.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "generate",
+      "type": "theory",
+      "title": "Код, который создаёт код",
+      "file": "generate.md"
+    },
+    {
+      "key": "generate-build",
+      "type": "quiz",
+      "title": "Новая константа",
+      "question": "Вы добавили `Shipped` в список и выполнили `go build`. Метод `String`, созданный `stringer`, печатает `Status(2)`. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ошибка в `stringer`",
+          "correct": false,
+          "explanation": "Он просто не знает о новой константе."
+        },
+        {
+          "text": "Файл не пересоздан: нужен `go generate`",
+          "correct": true,
+          "explanation": "Сборка генераторы не запускает."
+        },
+        {
+          "text": "Нужно дописать строку в `status_string.go` вручную",
+          "correct": false,
+          "explanation": "Правка потеряется при следующей генерации."
+        }
+      ]
+    }
+  ]
+}

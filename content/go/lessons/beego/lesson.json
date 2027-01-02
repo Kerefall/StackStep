@@ -1,0 +1,43 @@
+{
+  "title": "Познакомиться с Beego и выбрать инструмент",
+  "summary": "Фреймворк «всё включено» и сравнение вариантов.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "beego-basics",
+      "type": "theory",
+      "title": "Всё в одном наборе",
+      "file": "beego-basics.md"
+    },
+    {
+      "key": "choose-framework",
+      "type": "theory",
+      "title": "Как выбирать",
+      "file": "choose-framework.md"
+    },
+    {
+      "key": "pick-framework",
+      "type": "quiz",
+      "title": "Небольшой сервис",
+      "question": "Нужен сервис с шестью маршрутами JSON и базой данных, команда небольшая. С чего разумно начать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "С `net/http` и `ServeMux`",
+          "correct": true,
+          "explanation": "Возможностей хватает, зависимостей нет. Перейти на фреймворк можно позже."
+        },
+        {
+          "text": "С Fiber, он быстрее всех",
+          "correct": false,
+          "explanation": "Время ответа почти наверняка определит база данных."
+        },
+        {
+          "text": "С Beego, вдруг понадобится ORM и шаблоны",
+          "correct": false,
+          "explanation": "Инструмент выбирают под известную задачу, а не про запас."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Разделить программу на пакеты",
+  "summary": "Папка как пакет и заглавная буква как разрешение на доступ.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "package-folder",
+      "type": "theory",
+      "title": "Пакет — это папка",
+      "file": "package-folder.md"
+    },
+    {
+      "key": "exported",
+      "type": "quiz",
+      "title": "Что видно снаружи",
+      "question": "В пакете `user` объявлено `type User struct { Name string; passwordHash string }`. Что доступно другому пакету?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Оба поля: тип ведь экспортирован",
+          "correct": false,
+          "explanation": "У каждого поля своя видимость."
+        },
+        {
+          "text": "Тип `User` и поле `Name`",
+          "correct": true,
+          "explanation": "`passwordHash` начинается со строчной, он скрыт."
+        },
+        {
+          "text": "Только тип, без полей",
+          "correct": false,
+          "explanation": "`Name` с заглавной буквы, его видно."
+        }
+      ]
+    },
+    {
+      "key": "folder-rule",
+      "type": "quiz",
+      "title": "Два имени в одной папке",
+      "question": "В папке `report` лежат `a.go` с `package report` и `b.go` с `package pdf`. Что скажет компилятор?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ошибка: в одной папке может быть только один пакет",
+          "correct": true,
+          "explanation": "Исключение сделано для тестов: рядом разрешён `report_test`."
+        },
+        {
+          "text": "Всё в порядке, получатся два пакета",
+          "correct": false,
+          "explanation": "Пакет определяется папкой, имя должно совпадать."
+        },
+        {
+          "text": "`b.go` будет пропущен",
+          "correct": false,
+          "explanation": "Молча Go файлы не пропускает."
+        }
+      ]
+    }
+  ]
+}

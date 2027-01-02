@@ -1,0 +1,37 @@
+{
+  "title": "Освоить команду go",
+  "summary": "Форматирование, справка, установка инструментов и очистка кеша.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "daily-commands",
+      "type": "theory",
+      "title": "Команды на каждый день",
+      "file": "daily-commands.md"
+    },
+    {
+      "key": "install-build",
+      "type": "quiz",
+      "title": "build или install",
+      "question": "Чем `go install` отличается от `go build`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`install` скачивает сам Go",
+          "correct": false,
+          "explanation": "Go ставят отдельным установщиком."
+        },
+        {
+          "text": "`install` кладёт готовую программу в общую папку для инструментов",
+          "correct": true,
+          "explanation": "Поэтому её можно вызывать из любого места, если папка есть в `PATH`."
+        },
+        {
+          "text": "`build` работает только с пакетом `main`",
+          "correct": false,
+          "explanation": "`go build` проверит сборку любых пакетов, просто файла не оставит."
+        }
+      ]
+    }
+  ]
+}

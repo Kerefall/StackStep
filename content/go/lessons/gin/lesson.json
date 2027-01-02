@@ -1,0 +1,37 @@
+{
+  "title": "Познакомиться с Gin",
+  "summary": "Самый распространённый веб-фреймворк: маршруты, привязка и ответы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "gin-basics",
+      "type": "theory",
+      "title": "Меньше повторов в обработчиках",
+      "file": "gin-basics.md"
+    },
+    {
+      "key": "gin-binding",
+      "type": "quiz",
+      "title": "Проверка данных",
+      "question": "Чем `c.ShouldBindJSON(&in)` удобнее `json.Unmarshal`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он работает без структуры",
+          "correct": false,
+          "explanation": "Структура нужна и здесь."
+        },
+        {
+          "text": "Заодно проверяет правила из тега `binding`",
+          "correct": true,
+          "explanation": "Пустое обязательное поле даст ошибку."
+        },
+        {
+          "text": "Он сам отправляет клиенту ответ 400",
+          "correct": false,
+          "explanation": "Это делает `c.BindJSON`. У `ShouldBind...` ответ остаётся за вами."
+        }
+      ]
+    }
+  ]
+}

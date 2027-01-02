@@ -1,0 +1,53 @@
+{
+  "title": "Защитить общие данные",
+  "summary": "sync.Mutex: один за раз.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "lock-unlock",
+      "type": "theory",
+      "title": "Замок на данных",
+      "file": "lock-unlock.md"
+    },
+    {
+      "key": "read-lock",
+      "type": "quiz",
+      "title": "Чтение без замка",
+      "question": "`Inc` защищена мьютексом, а метод `Get` просто возвращает `c.n[key]`. Верно ли это?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, чтение ничего не портит",
+          "correct": false,
+          "explanation": "Чтение одновременно с записью — тоже гонка."
+        },
+        {
+          "text": "Нет, `Get` тоже должен брать замок",
+          "correct": true,
+          "explanation": "Защита работает, только если её соблюдают все."
+        },
+        {
+          "text": "Да, если чтение быстрое",
+          "correct": false,
+          "explanation": "Длительность ни на что не влияет."
+        }
+      ]
+    },
+    {
+      "key": "bank",
+      "type": "code",
+      "title": "Безопасный счёт",
+      "file": "bank.md",
+      "starter": "bank.start.go",
+      "solution": "bank.solution.go",
+      "hints": [
+        "Добавьте в структуру поле `mu sync.Mutex`.",
+        "В начале каждого из трёх методов: `a.mu.Lock()` и `defer a.mu.Unlock()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "bank.test.go"
+      }
+    }
+  ]
+}

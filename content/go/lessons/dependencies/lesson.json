@@ -1,0 +1,43 @@
+{
+  "title": "Подключить чужой пакет",
+  "summary": "go get, версии, выбор библиотеки и папка vendor.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "third-party",
+      "type": "theory",
+      "title": "Библиотека из интернета",
+      "file": "third-party.md"
+    },
+    {
+      "key": "vendor",
+      "type": "theory",
+      "title": "Копия зависимостей рядом",
+      "file": "vendor.md"
+    },
+    {
+      "key": "major-version",
+      "type": "quiz",
+      "title": "Переход на v2",
+      "question": "Вы используете `example.com/lib` версии 1.9 и хотите версию 2. Что изменится в коде?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, хватит `go get example.com/lib@latest`",
+          "correct": false,
+          "explanation": "`latest` останется в пределах первой главной версии."
+        },
+        {
+          "text": "Путь импорта: `example.com/lib/v2`",
+          "correct": true,
+          "explanation": "Главная версия, начиная со второй, — часть пути."
+        },
+        {
+          "text": "Имя пакета в вызовах станет `v2.`",
+          "correct": false,
+          "explanation": "Имя пакета берётся из его строки `package`, обычно оно прежнее."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Настроить работу с памятью",
+  "summary": "Как работает сборщик мусора, GOGC, GOMEMLIMIT и sync.Pool.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "gc-depth",
+      "type": "theory",
+      "title": "Сборщик мусора вблизи",
+      "file": "gc-depth.md"
+    },
+    {
+      "key": "reuse",
+      "type": "theory",
+      "title": "Переиспользование",
+      "file": "reuse.md"
+    },
+    {
+      "key": "small-slice",
+      "type": "quiz",
+      "title": "Память не освобождается",
+      "question": "Функция читает файл в 50 МБ и возвращает `data[:16]`, остальное не нужно. Почему память занята?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сборщик не трогает срезы байтов",
+          "correct": false,
+          "explanation": "Трогает, если на них никто не ссылается."
+        },
+        {
+          "text": "Маленький срез держит весь массив",
+          "correct": true,
+          "explanation": "Верните копию: `slices.Clone(data[:16])`."
+        },
+        {
+          "text": "Файл нужно закрыть дважды",
+          "correct": false,
+          "explanation": "Закрытие файла к прочитанным данным отношения не имеет."
+        }
+      ]
+    }
+  ]
+}

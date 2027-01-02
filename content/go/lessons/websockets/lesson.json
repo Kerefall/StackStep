@@ -1,0 +1,37 @@
+{
+  "title": "Отправлять данные без запроса",
+  "summary": "WebSocket и библиотека Melody.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "melody-basics",
+      "type": "theory",
+      "title": "Постоянное соединение",
+      "file": "melody-basics.md"
+    },
+    {
+      "key": "ws-need",
+      "type": "quiz",
+      "title": "Нужен ли WebSocket",
+      "question": "Страница показывает отчёт, который обновляется раз в сутки. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "WebSocket, чтобы данные были свежими",
+          "correct": false,
+          "explanation": "Постоянное соединение ради одного обновления в день расточительно."
+        },
+        {
+          "text": "Обычный запрос при открытии страницы",
+          "correct": true,
+          "explanation": "Просто и достаточно."
+        },
+        {
+          "text": "Рассылку всем клиентам каждую секунду",
+          "correct": false,
+          "explanation": "Лишняя нагрузка без пользы."
+        }
+      ]
+    }
+  ]
+}

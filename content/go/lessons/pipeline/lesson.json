@@ -1,0 +1,54 @@
+{
+  "title": "Собрать конвейер",
+  "summary": "Этапы обработки, соединённые каналами.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "stages",
+      "type": "theory",
+      "title": "Этап за этапом",
+      "file": "stages.md"
+    },
+    {
+      "key": "pipeline-leak",
+      "type": "quiz",
+      "title": "Ушли раньше",
+      "question": "Из конвейера без контекста прочитали одно значение и вышли из функции. Что с горутинами этапов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Их уберёт сборщик мусора",
+          "correct": false,
+          "explanation": "Ждущие горутины он не завершает, и их память остаётся занятой."
+        },
+        {
+          "text": "Они останутся ждать до конца программы",
+          "correct": true,
+          "explanation": "Это утечка. Поможет отмена через контекст."
+        },
+        {
+          "text": "Они завершатся сами через некоторое время",
+          "correct": false,
+          "explanation": "Ожидание на канале не ограничено."
+        }
+      ]
+    },
+    {
+      "key": "filter-stage",
+      "type": "code",
+      "title": "Этап с отменой",
+      "file": "filter-stage.md",
+      "starter": "filter-stage.start.go",
+      "solution": "filter-stage.solution.go",
+      "hints": [
+        "Обычный `range in` не заметит отмену, пока ждёт значение. Нужен бесконечный цикл с `select`.",
+        "В `select` две ветки: `<-ctx.Done()` и `v, open := <-in`. Если `open` ложно, выходите.",
+        "Отправка тоже может ждать вечно, поэтому и её поместите в `select` с `<-ctx.Done()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "filter-stage.test.go"
+      }
+    }
+  ]
+}

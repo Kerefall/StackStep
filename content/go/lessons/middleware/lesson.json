@@ -1,0 +1,53 @@
+{
+  "title": "Обернуть обработчик",
+  "summary": "Общая логика для всех запросов: журнал, вход, восстановление после паники.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "wrapping-handlers",
+      "type": "theory",
+      "title": "Функция вокруг обработчика",
+      "file": "wrapping-handlers.md"
+    },
+    {
+      "key": "chain-order",
+      "type": "quiz",
+      "title": "Порядок слоёв",
+      "question": "Слои собраны так: `recoverPanic(logging(mux))`. Паника случилась внутри `logging`. Перехватит ли её `recoverPanic`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да: он снаружи, и паника пройдёт через него",
+          "correct": true,
+          "explanation": "Поэтому восстановление ставят самым внешним слоем."
+        },
+        {
+          "text": "Нет, он уже отработал",
+          "correct": false,
+          "explanation": "Внешний слой завершается последним, его `defer` ещё впереди."
+        },
+        {
+          "text": "Нет, паника останавливает только `mux`",
+          "correct": false,
+          "explanation": "Паника поднимается по всей цепочке вызовов."
+        }
+      ]
+    },
+    {
+      "key": "chain",
+      "type": "code",
+      "title": "Цепочка слоёв",
+      "file": "chain.md",
+      "starter": "chain.start.go",
+      "solution": "chain.solution.go",
+      "hints": [
+        "Последний применённый слой оказывается снаружи. Поэтому список обходят с конца.",
+        "`onlyPrefix` возвращает функцию, которая возвращает функцию: внутренняя решает, вызывать ли `next(path)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "chain.test.go"
+      }
+    }
+  ]
+}

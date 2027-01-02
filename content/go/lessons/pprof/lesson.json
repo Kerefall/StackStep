@@ -1,0 +1,37 @@
+{
+  "title": "Найти, где программа тратит время",
+  "summary": "Профилировщик pprof для процессора и памяти.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "profile",
+      "type": "theory",
+      "title": "Измерить, а не угадать",
+      "file": "profile.md"
+    },
+    {
+      "key": "flat-cum",
+      "type": "quiz",
+      "title": "Кто виноват",
+      "question": "У функции `save` `flat` 0.01 с, а `cum` 3 с. Что это значит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`save` работает медленно сама",
+          "correct": false,
+          "explanation": "Собственное время почти нулевое."
+        },
+        {
+          "text": "Время уходит в функции, которые она вызывает",
+          "correct": true,
+          "explanation": "Спускайтесь по графу вниз."
+        },
+        {
+          "text": "Профиль повреждён",
+          "correct": false,
+          "explanation": "Такое соотношение обычно для функций верхнего уровня."
+        }
+      ]
+    }
+  ]
+}
