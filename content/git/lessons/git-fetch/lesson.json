@@ -23,7 +23,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Локальную ветку `main`",
+          "text": "Локальную ветку `main`, подтягивая в неё новое",
           "correct": false,
           "explanation": "Её двигают `merge`, `pull` и подобные команды."
         },
@@ -38,7 +38,7 @@
           "explanation": "Они останутся прежними до слияния."
         },
         {
-          "text": "Ветки слежения, например `origin/main`",
+          "text": "Ветки вроде `origin/main`",
           "correct": true,
           "explanation": "И добавляет в хранилище скачанные коммиты."
         }

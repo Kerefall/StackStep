@@ -41,6 +41,7 @@
       "starter": "make-user.start.js",
       "solution": "make-user.solution.js",
       "hints": [
+        "Поля, имена которых совпадают с переменными, можно записать коротко. Откуда взять `isAdmin`?",
         "Сравнение `role === 'admin'` уже даёт логическое значение."
       ],
       "check": {

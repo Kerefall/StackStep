@@ -39,12 +39,12 @@
           "explanation": "Тоже оставит пустую таблицу."
         },
         {
-          "text": "`DROP TABLE logs`, убедившись, что есть резервная копия.",
+          "text": "`DROP TABLE logs`, убедившись, что есть копия.",
           "correct": true,
           "explanation": "Верно."
         },
         {
-          "text": "`ALTER TABLE logs RENAME TO old_logs`",
+          "text": "`ALTER TABLE logs RENAME TO old_logs`, чтобы о ней забыли",
           "correct": false,
           "explanation": "Переименование ничего не удаляет, хотя бывает полезным промежуточным шагом."
         }

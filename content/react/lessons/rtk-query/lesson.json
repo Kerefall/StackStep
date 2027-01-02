@@ -17,12 +17,12 @@
       "multiple": false,
       "options": [
         {
-          "text": "Обёрнут ли компонент в `memo`",
+          "text": "Обёрнут ли компонент списка в `memo` с нужным сравнением",
           "correct": false,
           "explanation": "На обновление данных это не влияет."
         },
         {
-          "text": "Указан ли `queryKey`",
+          "text": "Указан ли у запроса списка уникальный `queryKey`",
           "correct": false,
           "explanation": "Ключи — из TanStack Query, здесь их создаёт сама библиотека."
         },
@@ -32,7 +32,7 @@
           "explanation": "Данные лежат в хранилище, вручную их копировать не нужно."
         },
         {
-          "text": "Совпадают ли метки в `providesTags` и `invalidatesTags`",
+          "text": "Метки `providesTags` и `invalidatesTags`",
           "correct": true,
           "explanation": "Именно они связывают мутацию с запросом."
         }

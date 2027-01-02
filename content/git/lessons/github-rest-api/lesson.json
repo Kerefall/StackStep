@@ -62,7 +62,7 @@
           "explanation": "Такого адреса нет, и запись требует прав."
         },
         {
-          "text": "`DELETE /repos/cafe-team/site/issues`",
+          "text": "`DELETE /repos/cafe-team/site/issues` с токеном",
           "correct": false,
           "explanation": "Удаление списка не предусмотрено."
         },

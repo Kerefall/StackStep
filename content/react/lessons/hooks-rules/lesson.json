@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`items.map((item) => useState(item.done))`",
+          "text": "`const done = items.map((item) => useState(item.done));`",
           "correct": false,
           "explanation": "Число вызовов зависит от длины массива. Нужен отдельный компонент для элемента."
         },
@@ -27,12 +27,12 @@
           "explanation": "Вызов зависит от условия, порядок хуков меняется."
         },
         {
-          "text": "`onClick={() => { const [x, setX] = useState(0); }}`",
+          "text": "`onClick={() => { const [open, setOpen] = useState(false); }}`",
           "correct": false,
           "explanation": "Обработчик — не верхний уровень компонента."
         },
         {
-          "text": "`useEffect(() => { if (isOpen) lockScroll(); }, [isOpen]);` на верхнем уровне компонента",
+          "text": "`useEffect(() => { if (isOpen) lockScroll(); }, [isOpen]);`",
           "correct": true,
           "explanation": "Хук вызывается всегда, а условие проверяется внутри."
         }

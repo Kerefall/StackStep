@@ -17,17 +17,17 @@
       "multiple": false,
       "options": [
         {
-          "text": "Добавить `secondFooterButtonText` для редких случаев",
+          "text": "Добавить `secondFooterButtonText` и другие настройки для редких случаев",
           "correct": false,
           "explanation": "Это продолжение той же проблемы."
         },
         {
-          "text": "Создать копию `ModalWithHelp` и править её отдельно",
+          "text": "Создать копию `ModalWithHelp` и дальше править её отдельно от `Modal`",
           "correct": false,
           "explanation": "Две копии придётся менять вместе."
         },
         {
-          "text": "Заменить настройки подвала одним prop `footer`, куда передают разметку",
+          "text": "Передавать подвал разметкой в prop `footer`",
           "correct": true,
           "explanation": "Вызывающий соберёт любой подвал, а `Modal` отвечает лишь за место."
         },

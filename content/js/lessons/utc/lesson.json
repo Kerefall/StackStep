@@ -46,7 +46,9 @@
       "starter": "valid-date.start.js",
       "solution": "valid-date.solution.js",
       "hints": [
-        "У неверной даты `getTime()` возвращает `NaN`."
+        "Разбор неверной строки не бросает ошибку. Что тогда лежит внутри даты?",
+        "У неверной даты `getTime()` возвращает `NaN`.",
+        "Проверьте это значение через `Number.isNaN` и не забудьте отрицание."
       ],
       "check": {
         "kind": "harness",

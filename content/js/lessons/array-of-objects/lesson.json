@@ -17,7 +17,9 @@
       "starter": "expensive.start.js",
       "solution": "expensive.solution.js",
       "hints": [
-        "Три шага: `filter`, `toSorted`, `map`."
+        "Разделите задачу: какие товары оставить, в каком порядке и что от них взять?",
+        "Три шага: `filter`, `toSorted`, `map`.",
+        "Сортируйте по убыванию цены: `b.price - a.price`, и только потом берите `name`."
       ],
       "check": {
         "kind": "harness",

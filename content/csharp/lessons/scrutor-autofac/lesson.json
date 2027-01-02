@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Перейти на Autofac",
+          "text": "Перейти на Autofac и переписать регистрацию сервисов",
           "correct": false,
           "explanation": "Замена контейнера ради одного декоратора избыточна."
         },

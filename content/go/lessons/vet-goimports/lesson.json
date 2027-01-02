@@ -23,12 +23,12 @@
       "multiple": false,
       "options": [
         {
-          "text": "`go vet`",
+          "text": "`go vet`, он проверяет формулы",
           "correct": false,
           "explanation": "Формула выглядит как обычный верный код."
         },
         {
-          "text": "`goimports`",
+          "text": "`goimports` после правок",
           "correct": false,
           "explanation": "Он занимается форматом и импортами."
         },

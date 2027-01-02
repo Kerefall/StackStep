@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Он отклонится",
+          "text": "Он отклонится, и выполнение перейдёт в `catch`",
           "correct": false,
           "explanation": "Отказ бывает при сбое сети или отмене, а ответ здесь получен."
         },
@@ -41,7 +41,9 @@
       "starter": "get-json.start.js",
       "solution": "get-json.solution.js",
       "hints": [
-        "Сначала `await fetchFn(url)`, затем проверка `ok`, затем `json()`."
+        "Функция `fetchFn` возвращает промис с ответом, а не сами данные.",
+        "Сначала `await fetchFn(url)`, затем проверка `ok`, затем `json()`.",
+        "При ложном `response.ok` бросьте ошибку, в сообщении используйте `response.status`."
       ],
       "check": {
         "kind": "harness",

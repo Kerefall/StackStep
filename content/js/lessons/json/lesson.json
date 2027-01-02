@@ -52,7 +52,9 @@
       "starter": "total-json.start.js",
       "solution": "total-json.solution.js",
       "hints": [
-        "Три шага: `JSON.parse`, изменение объекта, `JSON.stringify`."
+        "Пока это строка, поля к ней не добавить. Во что её сначала превратить?",
+        "Три шага: `JSON.parse`, изменение объекта, `JSON.stringify`.",
+        "Сумму цен посчитайте через `reduce` и запишите в `order.total`."
       ],
       "check": {
         "kind": "harness",

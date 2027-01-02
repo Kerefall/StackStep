@@ -23,7 +23,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`go vet`",
+          "text": "`go vet` с флагом максимального числа параметров",
           "correct": false,
           "explanation": "Он ищет вероятные ошибки, а не соблюдение договорённостей."
         },

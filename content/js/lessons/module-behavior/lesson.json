@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`import` вверху главного файла",
+          "text": "Обычным `import` вверху главного файла",
           "correct": false,
           "explanation": "Тогда файл загрузят все пользователи."
         },

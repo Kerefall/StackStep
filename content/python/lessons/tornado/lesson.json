@@ -41,12 +41,12 @@
       "multiple": false,
       "options": [
         {
-          "text": "Tornado не поддерживает HTTP",
+          "text": "Tornado не поддерживает обычные HTTP-запросы, только WebSocket",
           "correct": false,
           "explanation": "Это полноценный HTTP-сервер."
         },
         {
-          "text": "Tornado несовместим с `asyncio`",
+          "text": "Tornado несовместим с `asyncio`, поэтому не годится для API",
           "correct": false,
           "explanation": "Он использует тот же цикл событий."
         },

@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Заменить `map` на `forEach`",
+          "text": "Заменить `map` на `forEach`, чтобы обойти весь массив",
           "correct": false,
           "explanation": "`forEach` всегда возвращает `undefined`, стало бы не лучше."
         },
@@ -27,12 +27,12 @@
           "explanation": "Элементы React — объекты, из них получится `[object Object]`."
         },
         {
-          "text": "Убрать `key`: он мешает выводу",
+          "text": "Убрать `key`: из-за него элементы не попадают на страницу",
           "correct": false,
           "explanation": "`key` на вывод не влияет и в списке обязателен."
         },
         {
-          "text": "Добавить `return` или заменить фигурные скобки круглыми",
+          "text": "Вернуть элемент: `return` или `( )`",
           "correct": true,
           "explanation": "Тело в фигурных скобках ничего не возвращает само, `map` собирает массив из `undefined`."
         }

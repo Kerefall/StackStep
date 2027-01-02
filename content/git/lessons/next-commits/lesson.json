@@ -23,7 +23,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Ничего без `git add`",
+          "text": "Ничего: без `git add` коммит не создастся",
           "correct": false,
           "explanation": "Для `app.js` отдельный `git add` как раз не нужен."
         },
@@ -38,7 +38,7 @@
           "explanation": "`-a` берёт правки и удаления отслеживаемых файлов."
         },
         {
-          "text": "Оба файла",
+          "text": "Оба файла: изменённый `app.js` и новый `util.js`",
           "correct": false,
           "explanation": "`util.js` ещё не отслеживается, `-a` его пропустит."
         }

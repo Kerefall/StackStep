@@ -22,7 +22,7 @@
           "explanation": "`styles.item` — строка с именем класса, а `style` ждёт объект."
         },
         {
-          "text": "`<li className=\"item\">` после того же импорта",
+          "text": "`<li className=\"item\">`",
           "correct": false,
           "explanation": "На странице класс называется иначе, правило не применится."
         },
@@ -32,7 +32,7 @@
           "explanation": "В JSX атрибут пишется `className`."
         },
         {
-          "text": "`<li className={styles.item}>` после `import styles from \"./Menu.module.css\"`",
+          "text": "`<li className={styles.item}>`",
           "correct": true,
           "explanation": "В объекте лежит сгенерированное имя."
         }
@@ -46,17 +46,17 @@
       "multiple": false,
       "options": [
         {
-          "text": "Стили, зависящие от данных сервера",
+          "text": "Оформление, которое зависит от данных, пришедших с сервера",
           "correct": false,
           "explanation": "Для вычисленных значений подходит `style` или CSS-переменные."
         },
         {
-          "text": "Долгую загрузку шрифтов",
+          "text": "Долгую загрузку шрифтов и картинок при первом открытии",
           "correct": false,
           "explanation": "К шрифтам они отношения не имеют."
         },
         {
-          "text": "Случайные совпадения имён классов в разных файлах",
+          "text": "Совпадения имён классов из разных файлов",
           "correct": true,
           "explanation": "Каждое имя становится уникальным."
         },

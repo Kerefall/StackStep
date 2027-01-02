@@ -17,17 +17,17 @@
       "multiple": false,
       "options": [
         {
-          "text": "Нужен атрибут `type=\"text\"`",
+          "text": "Не указан `type=\"text\"`, поэтому поле по умолчанию только для чтения",
           "correct": false,
           "explanation": "Это тип по умолчанию."
         },
         {
-          "text": "Пустая строка запрещает ввод",
+          "text": "Пустая строка в `value` означает, что ввод в это поле запрещён",
           "correct": false,
           "explanation": "Пустая строка — обычное начальное значение."
         },
         {
-          "text": "Нет `onChange`, поэтому состояние не меняется и React сохраняет пустую строку",
+          "text": "Нет `onChange`, меняющего состояние",
           "correct": true,
           "explanation": "Добавьте `onChange={(e) => setCity(e.target.value)}`."
         },

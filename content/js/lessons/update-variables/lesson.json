@@ -17,6 +17,7 @@
       "starter": "battery.start.js",
       "solution": "battery.solution.js",
       "hints": [
+        "Операторы `-=` и `+=` меняют переменную относительно текущего значения.",
         "Расход: `battery -= 25;`."
       ],
       "check": {

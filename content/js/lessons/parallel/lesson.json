@@ -41,6 +41,8 @@
       "starter": "load-all.start.js",
       "solution": "load-all.solution.js",
       "hints": [
+        "Нужен метод, который ждёт все промисы и не падает от одной ошибки.",
+        "Это `Promise.allSettled`: у каждого результата есть `status`, а также `value` или `reason`.",
         "`allSettled` сохраняет порядок, поэтому `results[i]` соответствует `ids[i]`."
       ],
       "check": {

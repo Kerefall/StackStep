@@ -41,6 +41,8 @@
       "starter": "brightness.start.js",
       "solution": "brightness.solution.js",
       "hints": [
+        "`Uint8Array` не обрезает лишнее, а берёт остаток по модулю 256. Значит, границы нужно проверить самим.",
+        "Метод `map` у `Uint8Array` вернёт новый массив того же типа.",
         "Ограничьте значение до записи: `Math.min(255, Math.max(0, x))`."
       ],
       "check": {

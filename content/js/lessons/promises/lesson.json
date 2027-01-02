@@ -41,6 +41,8 @@
       "starter": "total-promise.start.js",
       "solution": "total-promise.solution.js",
       "hints": [
+        "`loadOrder` возвращает промис, поэтому сумму можно посчитать только внутри `then`.",
+        "Сложите `price * qty` всех товаров через `reduce`, а строку соберите из результата.",
         "Верните всю цепочку: `return loadOrder(id).then(...)`."
       ],
       "check": {

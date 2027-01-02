@@ -41,6 +41,7 @@
       "starter": "with-fallback.start.js",
       "solution": "with-fallback.solution.js",
       "hints": [
+        "Отказ промиса можно перехватить так, что цепочка продолжится с обычным значением.",
         "В `catch` сделайте два действия: вызовите `log` и верните `fallback`."
       ],
       "check": {

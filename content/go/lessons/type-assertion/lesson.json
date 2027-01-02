@@ -23,12 +23,12 @@
       "multiple": false,
       "options": [
         {
-          "text": "`n` станет 3",
+          "text": "`n` станет 3: дробная часть отбросится",
           "correct": false,
           "explanation": "Утверждение типа не преобразует значение."
         },
         {
-          "text": "`n` станет 0",
+          "text": "`n` станет 0, ошибки не будет",
           "correct": false,
           "explanation": "Так ведёт себя форма с `ok`: `n, ok := v.(int)`."
         },

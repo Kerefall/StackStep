@@ -47,7 +47,9 @@
       "starter": "total-stock.start.js",
       "solution": "total-stock.solution.js",
       "hints": [
-        "`Object.values(stock)` даёт массив чисел, дальше поможет `reduce`."
+        "Названия товаров не нужны, только числа. Как получить их массивом?",
+        "`Object.values(stock)` даёт массив чисел, дальше поможет `reduce`.",
+        "Для пустого объекта нужна сумма 0, поэтому задайте `reduce` начальное значение."
       ],
       "check": {
         "kind": "harness",

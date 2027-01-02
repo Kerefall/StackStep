@@ -41,7 +41,9 @@
       "starter": "closest.start.js",
       "solution": "closest.solution.js",
       "hints": [
-        "Цикл `while` идёт вверх: `current = current.parent`, пока не встретит `null`."
+        "Начните с самого `node` и проверяйте узлы по одному, поднимаясь по `parent`.",
+        "Цикл `while` идёт вверх: `current = current.parent`, пока не встретит `null`.",
+        "Как только `check(current)` истинно, верните `current`. Если цикл закончился, верните `null`."
       ],
       "check": {
         "kind": "harness",

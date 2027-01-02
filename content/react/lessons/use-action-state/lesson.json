@@ -17,22 +17,22 @@
       "multiple": false,
       "options": [
         {
-          "text": "Первым аргументом приходит прежнее состояние, здесь `null`",
+          "text": "Первым приходит прежнее состояние",
           "correct": true,
           "explanation": "Нужна сигнатура `(previousState, formData)`."
         },
         {
-          "text": "`formData.get` работает только в `onSubmit`",
+          "text": "`formData.get` работает только внутри обработчика `onSubmit`",
           "correct": false,
           "explanation": "`FormData` устроен одинаково везде."
         },
         {
-          "text": "Вместо `null` нужно передать пустой `FormData`",
+          "text": "Вторым аргументом вместо `null` нужно передать пустой `FormData`",
           "correct": false,
           "explanation": "Второй аргумент хука — начальное состояние, к данным формы оно не относится."
         },
         {
-          "text": "Действие не может быть асинхронным",
+          "text": "Действие в `useActionState` не может быть асинхронным",
           "correct": false,
           "explanation": "Может, для этого и нужен флаг ожидания."
         }

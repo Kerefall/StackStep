@@ -47,7 +47,9 @@
       "starter": "inherit.start.js",
       "solution": "inherit.solution.js",
       "hints": [
-        "Spread копирует поля, а нужна связь через прототип: `Object.create(proto)`."
+        "Метод `can` должен достаться объекту от прототипа, а не копированием.",
+        "Spread копирует поля, а нужна связь через прототип: `Object.create(proto)`.",
+        "Затем перенесите поля из `fields` в новый объект, например циклом по `Object.entries`."
       ],
       "check": {
         "kind": "harness",

@@ -46,12 +46,12 @@
       "multiple": false,
       "options": [
         {
-          "text": "Вынести интерактивную часть в отдельный файл с `\"use client\"`",
+          "text": "Вынести это в файл с `\"use client\"`",
           "correct": true,
           "explanation": "Страница останется серверной и сможет загружать данные."
         },
         {
-          "text": "Вызвать `useState` после `await`",
+          "text": "Сделать страницу `async` и вызвать `useState` после `await`",
           "correct": false,
           "explanation": "Серверный компонент не может его вызывать ни до, ни после."
         },

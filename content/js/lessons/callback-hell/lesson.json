@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`setTimeout` подавляет ошибки",
+          "text": "`setTimeout` сам перехватывает и подавляет ошибки в колбэке",
           "correct": false,
           "explanation": "Ошибка никуда не денется и останется необработанной."
         },
@@ -41,7 +41,9 @@
       "starter": "series.start.js",
       "solution": "series.solution.js",
       "hints": [
-        "После `done(error)` не забудьте `return`, иначе выполнится и вторая ветка."
+        "Внутри колбэка `loadUser` сначала проверьте `error`, а уже потом обращайтесь к `user`.",
+        "После `done(error)` не забудьте `return`, иначе выполнится и вторая ветка.",
+        "Запасное значение для города удобно задать через `??`."
       ],
       "check": {
         "kind": "harness",

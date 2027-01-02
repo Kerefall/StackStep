@@ -22,17 +22,17 @@
           "explanation": "Он не удалён, команда React лишь собирается признать его устаревшим."
         },
         {
-          "text": "`forwardRef` нужен, чтобы менять состояние родителя",
+          "text": "`forwardRef` здесь нужен, чтобы `input` мог менять состояние родителя",
           "correct": false,
           "explanation": "Он только передаёт ref, состояние здесь ни при чём."
         },
         {
-          "text": "Без `forwardRef` ref не дойдёт до `input`",
+          "text": "Без `forwardRef` ref и в React 19 не дойдёт до `input` через props",
           "correct": false,
           "explanation": "В React 19 обычный prop `ref` справляется."
         },
         {
-          "text": "Код работает, но новый компонент можно написать проще, приняв `ref` как prop",
+          "text": "Работает, но теперь `ref` можно принять как prop",
           "correct": true,
           "explanation": "`forwardRef` сохранён для совместимости."
         }

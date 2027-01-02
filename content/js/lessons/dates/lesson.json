@@ -46,6 +46,7 @@
       "starter": "weekend.start.js",
       "solution": "weekend.solution.js",
       "hints": [
+        "Превратите строку в объект `Date` и узнайте номер дня недели.",
         "`getUTCDay()` возвращает 0 для воскресенья и 6 для субботы."
       ],
       "check": {

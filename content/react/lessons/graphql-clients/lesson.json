@@ -52,17 +52,17 @@
       "multiple": false,
       "options": [
         {
-          "text": "Нет, для REST подойдут TanStack Query или SWR",
+          "text": "Нет, хватит TanStack Query или SWR",
           "correct": true,
           "explanation": "Главные возможности Apollo рассчитаны на схему GraphQL."
         },
         {
-          "text": "Нет, Apollo работает только с Next.js",
+          "text": "Нет, Apollo Client работает только вместе с Next.js",
           "correct": false,
           "explanation": "Он работает с любым приложением на React."
         },
         {
-          "text": "Да, он ускорит любой API",
+          "text": "Да, он ускорит запросы к любому API за счёт своего кеша",
           "correct": false,
           "explanation": "На скорость сервера клиент не влияет."
         },

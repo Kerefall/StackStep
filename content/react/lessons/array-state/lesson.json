@@ -17,12 +17,12 @@
       "multiple": false,
       "options": [
         {
-          "text": "В `setItems` можно передавать только функцию",
+          "text": "В `setItems` можно передавать только функцию, а не сам массив",
           "correct": false,
           "explanation": "Можно и значение, и функцию."
         },
         {
-          "text": "`setItems` получил тот же массив, React не увидел изменений",
+          "text": "Массив тот же: React не видит изменений",
           "correct": true,
           "explanation": "Ссылка прежняя. Нужно `setItems([...items, \"новый\"])`."
         },

@@ -11,6 +11,8 @@
       "starter": "retry.start.js",
       "solution": "retry.solution.js",
       "hints": [
+        "Повторные попытки удобно делать циклом, внутри которого `try...catch`.",
+        "В `catch` проверьте, была ли попытка последней: тогда `throw error`, иначе цикл идёт дальше.",
         "Внутри цикла пишите именно `return await action()`: без `await` блок `catch` не сработает."
       ],
       "check": {
@@ -26,6 +28,8 @@
       "starter": "map-limit.start.js",
       "solution": "map-limit.solution.js",
       "hints": [
+        "Заведите общий счётчик `next` и функцию-работника с циклом `while (next < items.length)`.",
+        "Работник запоминает свой индекс, увеличивает `next` и кладёт `await fn(...)` в `results[index]`. Запустите `limit` работников и дождитесь их через `Promise.all`.",
         "Между чтением `next` и его увеличением нет `await`, поэтому два работника не возьмут один индекс."
       ],
       "check": {

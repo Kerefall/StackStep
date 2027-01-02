@@ -17,6 +17,7 @@
       "starter": "safe-parse.start.js",
       "solution": "safe-parse.solution.js",
       "hints": [
+        "На испорченном тексте `JSON.parse` бросает ошибку. Чем её перехватить?",
         "Верните `JSON.parse(text)` внутри `try`, а `fallback` — внутри `catch`."
       ],
       "check": {

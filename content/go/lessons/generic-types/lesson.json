@@ -13,13 +13,13 @@
       "key": "method-param",
       "type": "quiz",
       "title": "Метод с параметром типа",
-      "question": "Для `type Box[T any] struct{ v T }` хочется метод, который превращает содержимое в другой тип `R`. Как лучше поступить?",
+      "question": "Проект собирают на Go 1.25. Для `type Box[T any] struct{ v T }` хочется метод, который превращает содержимое в другой тип `R`. Как лучше поступить?",
       "multiple": false,
       "options": [
         {
-          "text": "Написать `func (b Box[T]) Map[R any](f func(T) R) Box[R]`",
+          "text": "Объявить метод с новым параметром: `func (b Box[T]) Map[R any](f func(T) R) Box[R]`",
           "correct": false,
-          "explanation": "Собственные параметры типа у метода в Go 1.25 запрещены."
+          "explanation": "Собственные параметры типа у методов появились только в Go 1.27, раньше это ошибка компиляции."
         },
         {
           "text": "Написать обычную функцию `mapBox[T, R any](b Box[T], f func(T) R) Box[R]`",

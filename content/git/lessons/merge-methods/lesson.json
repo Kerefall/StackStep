@@ -52,7 +52,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Rebase and merge",
+          "text": "Rebase and merge: он не меняет коммиты",
           "correct": false,
           "explanation": "GitHub пересоздаёт коммиты, хеши меняются."
         },

@@ -41,7 +41,9 @@
       "starter": "unique-count.start.js",
       "solution": "unique-count.solution.js",
       "hints": [
-        "Сначала получите массив имён через `map`."
+        "Какая коллекция сама отбрасывает повторы?",
+        "Сначала получите массив имён через `map`.",
+        "Создайте из этого массива `Set` и верните его `size`."
       ],
       "check": {
         "kind": "harness",

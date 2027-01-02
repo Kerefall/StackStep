@@ -46,6 +46,8 @@
       "starter": "ticket.start.js",
       "solution": "ticket.solution.js",
       "hints": [
+        "Все три значения достаются одной записью `const { ... } = ticket`.",
+        "Для `to` нужно новое имя, а для `seat` значение по умолчанию через `=`.",
         "Переименование записывают через двоеточие: `to: destination`."
       ],
       "check": {

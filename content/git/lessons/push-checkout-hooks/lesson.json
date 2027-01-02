@@ -23,17 +23,17 @@
       "multiple": false,
       "options": [
         {
-          "text": "В `commit-msg`",
+          "text": "В хуке `commit-msg`",
           "correct": false,
           "explanation": "Он предназначен для сообщения."
         },
         {
-          "text": "В `post-checkout`",
+          "text": "В хуке `post-checkout`",
           "correct": false,
           "explanation": "Тесты при каждом переключении только мешают."
         },
         {
-          "text": "В `pre-commit`",
+          "text": "В хуке `pre-commit`",
           "correct": false,
           "explanation": "Ждать три минуты при каждом коммите никто не захочет."
         },

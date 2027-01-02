@@ -52,7 +52,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`git rm` и коммит",
+          "text": "`git rm` файла и обычный коммит",
           "correct": false,
           "explanation": "Из прежних коммитов файл не исчезнет."
         },
@@ -67,7 +67,7 @@
           "explanation": "Его рекомендует и документация Git."
         },
         {
-          "text": "`.gitignore`",
+          "text": "Добавить файл в `.gitignore` и закоммитить",
           "correct": false,
           "explanation": "На историю не действует."
         }

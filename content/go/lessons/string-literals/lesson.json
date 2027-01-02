@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`a`, табуляцию и `b`",
+          "text": "`a`, затем табуляцию и после неё `b`",
           "correct": false,
           "explanation": "Так было бы в двойных кавычках: `\"a\\tb\"`."
         },

@@ -23,7 +23,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`DELETE` с условием, лучше небольшими порциями.",
+          "text": "`DELETE` с условием, лучше порциями.",
           "correct": true,
           "explanation": "Верно: удалять нужно выборочно, а порции не держат долгую блокировку."
         },
@@ -38,7 +38,7 @@
           "explanation": "Исчезнут и новые события, и сама таблица."
         },
         {
-          "text": "`TRUNCATE TABLE events`",
+          "text": "`TRUNCATE TABLE events` и повторная вставка событий по одному",
           "correct": false,
           "explanation": "Удалятся все строки, включая свежие."
         }

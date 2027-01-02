@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Отключить cgo и оставить драйвер",
+          "text": "Отключить cgo переменной `CGO_ENABLED=0` и оставить тот же драйвер",
           "correct": false,
           "explanation": "Драйвер на C без cgo работать не сможет."
         },

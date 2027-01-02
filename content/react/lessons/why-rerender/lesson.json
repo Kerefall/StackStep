@@ -17,22 +17,22 @@
       "multiple": false,
       "options": [
         {
-          "text": "Нет: `memo` работает только без props",
+          "text": "Нет: `memo` работает только у компонентов без props",
           "correct": false,
           "explanation": "С props он как раз и работает, если их значения стабильны."
         },
         {
-          "text": "Да: `item` прежний, а `style` выглядит так же",
+          "text": "Да: `item` прежний, а `style` содержит те же значения",
           "correct": false,
           "explanation": "Сравниваются ссылки, а не содержимое."
         },
         {
-          "text": "Да: `memo` не учитывает `style`",
+          "text": "Да: `memo` при сравнении не учитывает `style`",
           "correct": false,
           "explanation": "Проверяются все props."
         },
         {
-          "text": "Нет: объект `style` создаётся заново при каждом рендере",
+          "text": "Нет: объект `style` каждый раз новый",
           "correct": true,
           "explanation": "Ссылки разные. Вынесите объект за пределы компонента."
         }

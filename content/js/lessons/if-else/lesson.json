@@ -17,6 +17,7 @@
       "starter": "water-state.start.js",
       "solution": "water-state.solution.js",
       "hints": [
+        "Состояний три, значит, нужны `if`, `else if` и `else`.",
         "Проверяйте по порядку: сначала `temperature < 0`, затем `temperature < 100`."
       ],
       "check": {

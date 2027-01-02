@@ -41,7 +41,9 @@
       "starter": "discount-product.start.js",
       "solution": "discount-product.solution.js",
       "hints": [
-        "Начните так: `class SaleProduct extends Product` и вызовите `super(name, price)`."
+        "Что из `Product` можно переиспользовать, а что в новом классе должно вести себя иначе?",
+        "Начните так: `class SaleProduct extends Product` и вызовите `super(name, price)`.",
+        "В `getPrice` возьмите базовую цену через `super.getPrice()` и вычтите процент."
       ],
       "check": {
         "kind": "harness",

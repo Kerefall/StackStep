@@ -17,22 +17,22 @@
       "multiple": false,
       "options": [
         {
-          "text": "В `useState` страницы каталога",
+          "text": "В `useState` на странице каталога",
           "correct": false,
           "explanation": "Друг увидит каталог без фильтров."
         },
         {
-          "text": "В параметрах адреса: `?type=books&sort=price`",
+          "text": "В адресе: `?type=books&sort=price`",
           "correct": true,
           "explanation": "Ссылка передаст выбор, а «Назад» вернёт прежний."
         },
         {
-          "text": "В контексте приложения",
+          "text": "В контексте всего приложения",
           "correct": false,
           "explanation": "Контекст живёт в памяти и по ссылке не передаётся."
         },
         {
-          "text": "В `localStorage`",
+          "text": "В `localStorage` браузера пользователя",
           "correct": false,
           "explanation": "Он есть только в браузере самого пользователя."
         }

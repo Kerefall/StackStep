@@ -52,7 +52,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Хуком `post-checkout` у каждого",
+          "text": "Хуком `post-checkout`, который установит у себя каждый",
           "correct": false,
           "explanation": "Он локальный и ничего не запрещает."
         },
@@ -62,7 +62,7 @@
           "explanation": "Они действуют на стороне GitHub."
         },
         {
-          "text": "Письмом в поддержку с текстом хука",
+          "text": "Письмом в поддержку GitHub с приложенным текстом хука",
           "correct": false,
           "explanation": "Такой услуги нет."
         },

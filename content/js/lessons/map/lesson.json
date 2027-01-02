@@ -47,7 +47,9 @@
       "starter": "votes.start.js",
       "solution": "votes.solution.js",
       "hints": [
-        "Приём тот же, что с объектом, но через `get` и `set`."
+        "Переберите имена и для каждого увеличивайте его счётчик в `Map`.",
+        "Приём тот же, что с объектом, но через `get` и `set`.",
+        "Для нового имени `get` вернёт `undefined`, поэтому берите `result.get(name) ?? 0`."
       ],
       "check": {
         "kind": "harness",

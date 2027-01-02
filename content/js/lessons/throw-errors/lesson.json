@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Строку нельзя поймать через `catch`",
+          "text": "Брошенную строку нельзя поймать через `catch`, в отличие от `Error`",
           "correct": false,
           "explanation": "Поймать можно любое значение."
         },
@@ -41,7 +41,9 @@
       "starter": "price.start.js",
       "solution": "price.solution.js",
       "hints": [
-        "Проверка: `Number.isNaN(price)`, затем `throw new TypeError(...)`."
+        "Сначала преобразуйте строку в число, затем двумя проверками отсейте плохие случаи.",
+        "Проверка: `Number.isNaN(price)`, затем `throw new TypeError(...)`.",
+        "Для отрицательного числа так же бросьте `RangeError`, а в остальных случаях верните `price`."
       ],
       "check": {
         "kind": "harness",

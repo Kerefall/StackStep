@@ -46,6 +46,8 @@
       "starter": "domain.start.js",
       "solution": "domain.solution.js",
       "hints": [
+        "Для каждого из двух вопросов у строк есть метод, который возвращает `true` или `false`.",
+        "Это `endsWith` и `includes`. Расширение у файла записано большими буквами.",
         "Перед проверкой расширения вызовите `toLowerCase()`."
       ],
       "check": {

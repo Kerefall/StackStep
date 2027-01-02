@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "В `[build-system]`",
+          "text": "В таблице `[build-system]`, в списке `requires`",
           "correct": false,
           "explanation": "Там то, что нужно для сборки пакета."
         },
@@ -27,7 +27,7 @@
           "explanation": "Пользователи программы его не получат."
         },
         {
-          "text": "В `dependencies`",
+          "text": "В списке `dependencies` таблицы `[project]`",
           "correct": false,
           "explanation": "Тогда его установит каждый, кто ставит вашу программу."
         }

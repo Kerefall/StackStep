@@ -22,7 +22,7 @@
           "explanation": "Создаёт, подключает и отправляет."
         },
         {
-          "text": "`gh repo clone .`",
+          "text": "`gh repo clone cafe-site --private`, а затем `git push`",
           "correct": false,
           "explanation": "Клонирует существующий репозиторий, а его ещё нет."
         },
@@ -32,7 +32,7 @@
           "explanation": "Репозиторий Git уже есть, не хватает GitHub."
         },
         {
-          "text": "`gh repo fork`",
+          "text": "`gh repo fork . --clone=false`, а затем `git push -u origin main`",
           "correct": false,
           "explanation": "Форк делают с чужого проекта на GitHub."
         }
@@ -46,12 +46,12 @@
       "multiple": false,
       "options": [
         {
-          "text": "На исходный `cafe-team/site`",
+          "text": "На `cafe-team/site`",
           "correct": true,
           "explanation": "Оттуда берут обновления."
         },
         {
-          "text": "На папку на компьютере",
+          "text": "На папку с клоном на компьютере",
           "correct": false,
           "explanation": "Это адрес на GitHub."
         },

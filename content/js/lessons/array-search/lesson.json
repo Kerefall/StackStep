@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`indexOf` ищет только числа",
+          "text": "`indexOf` умеет искать только числа, а не строки",
           "correct": false,
           "explanation": "Он ищет любые значения, сравнивая их через `===`."
         },
@@ -41,6 +41,7 @@
       "starter": "allowed.start.js",
       "solution": "allowed.solution.js",
       "hints": [
+        "Размеры в массиве большие, а ввести могут маленькими. Что сделать перед сравнением?",
         "Приведите `size` к верхнему регистру и вызовите `includes`."
       ],
       "check": {

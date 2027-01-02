@@ -46,6 +46,8 @@
       "starter": "borrow-method.start.js",
       "solution": "borrow-method.solution.js",
       "hints": [
+        "Метод можно вызвать так, чтобы `this` был другим объектом, не копируя его туда.",
+        "Пройдите по товарам через `map` и для каждого вызовите `label` с помощью `call`.",
         "`this` должен стать товаром: `printer.label.call(item, '₽')`."
       ],
       "check": {

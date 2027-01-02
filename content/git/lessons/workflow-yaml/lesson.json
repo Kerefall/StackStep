@@ -28,12 +28,12 @@
           "explanation": "`name` необязательно."
         },
         {
-          "text": "Файла `.gitignore`",
+          "text": "Файла `.gitignore`, где разрешён `package.json`",
           "correct": false,
           "explanation": "К этой ошибке он не относится."
         },
         {
-          "text": "Прав на запись в репозиторий",
+          "text": "Разрешения `contents: write` на запись в репозиторий",
           "correct": false,
           "explanation": "Для чтения файлов запись не нужна."
         },

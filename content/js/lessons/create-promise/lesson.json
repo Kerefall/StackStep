@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "После первого `then`",
+          "text": "Когда у промиса впервые вызовут `then`",
           "correct": false,
           "explanation": "Промис не ждёт подписчиков."
         },
@@ -27,7 +27,7 @@
           "explanation": "Отложенно выполняются только обработчики `then`, `catch` и `finally`."
         },
         {
-          "text": "В очереди микрозадач",
+          "text": "Позже, из очереди микрозадач",
           "correct": false,
           "explanation": "Это верно для обработчиков, но не для самой функции."
         }
@@ -41,7 +41,9 @@
       "starter": "promisify.start.js",
       "solution": "promisify.solution.js",
       "hints": [
-        "Внутри `new Promise` вызовите `fn(...args, колбэк)`."
+        "`promisify` должна вернуть функцию, а та, в свою очередь, новый промис.",
+        "Внутри `new Promise` вызовите `fn(...args, колбэк)`.",
+        "В колбэке при ошибке вызовите `reject(error)`, иначе `resolve(result)`."
       ],
       "check": {
         "kind": "harness",

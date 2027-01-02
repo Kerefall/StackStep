@@ -46,12 +46,12 @@
           "explanation": "Программа-клиент решит, что всё хорошо."
         },
         {
-          "text": "`400` и описание в формате ProblemDetails",
+          "text": "`400` и описание в ProblemDetails",
           "correct": true,
           "explanation": "Код говорит об ошибке в запросе, тело поясняет, что исправить."
         },
         {
-          "text": "`500` без тела",
+          "text": "`500 Internal Server Error` без подробностей",
           "correct": false,
           "explanation": "Сервер исправен, ошибка на стороне клиента."
         }

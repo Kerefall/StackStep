@@ -23,7 +23,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Импортировать файл явно",
+          "text": "Явно импортировать этот файл в коде, который вызывает функцию",
           "correct": false,
           "explanation": "Импортируют пакеты, а не файлы."
         },
@@ -33,7 +33,7 @@
           "explanation": "Окончание `_linux` исключает файл из сборки на macOS. Подойдёт файл с условием `//go:build !linux`."
         },
         {
-          "text": "Собрать с `-tags=linux`",
+          "text": "Собрать на macOS с флагом `-tags=linux`, чтобы файл подключился",
           "correct": false,
           "explanation": "Имена систем так не подменяют: для Linux задают `GOOS=linux`."
         }

@@ -27,7 +27,7 @@
           "explanation": "Связанную функцию можно вызвать позже и сколько угодно раз."
         },
         {
-          "text": "`bind` меняет саму функцию `show`",
+          "text": "`bind` меняет саму функцию `show`, а `call` оставляет её прежней",
           "correct": false,
           "explanation": "Исходная функция остаётся прежней."
         }
@@ -41,6 +41,7 @@
       "starter": "bind-all.start.js",
       "solution": "bind-all.solution.js",
       "hints": [
+        "Соберите новый объект в цикле по `names`. Почему просто скопировать метод недостаточно?",
         "Для каждого имени: `result[name] = obj[name].bind(obj)`."
       ],
       "check": {

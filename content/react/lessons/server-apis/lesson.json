@@ -46,22 +46,22 @@
       "multiple": false,
       "options": [
         {
-          "text": "`renderToString`",
+          "text": "`renderToString`: она заново соберёт разметку в браузере",
           "correct": false,
           "explanation": "Это функция для сервера, она возвращает строку."
         },
         {
-          "text": "`hydrateRoot`: она привяжет обработчики к имеющимся узлам",
+          "text": "`hydrateRoot`: оживит готовую разметку",
           "correct": true,
           "explanation": "Разметка сохранится и станет интерактивной."
         },
         {
-          "text": "Никакая: HTML уже работает",
+          "text": "Никакая: готовый HTML уже сам реагирует на клики",
           "correct": false,
           "explanation": "Без гидратации обработчики и состояние не появятся."
         },
         {
-          "text": "`createRoot`: она быстрее",
+          "text": "`createRoot`: он переиспользует узлы и работает быстрее",
           "correct": false,
           "explanation": "Она построит содержимое заново, и работа сервера пропадёт."
         }

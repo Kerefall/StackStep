@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "Права владельца всех таблиц.",
+          "text": "Права владельца всех таблиц, чтобы сервис не упирался в запреты.",
           "correct": false,
           "explanation": "Взлом сервиса откроет всё, включая удаление таблиц."
         },
@@ -32,7 +32,7 @@
           "explanation": "Создать заказ не получится, зато видны лишние данные."
         },
         {
-          "text": "`INSERT, UPDATE, DELETE` на `orders` и `products`.",
+          "text": "`SELECT, INSERT, UPDATE, DELETE` на обе таблицы: `orders` и `products`.",
           "correct": false,
           "explanation": "Нет чтения, зато есть лишнее право удалять и менять товары."
         }

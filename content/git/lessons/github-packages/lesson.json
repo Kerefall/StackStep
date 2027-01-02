@@ -23,12 +23,12 @@
       "multiple": false,
       "options": [
         {
-          "text": "Во вложении к Release",
+          "text": "Во вложении к очередному Release репозитория",
           "correct": false,
           "explanation": "`npm` не сможет искать в нём версии."
         },
         {
-          "text": "В Gist",
+          "text": "В Gist с общим доступом",
           "correct": false,
           "explanation": "Он рассчитан на отдельные фрагменты."
         },

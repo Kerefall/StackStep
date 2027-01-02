@@ -46,6 +46,7 @@
       "starter": "flag.start.js",
       "solution": "flag.solution.js",
       "hints": [
+        "Чтобы сложить согласия, превратите каждое логическое значение в число.",
         "`Number(true)` — это 1, `Number(false)` — 0."
       ],
       "check": {

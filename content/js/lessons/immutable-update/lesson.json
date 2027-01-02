@@ -17,7 +17,9 @@
       "starter": "city-update.start.js",
       "solution": "city-update.solution.js",
       "hints": [
-        "Разложите `person`, а затем перезапишите поле `address` новым объектом."
+        "Копию нужно сделать на двух уровнях: и самого объекта, и вложенного адреса.",
+        "Разложите `person`, а затем перезапишите поле `address` новым объектом.",
+        "Внутри нового `address` тоже разложите старый: `...person.address`, а затем укажите `city`."
       ],
       "check": {
         "kind": "harness",

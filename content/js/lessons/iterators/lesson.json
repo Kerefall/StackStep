@@ -17,7 +17,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`null`",
+          "text": "`null`, потому что элементы закончились",
           "correct": false,
           "explanation": "`next` всегда возвращает объект."
         },
@@ -27,7 +27,7 @@
           "explanation": "`done: true` сообщает, что значений больше нет."
         },
         {
-          "text": "Ошибку",
+          "text": "Ошибку: перебор уже был завершён",
           "correct": false,
           "explanation": "Дальнейшие вызовы безопасны, ответ будет тем же."
         }
@@ -41,6 +41,7 @@
       "starter": "playlist-iter.start.js",
       "solution": "playlist-iter.solution.js",
       "hints": [
+        "Перебирать песни умеет сам массив `#songs`. Нужно лишь отдать его итератор.",
         "Вызовите метод массива: `this.#songs[Symbol.iterator]()`."
       ],
       "check": {

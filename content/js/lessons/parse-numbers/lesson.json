@@ -41,7 +41,9 @@
       "starter": "binary.start.js",
       "solution": "binary.solution.js",
       "hints": [
-        "Для цвета основание равно 16: `Number.parseInt(red, 16)`."
+        "Из строки с `px` число достаёт `Number.parseInt`. А что значит его второй аргумент?",
+        "Для цвета основание равно 16: `Number.parseInt(red, 16)`.",
+        "Двоичную запись числа даёт `toString(2)`."
       ],
       "check": {
         "kind": "stdout",

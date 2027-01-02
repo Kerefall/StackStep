@@ -52,7 +52,7 @@
       "multiple": false,
       "options": [
         {
-          "text": "`gh pr list --label bug`",
+          "text": "`gh pr list --label bug --assignee @me`",
           "correct": false,
           "explanation": "Выводит pull request."
         },
