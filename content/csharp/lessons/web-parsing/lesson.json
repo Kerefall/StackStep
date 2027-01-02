@@ -1,0 +1,46 @@
+{
+  "title": "Сервис записи: разбор запроса и сбои",
+  "summary": "Читаем JSON из тела запроса и не падаем на плохих данных.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "parsing",
+      "type": "theory",
+      "title": "Тело запроса — это просто текст",
+      "file": "parsing.md"
+    },
+    {
+      "key": "reader",
+      "type": "code",
+      "title": "Разбор тела",
+      "file": "reader.md",
+      "starter": "reader.start.cs",
+      "solution": "reader.solution.cs",
+      "hints": [
+        "Оберните `Deserialize` в `try`, ловите `JsonException` и в этом случае присваивайте `null`.",
+        "Один `return request is not null;` после `try`/`catch` покрывает оба вида неудачи.",
+        "В `Post`: `if (!RequestReader.TryRead(body, out var request))` верните `ApiResult.Error(400, \"bad_json\")`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "reader.test.cs"
+      }
+    },
+    {
+      "key": "safe",
+      "type": "code",
+      "title": "Сбой хранилища",
+      "file": "safe.md",
+      "starter": "safe.start.cs",
+      "solution": "safe.solution.cs",
+      "hints": [
+        "Окружите всё тело `Post` блоком `try`.",
+        "`catch (Exception e)` — запишите `e` в `Console.Error` и верните `ApiResult.Error(500, \"internal\")`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "safe.test.cs"
+      }
+    }
+  ]
+}

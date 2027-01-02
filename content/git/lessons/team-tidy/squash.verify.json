@@ -1,0 +1,8 @@
+[
+  {"type": "operation", "is": "none", "name": "Перебазирование завершено"},
+  {"type": "log", "ref": "feature/equipment", "subjects": ["Описать список в README", "Добавить список снаряжения", "Создать сайт турклуба"], "name": "В ветке два чистых коммита поверх main"},
+  {"type": "file", "path": "equipment.txt", "in": "feature/equipment~1", "content": "палатка\nспальник\nфонарь", "name": "Все вещи в коммите со списком"},
+  {"type": "file", "path": "README.md", "in": "feature/equipment", "contains": "equipment.txt", "name": "Описание в README сохранилось"},
+  {"type": "same", "a": "feature/equipment", "b": "origin/feature/equipment", "name": "Ветка на сервере обновлена"},
+  {"type": "commits", "repo": "/remotes/github.com/team/tourclub.git", "ref": "main", "count": 1, "name": "main на сервере не тронута"}
+]

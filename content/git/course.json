@@ -262,6 +262,16 @@
         "final-solo",
         "final-team"
       ]
+    },
+    {
+      "slug": "team-project",
+      "title": "Проект: работа в команде",
+      "lessons": [
+        "team-feature",
+        "team-conflict",
+        "team-tidy",
+        "team-release"
+      ]
     }
   ]
 }

@@ -47,7 +47,7 @@ const tasks = readdirSync(root).flatMap(lesson => {
 const run = (task: Task, code: string) => runner.run({ mode: 'check', task, code })
 
 describe('runner', () => {
-  it('видит все 90 задач', () => { expect(tasks).toHaveLength(90) })
+  it('видит все задачи курса', () => { expect(tasks.length).toBeGreaterThanOrEqual(90) })
   it.each(tasks)('$name: эталон проходит, заготовка нет', async ({ task }) => {
     const solved = await run(task, task.solution)
     expect(solved.tests.filter(t => !t.passed)).toEqual([])

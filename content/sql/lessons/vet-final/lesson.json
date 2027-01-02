@@ -1,0 +1,73 @@
+{
+  "title": "Проект: итоговый отчёт",
+  "summary": "Сводка по месяцам и список лучших клиентов.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "report",
+      "type": "theory",
+      "title": "Отчёт, который читают",
+      "file": "report.md"
+    },
+    {
+      "key": "monthly",
+      "type": "code",
+      "title": "Сводка по месяцам",
+      "file": "monthly.md",
+      "starter": "monthly.start.sql",
+      "solution": "monthly.solution.sql",
+      "hints": [
+        "Готовый запрос — это первый этап. Оберните его в `WITH monthly AS (...)`.",
+        "Добавьте два оконных выражения с `OVER (ORDER BY month)`.",
+        "Изменение: `revenue - LAG(revenue) OVER (ORDER BY month)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "monthly.setup.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "owners",
+      "type": "code",
+      "title": "Рейтинг клиентов",
+      "file": "owners.md",
+      "starter": "owners.start.sql",
+      "solution": "owners.solution.sql",
+      "hints": [
+        "Не должны пропасть ни владельцы без приёмов, ни питомцы без приёмов: нужны два `LEFT JOIN`.",
+        "Питомцев считайте через `COUNT(DISTINCT p.id)`, иначе посчитаются приёмы.",
+        "`COALESCE(SUM(s.price), 0)` нужен и в столбце суммы, и внутри `RANK`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "owners.setup.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "defend",
+      "type": "quiz",
+      "title": "Защита проекта",
+      "question": "Преподаватель спрашивает, почему цена приёма лежит в `visits`, а не в `vets`. Что ответить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сумма зависит от конкретного приёма, а не только от врача",
+          "correct": true,
+          "explanation": "У одного врача приёмы стоят по-разному, и прошлые суммы не должны меняться задним числом."
+        },
+        {
+          "text": "В таблице `vets` нельзя создать числовой столбец",
+          "correct": false,
+          "explanation": "Создать можно, дело в смысле данных."
+        },
+        {
+          "text": "Так запросы с `SUM` выполняются без соединений всегда",
+          "correct": false,
+          "explanation": "Отчёт по врачам всё равно соединяет две таблицы."
+        }
+      ]
+    }
+  ]
+}

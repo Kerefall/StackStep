@@ -1,0 +1,56 @@
+{
+  "title": "Проект: приёмы и защита от ошибок",
+  "summary": "Добавляем врачей и приёмы с ограничениями.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "rules",
+      "type": "theory",
+      "title": "Правила принадлежат базе",
+      "file": "rules.md"
+    },
+    {
+      "key": "visits",
+      "type": "code",
+      "title": "Врачи и приёмы",
+      "file": "visits.md",
+      "starter": "visits.start.sql",
+      "solution": "visits.solution.sql",
+      "hints": [
+        "У `visits` две ссылки: на `pets(id)` и на `vets(id)`.",
+        "Проверка суммы: `price INTEGER NOT NULL CHECK (price >= 0)`.",
+        "Последней строкой внутри скобок добавьте `UNIQUE (pet_id, vet_id, visit_date)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "visits.setup.sql",
+        "ordered": false,
+        "verify": "INSERT INTO vets VALUES (1, 'А', 'терапевт'), (2, 'Б', 'хирург');\nINSERT OR IGNORE INTO visits VALUES (1, 1, 1, '2026-09-01', 500);\nINSERT OR IGNORE INTO visits VALUES (2, 2, 2, '2026-09-01', 0);\nINSERT OR IGNORE INTO visits VALUES (3, 1, 1, '2026-09-02', -100);\nINSERT OR IGNORE INTO visits VALUES (4, 1, 1, NULL, 500);\nINSERT OR IGNORE INTO visits VALUES (5, 1, 1, '2026-09-03', NULL);\nINSERT OR IGNORE INTO visits VALUES (6, NULL, 1, '2026-09-04', 500);\nINSERT OR IGNORE INTO visits VALUES (7, 1, NULL, '2026-09-05', 500);\nINSERT OR IGNORE INTO visits VALUES (8, 1, 1, '2026-09-01', 900);\nINSERT OR IGNORE INTO visits VALUES (9, 1, 2, '2026-09-01', 900);\nSELECT 'строка', CAST(id AS TEXT), CAST(price AS TEXT) FROM visits\nUNION ALL SELECT 'fk', lower(\"table\"), lower(\"from\") FROM pragma_foreign_key_list('visits');"
+      }
+    },
+    {
+      "key": "same-day",
+      "type": "quiz",
+      "title": "Что запрещает UNIQUE",
+      "question": "Стоит `UNIQUE (pet_id, vet_id, visit_date)`. Какая вторая запись за тот же день будет **отклонена**?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Тот же питомец у того же врача",
+          "correct": true,
+          "explanation": "Совпали все три значения сочетания."
+        },
+        {
+          "text": "Тот же питомец у другого врача",
+          "correct": false,
+          "explanation": "`vet_id` отличается, значит, сочетание новое."
+        },
+        {
+          "text": "Другой питомец у того же врача",
+          "correct": false,
+          "explanation": "`pet_id` отличается, врач принимает многих."
+        }
+      ]
+    }
+  ]
+}

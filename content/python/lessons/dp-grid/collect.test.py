@@ -1,0 +1,5 @@
+test("Через середину", lambda: assert_equal(max_parcels([[1, 1, 1], [9, 9, 1], [1, 1, 1]]), 21))
+test("Одна строка", lambda: assert_equal(max_parcels([[1, 2, 3]]), 6))
+test("Один столбец", lambda: assert_equal(max_parcels([[4], [5]]), 9))
+test("Одна клетка", lambda: assert_equal(max_parcels([[0]]), 0))
+test("Склад 200 на 200", lambda: assert_equal(max_parcels([[1] * 200 for _ in range(200)]), 399))

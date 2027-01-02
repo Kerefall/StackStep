@@ -1,0 +1,55 @@
+{
+  "title": "Проект: причесать историю",
+  "summary": "Объединяем черновые коммиты перед проверкой.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "tidy",
+      "type": "theory",
+      "title": "Черновики и чистовик",
+      "file": "tidy.md"
+    },
+    {
+      "key": "squash",
+      "type": "code",
+      "title": "Два коммита вместо четырёх",
+      "file": "squash.md",
+      "starter": "squash.start.sh",
+      "solution": "squash.solution.sh",
+      "hints": [
+        "Обе поправки должны стоять в плане сразу после первого коммита.",
+        "Порядок строк: 1, 2, 4, 3. Для поправок вместо `pick` напишите `fixup`.",
+        "После перебазирования: `git push --force-with-lease`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "squash.setup.sh",
+        "verify": "squash.verify.json"
+      }
+    },
+    {
+      "key": "lease",
+      "type": "quiz",
+      "title": "Почему с lease",
+      "question": "Чем `--force-with-lease` безопаснее, чем `--force`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Откажет, если ветка на сервере изменилась без вашего ведома",
+          "correct": true,
+          "explanation": "Он сверяется с тем состоянием сервера, которое вы видели в последний раз."
+        },
+        {
+          "text": "Сохраняет на сервере копию старой версии ветки",
+          "correct": false,
+          "explanation": "Никаких копий он не создаёт."
+        },
+        {
+          "text": "Спрашивает подтверждение у остальных участников",
+          "correct": false,
+          "explanation": "Git никого не спрашивает."
+        }
+      ]
+    }
+  ]
+}

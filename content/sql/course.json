@@ -260,6 +260,18 @@
         "project-retention",
         "project-catalog"
       ]
+    },
+    {
+      "slug": "project",
+      "title": "Проект: база для ветклиники",
+      "lessons": [
+        "vet-design",
+        "vet-constraints",
+        "vet-fill",
+        "vet-reports",
+        "vet-index-view",
+        "vet-final"
+      ]
     }
   ]
 }

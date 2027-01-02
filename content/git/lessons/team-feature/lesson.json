@@ -1,0 +1,55 @@
+{
+  "title": "Проект: ветка под свою задачу",
+  "summary": "Начинаем командный проект с личной ветки на сервере.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "brief",
+      "type": "theory",
+      "title": "Командный проект",
+      "file": "brief.md"
+    },
+    {
+      "key": "branch",
+      "type": "code",
+      "title": "Список снаряжения",
+      "file": "branch.md",
+      "starter": "branch.start.sh",
+      "solution": "branch.solution.sh",
+      "hints": [
+        "Сначала `git pull`, иначе ветка начнётся от старой версии.",
+        "Новую ветку создаёт и сразу переключает на неё `git switch -c имя`.",
+        "Последняя команда: `git push -u origin feature/equipment`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "branch.setup.sh",
+        "verify": "branch.verify.json"
+      }
+    },
+    {
+      "key": "why-branch",
+      "type": "quiz",
+      "title": "Зачем ветка",
+      "question": "Что даёт команде отдельная ветка на задачу?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Незаконченная работа не попадает в общую `main`",
+          "correct": true,
+          "explanation": "Остальные продолжают работать с рабочей версией, пока задача не проверена."
+        },
+        {
+          "text": "Конфликты слияния становятся невозможными",
+          "correct": false,
+          "explanation": "Если две ветки меняют одни строки, конфликт всё равно возникнет."
+        },
+        {
+          "text": "Коммиты занимают в репозитории меньше места",
+          "correct": false,
+          "explanation": "Объекты хранятся одинаково в любой ветке."
+        }
+      ]
+    }
+  ]
+}

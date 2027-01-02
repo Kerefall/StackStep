@@ -1,0 +1,12 @@
+CREATE TABLE owners (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE pets (
+  id INTEGER PRIMARY KEY,
+  owner_id INTEGER NOT NULL REFERENCES owners(id),
+  name TEXT NOT NULL,
+  species TEXT NOT NULL
+);

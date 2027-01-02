@@ -1,0 +1,6 @@
+test("Две лучше одной", lambda: assert_equal(knapsack([(6, 30), (5, 20), (5, 20)], 10), 40))
+test("Одну вещь дважды нельзя", lambda: assert_equal(knapsack([(2, 10)], 10), 10))
+test("Ничего не влезает", lambda: assert_equal(knapsack([(5, 100)], 4), 0))
+test("Нет вещей", lambda: assert_equal(knapsack([], 10), 0))
+test("Нулевая вместимость", lambda: assert_equal(knapsack([(1, 1)], 0), 0))
+test("Сто вещей", lambda: assert_equal(knapsack([(10, 10 + i) for i in range(100)], 500), sum(range(60, 110))))

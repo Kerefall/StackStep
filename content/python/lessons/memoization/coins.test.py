@@ -1,0 +1,6 @@
+test("Две разные монеты", lambda: assert_equal(can_pay(16, [6, 10]), True))
+test("Нельзя", lambda: assert_equal(can_pay(14, [6, 10]), False))
+test("Ноль", lambda: assert_equal(can_pay(0, [7]), True))
+test("Нет монет", lambda: assert_equal(can_pay(5, []), False))
+test("Большая нечётная из чётных", lambda: assert_equal(can_pay(899, [6, 10, 14, 22]), False))
+test("Большая возможная", lambda: assert_equal(can_pay(900, [7, 11, 13]), True))

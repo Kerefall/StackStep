@@ -1,0 +1,56 @@
+{
+  "title": "Проект: заполняем базу",
+  "summary": "Вносим записи в правильном порядке и не угадываем номера.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "order",
+      "type": "theory",
+      "title": "Сначала те, на кого ссылаются",
+      "file": "order.md"
+    },
+    {
+      "key": "fill",
+      "type": "code",
+      "title": "Новый клиент",
+      "file": "fill.md",
+      "starter": "fill.start.sql",
+      "solution": "fill.solution.sql",
+      "hints": [
+        "Идите по порядку: владелец уже вставлен, теперь питомцы, затем приёмы.",
+        "Вставка из запроса: `INSERT INTO pets (owner_id, name, species) SELECT id, 'Тишка', 'кот' FROM owners WHERE phone = '900-55';`",
+        "Для приёма так же берите `id` из `pets` по кличке."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "fill.setup.sql",
+        "ordered": false,
+        "verify": "SELECT o.name, o.phone, p.name, p.species, v.vet_id, v.visit_date, v.price\nFROM owners o LEFT JOIN pets p ON p.owner_id = o.id LEFT JOIN visits v ON v.pet_id = p.id\nWHERE o.id > 4 OR p.id > 6 OR v.id > 12;"
+      }
+    },
+    {
+      "key": "delete-order",
+      "type": "quiz",
+      "title": "Порядок удаления",
+      "question": "Почему `DELETE FROM owners WHERE phone = '900-55'` завершится ошибкой, пока питомцы на месте?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "На строку владельца ссылаются строки `pets`",
+          "correct": true,
+          "explanation": "Внешний ключ без `ON DELETE` не даёт оставить ссылки в пустоту."
+        },
+        {
+          "text": "Столбец `phone` нельзя использовать в `WHERE`",
+          "correct": false,
+          "explanation": "Отбирать можно по любому столбцу."
+        },
+        {
+          "text": "Удалять строки из таблиц с `UNIQUE` запрещено",
+          "correct": false,
+          "explanation": "`UNIQUE` касается только повторов."
+        }
+      ]
+    }
+  ]
+}

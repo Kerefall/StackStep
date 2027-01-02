@@ -1,0 +1,54 @@
+{
+  "title": "Сервис записи: хранилище за интерфейсом",
+  "summary": "Прячем хранение записей за интерфейсом и делаем версию в памяти.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "interface",
+      "type": "theory",
+      "title": "Интерфейс вместо конкретного класса",
+      "file": "interface.md"
+    },
+    {
+      "key": "counter",
+      "type": "quiz",
+      "title": "Откуда брать номер",
+      "question": "Почему `Id = Count + 1` — плохой способ выдавать номера?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "После удаления номер может повториться",
+          "correct": true,
+          "explanation": "Было три записи, вторую удалили, и следующая снова получит номер 3."
+        },
+        {
+          "text": "Свойство `Count` у коллекций считается долго",
+          "correct": false,
+          "explanation": "У списков и словарей оно мгновенное."
+        },
+        {
+          "text": "Номера обязаны начинаться с нуля",
+          "correct": false,
+          "explanation": "Такого правила нет, нумерация с единицы привычна."
+        }
+      ]
+    },
+    {
+      "key": "store",
+      "type": "code",
+      "title": "Хранилище в памяти",
+      "file": "store.md",
+      "starter": "store.start.cs",
+      "solution": "store.solution.cs",
+      "hints": [
+        "Подойдёт `Dictionary<int, Booking>` и отдельное поле-счётчик последнего выданного номера.",
+        "`++_lastId` увеличивает счётчик и возвращает новое значение. `GetValueOrDefault` даёт `null`, если ключа нет.",
+        "Копия по порядку: `_items.Values.OrderBy(b => b.Id).ToList()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "store.test.cs"
+      }
+    }
+  ]
+}

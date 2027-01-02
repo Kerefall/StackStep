@@ -1,0 +1,5 @@
+test("Жадность ошибается", lambda: assert_equal(min_coins(6, [1, 3, 4]), 2))
+test("Жадность застревает", lambda: assert_equal(min_coins(6, [4, 3]), 2))
+test("Нельзя", lambda: assert_equal(min_coins(3, [2]), -1))
+test("Ноль", lambda: assert_equal(min_coins(0, [5]), 0))
+test("Десять тысяч", lambda: assert_equal(min_coins(10000, [1, 7, 10]), 1000))

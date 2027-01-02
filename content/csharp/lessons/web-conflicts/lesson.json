@@ -1,0 +1,46 @@
+{
+  "title": "Сервис записи: пересечения по времени",
+  "summary": "Находим занятое время и создаём записи без накладок.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "intervals",
+      "type": "theory",
+      "title": "Когда две записи мешают друг другу",
+      "file": "intervals.md"
+    },
+    {
+      "key": "overlap",
+      "type": "code",
+      "title": "Пересечение",
+      "file": "overlap.md",
+      "starter": "overlap.start.cs",
+      "solution": "overlap.solution.cs",
+      "hints": [
+        "Сначала сравните мастерские, затем времена. Всё объединяется через `&&`.",
+        "Нужны два строгих сравнения: начало каждой записи меньше окончания другой."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "overlap.test.cs"
+      }
+    },
+    {
+      "key": "create",
+      "type": "code",
+      "title": "Создание записи",
+      "file": "create.md",
+      "starter": "create.start.cs",
+      "solution": "create.solution.cs",
+      "hints": [
+        "Порядок важен: пока заявка не прошла проверку, из неё нельзя строить запись.",
+        "Занято ли время: `store.All().Any(other => Schedule.Overlaps(booking, other))`.",
+        "Черновик записи создайте с `Id` равным 0, настоящий номер выдаст `store.Add`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "create.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+test("Пример", lambda: assert_equal(lcs_length("КОСМОС", "КОМПОТ"), 4))
+test("Порядок важен", lambda: assert_equal(lcs_length("abc", "cba"), 1))
+test("Повторы", lambda: assert_equal(lcs_length("aaa", "aa"), 2))
+test("Пустая строка", lambda: assert_equal(lcs_length("", "abc"), 0))
+test("Нет общего", lambda: assert_equal(lcs_length("abc", "xyz"), 0))
+test("Длинные строки", lambda: assert_equal(lcs_length("ab" * 250, "ba" * 250), 499))

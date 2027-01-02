@@ -1,0 +1,55 @@
+{
+  "title": "Проект: выпуск версии",
+  "summary": "Вливаем проверенную ветку, ставим тег и убираем за собой.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "from-branch",
+      "type": "theory",
+      "title": "От ветки к версии",
+      "file": "from-branch.md"
+    },
+    {
+      "key": "release",
+      "type": "code",
+      "title": "Выпустите v1.0.0",
+      "file": "release.md",
+      "starter": "release.start.sh",
+      "solution": "release.solution.sh",
+      "hints": [
+        "Начните с `git merge --no-ff feature/equipment -m \"...\"`.",
+        "Тег и отправка: `git tag -a v1.0.0 -m \"Первая версия\"`, `git push origin main v1.0.0`.",
+        "Удаление: `git branch -d ...` и `git push origin --delete ...`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "release.setup.sh",
+        "verify": "release.verify.json"
+      }
+    },
+    {
+      "key": "next-version",
+      "type": "quiz",
+      "title": "Какой номер дальше",
+      "question": "После `v1.0.0` исправили опечатку в списке, новых возможностей нет. Какой номер дать выпуску по семантическому версионированию?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "v1.0.1",
+          "correct": true,
+          "explanation": "Последнее число растёт при совместимых исправлениях."
+        },
+        {
+          "text": "v1.1.0",
+          "correct": false,
+          "explanation": "Среднее число растёт, когда добавляют возможности."
+        },
+        {
+          "text": "v2.0.0",
+          "correct": false,
+          "explanation": "Первое число меняют при несовместимых изменениях."
+        }
+      ]
+    }
+  ]
+}

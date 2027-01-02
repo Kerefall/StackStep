@@ -176,6 +176,18 @@
       ]
     },
     {
+      "slug": "algorithms",
+      "title": "Алгоритмы",
+      "lessons": [
+        "big-o",
+        "binary-search",
+        "queue-stack",
+        "breadth-first-search",
+        "memo-and-dp",
+        "practice-algorithms"
+      ]
+    },
+    {
       "slug": "stdlib",
       "title": "Стандартная библиотека",
       "lessons": [

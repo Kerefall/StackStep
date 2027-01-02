@@ -1,0 +1,54 @@
+{
+  "title": "Сервис записи: правила проверки",
+  "summary": "Собираем все ошибки в заявке посетителя.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "rules",
+      "type": "theory",
+      "title": "Проверяем заявку целиком",
+      "file": "rules.md"
+    },
+    {
+      "key": "why-now",
+      "type": "quiz",
+      "title": "Зачем параметр now",
+      "question": "Почему время передают в метод, а не читают внутри него?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Чтобы проверка давала одинаковый результат в тестах",
+          "correct": true,
+          "explanation": "Тест сам задаёт «сейчас» и не зависит от часов компьютера."
+        },
+        {
+          "text": "Чтобы метод работал заметно быстрее обычного",
+          "correct": false,
+          "explanation": "Чтение часов почти ничего не стоит."
+        },
+        {
+          "text": "Потому что внутри метода часы недоступны",
+          "correct": false,
+          "explanation": "`DateTime.Now` доступен где угодно, дело в предсказуемости."
+        }
+      ]
+    },
+    {
+      "key": "validate",
+      "type": "code",
+      "title": "Validate",
+      "file": "validate.md",
+      "starter": "validate.start.cs",
+      "solution": "validate.solution.cs",
+      "hints": [
+        "Заведите список ошибок и проверяйте поля по очереди, не выходя из метода после первой ошибки.",
+        "Имя удобно получить так: `request.Client?.Trim() ?? \"\"`. Для `start` соедините проверки через `else if`, чтобы не добавить две ошибки.",
+        "Закрытие: `request.Start.AddMinutes(request.Minutes) > request.Start.Date.AddHours(21)`. Открытие: `request.Start.TimeOfDay < TimeSpan.FromHours(10)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "validate.test.cs"
+      }
+    }
+  ]
+}

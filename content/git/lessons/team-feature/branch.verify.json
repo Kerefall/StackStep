@@ -1,0 +1,8 @@
+[
+  {"type": "head", "branch": "feature/equipment", "name": "Вы в ветке feature/equipment"},
+  {"type": "log", "ref": "feature/equipment", "subjects": ["Добавить список снаряжения", "Добавить контакты", "Создать сайт турклуба"], "name": "Ветка начата от свежей main и содержит ваш коммит"},
+  {"type": "file", "path": "equipment.txt", "in": "feature/equipment", "content": "палатка", "name": "В коммите список снаряжения"},
+  {"type": "same", "a": "feature/equipment", "b": "origin/feature/equipment", "name": "Ветка отправлена на сервер"},
+  {"type": "upstream", "branch": "feature/equipment", "upstream": "origin/feature/equipment", "name": "Отслеживание настроено"},
+  {"type": "commits", "repo": "/remotes/github.com/team/tourclub.git", "ref": "main", "count": 2, "name": "В main на сервере нет лишних коммитов"}
+]

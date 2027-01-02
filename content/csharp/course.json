@@ -78,7 +78,7 @@
     {
       "slug": "algorithms",
       "title": "Алгоритмы и структуры данных",
-      "lessons": ["big-o", "binary-search", "sorting", "linked-list", "trees", "graphs", "practice-algorithms"]
+      "lessons": ["big-o", "binary-search", "sorting", "linked-list", "trees", "graphs", "memoization", "dp-grid", "practice-algorithms"]
     },
     {
       "slug": "projects",
@@ -159,6 +159,11 @@
       "slug": "delivery",
       "title": "Качество, сборка и выпуск",
       "lessons": ["code-style", "docker", "kubernetes", "ci-cd", "ci-systems", "build-and-bench"]
+    },
+    {
+      "slug": "web-project",
+      "title": "Проект: сервис записи",
+      "lessons": ["web-model", "web-validation", "web-storage", "web-conflicts", "web-responses", "web-parsing", "web-tests", "web-paging", "web-assembly", "web-aspnet"]
     }
   ]
 }

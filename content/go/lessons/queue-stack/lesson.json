@@ -1,0 +1,70 @@
+{
+  "title": "Очередь и стопка на срезе",
+  "summary": "Порядок обслуживания FIFO и LIFO без дополнительных пакетов.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "two-orders",
+      "type": "theory",
+      "title": "Кто выйдет первым",
+      "file": "two-orders.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Что напечатается",
+      "question": "В пустую стопку положили 1, 2, 3, затем достали один элемент и положили 4. Что достанут следующим?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Достанут 2: это следующий после тройки",
+          "correct": false,
+          "explanation": "После тройки положили ещё 4, теперь сверху он."
+        },
+        {
+          "text": "Достанут 4: он добавлен последним",
+          "correct": true,
+          "explanation": "Стопка всегда отдаёт самый свежий элемент."
+        },
+        {
+          "text": "Достанут 1: он дольше всех ждёт",
+          "correct": false,
+          "explanation": "Так ведёт себя очередь, а не стопка."
+        }
+      ]
+    },
+    {
+      "key": "brackets",
+      "type": "code",
+      "title": "Правильные ли скобки",
+      "file": "brackets.md",
+      "starter": "brackets.start.go",
+      "solution": "brackets.solution.go",
+      "hints": [
+        "Открывающие скобки кладите в стопку.",
+        "Встретив закрывающую, проверьте, что сверху лежит парная ей открывающая.",
+        "В конце стопка должна остаться пустой."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "brackets.test.go"
+      }
+    },
+    {
+      "key": "desk",
+      "type": "code",
+      "title": "Очередь в деканат",
+      "file": "desk.md",
+      "starter": "desk.start.go",
+      "solution": "desk.solution.go",
+      "hints": [
+        "Имя получается срезом строки `e[1:]`.",
+        "При `\"-\"` сначала проверьте, что очередь не пуста, затем заберите `queue[0]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "desk.test.go"
+      }
+    }
+  ]
+}

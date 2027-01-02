@@ -1,0 +1,55 @@
+{
+  "title": "Проект: конфликт с правкой коллеги",
+  "summary": "Переносим чужие изменения в свою ветку и разрешаем конфликт.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "sync",
+      "type": "theory",
+      "title": "Пока вы работали, main ушла вперёд",
+      "file": "sync.md"
+    },
+    {
+      "key": "resolve",
+      "type": "code",
+      "title": "Соедините две правки",
+      "file": "resolve.md",
+      "starter": "resolve.start.sh",
+      "solution": "resolve.solution.sh",
+      "hints": [
+        "`git fetch`, затем `git merge origin/main`. Сообщение о конфликте ожидаемо.",
+        "Запишите в файл две строки без маркеров: `printf 'первая\\nвторая\\n' > trip.txt`.",
+        "Дальше `git add trip.txt`, `git commit --no-edit` и `git push`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "resolve.setup.sh",
+        "verify": "resolve.verify.json"
+      }
+    },
+    {
+      "key": "markers",
+      "type": "quiz",
+      "title": "Чья это часть",
+      "question": "Вы выполнили `git merge origin/main` в своей ветке. Что стоит между `<<<<<<<` и `=======`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вариант из вашей текущей ветки",
+          "correct": true,
+          "explanation": "Верхняя часть — это `HEAD`, ветка, в которую вливают."
+        },
+        {
+          "text": "Вариант из ветки, которую вливают",
+          "correct": false,
+          "explanation": "Он расположен ниже, между `=======` и `>>>>>>>`."
+        },
+        {
+          "text": "Общий предок обеих версий файла",
+          "correct": false,
+          "explanation": "Предка показывает только стиль `diff3`, и то отдельным блоком."
+        }
+      ]
+    }
+  ]
+}

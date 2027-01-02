@@ -1,0 +1,6 @@
+test("Через день", lambda: assert_equal(best_pay([5, 9, 5]), 10))
+test("Пропуск двух дней", lambda: assert_equal(best_pay([9, 1, 1, 9]), 18))
+test("Смешанный", lambda: assert_equal(best_pay([2, 10, 3, 1, 8]), 18))
+test("Пусто", lambda: assert_equal(best_pay([]), 0))
+test("Один день", lambda: assert_equal(best_pay([7]), 7))
+test("Сто тысяч дней", lambda: assert_equal(best_pay([1] * 100000), 50000))

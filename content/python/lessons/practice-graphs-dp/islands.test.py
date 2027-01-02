@@ -1,0 +1,5 @@
+test("Три острова", lambda: assert_equal(count_islands(["##..#", "#...#", "..#.."]), 3))
+test("По диагонали — разные", lambda: assert_equal(count_islands(["#.", ".#"]), 2))
+test("Только вода", lambda: assert_equal(count_islands(["...", "..."]), 0))
+test("Пусто", lambda: assert_equal(count_islands([]), 0))
+test("Большой материк", lambda: assert_equal(count_islands(["#" * 100] * 100), 1))

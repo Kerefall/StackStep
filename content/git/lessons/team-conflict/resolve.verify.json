@@ -1,0 +1,8 @@
+[
+  {"type": "operation", "is": "none", "name": "Слияние завершено"},
+  {"type": "conflict-free", "name": "Маркеров конфликта не осталось"},
+  {"type": "file", "path": "trip.txt", "in": "feature/equipment", "content": "Сбор: суббота 9:00\nМесто: автостанция, взять палатку", "name": "В trip.txt соединены обе правки"},
+  {"type": "ancestor", "ancestor": "origin/main", "descendant": "feature/equipment", "name": "Свежая main влита в ветку"},
+  {"type": "same", "a": "feature/equipment", "b": "origin/feature/equipment", "name": "Ветка на сервере обновлена"},
+  {"type": "commit", "repo": "/remotes/github.com/team/tourclub.git", "ref": "main", "message": "Перенести место сбора", "name": "main на сервере не тронута"}
+]

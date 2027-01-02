@@ -1,0 +1,54 @@
+{
+  "title": "Сервис записи: отбор и страницы",
+  "summary": "Отдаём список по частям с отбором по мастерской и дню.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "pages",
+      "type": "theory",
+      "title": "Список по частям",
+      "file": "pages.md"
+    },
+    {
+      "key": "total",
+      "type": "quiz",
+      "title": "Что такое Total",
+      "question": "Записей всего 40, в швейную из них 12. Запрошена швейная, `size=5`, страница 2. Чему равен `Total`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "12",
+          "correct": true,
+          "explanation": "Это число подходящих записей, по нему клиент узнаёт, сколько всего страниц."
+        },
+        {
+          "text": "40",
+          "correct": false,
+          "explanation": "Записи других мастерских под отбор не попали."
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "explanation": "Это размер страницы, а не число найденного."
+        }
+      ]
+    },
+    {
+      "key": "query",
+      "type": "code",
+      "title": "Отбор и страницы",
+      "file": "query.md",
+      "starter": "query.start.cs",
+      "solution": "query.solution.cs",
+      "hints": [
+        "Сначала исправьте `page` и `size`, затем соберите отобранный список и только потом берите из него страницу.",
+        "День записи: `DateOnly.FromDateTime(b.Start)`. Вторичный порядок задаёт `ThenBy`.",
+        "Посчитайте пропуск в `long`: `(long)(page - 1) * size`. Если он не меньше числа найденных, верните пустой список."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "query.test.cs"
+      }
+    }
+  ]
+}

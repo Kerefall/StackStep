@@ -1,0 +1,59 @@
+{
+  "title": "Сервис записи: ответы и коды ошибок",
+  "summary": "Превращаем результаты сервиса в код ответа и тело JSON.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "statuses",
+      "type": "theory",
+      "title": "Язык ответов",
+      "file": "statuses.md"
+    },
+    {
+      "key": "conflict-code",
+      "type": "quiz",
+      "title": "Какой код",
+      "question": "Посетитель заполнил всё правильно, но гончарная на это время занята. Что ответить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "409 Conflict",
+          "correct": true,
+          "explanation": "Заявка верна, но противоречит тому, что уже есть на сервере."
+        },
+        {
+          "text": "400 Bad Request",
+          "correct": false,
+          "explanation": "В самой заявке ошибок нет, исправлять поля не нужно."
+        },
+        {
+          "text": "404 Not Found",
+          "correct": false,
+          "explanation": "Мастерская существует, занято только время."
+        },
+        {
+          "text": "500 Internal Server Error",
+          "correct": false,
+          "explanation": "Сервер не сломался, это обычная рабочая ситуация."
+        }
+      ]
+    },
+    {
+      "key": "handlers",
+      "type": "code",
+      "title": "Обработчики",
+      "file": "handlers.md",
+      "starter": "handlers.start.cs",
+      "solution": "handlers.solution.cs",
+      "hints": [
+        "В `Create` вызовите `service.Create` и разберите результат: сначала ошибки, потом конфликт, потом успех.",
+        "`ApiResult.Error(400, \"validation\", result.Errors)` и `ApiResult.Json(201, result.Booking!)`.",
+        "Для `Delete` подойдёт `store.Remove(id)`: он сам говорит, было ли что удалять."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "handlers.test.cs"
+      }
+    }
+  ]
+}

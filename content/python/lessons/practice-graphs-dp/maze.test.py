@@ -1,0 +1,7 @@
+test("Свободно", lambda: assert_equal(exit_steps(["...", "...", "..."]), 4))
+test("Змейка", lambda: assert_equal(exit_steps(["...", "##.", "...", ".##", "..."]), 10))
+test("Пути нет", lambda: assert_equal(exit_steps([".#", "#."]), -1))
+test("Стена на старте", lambda: assert_equal(exit_steps(["#."]), -1))
+test("Стена на финише", lambda: assert_equal(exit_steps([".#"]), -1))
+test("Одна клетка", lambda: assert_equal(exit_steps(["."]), 0))
+test("Поле 60 на 60", lambda: assert_equal(exit_steps(["." * 60] * 60), 118))

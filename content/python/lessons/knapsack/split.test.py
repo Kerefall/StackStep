@@ -1,0 +1,6 @@
+test("Можно", lambda: assert_equal(can_split([1, 5, 11, 5]), True))
+test("Чётная сумма, но нельзя", lambda: assert_equal(can_split([2, 6]), False))
+test("Нечётная сумма", lambda: assert_equal(can_split([1, 2]), False))
+test("Нет вещей", lambda: assert_equal(can_split([]), True))
+test("Одна вещь", lambda: assert_equal(can_split([4]), False))
+test("Сто вещей", lambda: assert_equal(can_split([20] * 99 + [22]), False))

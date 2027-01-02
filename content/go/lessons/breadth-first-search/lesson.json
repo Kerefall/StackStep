@@ -1,0 +1,70 @@
+{
+  "title": "Найти кратчайший путь",
+  "summary": "Обход в ширину: очередь и словарь расстояний.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "wave",
+      "type": "theory",
+      "title": "Волна по карте",
+      "file": "wave.md"
+    },
+    {
+      "key": "zero",
+      "type": "quiz",
+      "title": "Почему не `dist[u] == 0`",
+      "question": "Что случится, если заменить проверку `seen` на `dist[u] == 0`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего: это одна и та же проверка",
+          "correct": false,
+          "explanation": "У стартовой вершины расстояние 0, хотя она посещена."
+        },
+        {
+          "text": "Старт посчитают непосещённым и запишут ему 2",
+          "correct": true,
+          "explanation": "Сосед увидит ноль у старта и добавит его в очередь заново."
+        },
+        {
+          "text": "Обход никогда не остановится на кольце",
+          "correct": false,
+          "explanation": "У всех вершин кроме старта расстояние больше нуля, и повторно их не добавят."
+        }
+      ]
+    },
+    {
+      "key": "hops",
+      "type": "code",
+      "title": "Сколько перегонов",
+      "file": "hops.md",
+      "starter": "hops.start.go",
+      "solution": "hops.solution.go",
+      "hints": [
+        "Повторите обход из примера, начав с `from`.",
+        "В конце проверьте через `d, ok := dist[to]`, добрались ли до цели."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "hops.test.go"
+      }
+    },
+    {
+      "key": "route",
+      "type": "code",
+      "title": "Сам маршрут",
+      "file": "route.md",
+      "starter": "route.start.go",
+      "solution": "route.solution.go",
+      "hints": [
+        "Запоминайте для каждой станции, из какой в неё пришли.",
+        "Идите от `to` назад по этим записям, пока не окажетесь в `from`.",
+        "Путь получится задом наперёд, его разворачивает `slices.Reverse`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "route.test.go"
+      }
+    }
+  ]
+}

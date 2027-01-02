@@ -1,0 +1,73 @@
+{
+  "title": "Проект: индекс и представление",
+  "summary": "Ускоряем историю питомца и прячем соединения.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "tools",
+      "type": "theory",
+      "title": "Два инструмента для частого запроса",
+      "file": "tools.md"
+    },
+    {
+      "key": "index",
+      "type": "code",
+      "title": "Индекс для истории",
+      "file": "index.md",
+      "starter": "index.start.sql",
+      "solution": "index.solution.sql",
+      "hints": [
+        "Команда начинается с `CREATE INDEX имя ON таблица`.",
+        "Оба столбца перечисляют в одних скобках через запятую, порядок важен."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "index.setup.sql",
+        "ordered": false,
+        "verify": "SELECT l.name, l.\"unique\", i.seqno, i.name FROM pragma_index_list('visits') AS l, pragma_index_info(l.name) AS i WHERE l.origin = 'c';"
+      }
+    },
+    {
+      "key": "view",
+      "type": "code",
+      "title": "Представление «история»",
+      "file": "view.md",
+      "starter": "view.start.sql",
+      "solution": "view.solution.sql",
+      "hints": [
+        "Телефон лежит в `owners`, а путь к нему идёт через `pets.owner_id`.",
+        "Всего нужны три соединения: с `pets`, `owners` и `vets`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "view.setup.sql",
+        "ordered": false,
+        "verify": "SELECT * FROM pet_history;"
+      }
+    },
+    {
+      "key": "view-fresh",
+      "type": "quiz",
+      "title": "Свежие ли данные",
+      "question": "После создания `pet_history` добавили новый приём. Что покажет представление?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Все приёмы, включая новый",
+          "correct": true,
+          "explanation": "Запрос представления выполняется при каждом обращении."
+        },
+        {
+          "text": "Только приёмы, бывшие при его создании",
+          "correct": false,
+          "explanation": "Обычное представление не хранит копию строк."
+        },
+        {
+          "text": "Старые строки, пока его не пересоздать",
+          "correct": false,
+          "explanation": "Пересоздавать нужно, только если меняется сам запрос."
+        }
+      ]
+    }
+  ]
+}

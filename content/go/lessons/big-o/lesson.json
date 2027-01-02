@@ -1,0 +1,70 @@
+{
+  "title": "Оценить скорость до запуска",
+  "summary": "Считаем шаги и читаем запись O большое.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "steps",
+      "type": "theory",
+      "title": "Считать шаги, а не секунды",
+      "file": "steps.md"
+    },
+    {
+      "key": "estimate",
+      "type": "quiz",
+      "title": "Оцените цикл",
+      "question": "Сколько стоит такой код, если в `a` n элементов?\n\n```go\nfor _, x := range a {\n\tfor _, y := range a {\n\t\tfmt.Println(x, y)\n\t}\n}\nfor _, x := range a {\n\tfmt.Println(x)\n}\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`O(n)`, потому что последний цикл здесь одинарный",
+          "correct": false,
+          "explanation": "Оценку задаёт самая дорогая часть, а не последняя."
+        },
+        {
+          "text": "`O(n²)`, потому что вложенные циклы дороже",
+          "correct": true,
+          "explanation": "Всего n² + n шагов, меньшее слагаемое отбрасывают."
+        },
+        {
+          "text": "`O(n³)`, потому что циклов в коде три",
+          "correct": false,
+          "explanation": "Считают вложенность: третий цикл стоит после, а не внутри."
+        }
+      ]
+    },
+    {
+      "key": "duplicate",
+      "type": "code",
+      "title": "Есть ли повторы",
+      "file": "duplicate.md",
+      "starter": "duplicate.start.go",
+      "solution": "duplicate.solution.go",
+      "hints": [
+        "Чтобы не сравнивать пары, запоминайте уже встреченные числа.",
+        "Заведите `map[int]bool` и перед записью числа проверяйте, не было ли его."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "duplicate.test.go"
+      }
+    },
+    {
+      "key": "pairs",
+      "type": "code",
+      "title": "Пары с нужной суммой",
+      "file": "pairs.md",
+      "starter": "pairs.start.go",
+      "solution": "pairs.solution.go",
+      "hints": [
+        "Для числа `x` нужна пара `target - x`. Сколько таких уже встречалось?",
+        "Храните в `map[int]int` количество каждого числа.",
+        "Сначала прибавьте к ответу `seen[target-x]`, и только потом учтите сам `x`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "pairs.test.go"
+      }
+    }
+  ]
+}

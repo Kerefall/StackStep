@@ -1,0 +1,8 @@
+[
+  {"type": "commit", "ref": "main", "parents": 2, "message": "Слить список снаряжения", "name": "В main коммит слияния с нужным сообщением"},
+  {"type": "commit", "repo": "/remotes/github.com/team/tourclub.git", "ref": "main", "parents": 2, "name": "main отправлена на сервер"},
+  {"type": "tag", "tag": "v1.0.0", "annotated": true, "at": "main", "name": "Аннотированный тег v1.0.0 на слиянии"},
+  {"type": "tag", "repo": "/remotes/github.com/team/tourclub.git", "tag": "v1.0.0", "annotated": true, "at": "main", "name": "Тег есть на сервере"},
+  {"type": "branch", "branch": "feature/equipment", "not": true, "name": "Локальная ветка удалена"},
+  {"type": "branch", "repo": "/remotes/github.com/team/tourclub.git", "branch": "feature/equipment", "not": true, "name": "Ветка на сервере удалена"}
+]

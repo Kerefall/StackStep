@@ -220,6 +220,21 @@
       ]
     },
     {
+      "slug": "graphs-and-dp",
+      "title": "Графы и динамическое программирование",
+      "lessons": [
+        "graph-storage",
+        "breadth-first-search",
+        "depth-first-search",
+        "dijkstra",
+        "memoization",
+        "dp-one-dimension",
+        "dp-grid",
+        "knapsack",
+        "practice-graphs-dp"
+      ]
+    },
+    {
       "slug": "typing-and-style",
       "title": "Парадигмы и типы",
       "lessons": [

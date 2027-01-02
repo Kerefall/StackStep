@@ -1,0 +1,83 @@
+record Booking(int Id, string Client, string Room, DateTime Start, int Minutes)
+{
+    public DateTime End => Start.AddMinutes(Minutes);
+}
+
+static class Studio
+{
+    public static readonly string[] Rooms = ["Гончарная", "Столярная", "Швейная"];
+
+    public static bool HasRoom(string? room) => room is not null && Rooms.Contains(room);
+}
+
+record BookingRequest(string? Client, string? Room, DateTime Start, int Minutes);
+
+record FieldError(string Field, string Message);
+
+static class BookingValidator
+{
+    public static List<FieldError> Validate(BookingRequest request, DateTime now)
+    {
+        var errors = new List<FieldError>();
+
+        var client = request.Client?.Trim() ?? "";
+        if (client.Length == 0) errors.Add(new("client", "Укажите имя"));
+        else if (client.Length > 50) errors.Add(new("client", "Имя длиннее 50 символов"));
+
+        if (!Studio.HasRoom(request.Room)) errors.Add(new("room", "Такой мастерской нет"));
+
+        var goodLength = request.Minutes is >= 30 and <= 180 && request.Minutes % 30 == 0;
+        if (!goodLength) errors.Add(new("minutes", "От 30 до 180 минут с шагом 30"));
+
+        if (request.Start <= now) errors.Add(new("start", "Это время уже прошло"));
+        else if (request.Start.TimeOfDay < TimeSpan.FromHours(10)
+            || goodLength && request.Start.AddMinutes(request.Minutes) > request.Start.Date.AddHours(21))
+            errors.Add(new("start", "Мастерские работают с 10:00 до 21:00"));
+
+        return errors;
+    }
+}
+
+interface IBookingStore
+{
+    Booking Add(Booking booking);   // выдаёт номер и сохраняет
+    Booking? Find(int id);
+    IReadOnlyList<Booking> All();   // по возрастанию номера
+    bool Remove(int id);            // false, если такой записи нет
+}
+
+class InMemoryBookingStore : IBookingStore
+{
+    private readonly Dictionary<int, Booking> _items = new();
+    private int _lastId;
+
+    public Booking Add(Booking booking)
+    {
+        var saved = booking with { Id = ++_lastId };
+        _items[saved.Id] = saved;
+        return saved;
+    }
+
+    public Booking? Find(int id) => _items.GetValueOrDefault(id);
+
+    public IReadOnlyList<Booking> All() => _items.Values.OrderBy(b => b.Id).ToList();
+
+    public bool Remove(int id) => _items.Remove(id);
+}
+
+static class Schedule
+{
+    public static bool Overlaps(Booking a, Booking b) =>
+        a.Room == b.Room && a.Start < b.End && b.Start < a.End;
+}
+
+record CreateResult(Booking? Booking, IReadOnlyList<FieldError> Errors, bool Conflict);
+
+class BookingService(IBookingStore store)
+{
+    public CreateResult Create(BookingRequest request, DateTime now)
+    {
+        // Проверка данных, поиск пересечений, сохранение
+        return new(null, [], false);
+    }
+}

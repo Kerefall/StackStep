@@ -1,0 +1,56 @@
+{
+  "title": "Проект: из описания в таблицы",
+  "summary": "Читаем задание клиники и заводим первые таблицы.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "brief",
+      "type": "theory",
+      "title": "Задание",
+      "file": "brief.md"
+    },
+    {
+      "key": "where-phone",
+      "type": "quiz",
+      "title": "Куда положить телефон",
+      "question": "Где хранить телефон владельца?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В таблице `owners`, один раз на владельца",
+          "correct": true,
+          "explanation": "Смена номера меняет ровно одну строку."
+        },
+        {
+          "text": "В таблице `pets`, рядом с кличкой питомца",
+          "correct": false,
+          "explanation": "У владельца трёх питомцев номер повторился бы трижды и мог бы разойтись."
+        },
+        {
+          "text": "В таблице `visits`, на каждом приёме заново",
+          "correct": false,
+          "explanation": "Номер не является свойством приёма."
+        }
+      ]
+    },
+    {
+      "key": "first-tables",
+      "type": "code",
+      "title": "Владельцы и питомцы",
+      "file": "first-tables.md",
+      "starter": "first-tables.start.sql",
+      "solution": "first-tables.solution.sql",
+      "hints": [
+        "Начните с `owners`: на неё будет ссылаться вторая таблица.",
+        "Обязательность задаёт `NOT NULL`, запрет повторов — `UNIQUE`.",
+        "Ссылка пишется после типа: `owner_id INTEGER NOT NULL REFERENCES owners(id)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "first-tables.setup.sql",
+        "ordered": false,
+        "verify": "SELECT 'owners' AS t, lower(name), upper(type), \"notnull\", pk FROM pragma_table_info('owners')\nUNION ALL SELECT 'pets' AS t, lower(name), upper(type), \"notnull\", pk FROM pragma_table_info('pets')\nUNION ALL SELECT 'fk pets', lower(\"table\"), lower(\"from\"), lower(\"to\"), 0 FROM pragma_foreign_key_list('pets')\nUNION ALL SELECT 'unique', i.name, '', l.\"unique\", 0 FROM pragma_index_list('owners') AS l, pragma_index_info(l.name) AS i WHERE l.origin = 'u';"
+      }
+    }
+  ]
+}

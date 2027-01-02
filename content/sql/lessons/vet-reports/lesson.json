@@ -1,0 +1,49 @@
+{
+  "title": "Проект: отчёты для клиники",
+  "summary": "Соединения и оконные функции на своей схеме.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "questions",
+      "type": "theory",
+      "title": "От вопроса к запросу",
+      "file": "questions.md"
+    },
+    {
+      "key": "by-vet",
+      "type": "code",
+      "title": "Выручка по врачам",
+      "file": "by-vet.md",
+      "starter": "by-vet.start.sql",
+      "solution": "by-vet.solution.sql",
+      "hints": [
+        "Сейчас стоматолог пропал из отчёта. Какое соединение сохраняет строки без пары?",
+        "После `LEFT JOIN` считайте `COUNT(s.id)`: `COUNT(*)` даст единицу и врачу без приёмов.",
+        "Пустую сумму замените: `COALESCE(SUM(s.price), 0)`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "by-vet.setup.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "last-visit",
+      "type": "code",
+      "title": "Последний приём питомца",
+      "file": "last-visit.md",
+      "starter": "last-visit.start.sql",
+      "solution": "last-visit.solution.sql",
+      "hints": [
+        "Пронумеруйте приёмы внутри каждого питомца от новых к старым.",
+        "Окно: `ROW_NUMBER() OVER (PARTITION BY pet_id ORDER BY visit_date DESC)`.",
+        "Отобрать `n = 1` можно только снаружи: вынесите нумерацию в `WITH`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "last-visit.setup.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Сервис записи: собираем всё вместе",
+  "summary": "Маршрутизатор соединяет адреса запросов с обработчиками.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "routes",
+      "type": "theory",
+      "title": "Кто отвечает на какой адрес",
+      "file": "routes.md"
+    },
+    {
+      "key": "router",
+      "type": "code",
+      "title": "Маршрутизатор",
+      "file": "router.md",
+      "starter": "router.start.cs",
+      "solution": "router.solution.cs",
+      "hints": [
+        "Начните со `switch (segments)` с тремя ветками: список, одна запись, всё остальное. Внутри веток смотрите на `method`.",
+        "Параметры списка удобно разобрать в отдельном закрытом методе. `query.GetValueOrDefault(\"room\")` даёт `null`, если параметра нет.",
+        "`int.TryParse` при неудаче оставляет 0. День читайте так: `DateOnly.TryParseExact(text, \"yyyy-MM-dd\", out var parsed)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "router.test.cs"
+      }
+    }
+  ]
+}

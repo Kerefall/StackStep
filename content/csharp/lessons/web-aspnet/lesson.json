@@ -1,0 +1,73 @@
+{
+  "title": "Сервис записи: настоящий ASP.NET Core и база",
+  "summary": "Переносим проект на свой компьютер и подключаем веб-сервер и SQLite.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "server",
+      "type": "theory",
+      "title": "Веб-сервер",
+      "file": "server.md"
+    },
+    {
+      "key": "lock",
+      "type": "quiz",
+      "title": "Зачем lock",
+      "question": "Что может случиться, если убрать `lock`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Две записи займут одно и то же время",
+          "correct": true,
+          "explanation": "Оба запроса проверят занятость раньше, чем кто-то из них сохранит запись. К тому же `Dictionary` не рассчитан на одновременное изменение."
+        },
+        {
+          "text": "Сервер перестанет принимать новые запросы",
+          "correct": false,
+          "explanation": "Без блокировки запросы как раз пойдут параллельно."
+        },
+        {
+          "text": "Номера записей начнут выдаваться с нуля",
+          "correct": false,
+          "explanation": "Начальное значение счётчика от блокировки не зависит."
+        }
+      ]
+    },
+    {
+      "key": "database",
+      "type": "theory",
+      "title": "База вместо памяти",
+      "file": "database.md"
+    },
+    {
+      "key": "scoped",
+      "type": "quiz",
+      "title": "Почему Scoped",
+      "question": "Почему с базой `AddSingleton` заменили на `AddScoped`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`DbContext` нельзя делить между запросами",
+          "correct": true,
+          "explanation": "Контекст не рассчитан на одновременную работу, поэтому каждый запрос получает свой, а с ним и всё, что от него зависит."
+        },
+        {
+          "text": "Singleton не умеет получать параметры конструктора",
+          "correct": false,
+          "explanation": "Умеет: контейнер передаёт их так же."
+        },
+        {
+          "text": "Scoped создаётся один раз и работает быстрее",
+          "correct": false,
+          "explanation": "Наоборот, Scoped создаётся заново на каждый запрос."
+        }
+      ]
+    },
+    {
+      "key": "finish",
+      "type": "theory",
+      "title": "Что ещё доделать",
+      "file": "finish.md"
+    }
+  ]
+}
