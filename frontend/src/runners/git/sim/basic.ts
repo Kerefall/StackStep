@@ -6,6 +6,14 @@ import { DIFF_SPEC, diffOptions, fastForwardStat, formatDate, renderDiff, source
 import { EditorNeeded, cleanMessage, relPath, subjectOf, type MergeResult, type State } from './state.ts'
 import { basename, cmp, dirname, globToRegExp, inside } from './util.ts'
 
+/** Имя для «HEAD detached at …»: ветка или тег, если они всё ещё там, иначе короткий хеш. */
+export function detachedName(x: Pick<Ctx, 's' | 'repo' | 'wt'>): { at: { new: string } | undefined; name: string } {
+  const at = x.wt.log.findLast(l => l.message.startsWith('checkout: moving'))
+  const target = at ? / to (\S+)$/.exec(at.message)?.[1] : undefined
+  const ref = target && !/^HEAD|^@/.test(target) ? fullRef(x.repo, target) : null
+  return { at, name: ref && x.s.store.peel(x.repo.ref(ref)!) === at!.new ? target! : x.s.short(at?.new ?? headHash(x.repo, x.wt)!) }
+}
+
 export const labels: Record<string, string> = { A: 'new file:   ', M: 'modified:   ', D: 'deleted:    ', R: 'renamed:    ', T: 'typechange: ' }
 
 /** Сколько коммитов ветка впереди и позади. */
@@ -36,8 +44,8 @@ function operationText(x: Pick<Ctx, 's' | 'repo' | 'wt'>): string {
   } else if (seq?.kind === 'rebase') {
     const item = (t: { action: string; hash?: string; arg?: string }) => `   ${t.action}${t.hash ? ` ${s.short(t.hash)} # ${s.subject(t.hash)}` : t.arg ? ` ${t.arg}` : ''}\n`
     const n = seq.done.length, m = seq.todo.length
-    out += `${seq.interactive ? 'interactive rebase in progress' : 'rebase in progress'}; onto ${s.short(seq.onto)}\n`
-    if (seq.interactive || n) {
+    out += `interactive rebase in progress; onto ${s.short(seq.onto)}\n`
+    {
       out += n ? `Last command${n > 1 ? 's' : ''} done (${n} command${n > 1 ? 's' : ''} done):\n${seq.done.slice(-2).map(item).join('')}${n > 2 ? '  (see more in file .git/rebase-merge/done)\n' : ''}` : 'No commands done.\n'
       out += m ? `Next command${m > 1 ? 's' : ''} to do (${m} remaining command${m > 1 ? 's' : ''}):\n${seq.todo.slice(0, 2).map(item).join('')}  (use "git rebase --edit-todo" to view and edit)\n` : 'No commands remaining.\n'
     }
@@ -62,25 +70,25 @@ export function longStatus(x: Ctx, showIgnored = false): string {
   const st = s.status(repo, wt), head = headHash(repo, wt), branch = headBranch(wt)
   const q = (p: string) => s.quote(repo, relPath(wt, x.cwd, p))
   let out = ''
+  // Подсказку про restore --staged git не показывает, пока коммит создаёт операция.
+  const busy = wt.mergeHeads.length > 0 || (wt.sequence?.kind === 'cherry-pick' && !!wt.sequence.current)
   if (wt.sequence?.kind === 'rebase') { /* заголовок печатает operationText */ } else if (branch !== null) out += `On branch ${branch}\n`
   else {
-    const at = wt.log.findLast(l => l.message.startsWith('checkout: moving'))
-    const target = at ? / to (\S+)$/.exec(at.message)?.[1] : undefined
-    const name = target && /^[0-9a-f]{40}$/.test(target) ? s.short(target) : target ?? s.short(head!)
+    const { at, name } = detachedName(x)
     out += `HEAD detached ${!at || at.new === head ? 'at' : 'from'} ${name}\n`
   }
   if (branch !== null) { const t = trackingText(s, repo, branch); if (t) out += `${t}\n` }
   out += operationText(x)
   if (!head) out += `${out.endsWith('\n\n') ? '' : '\n'}No commits yet\n\n`
   if (st.staged.length) {
-    out += `Changes to be committed:\n${wt.mergeHeads.length ? '' : `  (use "git ${head ? 'restore --staged' : 'rm --cached'} <file>..." to unstage)\n`}${
+    out += `Changes to be committed:\n${busy ? '' : `  (use "git ${head ? 'restore --staged' : 'rm --cached'} <file>..." to unstage)\n`}${
       st.staged.map(c => `\t${labels[c.status]}${c.from ? `${q(c.from)} -> ` : ''}${q(c.path)}\n`).join('')}\n`
   }
   if (wt.conflicts.size) {
     const del = [...wt.conflicts.values()].some(c => !c[2] || !c[3])
     const both = [...wt.conflicts.values()].some(c => !c[2] && !c[3])
-    out += `Unmerged paths:\n${wt.mergeHeads.length || !head ? '' : '  (use "git restore --staged <file>..." to unstage)\n'}  (use "git ${both ? 'rm' : del ? 'add/rm' : 'add'} <file>..."${del && !both ? ' as appropriate' : ''} to mark resolution)\n${
-      [...wt.conflicts].sort((a, b) => cmp(a[0], b[0])).map(([p, c]) => `\t${unmergedLabel(c)}${q(p)}\n`).join('')}\n`
+    out += `Unmerged paths:\n${busy || !head ? '' : '  (use "git restore --staged <file>..." to unstage)\n'}  (use "git ${both ? 'rm' : del ? 'add/rm' : 'add'} <file>..."${del && !both ? ' as appropriate' : ''} to mark resolution)\n${
+      [...wt.conflicts].sort((a, b) => cmp(a[0], b[0])).map(([p, c]) => `\t${unmergedLabel(c)[0]}${q(p)}\n`).join('')}\n`
   }
   if (st.unstaged.length) {
     const del = st.unstaged.some(c => c.status === 'D')
@@ -160,7 +168,7 @@ export function add(x: Ctx, argv: string[]): number {
     if ((p.has('verbose') || p.has('dry-run')) && (changed || wt.conflicts.has(f))) x.out(`${e ? 'add' : 'remove'} '${f}'\n`)
     if (p.has('dry-run')) continue
     if (p.has('intent-to-add')) { if (!old && e) { wt.index.set(f, { mode: e.mode, hash: s.store.blob('') }); wt.intent.add(f) } continue }
-    if (e?.mode === '160000' && !old) x.err(`warning: adding embedded git repository: ${f}\n`)
+    if (e?.mode === '160000' && !old && !s.fs.read(`${wt.root}/.gitmodules`)?.includes(`path = ${f}\n`)) x.err(`warning: adding embedded git repository: ${f}\n`)
     wt.conflicts.delete(f)
     wt.intent.delete(f)
     if (e) wt.index.set(f, e)
@@ -184,9 +192,8 @@ export function hook(x: Ctx, name: string, args: string[] = [], stdin: string | 
   const f = s.fs.files.get(path)
   if (!f) return 0
   if (!f.exec) { x.err(`hint: The '${path.startsWith(`${x.wt.root}/`) ? path.slice(x.wt.root.length + 1) : path}' hook was ignored because it's not set as executable.\nhint: You can disable this warning with \`git config set advice.ignoredHook false\`.\n`); return 0 }
-  const old = x.stdin
-  x.stdin = stdin
-  try { return x.shell(f.data, [path, ...args], x.wt.root || repo.gitDir) } finally { x.stdin = old }
+  // Вывод хуков git отправляет в stderr.
+  return x.shell(f.data, [path, ...args], x.wt.root || repo.gitDir, { stdin })
 }
 
 export interface CommitInput {
@@ -213,7 +220,7 @@ export function makeCommit(x: Ctx, c: CommitInput): number {
   const empty = tree === s.store.tree(before)
   if (empty && !c.allowEmpty && parents.length < 2) {
     if (old) {
-      x.out(longStatus(x).replace(/nothing to commit.*\n$/, ''))
+      x.out(longStatus(x).replace(/nothing to commit.*\n$/, 'No changes\n'))
       if (parents.length) { x.err('You asked to amend the most recent commit, but doing so would make\nit empty. You can repeat your command with --allow-empty, or you can\nremove the commit entirely with "git reset HEAD^".\n'); return 1 }
     }
     x.out(longStatus(x))
@@ -229,7 +236,7 @@ export function makeCommit(x: Ctx, c: CommitInput): number {
   if (!message) { x.err('Aborting commit due to empty commit message.\n'); return 1 }
   const author = c.author ?? old?.author
   const hash = s.createCommit(repo, tree, parents, message, author)
-  const kind = c.verb ?? (old ? 'commit (amend)' : !head ? 'commit (initial)' : wt.mergeHeads.length ? 'commit (merge)' : 'commit')
+  const kind = c.verb ?? (old ? 'commit (amend)' : !head ? 'commit (initial)' : wt.mergeHeads.length ? 'commit (merge)' : wt.sequence?.kind === 'cherry-pick' && wt.sequence.current ? 'commit (cherry-pick)' : 'commit')
   s.moveHead(repo, wt, hash, `${kind}: ${subjectOf(message)}`)
   if (c.files) {
     // Остальное, что было в индексе, остаётся подготовленным.
@@ -243,7 +250,7 @@ export function makeCommit(x: Ctx, c: CommitInput): number {
     wt.sequence.current = null
     if (!wt.sequence.todo.length) wt.sequence = null
   }
-  if (!c.quiet) x.out(commitSummary(x, hash, { root: !parents.length, date: !!c.showDate || !!old }))
+  if (!c.quiet) x.out(commitSummary(x, hash, { root: !head, date: !!c.showDate || !!old }))
   hook(x, 'post-commit')
   return 0
 }
@@ -342,8 +349,8 @@ export function commit(x: Ctx, argv: string[]): number {
   if (p.has('dry-run')) { x.out(longStatus(x)); return 0 }
   if (!cleanMessage(message)) { x.err('Aborting commit due to empty commit message.\n'); return 1 }
   return makeCommit(x, {
-    message, amend, allowEmpty: p.has('allow-empty') || (amend && head !== null && s.store.commit(head).parents.length === 0 ? false : false), noVerify: p.has('no-verify'), quiet: p.has('quiet'),
-    keepComments: !!p.opts['message'] || p.has('file'), ...(who && { author: who }), ...(files && { files }), showDate: p.has('date') || (!!who && p.val('author') === undefined && !(amend && p.has('reset-author'))),
+    message, amend, allowEmpty: p.has('allow-empty'), noVerify: p.has('no-verify'), quiet: p.has('quiet'),
+    keepComments: !!p.opts['message'] || p.has('file') || p.has('no-edit'), ...(who && { author: who }), ...(files && { files }), showDate: p.has('date') || (!!who && p.val('author') === undefined && !(amend && p.has('reset-author'))),
   })
 }
 
@@ -571,7 +578,7 @@ export function createStash(x: Ctx, message: string | null, untracked: 'no' | 'y
   const u = extra.length ? s.createCommit(repo, s.store.tree(new Map(extra)), [], `untracked files on ${base}\n`) : null
   const work: Flat = new Map(index)
   for (const f of [...index.keys()]) { if (!m(f) || index.get(f)?.mode === '160000') continue; const e = st.work.get(f); if (e) work.set(f, e); else work.delete(f) }
-  return s.createCommit(repo, s.store.tree(new Map([...work].sort((a, b) => cmp(a[0], b[0])))), [head, i, ...(u ? [u] : [])], message === null ? `WIP on ${base}\n` : `On ${headBranch(wt) ?? '(no branch)'}: ${message}\n`)
+  return s.createCommit(repo, s.store.tree(new Map([...work].sort((a, b) => cmp(a[0], b[0])))), [head, i, ...(u ? [u] : [])], message === null ? `WIP on ${base}` : `On ${headBranch(wt) ?? '(no branch)'}: ${message}`)
 }
 
 export function applyStash(x: Ctx, hash: string, restoreIndex: boolean, quiet = false): boolean {
@@ -587,8 +594,11 @@ export function applyStash(x: Ctx, hash: string, restoreIndex: boolean, quiet = 
     const r = s.mergeTrees(s.store.files(base), before, s.store.files(i), { ours: 'Updated upstream', theirs: 'Stashed changes' })
     if (r.conflicts.size) throw new GitError('error: conflicts in index. Try without --index.', 1)
     staged = r.files
+    const head = headHash(repo, wt)
+    if (head) s.logHead(repo, wt, head, head, 'reset: moving to HEAD')
   }
   s.applyMerge(repo, wt, before, m)
+  if (u && s.store.commit(hash).tree === s.store.commit(base).tree && !quiet) x.out('Already up to date.\n')
   for (const t of m.messages) x.out(`${t}\n`)
   for (const [f, e] of extra) s.materialize(wt, f, e)
   if (!m.conflicts.size) {
@@ -629,7 +639,7 @@ export function stash(x: Ctx, argv: string[]): number {
         else wt.index.delete(f)
       }
       s.sortIndex(wt)
-    } else s.switchTree(repo, wt, files, target, 'checkout', true)
+    } else { s.switchTree(repo, wt, files, target, 'checkout', true); s.logHead(repo, wt, head, head, 'reset: moving to HEAD') }
     if (!p.has('quiet')) x.out(`Saved working directory and index state ${subjectOf(c.message)}\n`)
     return 0
   }
@@ -682,7 +692,7 @@ export function stash(x: Ctx, argv: string[]): number {
 // --- tag ---
 
 export function checkRefName(name: string, what: string): void {
-  if (!name || /[\s~^:?*[\\]|\.\.|^[-/.]|\/$|\.lock$|@\{|\/\/|\.$|^@$|\/\./.test(name)) throw fatal(`'${name}' is not a valid ${what} name`)
+  if (!name || /[\s~^:?*[\\]|\.\.|^[-/.]|\/$|\.lock$|@\{|\/\/|\.$|^@$|\/\./.test(name)) throw fatal(`'${name}' is not a valid ${what} name${what === 'tag' ? '.' : ''}`)
 }
 
 const versionCompare = (a: string, b: string): number => {

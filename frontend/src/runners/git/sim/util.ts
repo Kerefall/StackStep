@@ -49,7 +49,7 @@ export function normalizePath(path: string, cwd = '/'): string {
   }
   return `/${out.join('/')}`
 }
-export const dirname = (p: string): string => p.slice(0, p.lastIndexOf('/')) || (p.startsWith('/') ? '/' : '')
+export const dirname = (p: string): string => p.slice(0, Math.max(0, p.lastIndexOf('/'))) || (p.startsWith('/') ? '/' : '')
 export const basename = (p: string): string => p.slice(p.lastIndexOf('/') + 1)
 export const inside = (path: string, dir: string): boolean => path === dir || path.startsWith(dir === '/' ? '/' : `${dir}/`)
 export function relative(from: string, to: string): string {

@@ -532,7 +532,7 @@ export class Session {
     }
     s.clock += 60
     s.env = { ...this.vars, ...io.env }
-    const shell = (source: string, params: string[] = [], dir = cwd) => this.sub(source, params, io, dir)
+    const shell: Io['shell'] = (source, params = [], dir = cwd, hook) => this.sub(source, params, hook ? { ...io, stdin: hook.stdin, out: io.err } : io, dir)
     const base = { ...io, cwd, s, shell, env: s.env }
     const again = (a: string[], dir: string) => this.gitCommand(a, dir, io)
     try {

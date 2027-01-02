@@ -8,7 +8,7 @@ export interface Io {
   out(text: string): void
   err(text: string): void
   /** Выполняет строку оболочки (хуки, exec, bisect run). */
-  shell(script: string, args?: string[], cwd?: string): number
+  shell(script: string, args?: string[], cwd?: string, hook?: { stdin: string | null }): number
   env: Record<string, string>
 }
 export interface Ctx extends Io { s: State; repo: Repo; wt: Worktree }

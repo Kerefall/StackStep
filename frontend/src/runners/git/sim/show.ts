@@ -199,7 +199,7 @@ export function combinedDiff(path: string, parents: string[], result: string | n
   let out = `diff --cc ${path}\n${header}--- a/${path}\n+++ ${result === null ? '/dev/null' : `b/${path}`}\n`
   for (const [x, y] of shown) {
     const start = Math.max(0, x - 3), end = Math.min(r.length, y + 4)
-    const range = (s: number, l: number) => l === 1 ? String(s) : `${s},${l}`
+    const range = (s: number, l: number) => `${s},${l}`
     let body = ''
     const len = Array<number>(n).fill(0)
     for (let i = start; i <= end; i++) {
@@ -259,7 +259,7 @@ class Graph {
       } else this.insert(c, -1)
     }
     this.trim()
-    this.go('commit')
+    this.state = 'commit'
   }
   private go(s: Graph['state']): void { this.prev = this.state; this.state = s }
   private trim(): void { while (this.mapping.length > 1 && this.mapping.at(-1)! < 0) this.mapping.pop() }
@@ -284,7 +284,7 @@ class Graph {
 
   line(): string {
     let s = ''
-    if (this.state === 'pad') s = this.next.map(() => '| ').join('')
+    if (this.state === 'pad') { s = this.next.map(() => '| ').join(''); this.prev = 'pad' }
     else if (this.state === 'commit') {
       let seen = false
       for (let i = 0; i <= this.cols.length; i++) {
@@ -379,7 +379,7 @@ export function decorations(x: Pick<Ctx, 's' | 'repo' | 'wt'>): Map<string, stri
   return out
 }
 
-export const LOG_SPEC = `oneline graph all branches tags remotes decorate=? no-decorate n|max-count= skip= author= committer= grep= i|regexp-ignore-case E|extended-regexp since|after= until|before= reverse merges no-merges first-parent follow format|pretty=? abbrev-commit no-abbrev-commit date= S= G= topo-order date-order left-right cherry-pick not g|walk-reflogs L= m c cc diff-filter= relative-date source ${DIFF_SPEC}`
+export const LOG_SPEC = `oneline graph all branches tags remotes decorate=? no-decorate n|max-count= skip= author= committer= grep= i|regexp-ignore-case E|extended-regexp after|since= before|until= reverse merges no-merges first-parent follow format|pretty=? abbrev-commit no-abbrev-commit date= S= G= topo-order date-order left-right cherry-pick not g|walk-reflogs L= m c cc diff-filter= relative-date source ${DIFF_SPEC}`
 
 function expand(x: Ctx, fmt: string, h: string, deco: string[], date: string): string {
   const { s } = x, c = s.store.commit(h)
@@ -397,6 +397,7 @@ function expand(x: Ctx, fmt: string, h: string, deco: string[], date: string): s
     return r
   })
 }
+const expandTabs = (l: string) => { let out = ''; for (const c of l) out += c === '\t' ? ' '.repeat(8 - out.length % 8) : c; return out }
 const subjectLines = (m: string) => { const i = m.split('\n').findIndex(l => !l.trim()); return i < 0 ? m.split('\n').length : i }
 
 /** Заголовок и текст коммита без diff. */
@@ -410,7 +411,7 @@ function header(x: Ctx, h: string, p: Parsed, deco: string[]): string {
     return `${expand(x, fmt.replace(/^t?format:/, ''), h, deco, date)}\n`
   }
   const id = (k: string) => p.has('abbrev-commit') ? x.s.short(k) : k
-  const indent = (s: string) => s.replace(/\n+$/, '').split('\n').map(l => `    ${l}\n`).join('')
+  const indent = (s: string) => s.replace(/\n+$/, '').split('\n').map(l => `    ${expandTabs(l)}\n`).join('')
   const line = (label: string, v: string) => `${label.padEnd(fmt === 'fuller' ? 12 : 8)}${v}\n`
   const who = (q: Person) => `${q.name} <${q.email}>`
   return `commit ${id(h)}${d}\n${c.parents.length > 1 ? `Merge: ${c.parents.map(q => x.s.short(q)).join(' ')}\n` : ''}${line('Author:', who(c.author))}${
@@ -560,7 +561,7 @@ export function showCommand(x: Ctx, p: Parsed): number {
       const text = header(x, hash, p, p.has('no-decorate') ? [] : deco.get(hash) ?? [])
       const d = p.has('no-patch') ? '' : commitDiff(x, hash, p, match, true)
       const fmt = p.val('pretty') ?? p.val('format')
-      x.out(text + (d && !p.has('oneline') && fmt !== 'oneline' ? `\n${d}` : d))
+      x.out(text + ((d || (o.parents.length > 1 && !p.has('no-patch'))) && !p.has('oneline') && fmt !== 'oneline' ? `\n${d}` : d))
     }
     if (i && x.s.store.map.get(h)?.type === 'commit' && !p.has('oneline')) x.out('\n')
     show(h)
@@ -571,14 +572,14 @@ export function showCommand(x: Ctx, p: Parsed): number {
 export function diffCommand(x: Ctx, p: Parsed): number {
   const { s, repo, wt } = x
   const args = [...p.args], revs: string[] = [], paths = [...(p.paths ?? [])]
-  let base: [string, string] | null = null
+  let base: [string, string] | null = null, loose = false
   for (const a of args) {
     const range = /^(.*?)(\.{2,3})(.*)$/.exec(a)
-    if (!paths.length && range && !a.includes('../') && a !== '..') {
+    if (!loose && range && !a.includes('../') && a !== '..') {
       const l = commitOf(x, range[1] || 'HEAD', () => badRev(a)), r = commitOf(x, range[3] || 'HEAD', () => badRev(a))
       base = range[2] === '..' ? [l, r] : [s.mergeBases(l, r)[0] ?? l, r]
-    } else if (!paths.length && resolve(x, a)) revs.push(a)
-    else if (s.fs.exists(s.fs.resolve(a, x.cwd)) || wt.index.has(s.fs.resolve(a, x.cwd).slice(wt.root.length + 1)) || a.includes('*')) paths.push(a)
+    } else if (!loose && resolve(x, a)) revs.push(a)
+    else if (s.fs.exists(s.fs.resolve(a, x.cwd)) || wt.index.has(s.fs.resolve(a, x.cwd).slice(wt.root.length + 1)) || a.includes('*')) { paths.push(a); loose = true }
     else throw badRev(a)
   }
   const match = paths.length ? pathMatcher(x, paths) : () => true
@@ -596,7 +597,7 @@ export function diffCommand(x: Ctx, p: Parsed): number {
     return p.has('exit-code') && a.hash !== b.hash ? 1 : 0
   }
   if (revs.length > 2) throw unsupported('diff больше чем двух ревизий')
-  let changes: FileChange[], combined = ''
+  let changes: FileChange[], combined = '', unmerged = ''
   const keep = (f: Flat): Flat => new Map([...f].filter(([q]) => match(q)))
   if (base) changes = compareFiles(s.store, keep(s.store.files(base[0])), keep(s.store.files(base[1])), renames)
   else if (revs.length === 2) changes = compareFiles(s.store, keep(files(revs[0]!)), keep(files(revs[1]!)), renames)
@@ -617,12 +618,12 @@ export function diffCommand(x: Ctx, p: Parsed): number {
       if (!match(q)) continue
       const now = s.fs.read(`${wt.root}/${q}`)
       if (o.nameOnly || o.nameStatus || o.stat) { combined += o.nameOnly ? `${s.quote(repo, q)}\n` : o.nameStatus ? `U\t${s.quote(repo, q)}\n` : ` ${q} | Unmerged\n`; continue }
-      if (!c[2] || !c[3]) { combined += `* Unmerged path ${s.quote(repo, q)}\n`; continue }
+      if (!c[2] || !c[3]) { unmerged += `* Unmerged path ${s.quote(repo, q)}\n`; continue }
       combined += combinedDiff(q, [s.store.text(c[2].hash), s.store.text(c[3].hash)], now ?? null, `index ${src.short(c[2].hash)},${src.short(c[3].hash)}..0000000\n`, true)
         || `diff --cc ${q}\nindex ${src.short(c[2].hash)},${src.short(c[3].hash)}..0000000\n--- a/${q}\n+++ b/${q}\n`
     }
   }
-  const text = combined + (changes.length ? renderDiff(sourceOf(x), changes, o) : '')
+  const text = combined + unmerged + (changes.length ? renderDiff(sourceOf(x), changes, o) : '')
   if (!p.has('quiet')) x.out(text)
   return (p.has('exit-code') || p.has('quiet')) && text ? 1 : 0
 }

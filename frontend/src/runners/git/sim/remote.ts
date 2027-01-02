@@ -61,6 +61,8 @@ function doFetch(x: Ctx, name: string, o: { prune: boolean; tags: boolean; refs:
     s.setRef(repo, ref, h, `${x.env['GIT_REFLOG_ACTION'] ?? `fetch${o.refs.length ? ` ${name} ${o.refs.join(' ')}` : name === 'origin' ? '' : ` ${name}`}`}: ${!old ? 'storing head' : ff ? 'fast-forward' : 'forced-update'}`)
     rows.push(!old ? { flag: '*', summary: '[new branch]', from: b, to: `${name}/${b}` } : ff ? { flag: ' ', summary: range(old, h), from: b, to: `${name}/${b}` } : { flag: '+', summary: range(old, h, '...'), from: b, to: `${name}/${b}`, note: 'forced update' })
   }
+  const main = headRef(src.main)?.replace('refs/heads/', ''), link = `refs/remotes/${name}/HEAD`
+  if (named && !o.refs.length && main && repo.refs.has(`refs/remotes/${name}/${main}`) && !repo.symrefs.has(link)) repo.symrefs.set(link, `refs/remotes/${name}/${main}`)
   const reach = s.ancestors([...fetched, ...repo.refs.values()].map(h => s.store.peel(h)))
   for (const r of src.list('refs/tags/')) {
     const h = src.refs.get(r)!
@@ -81,6 +83,7 @@ export function fetch(x: Ctx, argv: string[]): number {
   const p = parseArgs('fetch', argv, 'all p|prune t|tags n|no-tags f|force q|quiet v|verbose depth= unshallow dry-run multiple')
   if (p.has('depth') || p.has('unshallow') || p.has('dry-run')) throw unsupported('git fetch --depth / --dry-run')
   const prune = p.has('prune') || x.s.configBool(x.repo, 'fetch.prune') === true
+  if (!p.args.length && !p.has('all') && !x.repo.remotes().length) return 0
   const list = p.has('all') ? x.repo.remotes() : [p.args[0] ?? defaultRemote(x)]
   for (const r of list) {
     if (p.has('all') && list.length > 1) x.out(`Fetching ${r}\n`)
@@ -106,7 +109,7 @@ export function pull(x: Ctx, argv: string[]): number {
   }
   const oldUp = up && repo.ref(up.ref)
   const action = ['pull', ...argv].join(' ')
-  doFetch({ ...x, env: { ...x.env, GIT_REFLOG_ACTION: action } }, remote, { prune: p.has('prune') || s.configBool(repo, 'fetch.prune') === true, tags: p.has('tags'), refs })
+  if (p.args.length || repo.remotes().length) doFetch({ ...x, env: { ...x.env, GIT_REFLOG_ACTION: action } }, remote, { prune: p.has('prune') || s.configBool(repo, 'fetch.prune') === true, tags: p.has('tags'), refs })
   if (!refs.length && up?.remote !== remote) {
     if (p.args.length) throw new GitError(`You asked to pull from the remote '${remote}', but did not specify\na branch. Because this is not the default configured remote\nfor your current branch, you must specify a branch on the command line.`, 1)
     if (cur === null) throw new GitError("You are not currently on a branch.\nPlease specify which branch you want to merge with.\nSee git-pull(1) for details.\n\n    git pull <remote> <branch>\n", 1)
@@ -242,7 +245,7 @@ export function push(x: Ctx, argv: string[]): number {
     }
     rows.push(!old ? { flag: '*', summary: isTag ? '[new tag]' : dst.startsWith('refs/heads/') ? '[new branch]' : '[new reference]', from: r.label, to: name } : { flag, summary: `${s.short(old)}${flag === '+' ? '...' : '..'}${s.short(r.src)}`, from: r.label, to: name, ...(note && { note }) })
   }
-  if (rows.length) {
+  if (rows.length && (!p.has('quiet') || bad.length)) {
     x.err(`To ${url}\n${rows.map(r => r.flag === '-' ? ` - [deleted]         ${r.to}\n` : ` ${r.flag} ${r.summary.padEnd(17)} ${r.from} -> ${r.to}${r.note ? ` (${r.note})` : ''}\n`).join('')}`)
   }
   if (bad.length) {
@@ -251,7 +254,7 @@ export function push(x: Ctx, argv: string[]): number {
     if (bad.includes('fetch first')) x.err('hint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: \'git pull\' before pushing again.\nhint: See the \'Note about fast-forwards\' in \'git push --help\' for details.\n')
     else if (bad.includes('non-fast-forward')) x.err(own ? 'hint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use \'git pull\' before pushing again.\nhint: See the \'Note about fast-forwards\' in \'git push --help\' for details.\n' : 'hint: Updates were rejected because a pushed branch tip is behind its remote\nhint: counterpart. If you want to integrate the remote changes, use \'git pull\'\nhint: before pushing again.\nhint: See the \'Note about fast-forwards\' in \'git push --help\' for details.\n')
     else if (bad.includes('already exists')) x.err('hint: Updates were rejected because the tag already exists in the remote.\n')
-  } else if (!rows.length) x.err('Everything up-to-date\n')
+  } else if (!rows.length && !p.has('quiet')) x.err('Everything up-to-date\n')
   if (autoUp && !p.has('dry-run')) {
     for (const r of refs) {
       if (!r.src || !r.dst.startsWith('refs/heads/') || target.refs.get(r.dst) !== r.src) continue
@@ -286,7 +289,7 @@ export function clone(io: Io & { s: State }, argv: string[], run: (argv: string[
   const heads = src.list('refs/heads/')
   const reach = s.ancestors(heads.map(r => src.refs.get(r)!))
   for (const r of src.list('refs/tags/')) if (reach.has(s.store.peel(src.refs.get(r)!))) repo.refs.set(r, src.refs.get(r)!)
-  if (bare) { for (const r of heads) repo.refs.set(r, src.refs.get(r)!); return 0 }
+  if (bare) { for (const r of heads) repo.refs.set(r, src.refs.get(r)!); io.err('done.\n'); return 0 }
   repo.config.set(`remote.${o}.fetch`, `+refs/heads/*:refs/remotes/${o}/*`)
   for (const r of heads) repo.refs.set(`refs/remotes/${o}/${r.slice(11)}`, src.refs.get(r)!)
   let want = p.val('branch') ?? own
@@ -297,7 +300,7 @@ export function clone(io: Io & { s: State }, argv: string[], run: (argv: string[
   const tip = want === undefined ? headHash(src, src.main) : src.refs.get(`refs/heads/${want}`) ?? (asked !== undefined ? s.store.peel(src.refs.get(`refs/tags/${asked}`)!) : undefined)
   if (want !== undefined && !src.refs.has(`refs/heads/${want}`) && tip) want = undefined
   if (!tip) {
-    io.err('warning: You appear to have cloned an empty repository.\n')
+    io.err('warning: You appear to have cloned an empty repository.\ndone.\n')
     if (want !== undefined) { repo.config.set(`branch.${want}.remote`, o); repo.config.set(`branch.${want}.merge`, `refs/heads/${want}`); wt.head = `ref: refs/heads/${want}` }
     return 0
   }
@@ -308,6 +311,7 @@ export function clone(io: Io & { s: State }, argv: string[], run: (argv: string[
     repo.config.set(`branch.${want}.merge`, `refs/heads/${want}`)
   }
   s.switchTree(repo, wt, new Map(), s.store.files(tip), 'checkout', true)
+  io.err('done.\n')
   if (p.has('recursive')) return run(['submodule', 'update', '--init', '--recursive'], dir)
   return 0
 }
@@ -480,7 +484,7 @@ export function submodule(x: Ctx, argv: string[], run: (argv: string[], cwd: str
     if (!url) throw new GitError('usage: git submodule add <repository> [<path>]', 1)
     const path = pathArg?.replace(/\/$/, '') ?? basename(url.replace(/\/+$/, '').replace(/\.git$/, ''))
     if (wt.index.has(path)) throw fatal(`'${path}' already exists in the index`)
-    const code = run(['clone', url, path], wt.root)
+    const code = run(['clone', url, `${wt.root}/${path}`], wt.root)
     if (code) return code
     const c = Config.parse(s.fs.read(file) ?? '')
     c.set(`submodule.${path}.path`, path)

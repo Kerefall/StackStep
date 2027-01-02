@@ -1,5 +1,5 @@
 // Ветки, переключение, слияние, rebase, cherry-pick, revert, bisect.
-import { checkRefName, checkoutStage, clearOperation, commitSummary, createStash, applyStash, hook, longStatus, makeCommit, messageFrom, restorePaths, sortRefs, trackingText, aheadBehind, unmergedError } from './basic.ts'
+import { checkRefName, checkoutStage, clearOperation, commitSummary, createStash, applyStash, hook, longStatus, makeCommit, messageFrom, restorePaths, sortRefs, trackingText, aheadBehind, detachedName, unmergedError } from './basic.ts'
 import { parseArgs, type Ctx, type Parsed } from './context.ts'
 import { GitError, compareFiles, fatal, headBranch, headHash, headRef, shortRef, unsupported, type Flat, type PickState, type RebaseState, type TodoItem } from './repo.ts'
 import { badRev, commitOf, fullRef, previousBranch, resolve, upstreamOf, walk } from './revs.ts'
@@ -114,9 +114,7 @@ export function branch(x: Ctx, argv: string[]): number {
   const rows: { mark: string; name: string; ref: string; h: string }[] = []
   if (cur === null && head && !p.has('remotes') && !globs.length && conditions.every(c => c(head))) {
     const seq = wt.sequence
-    const at = wt.log.findLast(l => l.message.startsWith('checkout: moving'))
-    const target = at ? / to (\S+)$/.exec(at.message)?.[1] : undefined
-    const name = target && /^[0-9a-f]{40}$/.test(target) ? s.short(target) : target ?? s.short(head)
+    const { at, name } = detachedName(x)
     rows.push({ mark: '*', name: seq?.kind === 'rebase' && seq.headName ? `(no branch, rebasing ${shortRef(seq.headName)})` : wt.bisect ? `(no branch, bisect started on ${wt.bisect.start})` : `(HEAD detached ${at?.new === head ? 'at' : 'from'} ${name})`, ref: '', h: head })
   }
   if (!p.has('remotes')) for (const r of pick('refs/heads/')) rows.push({ mark: r === headRef(wt) ? '*' : usedBy(x, shortRef(r), false) ? '+' : ' ', name: shortRef(r), ref: r, h: repo.refs.get(r)! })
@@ -167,16 +165,16 @@ Turn off this advice by setting config variable advice.detachedHead to false
 
 `
 
-interface SwitchTo { create?: string; reset?: boolean; start: string; branch: string | null; force: boolean; track: boolean; noTrack: boolean; quiet: boolean }
+interface SwitchTo { create?: string; reset?: boolean; start: string; branch: string | null; force: boolean; track: boolean; noTrack: boolean; quiet: boolean; detach?: boolean }
 
 function switchTo(x: Ctx, o: SwitchTo): number {
   const { s, repo, wt } = x
   const cur = headBranch(wt), old = headHash(repo, wt), from = cur ?? old!
-  if (wt.conflicts.size && !o.force) {
+  if (wt.mergeHeads.length && !o.force && o.create === undefined) throw fatal('cannot switch branch while merging\nConsider "git merge --quit" or "git worktree add".')
+  if (wt.conflicts.size && !o.force && !wt.sequence) {
     for (const f of wt.conflicts.keys()) x.out(`${f}: needs merge\n`)
     throw new GitError('error: you need to resolve your current index first', 1)
   }
-  if (wt.mergeHeads.length && !o.force && o.create === undefined) throw fatal('cannot switch branch while merging\nConsider "git merge --quit" or "git worktree add".')
   if (wt.sequence && !o.force) {
     const k = wt.sequence.kind
     throw fatal(`cannot switch branch ${k === 'rebase' ? 'while rebasing' : k === 'revert' ? 'while reverting' : 'while cherry-picking'}\nConsider "git ${k} --quit" or "git worktree add".`)
@@ -198,7 +196,10 @@ function switchTo(x: Ctx, o: SwitchTo): number {
   const branchName = o.create ?? o.branch
   s.switchTree(repo, wt, s.store.files(old), s.store.files(hash), 'checkout', o.force)
   if (o.force) { wt.mergeHeads = []; wt.mergeMsg = null }
+  const was = wt.head
+  wt.head = hash
   const st = s.status(repo, wt)
+  wt.head = was
   const dirty = [...st.staged, ...st.unstaged].sort((a, b) => cmp(a.path, b.path))
   const shown = new Map(dirty.map(c => [c.path, c.status === 'R' ? 'A' : c.status]))
   if (!o.quiet) for (const [f, c] of shown) x.out(`${c}\t${s.quote(repo, f)}\n`)
@@ -221,7 +222,7 @@ function switchTo(x: Ctx, o: SwitchTo): number {
   } else {
     s.attach(repo, wt, hash, `checkout: moving from ${from} to ${o.start}`)
     if (!o.quiet) {
-      if (cur !== null && s.configBool(repo, 'advice.detachedHead') !== false) x.err(DETACHED(o.start))
+      if (cur !== null && !o.detach && s.configBool(repo, 'advice.detachedHead') !== false) x.err(DETACHED(o.start))
       x.err(`HEAD is now at ${s.short(hash)} ${s.subject(hash)}\n`)
     }
   }
@@ -250,7 +251,7 @@ export function switchCommand(x: Ctx, argv: string[]): number {
     if (!prev) throw fatal('invalid reference: @{-1}')
     target = prev
   }
-  if (p.has('detach')) return switchTo(x, { ...base, start: target, branch: null })
+  if (p.has('detach')) return switchTo(x, { ...base, start: target, branch: null, detach: true })
   if (repo.refs.has(`refs/heads/${target}`)) return switchTo(x, { ...base, start: target, branch: target })
   if (p.has('track')) return switchTo(x, { ...base, create: target.split('/').slice(1).join('/'), start: target, branch: null })
   const remote = p.has('no-guess') ? null : guessRemote(x, target)
@@ -318,10 +319,16 @@ export function checkout(x: Ctx, argv: string[]): number {
   }
   if (!p.has('detach') && repo.refs.has(`refs/heads/${rev}`)) return switchTo(x, { ...base, start: rev, branch: rev })
   if (p.has('track')) return switchTo(x, { ...base, create: rev.split('/').slice(1).join('/'), start: rev, branch: null })
-  return switchTo(x, { ...base, start: rev, branch: null })
+  return switchTo(x, { ...base, start: rev, branch: null, detach: p.has('detach') })
 }
 
 // --- merge ---
+
+/** Список конфликтных файлов, который git дописывает в сообщение комментарием. */
+const conflictNote = (paths: Iterable<string>): string => {
+  const l = [...paths].sort(cmp)
+  return l.length ? `\n# Conflicts:\n${l.map(p => `#\t${p}\n`).join('')}` : ''
+}
 
 const requireCleanIndex = (x: Ctx, verb: string): void => {
   const { s, repo, wt } = x
@@ -332,7 +339,7 @@ const requireCleanIndex = (x: Ctx, verb: string): void => {
 export function mergeMessage(x: Ctx, name: string, source?: string): string {
   const cur = headBranch(x.wt), ref = fullRef(x.repo, name)
   const kind = source !== undefined ? 'branch' : ref?.startsWith('refs/tags/') ? 'tag' : ref?.startsWith('refs/remotes/') ? 'remote-tracking branch' : ref?.startsWith('refs/heads/') ? 'branch' : 'commit'
-  return `Merge ${kind} '${name}'${source === undefined ? '' : ` of ${source}`}${cur === 'master' ? '' : ` into ${cur ?? 'HEAD'}`}\n`
+  return `Merge ${kind} '${name}'${source === undefined ? '' : ` of ${source}`}${cur === 'master' || cur === (x.s.config(x.repo, 'init.defaultBranch') ?? 'master') ? '' : ` into ${cur ?? 'HEAD'}`}\n`
 }
 
 const MERGE_SPEC = 'ff no-ff ff-only squash no-squash commit no-commit m|message= F|file= e|edit no-edit X|strategy-option= s|strategy= allow-unrelated-histories abort continue quit q|quiet stat n|no-stat v|verbose log=? no-verify signoff S|gpg-sign=? autostash no-autostash'
@@ -342,6 +349,7 @@ export function merge(x: Ctx, argv: string[]): number {
   if (p.has('abort')) {
     if (!wt.mergeHeads.length) throw fatal('There is no merge to abort (MERGE_HEAD missing).')
     abortTo(x, headHash(repo, wt)!)
+    s.logHead(repo, wt, headHash(repo, wt), headHash(repo, wt)!, 'reset: moving to HEAD')
     clearOperation(wt)
     return 0
   }
@@ -351,7 +359,7 @@ export function merge(x: Ctx, argv: string[]): number {
     if (wt.conflicts.size) throw unmergedError(x, 'Committing')
     return makeCommit(x, { message: wt.mergeMsg ?? 'Merge\n' })
   }
-  if (wt.mergeHeads.length) throw fatal(wt.conflicts.size ? 'You have not concluded your merge (MERGE_HEAD exists).\nPlease, commit your changes before you merge.' : 'You have not concluded your merge (MERGE_HEAD exists).\nPlease, commit your changes before you merge.')
+  if (wt.mergeHeads.length && !wt.conflicts.size) throw fatal('You have not concluded your merge (MERGE_HEAD exists).\nPlease, commit your changes before you merge.')
   if (wt.conflicts.size) throw new GitError("error: Merging is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.")
   if (p.args.length > 1) throw unsupported('слияние трёх и более веток сразу (octopus)')
   let name = p.args[0]
@@ -422,14 +430,14 @@ export function mergeCommit(x: Ctx, other: string, name: string, p: Parsed, sour
   wt.origHead = head
   if (p.has('squash')) {
     wt.mergeMsg = squashMsg()
-    if (!m.conflicts.size) { x.out('Squash commit -- not updating HEAD\nAutomatic merge went well; stopped before committing as requested\n'); return 0 }
+    if (!m.conflicts.size) { x.out('Squash commit -- not updating HEAD\n'); x.err('Automatic merge went well; stopped before committing as requested\n'); return 0 }
     x.out('Squash commit -- not updating HEAD\nAutomatic merge failed; fix conflicts and then commit the result.\n')
     return 1
   }
   wt.mergeHeads = [other]
-  wt.mergeMsg = message
+  wt.mergeMsg = message + conflictNote(m.conflicts.keys())
   if (m.conflicts.size) { x.out('Automatic merge failed; fix conflicts and then commit the result.\n'); return 1 }
-  if (p.has('no-commit')) { x.out('Automatic merge went well; stopped before committing as requested\n'); return 0 }
+  if (p.has('no-commit')) { x.err('Automatic merge went well; stopped before committing as requested\n'); return 0 }
   if (!p.has('no-verify') && hook(x, 'pre-merge-commit')) return 1
   const gitMsg = `${wt.gitDir}/MERGE_MSG`
   s.fs.write(gitMsg, message)
@@ -489,7 +497,7 @@ export function pick(x: Ctx, kind: 'cherry-pick' | 'revert', argv: string[]): nu
   if (p.has('abort')) {
     if (!seq) throw none()
     abortTo(x, seq.origHead)
-    if (headHash(repo, wt) !== seq.origHead) s.moveHead(repo, wt, seq.origHead, `reset: moving to ${seq.origHead}`)
+    s.moveHead(repo, wt, seq.origHead, `reset: moving to ${seq.origHead}`)
     wt.sequence = null
     wt.mergeMsg = null
     return 0
@@ -498,6 +506,7 @@ export function pick(x: Ctx, kind: 'cherry-pick' | 'revert', argv: string[]): nu
   if (p.has('skip')) {
     if (!seq) throw none()
     abortTo(x, headHash(repo, wt)!)
+    s.logHead(repo, wt, headHash(repo, wt), headHash(repo, wt)!, `reset: moving to ${headHash(repo, wt)}`)
     seq.current = null
     wt.mergeMsg = null
     return runPicks(x, seq)
@@ -509,7 +518,7 @@ export function pick(x: Ctx, kind: 'cherry-pick' | 'revert', argv: string[]): nu
       const cur = seq.current
       const st = s.status(repo, wt)
       if (!st.staged.length) return emptyPick(x, kind)
-      const code = makeCommit(x, { message: wt.mergeMsg ?? s.store.commit(cur).message, verb: kind, showDate: kind === 'cherry-pick', ...(kind === 'cherry-pick' && { author: s.store.commit(cur).author }) })
+      const code = makeCommit(x, { message: wt.mergeMsg ?? s.store.commit(cur).message, verb: kind === 'cherry-pick' ? 'commit (cherry-pick)' : 'commit', showDate: kind === 'cherry-pick', ...(kind === 'cherry-pick' && { author: s.store.commit(cur).author }) })
       if (code) return code
     }
     wt.sequence = null
@@ -550,7 +559,7 @@ function runPicks(x: Ctx, seq: PickState, allowEmpty = false): number {
     seq.current = h
     if (r.conflict) {
       if (!seq.opts.noCommit || seq.todo.length) wt.sequence = seq
-      wt.mergeMsg = message
+      wt.mergeMsg = message + conflictNote(wt.conflicts.keys())
       x.err(`error: could not ${reverse ? 'revert' : 'apply'} ${s.short(h)}... ${s.subject(h)}\n${seq.opts.noCommit ? "hint: after resolving the conflicts, mark the corrected paths\nhint: with 'git add <paths>' or 'git rm <paths>'\nhint: Disable this message with \"git config set advice.mergeConflict false\"\n" : pickHint(seq.kind, '--abort')}`)
       return 1
     }
@@ -717,8 +726,11 @@ export function rebase(x: Ctx, argv: string[]): number {
   }
   wt.origHead = tip
   if (onto) {
-    s.switchTree(repo, wt, s.store.files(headNow), s.store.files(onto), 'checkout')
-    s.attach(repo, wt, onto, `rebase (start): checkout ${ontoName}`)
+    // Первые pick, у которых родитель уже на месте, git не переигрывает.
+    let start = onto
+    while (!p.has('no-ff') && todo[0]?.action === 'pick' && s.store.commit(todo[0].hash!).parents[0] === start) { start = todo[0].hash!; state.done.push(todo.shift()!) }
+    s.switchTree(repo, wt, s.store.files(headNow), s.store.files(start), 'checkout')
+    s.attach(repo, wt, start, `rebase (start): checkout ${ontoName}`)
   } else {
     // --root: история строится заново от пустого дерева.
     const first = todo[0]!
@@ -814,7 +826,7 @@ function runRebase(x: Ctx, seq: RebaseState): number {
     if (!meld && c.parents[0] === head) {
       // Родитель тот же — коммит переносить не нужно.
       s.switchTree(repo, wt, s.store.files(head), s.store.files(h), 'checkout')
-      s.moveHead(repo, wt, h, `rebase (${item.action}): ${subjectOf(c.message)}`.replace('(pick)', seq.interactive ? '(pick)' : '(pick)'))
+      s.moveHead(repo, wt, h, 'rebase: fast-forward')
     } else {
       const was = s.store.commit(head)
       const r = applyCommit(x, h, false)
@@ -870,7 +882,7 @@ export function bisect(x: Ctx, argv: string[]): number {
     return next(x)
   }
   if (sub === 'reset') {
-    if (!b) { x.out('We are not bisecting.\n'); return 0 }
+    if (!b) return 0
     wt.bisect = null
     for (const r of repo.list('refs/bisect/')) repo.refs.delete(r)
     const target = rest[0] ?? b.start
@@ -915,7 +927,9 @@ function next(x: Ctx): number {
   if (b.bad) repo.refs.set(`refs/bisect/${bad}`, b.bad)
   for (const g of b.good) repo.refs.set(`refs/bisect/${good}-${g}`, g)
   if (!b.bad || !b.good.length) {
-    x.out(`status: waiting for ${!b.bad && !b.good.length ? `both ${good} and ${bad} commits` : b.bad ? `${good} commit(s), ${bad} commit known` : `${bad} commit, ${b.good.length} ${good} commit${b.good.length > 1 ? 's' : ''} known`}\n`)
+    const text = `status: waiting for ${!b.bad && !b.good.length ? `both ${good} and ${bad} commits` : b.bad ? `${good} commit(s), ${bad} commit known` : `${bad} commit, ${b.good.length} ${good} commit${b.good.length > 1 ? 's' : ''} known`}\n`
+    x.out(text)
+    b.log.push(`# ${text}`)
     return 0
   }
   for (const g of b.good) {

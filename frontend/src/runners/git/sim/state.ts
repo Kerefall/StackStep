@@ -259,7 +259,7 @@ export class State {
       if (lost.length) msg += `error: The following untracked working tree files would be overwritten by ${what}:\n${list(lost)}Please move or remove them before you ${act}.\n`
       if (msg) throw new GitError(`${msg}Aborting`, 1)
     } else {
-      for (const p of new Set([...changed, ...wt.index.keys(), ...wt.conflicts.keys()])) {
+      for (const p of new Set([...changed, ...to.keys(), ...wt.index.keys(), ...wt.conflicts.keys()])) {
         const b = to.get(p)
         if (!same(wt.index.get(p), b) || (b?.mode !== '160000' && !same(this.entry(`${wt.root}/${p}`), b)) || wt.conflicts.has(p)) todo.push(p)
       }

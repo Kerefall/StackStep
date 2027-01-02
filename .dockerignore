@@ -14,3 +14,4 @@ backend/tmp
 frontend/dist
 frontend/public/go-toolchain
 frontend/public/runtimes
+.work
