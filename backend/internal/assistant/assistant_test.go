@@ -68,7 +68,7 @@ func both(gemini, groq *fake) *Client {
 var ask = []Message{{"user", "QUESTION-TEXT"}}
 
 var (
-	geminiModels = []string{"gemini-helium", "gemini-3.8-flash", "gemini-3.5-flash-lite"}
+	geminiModels = []string{"gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium"}
 	groqModels   = []string{"openai/gpt-oss-120b", "openai/gpt-oss-20b"}
 )
 
@@ -94,10 +94,10 @@ func TestFallbackOrderAndCooldown(t *testing.T) {
 
 	gemini := newFake(t, func(w http.ResponseWriter, model string) {
 		switch model {
-		case "gemini-helium":
+		case geminiModels[0]:
 			w.Header().Set("Retry-After", "7200")
 			w.WriteHeader(429)
-		case "gemini-3.8-flash":
+		case geminiModels[1]:
 			w.WriteHeader(400)
 			io.WriteString(w, `[{"error":{"code":400,"status":"INVALID_ARGUMENT","message":"QUESTION-TEXT secret-g"}}]`)
 		default:

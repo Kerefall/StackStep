@@ -67,13 +67,14 @@ func New(o Options) *Client {
 		}
 		providers = append(providers, provider{name, url, key, models})
 	}
-	add("Google Gemini", o.GeminiURL, geminiURL, o.GeminiKey, "gemini-helium", "gemini-3.8-flash", "gemini-3.5-flash-lite")
+	// Первой стоит быстрая модель: на бесплатном ключе старшие часто не отвечают и по 20 секунд.
+	add("Google Gemini", o.GeminiURL, geminiURL, o.GeminiKey, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-helium")
 	add("Groq", o.GroqURL, groqURL, o.GroqKey, "openai/gpt-oss-120b", "openai/gpt-oss-20b")
 	if providers == nil {
 		return nil
 	}
 	if o.AttemptTimeout == 0 {
-		o.AttemptTimeout = 20 * time.Second
+		o.AttemptTimeout = 12 * time.Second
 	}
 	if o.TotalTimeout == 0 {
 		o.TotalTimeout = 45 * time.Second
