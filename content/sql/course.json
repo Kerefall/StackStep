@@ -38,7 +38,8 @@
         "null-comparison",
         "null-in-list",
         "coalesce",
-        "practice-null"
+        "practice-null",
+        "bug-null-rows"
       ]
     },
     {
@@ -99,7 +100,8 @@
         "group-by-many",
         "having",
         "query-order",
-        "practice-grouping"
+        "practice-grouping",
+        "bug-group-totals"
       ]
     },
     {
@@ -125,7 +127,8 @@
         "right-and-full-join",
         "cross-join",
         "self-join",
-        "practice-outer-joins"
+        "practice-outer-joins",
+        "bug-join-rows"
       ]
     },
     {
@@ -177,7 +180,8 @@
         "lag-and-lead",
         "running-total",
         "window-frames",
-        "practice-window"
+        "practice-window",
+        "bug-window-frame"
       ]
     },
     {

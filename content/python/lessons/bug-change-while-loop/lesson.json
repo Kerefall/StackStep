@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: коллекция меняется во время обхода",
+  "summary": "Читаем сообщение об ошибке с конца и разбираемся с общими списками.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "read-from-end",
+      "type": "theory",
+      "title": "Приём: читайте сообщение с конца",
+      "file": "read-from-end.md"
+    },
+    {
+      "key": "stock",
+      "type": "code",
+      "title": "Убрать закончившиеся товары",
+      "file": "stock.md",
+      "starter": "stock.start.py",
+      "solution": "stock.solution.py",
+      "hints": [
+        "Что именно меняется, по словам последней строки сообщения?",
+        "Цикл идёт по самому словарю, и из него же удаляются ключи.",
+        "Обойдите копию списка ключей: `list(stock)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "stock.test.py"
+      }
+    },
+    {
+      "key": "short",
+      "type": "code",
+      "title": "Короткие слова остаются",
+      "file": "short.md",
+      "starter": "short.start.py",
+      "solution": "short.solution.py",
+      "hints": [
+        "Напечатайте `word` и `words` на каждом шаге для `[\"я\", \"и\", \"кот\"]`.",
+        "После удаления элементы сдвигаются влево, а цикл идёт дальше.",
+        "Обходите копию списка: `words[:]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "short.test.py"
+      }
+    },
+    {
+      "key": "board",
+      "type": "code",
+      "title": "Крестик во всех строках",
+      "file": "board.md",
+      "starter": "board.start.py",
+      "solution": "board.solution.py",
+      "hints": [
+        "Сравните `board[0] is board[1]`.",
+        "Умножение списка повторяет ссылку на один и тот же объект.",
+        "Создайте каждую строку заново генератором списка."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "board.test.py"
+      }
+    }
+  ]
+}

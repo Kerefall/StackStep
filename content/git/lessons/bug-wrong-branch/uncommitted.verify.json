@@ -1,0 +1,6 @@
+[
+  {"type": "commit", "ref": "menu", "message": "Добавить телефон", "files": ["index.html"], "name": "Телефон закоммичен в menu"},
+  {"type": "file", "path": "index.html", "in": "menu", "contains": "22-22", "name": "В menu есть телефон"},
+  {"type": "log", "ref": "main", "subjects": ["Создать сайт"], "name": "main не изменилась"},
+  {"type": "status", "clean": true, "name": "Рабочая папка чистая"}
+]

@@ -63,7 +63,8 @@
         "truthy",
         "nullish",
         "switch",
-        "conditions-practice"
+        "conditions-practice",
+        "bug-string-number"
       ]
     },
     {
@@ -119,7 +120,8 @@
         "closure-settings",
         "call-stack",
         "recursion",
-        "closures-practice"
+        "closures-practice",
+        "bug-closure"
       ]
     },
     {
@@ -146,7 +148,8 @@
         "reduce",
         "sort",
         "flat",
-        "array-methods-practice"
+        "array-methods-practice",
+        "bug-array-walk"
       ]
     },
     {
@@ -286,7 +289,8 @@
         "async-await",
         "parallel",
         "abort",
-        "async-practice"
+        "async-practice",
+        "bug-missing-await"
       ]
     },
     {

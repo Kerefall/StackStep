@@ -29,7 +29,8 @@
         "lists",
         "list-keys",
         "pure-components",
-        "practice-catalog"
+        "practice-catalog",
+        "bug-jsx-output"
       ]
     },
     {
@@ -44,7 +45,8 @@
         "controlled-inputs",
         "props-vs-state",
         "lifting-state",
-        "practice-todo"
+        "practice-todo",
+        "bug-stale-state"
       ]
     },
     {
@@ -74,7 +76,8 @@
         "no-effect-needed",
         "effect-event",
         "effect-fetch",
-        "practice-pomodoro"
+        "practice-pomodoro",
+        "bug-effect-sync"
       ]
     },
     {
@@ -172,7 +175,8 @@
         "rtk-query",
         "graphql-clients",
         "relay",
-        "practice-data"
+        "practice-data",
+        "bug-loading"
       ]
     },
     {

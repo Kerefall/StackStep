@@ -1,0 +1,5 @@
+[
+  {"type": "log", "ref": "order-form", "subjects": ["Добавить форму заказа", "Создать сайт"], "name": "В order-form есть коммит с формой"},
+  {"type": "log", "ref": "main", "subjects": ["Создать сайт"], "name": "main вернулась назад"},
+  {"type": "status", "clean": true, "name": "Рабочая папка чистая"}
+]

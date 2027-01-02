@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: данные пришли не те",
+  "summary": "Проверяем путь данных по звеньям: запрос, ответ, состояние, экран.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "follow-data",
+      "type": "theory",
+      "title": "Приём: проверьте путь данных по звеньям",
+      "file": "follow-data.md"
+    },
+    {
+      "key": "books",
+      "type": "code",
+      "title": "Список книг падает",
+      "file": "books.md",
+      "starter": "books.start.jsx",
+      "solution": "books.solution.jsx",
+      "hints": [
+        "Напечатайте `data` перед `setBooks`.",
+        "В состояние попало обещание, а у него нет `map`.",
+        "Дождитесь ответа через `await`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "books.test.jsx"
+      }
+    },
+    {
+      "key": "profile",
+      "type": "code",
+      "title": "Чужой профиль",
+      "file": "profile.md",
+      "starter": "profile.start.jsx",
+      "solution": "profile.solution.jsx",
+      "hints": [
+        "Напечатайте `id` рядом с каждым пришедшим ответом.",
+        "Старый запрос завершается позже и затирает новый результат.",
+        "В очистке эффекта поставьте флаг и не сохраняйте ответ, если он установлен."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "profile.test.jsx"
+      }
+    },
+    {
+      "key": "price",
+      "type": "code",
+      "title": "Цена не того товара",
+      "file": "price.md",
+      "starter": "price.start.jsx",
+      "solution": "price.solution.jsx",
+      "hints": [
+        "Был ли новый запрос после смены `id`?",
+        "Кэш различает запросы только по `queryKey`.",
+        "Добавьте `id` в `queryKey`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "price.test.jsx"
+      }
+    }
+  ]
+}

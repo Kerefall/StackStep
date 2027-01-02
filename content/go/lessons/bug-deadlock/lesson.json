@@ -1,0 +1,107 @@
+{
+  "title": "Найди ошибку: горутины ждут друг друга",
+  "summary": "Читаем отчёт о взаимной блокировке: кто где застрял.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "deadlock-report",
+      "type": "theory",
+      "title": "Приём: посмотрите, кто где ждёт",
+      "file": "deadlock-report.md"
+    },
+    {
+      "key": "hello",
+      "type": "code",
+      "title": "Приветствие не доходит",
+      "file": "hello.md",
+      "starter": "hello.start.go",
+      "solution": "hello.solution.go",
+      "hints": [
+        "Какая строка отправляет значение и какая его получает? Кто выполняет каждую?",
+        "Отправка в канал без буфера ждёт получателя, а получатель — это та же горутина, ниже по коду.",
+        "Дайте каналу буфер на одно значение или отправляйте из отдельной горутины."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "имя",
+            "stdin": "Аня\n",
+            "expected": "Привет, Аня\n"
+          },
+          {
+            "name": "другое имя",
+            "stdin": "Гоша\n",
+            "expected": "Привет, Гоша\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "squares",
+      "type": "code",
+      "title": "Сумма квадратов",
+      "file": "squares.md",
+      "starter": "squares.start.go",
+      "solution": "squares.solution.go",
+      "hints": [
+        "Все `n` значений приходят. Чего программа ждёт после последнего?",
+        "`range` по каналу заканчивается только после `close`, а канал никто не закрывает.",
+        "Получите ровно `n` значений обычным циклом со счётчиком."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "три числа",
+            "stdin": "3\n",
+            "expected": "14\n"
+          },
+          {
+            "name": "одно число",
+            "stdin": "1\n",
+            "expected": "1\n"
+          },
+          {
+            "name": "десять чисел",
+            "stdin": "10\n",
+            "expected": "385\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "wait",
+      "type": "code",
+      "title": "Done не доходит",
+      "file": "wait.md",
+      "starter": "wait.start.go",
+      "solution": "wait.solution.go",
+      "hints": [
+        "У какой `WaitGroup` вызывается `Done`, а у какой `Wait`?",
+        "Аргумент функции копируется. Копия счётчика уменьшается отдельно от оригинала.",
+        "Передавайте указатель `*sync.WaitGroup`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "три числа",
+            "stdin": "3\n",
+            "expected": "[1 4 9]\n"
+          },
+          {
+            "name": "одно число",
+            "stdin": "1\n",
+            "expected": "[1]\n"
+          },
+          {
+            "name": "пять чисел",
+            "stdin": "5\n",
+            "expected": "[1 4 9 16 25]\n"
+          }
+        ]
+      }
+    }
+  ]
+}

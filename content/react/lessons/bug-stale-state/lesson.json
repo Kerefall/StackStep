@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: состояние не такое, как вы ждали",
+  "summary": "Печатаем в теле компонента и смотрим, был ли новый рендер и с какими данными.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "log-render",
+      "type": "theory",
+      "title": "Приём: напечатайте состояние при рендере",
+      "file": "log-render.md"
+    },
+    {
+      "key": "likes",
+      "type": "code",
+      "title": "Плюс три даёт плюс один",
+      "file": "likes.md",
+      "starter": "likes.start.jsx",
+      "solution": "likes.solution.jsx",
+      "hints": [
+        "Напечатайте `likes + 1` перед каждым `setLikes`.",
+        "Все три вызова берут один и тот же снимок `likes`.",
+        "Передавайте в `setLikes` функцию от предыдущего значения."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "likes.test.jsx"
+      }
+    },
+    {
+      "key": "playlist",
+      "type": "code",
+      "title": "Песни не появляются",
+      "file": "playlist.md",
+      "starter": "playlist.start.jsx",
+      "solution": "playlist.solution.jsx",
+      "hints": [
+        "Есть ли после нажатия новый рендер?",
+        "React сравнивает старый и новый массив по ссылке, а `push` оставляет тот же массив.",
+        "Передайте в `setSongs` новый массив."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "playlist.test.jsx"
+      }
+    },
+    {
+      "key": "guests",
+      "type": "code",
+      "title": "Заметка переезжает",
+      "file": "guests.md",
+      "starter": "guests.start.jsx",
+      "solution": "guests.solution.jsx",
+      "hints": [
+        "Какие строки React считает теми же самыми после удаления первой?",
+        "Ключ-номер достаётся следующему гостю, и вместе с ним — старое поле.",
+        "Используйте в `key` то, что принадлежит самому гостю."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "guests.test.jsx"
+      }
+    }
+  ]
+}

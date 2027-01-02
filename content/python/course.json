@@ -52,7 +52,8 @@
         "break-continue",
         "loop-else",
         "nested-loops",
-        "practice-loops"
+        "practice-loops",
+        "bug-loop-bounds"
       ]
     },
     {
@@ -93,7 +94,8 @@
         "set-operations",
         "nested-data",
         "choose-collection",
-        "practice-collections"
+        "practice-collections",
+        "bug-change-while-loop"
       ]
     },
     {
@@ -108,7 +110,8 @@
         "builtin-functions",
         "lambda-and-key",
         "docstrings",
-        "practice-functions"
+        "practice-functions",
+        "bug-default-list"
       ]
     },
     {
@@ -178,7 +181,8 @@
         "decorator-arguments",
         "with-statement",
         "contextmanager",
-        "practice-wrappers"
+        "practice-wrappers",
+        "bug-late-binding"
       ]
     },
     {

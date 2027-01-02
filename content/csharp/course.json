@@ -18,7 +18,7 @@
     {
       "slug": "loops",
       "title": "Циклы",
-      "lessons": ["while-loop", "for-loop", "accumulate", "break-continue", "practice-loops"]
+      "lessons": ["while-loop", "for-loop", "accumulate", "break-continue", "practice-loops", "bug-loop-bounds"]
     },
     {
       "slug": "methods",
@@ -33,7 +33,7 @@
     {
       "slug": "collections",
       "title": "Коллекции",
-      "lessons": ["arrays", "lists", "dictionary", "counting", "sets", "queue-stack", "grid", "practice-collections"]
+      "lessons": ["arrays", "lists", "dictionary", "counting", "sets", "queue-stack", "grid", "practice-collections", "bug-change-while-loop"]
     },
     {
       "slug": "classes",
@@ -63,7 +63,7 @@
     {
       "slug": "linq",
       "title": "LINQ",
-      "lessons": ["linq-where-select", "linq-order", "linq-aggregate", "linq-group", "linq-join", "linq-deferred", "practice-linq"]
+      "lessons": ["linq-where-select", "linq-order", "linq-aggregate", "linq-group", "linq-join", "linq-deferred", "practice-linq", "bug-deferred-query"]
     },
     {
       "slug": "modern-csharp",
@@ -73,7 +73,7 @@
     {
       "slug": "async",
       "title": "Асинхронность",
-      "lessons": ["why-async", "when-all", "async-errors", "cancellation", "async-streams", "practice-async"]
+      "lessons": ["why-async", "when-all", "async-errors", "cancellation", "async-streams", "practice-async", "bug-missing-await"]
     },
     {
       "slug": "algorithms",

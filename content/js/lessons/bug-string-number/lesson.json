@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: числа склеиваются вместо сложения",
+  "summary": "Смотрим, какого типа значения на самом деле пришли.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "typeof",
+      "type": "theory",
+      "title": "Приём: напечатайте значение вместе с типом",
+      "file": "typeof.md"
+    },
+    {
+      "key": "total",
+      "type": "code",
+      "title": "Сумма заказа",
+      "file": "total.md",
+      "starter": "total.start.js",
+      "solution": "total.solution.js",
+      "hints": [
+        "Напечатайте `typeof price` и `typeof delivery`.",
+        "Оператор `+`, у которого хотя бы одна сторона строка, склеивает.",
+        "Превратите `price` в число через `Number`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "total.test.js"
+      }
+    },
+    {
+      "key": "compare",
+      "type": "code",
+      "title": "Хватает ли денег",
+      "file": "compare.md",
+      "starter": "compare.start.js",
+      "solution": "compare.solution.js",
+      "hints": [
+        "Вычислите `'9' >= '10'` в консоли.",
+        "Две строки сравниваются посимвольно, как слова в словаре: `9` «позже», чем `1`.",
+        "Преобразуйте обе стороны сравнения в числа."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "compare.test.js"
+      }
+    },
+    {
+      "key": "zero",
+      "type": "code",
+      "title": "Ноль превращается в десять",
+      "file": "zero.md",
+      "starter": "zero.start.js",
+      "solution": "zero.solution.js",
+      "hints": [
+        "Напечатайте результат для `0`, `undefined` и `25`. Какой из трёх неверный?",
+        "Оператор `||` берёт правую часть для любого ложного значения, а `0` ложное.",
+        "Нужен оператор, который реагирует только на `null` и `undefined`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "zero.test.js"
+      }
+    }
+  ]
+}

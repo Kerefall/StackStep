@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: функция помнит прошлые вызовы",
+  "summary": "Печатаем промежуточные значения и находим, где они перестают быть верными.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "print-values",
+      "type": "theory",
+      "title": "Приём: напечатайте промежуточные значения",
+      "file": "print-values.md"
+    },
+    {
+      "key": "basket",
+      "type": "code",
+      "title": "Корзина не пустеет",
+      "file": "basket.md",
+      "starter": "basket.start.py",
+      "solution": "basket.solution.py",
+      "hints": [
+        "Вызовите `add_item` дважды без корзины и напечатайте `id(basket)` внутри.",
+        "Значение по умолчанию создаётся один раз — при объявлении функции.",
+        "Сделайте значением по умолчанию `None`, а список создавайте внутри."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "basket.test.py"
+      }
+    },
+    {
+      "key": "discount",
+      "type": "code",
+      "title": "Скидка не действует",
+      "file": "discount.md",
+      "starter": "discount.start.py",
+      "solution": "discount.solution.py",
+      "hints": [
+        "Напечатайте то, что возвращает `price_with_discount(100, 10)`.",
+        "Выражение вычисляется, но куда попадает результат?",
+        "Сохраните результат или верните выражение сразу."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "discount.test.py"
+      }
+    },
+    {
+      "key": "numbers",
+      "type": "code",
+      "title": "Следующий номер",
+      "file": "numbers.md",
+      "starter": "numbers.start.py",
+      "solution": "numbers.solution.py",
+      "hints": [
+        "Присваивание внутри функции делает имя каким?",
+        "Раз функция присваивает `counter`, Python считает его локальным во всей функции, а локальный ещё пуст.",
+        "Объявите в начале функции `global counter`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "numbers.test.py"
+      }
+    }
+  ]
+}

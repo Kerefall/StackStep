@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: все функции помнят одно значение",
+  "summary": "Уменьшаем пример до тех пор, пока причина не станет видна.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "shrink",
+      "type": "theory",
+      "title": "Приём: сократите пример",
+      "file": "shrink.md"
+    },
+    {
+      "key": "buttons",
+      "type": "code",
+      "title": "Подписи кнопок",
+      "file": "buttons.md",
+      "starter": "buttons.start.js",
+      "solution": "buttons.solution.js",
+      "hints": [
+        "Оставьте две кнопки и вызовите обе. Какие числа вы видите?",
+        "Функция читает `i` не тогда, когда создана, а тогда, когда вызвана. Сколько переменных `i` в этом цикле?",
+        "`let` в заголовке `for` создаёт новую переменную на каждом шаге."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "buttons.test.js"
+      }
+    },
+    {
+      "key": "carts",
+      "type": "code",
+      "title": "Общая корзина",
+      "file": "carts.md",
+      "starter": "carts.start.js",
+      "solution": "carts.solution.js",
+      "hints": [
+        "Создайте две корзины и добавьте по одной покупке в каждую.",
+        "Где объявлена `total` и сколько таких переменных на все корзины?",
+        "Перенесите объявление внутрь `createCart`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "carts.test.js"
+      }
+    },
+    {
+      "key": "countdown",
+      "type": "code",
+      "title": "Обратный отсчёт",
+      "file": "countdown.md",
+      "starter": "countdown.start.js",
+      "solution": "countdown.solution.js",
+      "hints": [
+        "Проверьте самый маленький случай: `countdown(1)`.",
+        "Рекурсивный результат посчитан и лежит в переменной. Попадает ли он в ответ?",
+        "В шаблонной строке значение подставляется только через `${…}`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "countdown.test.js"
+      }
+    }
+  ]
+}

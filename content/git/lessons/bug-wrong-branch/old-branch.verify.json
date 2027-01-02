@@ -1,0 +1,5 @@
+[
+  {"type": "log", "ref": "delivery", "subjects": ["Добавить доставку", "Создать сайт"], "name": "Коммит перешёл в delivery"},
+  {"type": "log", "ref": "main", "subjects": ["Создать сайт"], "name": "В main его больше нет"},
+  {"type": "status", "clean": true, "name": "Рабочая папка чистая"}
+]

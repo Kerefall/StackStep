@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: на странице лишнее или пусто",
+  "summary": "Сравниваем то, что должно быть на экране, с тем, что там есть.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "compare-screen",
+      "type": "theory",
+      "title": "Приём: опишите ожидаемое и фактическое",
+      "file": "compare-screen.md"
+    },
+    {
+      "key": "zero",
+      "type": "code",
+      "title": "Ноль в пустой корзине",
+      "file": "zero.md",
+      "starter": "zero.start.jsx",
+      "solution": "zero.solution.jsx",
+      "hints": [
+        "Что возвращает `0 && \"текст\"`?",
+        "Найдите в JSX выражение, которое при пустом списке равно числу.",
+        "Слева от `&&` поставьте сравнение, дающее `true` или `false`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "zero.test.jsx"
+      }
+    },
+    {
+      "key": "menu",
+      "type": "code",
+      "title": "Меню без блюд",
+      "file": "menu.md",
+      "starter": "menu.start.jsx",
+      "solution": "menu.solution.jsx",
+      "hints": [
+        "Напечатайте результат `dishes.map(...)`. Что лежит в массиве?",
+        "У стрелочной функции с фигурными скобками результата нет без `return`.",
+        "Замените фигурные скобки на круглые или добавьте `return`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "menu.test.jsx"
+      }
+    },
+    {
+      "key": "greeting",
+      "type": "code",
+      "title": "Приветствие падает",
+      "file": "greeting.md",
+      "starter": "greeting.start.jsx",
+      "solution": "greeting.solution.jsx",
+      "hints": [
+        "Сообщение говорит про объект. Напечатайте `name` внутри компонента.",
+        "Компонент получает один аргумент — объект со всеми пропами.",
+        "Деструктурируйте проп в параметрах: `{ name }`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "greeting.test.jsx"
+      }
+    }
+  ]
+}

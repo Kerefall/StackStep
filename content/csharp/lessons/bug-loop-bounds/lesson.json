@@ -1,0 +1,112 @@
+{
+  "title": "Найди ошибку: цикл теряет последний элемент",
+  "summary": "Проверяем границы цикла: первый шаг, последний шаг и маленький вход.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "bounds",
+      "type": "theory",
+      "title": "Приём: проверьте границы",
+      "file": "bounds.md"
+    },
+    {
+      "key": "sum",
+      "type": "code",
+      "title": "Сумма до n",
+      "file": "sum.md",
+      "starter": "sum.start.cs",
+      "solution": "sum.solution.cs",
+      "hints": [
+        "Посчитайте вручную для `n = 1`: сколько раз выполнится тело цикла?",
+        "Сравните разницу между 15 и 10 с числом `n`.",
+        "Посмотрите на знак сравнения в условии цикла."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "пять чисел",
+            "stdin": "5\n",
+            "expected": "15\n"
+          },
+          {
+            "name": "одно число",
+            "stdin": "1\n",
+            "expected": "1\n"
+          },
+          {
+            "name": "сто чисел",
+            "stdin": "100\n",
+            "expected": "5050\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "digits",
+      "type": "code",
+      "title": "Сумма цифр",
+      "file": "digits.md",
+      "starter": "digits.start.cs",
+      "solution": "digits.solution.cs",
+      "hints": [
+        "Начните с однозначного числа. Сколько раз выполняется цикл?",
+        "Какая цифра не попала в сумму 5 вместо 6?",
+        "Цикл должен работать, пока остаётся хотя бы одна цифра."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "три цифры",
+            "stdin": "123\n",
+            "expected": "6\n"
+          },
+          {
+            "name": "одна цифра",
+            "stdin": "7\n",
+            "expected": "7\n"
+          },
+          {
+            "name": "с нулями",
+            "stdin": "9001\n",
+            "expected": "10\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "average",
+      "type": "code",
+      "title": "Средняя оценка",
+      "file": "average.md",
+      "starter": "average.start.cs",
+      "solution": "average.solution.cs",
+      "hints": [
+        "Цикл здесь в порядке. Посмотрите, где теряется дробная часть.",
+        "Каким получается частное двух `int` ещё до присваивания?",
+        "Приведите одно из чисел к `double` перед делением."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "дробное среднее",
+            "stdin": "2\n5\n4\n",
+            "expected": "4.50\n"
+          },
+          {
+            "name": "целое среднее",
+            "stdin": "2\n4\n4\n",
+            "expected": "4.00\n"
+          },
+          {
+            "name": "треть",
+            "stdin": "3\n5\n5\n4\n",
+            "expected": "4.67\n"
+          }
+        ]
+      }
+    }
+  ]
+}

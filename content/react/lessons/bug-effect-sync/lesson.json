@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: эффект живёт своей жизнью",
+  "summary": "Печатаем запуск и очистку эффекта и читаем получившийся порядок.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "log-effect",
+      "type": "theory",
+      "title": "Приём: напечатайте запуск и очистку",
+      "file": "log-effect.md"
+    },
+    {
+      "key": "timer",
+      "type": "code",
+      "title": "Секундомер застрял",
+      "file": "timer.md",
+      "starter": "timer.start.jsx",
+      "solution": "timer.solution.jsx",
+      "hints": [
+        "Напечатайте `seconds` внутри функции интервала.",
+        "Интервал создан один раз и всегда видит `seconds` из первого рендера.",
+        "Передайте в `setSeconds` функцию от предыдущего значения."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "timer.test.jsx"
+      }
+    },
+    {
+      "key": "room",
+      "type": "code",
+      "title": "Сообщения из прошлой комнаты",
+      "file": "room.md",
+      "starter": "room.start.jsx",
+      "solution": "room.solution.jsx",
+      "hints": [
+        "Напечатайте строку при подписке и посчитайте, сколько подписок живёт после смены комнаты.",
+        "У эффекта нет очистки, а отписка уже есть у вас в руках.",
+        "Верните из эффекта то, что вернул `chat.subscribe`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "room.test.jsx"
+      }
+    },
+    {
+      "key": "title",
+      "type": "code",
+      "title": "Заголовок вкладки отстаёт",
+      "file": "title.md",
+      "starter": "title.start.jsx",
+      "solution": "title.solution.jsx",
+      "hints": [
+        "Печатается ли что-нибудь из эффекта после смены `title`?",
+        "Пустой список зависимостей значит «только после первого показа».",
+        "Добавьте в зависимости значение, которое эффект читает."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "title.test.jsx"
+      }
+    }
+  ]
+}

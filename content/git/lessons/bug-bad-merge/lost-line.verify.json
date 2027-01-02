@@ -1,0 +1,5 @@
+[
+  {"type": "file", "path": "menu.txt", "in": "HEAD", "contains": ["суп", "салат", "пирог"], "name": "В меню три блюда"},
+  {"type": "ancestor", "ancestor": "bakery", "name": "Слияние сохранено"},
+  {"type": "status", "clean": true, "name": "Рабочая папка чистая"}
+]

@@ -1,0 +1,67 @@
+{
+  "title": "Найди ошибку: оконная функция считает не то",
+  "summary": "Проверяем окно на маленьком наборе, где ответ известен заранее.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "tiny-data",
+      "type": "theory",
+      "title": "Приём: проверьте на крошечных данных",
+      "file": "tiny-data.md"
+    },
+    {
+      "key": "numbers",
+      "type": "code",
+      "title": "Порядковые номера заказов",
+      "file": "numbers.md",
+      "starter": "numbers.start.sql",
+      "solution": "numbers.solution.sql",
+      "hints": [
+        "Найдите в результате два заказа с одной датой.",
+        "Равные по `ORDER BY` строки окно считает вместе.",
+        "Сделайте порядок внутри окна однозначным: добавьте второй столбец."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "top",
+      "type": "code",
+      "title": "Самый дорогой в категории",
+      "file": "top.md",
+      "starter": "top.start.sql",
+      "solution": "top.solution.sql",
+      "hints": [
+        "Уберите `WHERE place = 1` и посмотрите на номера.",
+        "Нумерация одна на всю таблицу. Где она должна начинаться заново?",
+        "Добавьте в `OVER` разбиение по категории."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "last",
+      "type": "code",
+      "title": "Максимум, который не максимум",
+      "file": "last.md",
+      "starter": "last.start.sql",
+      "solution": "last.solution.sql",
+      "hints": [
+        "Возьмите один отдел и выпишите, какие строки видит окно для первой из них.",
+        "С `ORDER BY` рамка заканчивается на текущей строке, поэтому «последнее значение» — это она сама.",
+        "Для максимума по отделу порядок не нужен: используйте `MAX` без `ORDER BY`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

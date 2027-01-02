@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: удаление пропускает элементы",
+  "summary": "Записываем шаги обхода в таблицу и видим, где массив меняется под ногами.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "trace",
+      "type": "theory",
+      "title": "Приём: запишите шаги в таблицу",
+      "file": "trace.md"
+    },
+    {
+      "key": "remove",
+      "type": "code",
+      "title": "Убрать выполненные",
+      "file": "remove.md",
+      "starter": "remove.start.js",
+      "solution": "remove.solution.js",
+      "hints": [
+        "Напечатайте `i` и `tasks.length` на каждом шаге для двух выполненных задач подряд.",
+        "`splice` сдвигает все следующие элементы влево, а `i` всё равно увеличивается.",
+        "Не меняйте массив во время обхода: соберите новый методом `filter`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "remove.test.js"
+      }
+    },
+    {
+      "key": "scores",
+      "type": "code",
+      "title": "Лучшие результаты",
+      "file": "scores.md",
+      "starter": "scores.start.js",
+      "solution": "scores.solution.js",
+      "hints": [
+        "Отсортируйте `[9, 100, 25]` и напечатайте результат.",
+        "Без функции сравнения `sort` превращает элементы в строки.",
+        "Передайте `sort` функцию `(a, b) => b - a`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "scores.test.js"
+      }
+    },
+    {
+      "key": "total",
+      "type": "code",
+      "title": "Пустая корзина",
+      "file": "total.md",
+      "starter": "total.start.js",
+      "solution": "total.solution.js",
+      "hints": [
+        "Сообщение называет метод. С чего он начинает складывать, если элементов нет?",
+        "Без второго аргумента `reduce` берёт начальным значением первый элемент.",
+        "Передайте `reduce` начальное значение."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "total.test.js"
+      }
+    }
+  ]
+}

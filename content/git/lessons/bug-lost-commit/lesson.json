@@ -1,0 +1,67 @@
+{
+  "title": "Найди ошибку: коммит пропал",
+  "summary": "Находим в reflog, где был HEAD, и возвращаем потерянную работу.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "reflog-trail",
+      "type": "theory",
+      "title": "Приём: пройдите по следам HEAD",
+      "file": "reflog-trail.md"
+    },
+    {
+      "key": "reset",
+      "type": "code",
+      "title": "Слишком глубокий reset",
+      "file": "reset.md",
+      "starter": "reset.start.sh",
+      "solution": "reset.solution.sh",
+      "hints": [
+        "Посмотрите `git reflog`: где был `HEAD` перед reset?",
+        "Нужна запись, которая стоит сразу под строкой с `reset`.",
+        "Верните ветку на эту запись командой `git reset --hard`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "reset.setup.sh",
+        "verify": "reset.verify.json"
+      }
+    },
+    {
+      "key": "deleted",
+      "type": "code",
+      "title": "Удалённая ветка",
+      "file": "deleted.md",
+      "starter": "deleted.start.sh",
+      "solution": "deleted.solution.sh",
+      "hints": [
+        "Reflog помнит и те коммиты, что были сделаны в удалённой ветке.",
+        "Найдите запись `commit: Записать идею`.",
+        "`git branch idea <хеш из этой записи>`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "deleted.setup.sh",
+        "verify": "deleted.verify.json"
+      }
+    },
+    {
+      "key": "detached",
+      "type": "code",
+      "title": "Коммит без ветки",
+      "file": "detached.md",
+      "starter": "detached.start.sh",
+      "solution": "detached.solution.sh",
+      "hints": [
+        "Где в reflog запись о коммите, сделанном без ветки?",
+        "Найдя хеш, посмотрите на коммит через `git show`.",
+        "Перенесите этот один коммит на `main` командой `git cherry-pick`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "detached.setup.sh",
+        "verify": "detached.verify.json"
+      }
+    }
+  ]
+}

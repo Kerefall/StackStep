@@ -91,7 +91,8 @@
         "stash-basics",
         "stash-manage",
         "git-reflog",
-        "practice-undo"
+        "practice-undo",
+        "bug-wrong-branch"
       ]
     },
     {
@@ -176,7 +177,8 @@
         "force-push",
         "filter-history",
         "leaked-secret",
-        "practice-clean-history"
+        "practice-clean-history",
+        "bug-lost-commit"
       ]
     },
     {
@@ -211,7 +213,8 @@
         "git-worktree",
         "git-patch",
         "git-attributes",
-        "git-lfs"
+        "git-lfs",
+        "bug-bad-merge"
       ]
     },
     {

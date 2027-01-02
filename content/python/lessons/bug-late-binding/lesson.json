@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: все функции запомнили одно число",
+  "summary": "Сокращаем пример и разбираемся с замыканиями и обёртками.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "shrink",
+      "type": "theory",
+      "title": "Приём: сократите пример",
+      "file": "shrink.md"
+    },
+    {
+      "key": "multipliers",
+      "type": "code",
+      "title": "Все умножают на одно",
+      "file": "multipliers.md",
+      "starter": "multipliers.start.py",
+      "solution": "multipliers.solution.py",
+      "hints": [
+        "Оставьте два множителя и вызовите обе функции с `x = 1`.",
+        "`lambda` читает `factor`, когда её вызывают, а цикл уже закончился.",
+        "Зафиксируйте значение: `lambda x, factor=factor: ...`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "multipliers.test.py"
+      }
+    },
+    {
+      "key": "wrapper",
+      "type": "code",
+      "title": "Декоратор съедает ответ",
+      "file": "wrapper.md",
+      "starter": "wrapper.start.py",
+      "solution": "wrapper.solution.py",
+      "hints": [
+        "Что возвращает `wrapper`, если в нём нет `return`?",
+        "Исходная функция вызывается, но её результат некуда деть.",
+        "Верните результат вызова из `wrapper`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "wrapper.test.py"
+      }
+    },
+    {
+      "key": "once",
+      "type": "code",
+      "title": "Выполнить только раз",
+      "file": "once.md",
+      "starter": "once.start.py",
+      "solution": "once.solution.py",
+      "hints": [
+        "Сократите обёртку до одного счётчика, который она меняет.",
+        "Присваивание внутри `wrapper` делает имя локальным для неё.",
+        "Объявите `nonlocal result, called` в начале `wrapper`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "once.test.py"
+      }
+    }
+  ]
+}

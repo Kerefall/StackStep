@@ -81,7 +81,8 @@
         "while-loop",
         "iterate-string",
         "break-continue",
-        "loops-practice"
+        "loops-practice",
+        "bug-loop-bounds"
       ]
     },
     {
@@ -121,7 +122,8 @@
         "comma-ok",
         "iterate-map",
         "count-group",
-        "maps-practice"
+        "maps-practice",
+        "bug-nil-map"
       ]
     },
     {
@@ -161,7 +163,8 @@
         "errors-as",
         "panic-recover",
         "stack-trace",
-        "errors-practice"
+        "errors-practice",
+        "bug-lost-error"
       ]
     },
     {
@@ -249,7 +252,8 @@
         "worker-pool",
         "pipeline",
         "fan-in-out",
-        "concurrency-practice"
+        "concurrency-practice",
+        "bug-deadlock"
       ]
     },
     {

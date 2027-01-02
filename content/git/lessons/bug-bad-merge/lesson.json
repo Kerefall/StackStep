@@ -1,0 +1,67 @@
+{
+  "title": "Найди ошибку: слияние всё сломало",
+  "summary": "Ищем коммит, после которого стало плохо, и исправляем последствия слияния.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "bisect-history",
+      "type": "theory",
+      "title": "Приём: делите историю пополам",
+      "file": "bisect-history.md"
+    },
+    {
+      "key": "markers",
+      "type": "code",
+      "title": "Маркеры в коммите",
+      "file": "markers.md",
+      "starter": "markers.start.sh",
+      "solution": "markers.solution.sh",
+      "hints": [
+        "Посмотрите файл и разберите, где чья часть.",
+        "Маркеры — обычные строки файла, их надо удалить вместе с лишней ценой.",
+        "Перезапишите файл, добавьте его и сделайте новый коммит."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "markers.setup.sh",
+        "verify": "markers.verify.json"
+      }
+    },
+    {
+      "key": "lost-line",
+      "type": "code",
+      "title": "Пирог исчез",
+      "file": "lost-line.md",
+      "starter": "lost-line.start.sh",
+      "solution": "lost-line.solution.sh",
+      "hints": [
+        "Сравните результат слияния со вторым родителем: `git diff HEAD^2 HEAD`.",
+        "Содержимое из ветки можно посмотреть командой `git show bakery:menu.txt`.",
+        "Допишите пропавшую строку в файл и закоммитьте."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "lost-line.setup.sh",
+        "verify": "lost-line.verify.json"
+      }
+    },
+    {
+      "key": "revert",
+      "type": "code",
+      "title": "Доставка стала бесплатной",
+      "file": "revert.md",
+      "starter": "revert.start.sh",
+      "solution": "revert.solution.sh",
+      "hints": [
+        "Начните с `git log --oneline --graph` или `git bisect`, проверяя `cat delivery.txt`.",
+        "Акция пришла в `main` через merge-коммит.",
+        "Отмените его: `git revert -m 1 <хеш слияния>`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "revert.setup.sh",
+        "verify": "revert.verify.json"
+      }
+    }
+  ]
+}

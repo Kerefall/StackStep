@@ -1,0 +1,67 @@
+{
+  "title": "Найди ошибку: соединение теряет и задваивает строки",
+  "summary": "Разбираем запрос по частям и следим за числом строк после каждого соединения.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "by-parts",
+      "type": "theory",
+      "title": "Приём: собирайте запрос по частям",
+      "file": "by-parts.md"
+    },
+    {
+      "key": "spring",
+      "type": "code",
+      "title": "Клиенты без весенних заказов",
+      "file": "spring.md",
+      "starter": "spring.start.sql",
+      "solution": "spring.solution.sql",
+      "hints": [
+        "Уберите `WHERE` и посчитайте строки. Потом верните.",
+        "Что лежит в `o.promo_code` у клиента без заказов и проходит ли он условие?",
+        "Перенесите условие на промокод в `ON`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "never",
+      "type": "code",
+      "title": "Один заказ там, где ни одного",
+      "file": "never.md",
+      "starter": "never.start.sql",
+      "solution": "never.solution.sql",
+      "hints": [
+        "Выведите `SELECT *` для такого товара после соединения.",
+        "Левое соединение оставляет одну строку с пустой правой частью.",
+        "Считайте столбец из правой таблицы."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "stock",
+      "type": "code",
+      "title": "Склад вырос вдвое",
+      "file": "stock.md",
+      "starter": "stock.start.sql",
+      "solution": "stock.solution.sql",
+      "hints": [
+        "Посмотрите на все строки соединения для товара 1.",
+        "`stock` повторяется столько раз, сколько раз товар заказывали.",
+        "Сначала сложите продажи по товарам в подзапросе внутри `JOIN`, потом соединяйте."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

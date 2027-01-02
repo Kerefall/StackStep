@@ -1,0 +1,107 @@
+{
+  "title": "Найди ошибку: список меняется во время обхода",
+  "summary": "Читаем сообщение об исключении и разбираемся с изменением коллекций.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "read-exception",
+      "type": "theory",
+      "title": "Приём: прочитайте сообщение об исключении",
+      "file": "read-exception.md"
+    },
+    {
+      "key": "remove",
+      "type": "code",
+      "title": "Вычеркнуть отменённое",
+      "file": "remove.md",
+      "starter": "remove.start.cs",
+      "solution": "remove.solution.cs",
+      "hints": [
+        "В какой строке замечена ошибка и какая строка меняет список?",
+        "`foreach` не позволяет менять коллекцию, по которой идёт.",
+        "Обходите копию `tasks.ToList()` или удалите всё одним вызовом `RemoveAll`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "одно отменённое",
+            "stdin": "суп -кино спорт\n",
+            "expected": "суп спорт\n"
+          },
+          {
+            "name": "два подряд",
+            "stdin": "-а -б в\n",
+            "expected": "в\n"
+          },
+          {
+            "name": "нечего убирать",
+            "stdin": "суп спорт\n",
+            "expected": "суп спорт\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "negative",
+      "type": "code",
+      "title": "Отрицательные остаются",
+      "file": "negative.md",
+      "starter": "negative.start.cs",
+      "solution": "negative.solution.cs",
+      "hints": [
+        "Напечатайте `i` и весь список на каждом шаге.",
+        "После `RemoveAt` следующий элемент занимает номер `i`, а цикл уже идёт к `i + 1`.",
+        "Идите с конца списка к началу."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "два подряд",
+            "stdin": "5 -1 -2 7\n",
+            "expected": "5 7\n"
+          },
+          {
+            "name": "все отрицательные",
+            "stdin": "-1 -2 -3\n",
+            "expected": "\n"
+          },
+          {
+            "name": "без отрицательных",
+            "stdin": "1 2\n",
+            "expected": "1 2\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "counts",
+      "type": "code",
+      "title": "Первое слово",
+      "file": "counts.md",
+      "starter": "counts.start.cs",
+      "solution": "counts.solution.cs",
+      "hints": [
+        "Что должно прибавить `++`, если слова в словаре ещё нет?",
+        "Чтение отсутствующего ключа по `counts[word]` бросает исключение.",
+        "Возьмите значение через `GetValueOrDefault` и прибавьте единицу."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "повторы",
+            "stdin": "кот пёс кот\n",
+            "expected": "кот: 2\nпёс: 1\n"
+          },
+          {
+            "name": "одно слово",
+            "stdin": "да\n",
+            "expected": "да: 1\n"
+          }
+        ]
+      }
+    }
+  ]
+}

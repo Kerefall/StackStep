@@ -1,0 +1,8 @@
+[
+  {"type": "file", "path": "delivery.txt", "in": "HEAD", "content": "доставка 300", "name": "Доставка снова стоит 300"},
+  {"type": "log", "subjects": ["Добавить адрес", "Добавить часы работы", "Слить ветку sale"], "contains": true, "name": "История не переписана"},
+  {"type": "file", "path": "address.txt", "in": "HEAD", "name": "Адрес на месте"},
+  {"type": "file", "path": "hours.txt", "in": "HEAD", "name": "Часы работы на месте"},
+  {"type": "operation", "is": "none", "name": "Поиск и отмена завершены"},
+  {"type": "status", "clean": true, "name": "Рабочая папка чистая"}
+]

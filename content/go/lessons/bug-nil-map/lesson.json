@@ -1,0 +1,136 @@
+{
+  "title": "Найди ошибку: запись в отображение роняет программу",
+  "summary": "Читаем сообщение о панике и разбираемся с пустыми отображениями.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "panic-message",
+      "type": "theory",
+      "title": "Приём: прочитайте сообщение о панике",
+      "file": "panic-message.md"
+    },
+    {
+      "key": "visits",
+      "type": "code",
+      "title": "Счётчик посещений",
+      "file": "visits.md",
+      "starter": "visits.start.go",
+      "solution": "visits.solution.go",
+      "hints": [
+        "Прочитайте первую строку паники: что такое `nil map`?",
+        "Объявление через `var` не создаёт само отображение. Читать из него можно, писать нельзя.",
+        "Создайте отображение с помощью `make` или литерала `map[string]int{}`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "две записи anna",
+            "stdin": "3\nanna boris anna\n",
+            "expected": "2\n"
+          },
+          {
+            "name": "anna нет",
+            "stdin": "1\nboris\n",
+            "expected": "0\n"
+          },
+          {
+            "name": "пустой список",
+            "stdin": "0\n",
+            "expected": "0\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "where",
+      "type": "quiz",
+      "title": "Где причина?",
+      "question": "\nПочему чтение `visits[\"anna\"]` из отображения `nil` не вызывает панику, а запись вызывает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Чтение само создаёт отображение перед поиском",
+          "correct": false,
+          "explanation": "Чтение ничего не создаёт и не меняет отображение."
+        },
+        {
+          "text": "Чтение даёт нулевое значение, а писать некуда",
+          "correct": true,
+          "explanation": "Таблицы внутри ещё нет: прочитать «ничего» можно, а сохранить значение негде."
+        },
+        {
+          "text": "Компилятор заранее удаляет такое чтение из кода",
+          "correct": false,
+          "explanation": "Код выполняется как написан и получает нулевое значение."
+        }
+      ]
+    },
+    {
+      "key": "weather",
+      "type": "code",
+      "title": "Ноль градусов",
+      "file": "weather.md",
+      "starter": "weather.start.go",
+      "solution": "weather.solution.go",
+      "hints": [
+        "Чем температура в Перми отличается от остальных?",
+        "Отображение возвращает 0 и для незнакомого ключа, и для настоящего нуля. Как различить эти случаи?",
+        "Используйте вторую форму чтения: `t, ok := temps[city]`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "ноль градусов",
+            "stdin": "Пермь\n",
+            "expected": "0\n"
+          },
+          {
+            "name": "мороз",
+            "stdin": "Омск\n",
+            "expected": "-18\n"
+          },
+          {
+            "name": "незнакомый город",
+            "stdin": "Тула\n",
+            "expected": "нет данных\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "groups",
+      "type": "code",
+      "title": "Оценки по группам",
+      "file": "groups.md",
+      "starter": "groups.start.go",
+      "solution": "groups.solution.go",
+      "hints": [
+        "Какое отображение создал `make`, а какое нет?",
+        "Значение внешнего отображения — тоже отображение, и для новой группы оно равно `nil`.",
+        "Перед записью проверьте `groups[group] == nil` и создайте внутреннее отображение."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "две группы",
+            "stdin": "3\nA anna 5\nB boris 4\nA vera 3\nA anna\n",
+            "expected": "5\n"
+          },
+          {
+            "name": "вторая запись в группе",
+            "stdin": "2\nA anna 5\nA vera 3\nA vera\n",
+            "expected": "3\n"
+          },
+          {
+            "name": "нет такого имени",
+            "stdin": "1\nA anna 5\nB boris\n",
+            "expected": "0\n"
+          }
+        ]
+      }
+    }
+  ]
+}

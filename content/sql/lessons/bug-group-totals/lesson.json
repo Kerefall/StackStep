@@ -1,0 +1,67 @@
+{
+  "title": "Найди ошибку: итоги по группам неверны",
+  "summary": "Смотрим на строки до группировки и сверяем с ними итог.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "before-group",
+      "type": "theory",
+      "title": "Приём: посмотрите на строки до группировки",
+      "file": "before-group.md"
+    },
+    {
+      "key": "promo",
+      "type": "code",
+      "title": "Заказы с промокодом",
+      "file": "promo.md",
+      "starter": "promo.start.sql",
+      "solution": "promo.solution.sql",
+      "hints": [
+        "Выведите строки одного статуса и посмотрите на `promo_code`.",
+        "Что именно считает `COUNT(*)`?",
+        "`COUNT(столбец)` пропускает `NULL`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "avg-salary",
+      "type": "code",
+      "title": "Средняя зарплата отдела",
+      "file": "avg-salary.md",
+      "starter": "avg-salary.start.sql",
+      "solution": "avg-salary.solution.sql",
+      "hints": [
+        "Выпишите зарплаты склада и поделите их сумму на количество сами.",
+        "Оба числа целые. Каким получается частное?",
+        "Используйте `AVG` или умножьте сумму на `1.0` перед делением."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "repeat",
+      "type": "code",
+      "title": "Постоянные покупатели",
+      "file": "repeat.md",
+      "starter": "repeat.start.sql",
+      "solution": "repeat.solution.sql",
+      "hints": [
+        "Выведите все заказы клиента 3 и посмотрите на статусы.",
+        "Отбирать нужно строки до того, как они попадут в группы.",
+        "Добавьте условие `WHERE` перед `GROUP BY`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

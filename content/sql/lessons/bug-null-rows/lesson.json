@@ -1,0 +1,67 @@
+{
+  "title": "Найди ошибку: строки с NULL пропадают",
+  "summary": "Сверяем число строк и находим, куда делись записи с пустыми значениями.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "count-rows",
+      "type": "theory",
+      "title": "Приём: посчитайте строки по частям",
+      "file": "count-rows.md"
+    },
+    {
+      "key": "not-moscow",
+      "type": "code",
+      "title": "Все, кто не из Москвы",
+      "file": "not-moscow.md",
+      "starter": "not-moscow.start.sql",
+      "solution": "not-moscow.solution.sql",
+      "hints": [
+        "Посчитайте всех клиентов, москвичей и результат запроса. Сходится ли сумма?",
+        "Что даёт сравнение `NULL <> 'Москва'`?",
+        "Добавьте второе условие с `IS NULL` через `OR`."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "not-delivered",
+      "type": "code",
+      "title": "Ещё не доставлены",
+      "file": "not-delivered.md",
+      "starter": "not-delivered.start.sql",
+      "solution": "not-delivered.solution.sql",
+      "hints": [
+        "Выведите `delivered_at` для всех заказов без условия.",
+        "Может ли что-нибудь **равняться** `NULL`?",
+        "Для пустых значений есть отдельный оператор."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    },
+    {
+      "key": "not-in",
+      "type": "code",
+      "title": "Пустой ответ без причины",
+      "file": "not-in.md",
+      "starter": "not-in.start.sql",
+      "solution": "not-in.solution.sql",
+      "hints": [
+        "Уберите `NOT` и посмотрите, что вернётся. А с `NOT` — почему ничего?",
+        "`NOT IN` означает «не равно каждому из списка». Что даёт сравнение с `NULL`?",
+        "Уберите `NULL` из списка: строки без категории и так не пройдут условие."
+      ],
+      "check": {
+        "kind": "sql",
+        "setup": "../../shared/shop.sql",
+        "ordered": true
+      }
+    }
+  ]
+}

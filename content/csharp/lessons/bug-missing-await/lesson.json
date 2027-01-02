@@ -1,0 +1,91 @@
+{
+  "title": "Найди ошибку: итог готов раньше работы",
+  "summary": "Расставляем метки и смотрим, в каком порядке выполняется асинхронный код.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "order",
+      "type": "theory",
+      "title": "Приём: расставьте метки порядка",
+      "file": "order.md"
+    },
+    {
+      "key": "coffee",
+      "type": "code",
+      "title": "Завтрак без кофе",
+      "file": "coffee.md",
+      "starter": "coffee.start.cs",
+      "solution": "coffee.solution.cs",
+      "hints": [
+        "Какая из двух строк должна быть раньше и какая на самом деле раньше?",
+        "Вызов `Brew()` возвращает задачу, а программа идёт дальше.",
+        "Дождитесь задачу в месте вызова."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "порядок строк",
+            "expected": "Начинаем\nКофе сварен\nЗавтрак готов\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "total",
+      "type": "code",
+      "title": "Итого ноль",
+      "file": "total.md",
+      "starter": "total.start.cs",
+      "solution": "total.solution.cs",
+      "hints": [
+        "Поставьте метку после `total +=`. Когда она печатается?",
+        "`ForEach` не ждёт асинхронную лямбду: она превращается в `async void`.",
+        "Замените `ForEach` на цикл `foreach` с `await` внутри."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "две цены",
+            "stdin": "1 2\n",
+            "expected": "Итого: 270\n"
+          },
+          {
+            "name": "одна цена",
+            "stdin": "10\n",
+            "expected": "Итого: 900\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "booking",
+      "type": "code",
+      "title": "Бронь без мест",
+      "file": "booking.md",
+      "starter": "booking.start.cs",
+      "solution": "booking.solution.cs",
+      "hints": [
+        "Доходит ли выполнение до `catch`?",
+        "Исключение из асинхронного метода хранится в задаче, пока её не дождутся.",
+        "Напишите `await` перед `Book(free)`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "мест нет",
+            "stdin": "0\n",
+            "expected": "Мест нет\n"
+          },
+          {
+            "name": "места есть",
+            "stdin": "3\n",
+            "expected": "Забронировано\n"
+          }
+        ]
+      }
+    }
+  ]
+}

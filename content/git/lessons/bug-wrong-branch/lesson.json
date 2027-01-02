@@ -1,0 +1,67 @@
+{
+  "title": "Найди ошибку: коммит попал не в ту ветку",
+  "summary": "Смотрим на граф веток и переносим работу туда, где она должна быть.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "read-graph",
+      "type": "theory",
+      "title": "Приём: посмотрите на граф",
+      "file": "read-graph.md"
+    },
+    {
+      "key": "new-branch",
+      "type": "code",
+      "title": "Форма в main",
+      "file": "new-branch.md",
+      "starter": "new-branch.start.sh",
+      "solution": "new-branch.solution.sh",
+      "hints": [
+        "Сначала сделайте так, чтобы на коммит указывала ещё одна метка.",
+        "`git branch order-form` создаёт ветку на текущем коммите и не переключает на неё.",
+        "Затем верните `main` на коммит назад: `git reset --hard HEAD~1`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "new-branch.setup.sh",
+        "verify": "new-branch.verify.json"
+      }
+    },
+    {
+      "key": "old-branch",
+      "type": "code",
+      "title": "Ветка уже есть",
+      "file": "old-branch.md",
+      "starter": "old-branch.start.sh",
+      "solution": "old-branch.solution.sh",
+      "hints": [
+        "Как передвинуть `delivery` вперёд, не создавая новых коммитов?",
+        "На ветке `delivery` выполните `git merge main` — это перемотка.",
+        "Потом вернитесь на `main` и отступите на один коммит."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "old-branch.setup.sh",
+        "verify": "old-branch.verify.json"
+      }
+    },
+    {
+      "key": "uncommitted",
+      "type": "code",
+      "title": "Ещё не закоммичено",
+      "file": "uncommitted.md",
+      "starter": "uncommitted.start.sh",
+      "solution": "uncommitted.solution.sh",
+      "hints": [
+        "Незакоммиченная правка не принадлежит ни одной ветке.",
+        "Переключитесь на `menu`: изменение переедет вместе с вами. Если Git откажет, поможет `git stash`.",
+        "На `menu` добавьте файл и сделайте коммит."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "uncommitted.setup.sh",
+        "verify": "uncommitted.verify.json"
+      }
+    }
+  ]
+}

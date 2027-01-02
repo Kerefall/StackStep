@@ -1,0 +1,6 @@
+[
+  {"type": "conflict-free", "name": "Маркеров конфликта не осталось"},
+  {"type": "file", "path": "prices.txt", "in": "HEAD", "content": "кофе 220", "name": "В коммите новая цена"},
+  {"type": "ancestor", "ancestor": "autumn", "name": "Слияние сохранено"},
+  {"type": "status", "clean": true, "name": "Рабочая папка чистая"}
+]

@@ -1,0 +1,64 @@
+{
+  "title": "Найди ошибку: результат читают раньше, чем он готов",
+  "summary": "Расставляем метки и смотрим, в каком порядке выполняется асинхронный код.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "order",
+      "type": "theory",
+      "title": "Приём: расставьте метки порядка",
+      "file": "order.md"
+    },
+    {
+      "key": "greeting",
+      "type": "code",
+      "title": "Привет, undefined",
+      "file": "greeting.md",
+      "starter": "greeting.start.js",
+      "solution": "greeting.solution.js",
+      "hints": [
+        "Напечатайте `user` сразу после получения.",
+        "У обещания нет поля `name`.",
+        "Дождитесь результата через `await`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "greeting.test.js"
+      }
+    },
+    {
+      "key": "send",
+      "type": "code",
+      "title": "Пустой отчёт",
+      "file": "send.md",
+      "starter": "send.start.js",
+      "solution": "send.solution.js",
+      "hints": [
+        "Поставьте метки перед `return` и после `send`. Что раньше?",
+        "`forEach` не ждёт обещания, которые возвращает его функция.",
+        "Замените `forEach` на цикл `for…of`: внутри него `await` останавливает всю функцию."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "send.test.js"
+      }
+    },
+    {
+      "key": "settings",
+      "type": "code",
+      "title": "Неуловимая ошибка",
+      "file": "settings.md",
+      "starter": "settings.start.js",
+      "solution": "settings.solution.js",
+      "hints": [
+        "Поставьте метку внутри `catch`. Печатается ли она?",
+        "`load()` не бросает ошибку сразу: она возвращает обещание, которое отклонится позже, уже вне `try`.",
+        "Внутри `try` напишите `return await`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "settings.test.js"
+      }
+    }
+  ]
+}
