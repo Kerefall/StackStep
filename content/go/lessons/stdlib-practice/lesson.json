@@ -1,0 +1,24 @@
+{
+  "title": "Практика: разбор журнала",
+  "summary": "Чтение потока, время, подсчёт и JSON в одной задаче.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "log-report",
+      "type": "code",
+      "title": "Отчёт по журналу",
+      "file": "log-report.md",
+      "starter": "log-report.start.go",
+      "solution": "log-report.solution.go",
+      "hints": [
+        "Читайте `r` сканером и пропускайте неподходящие строки через `continue`.",
+        "Запомните время первой верной строки, а последнее обновляйте на каждой.",
+        "Структура с тегами `total`, `errors`, `span` и `json.Marshal` дадут нужный текст. `last.Sub(first).String()` для нуля вернёт `0s`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "log-report.test.go"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Рекурсия: функция вызывает себя",
+  "summary": "Научитесь сводить задачу к такой же, но меньшей.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "recursive-call",
+      "type": "theory",
+      "title": "Два обязательных условия",
+      "file": "recursive-call.md"
+    },
+    {
+      "key": "no-base",
+      "type": "quiz",
+      "title": "Нет остановки",
+      "question": "Что будет при вызове `f(3)`, если функция такая?\n\n```text\ndef f(n):\n    return n + f(n - 1)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`6`",
+          "correct": false,
+          "explanation": "Сложение остановилось бы на нуле только при проверке `if n == 0`."
+        },
+        {
+          "text": "`RecursionError`",
+          "correct": true,
+          "explanation": "Базового случая нет: `n` уйдёт в минус, вызовы будут копиться до предела."
+        },
+        {
+          "text": "Программа зависнет навсегда",
+          "correct": false,
+          "explanation": "Python ограничивает глубину вызовов и сообщит об ошибке."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Вернуть ноль здесь некому."
+        }
+      ]
+    },
+    {
+      "key": "digits-sum-rec",
+      "type": "code",
+      "title": "Сумма цифр рекурсией",
+      "file": "digits-sum-rec.md",
+      "starter": "digits-sum-rec.start.py",
+      "solution": "digits-sum-rec.solution.py",
+      "hints": [
+        "Базовый случай: у однозначного числа сумма цифр — оно само.",
+        "Иначе: последняя цифра плюс сумма цифр числа `n // 10`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "digits-sum-rec.test.py"
+      }
+    }
+  ]
+}

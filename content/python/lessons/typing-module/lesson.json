@@ -1,0 +1,64 @@
+{
+  "title": "Модуль typing: точные типы",
+  "summary": "Научитесь описывать набор допустимых значений, словари и «любой объект с методом».",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "literal-protocol",
+      "type": "theory",
+      "title": "Literal, TypedDict, Protocol",
+      "file": "literal-protocol.md"
+    },
+    {
+      "key": "generics",
+      "type": "theory",
+      "title": "Обобщённые функции",
+      "file": "generics.md"
+    },
+    {
+      "key": "protocol-vs-abc",
+      "type": "quiz",
+      "title": "Чужой класс",
+      "question": "Функции нужен объект с методом `send`. Подходящий класс находится в чужой библиотеке, изменить его нельзя. Чем описать тип параметра?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Literal[\"send\"]`",
+          "correct": false,
+          "explanation": "Это тип строки `\"send\"`, а не объекта с методом."
+        },
+        {
+          "text": "`Protocol` с методом `send`",
+          "correct": true,
+          "explanation": "Класс подойдёт сам, наследовать протокол ему не нужно."
+        },
+        {
+          "text": "Абстрактным классом `ABC`",
+          "correct": false,
+          "explanation": "Чужой класс его не наследует, проверка типов вызов отклонит."
+        },
+        {
+          "text": "`Any`",
+          "correct": false,
+          "explanation": "Примет что угодно, в том числе объект без `send`."
+        }
+      ]
+    },
+    {
+      "key": "status-literal",
+      "type": "code",
+      "title": "Проверка статуса",
+      "file": "status-literal.md",
+      "starter": "status-literal.start.py",
+      "solution": "status-literal.solution.py",
+      "hints": [
+        "`get_args(Status)` вернёт кортеж `(\"new\", \"paid\", \"sent\")`.",
+        "Номер значения в кортеже даёт метод `index`, следующий статус стоит на единицу дальше."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "status-literal.test.py"
+      }
+    }
+  ]
+}

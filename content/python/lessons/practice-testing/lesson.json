@@ -1,0 +1,68 @@
+{
+  "title": "Практика: находим ошибки тестами",
+  "summary": "Напишете проверки и исправите код, который их не проходит.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "fix-by-tests",
+      "type": "code",
+      "title": "Исправьте по тестам",
+      "file": "fix-by-tests.md",
+      "starter": "fix-by-tests.start.py",
+      "solution": "fix-by-tests.solution.py",
+      "hints": [
+        "Первая страница начинается с индекса 0. Какой формулой его получить из `page = 1`?",
+        "Срез за границами списка сам даёт пустой список."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fix-by-tests.test.py"
+      }
+    },
+    {
+      "key": "mutation",
+      "type": "code",
+      "title": "Тест, который ничего не пропустит",
+      "file": "mutation.md",
+      "starter": "mutation.start.py",
+      "solution": "mutation.solution.py",
+      "hints": [
+        "Проверьте ровно 3000 и 2999 без карты участника.",
+        "Отличить `and` от `or` поможет случай, когда верно только одно условие."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mutation.test.py"
+      }
+    },
+    {
+      "key": "test-tools",
+      "type": "quiz",
+      "title": "Подберите инструмент",
+      "question": "Нужно быстро проверить десять вариантов входных данных одной функции в проекте, где разрешены сторонние пакеты. Что удобнее?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`doctest` с десятью примерами",
+          "correct": false,
+          "explanation": "Описание функции утонет в проверках."
+        },
+        {
+          "text": "`tox`",
+          "correct": false,
+          "explanation": "Он запускает проверки в окружениях, а не описывает их."
+        },
+        {
+          "text": "`pytest` с `parametrize`",
+          "correct": true,
+          "explanation": "Таблица случаев, и каждый виден в отчёте отдельно."
+        },
+        {
+          "text": "Десять классов `unittest.TestCase`",
+          "correct": false,
+          "explanation": "Сработает, но кода будет в несколько раз больше."
+        }
+      ]
+    }
+  ]
+}

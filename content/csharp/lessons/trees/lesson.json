@@ -34,19 +34,19 @@
       ]
     },
     {
-      "key": "bst",
+      "key": "search-tree",
       "type": "code",
       "title": "Дерево поиска",
-      "file": "bst.md",
-      "starter": "bst.start.cs",
-      "solution": "bst.solution.cs",
+      "file": "search-tree.md",
+      "starter": "search-tree.start.cs",
+      "solution": "search-tree.solution.cs",
       "hints": [
         "В `Add` спускайтесь от корня: меньше — влево, больше — вправо, пока не найдёте пустое место.",
         "Обход: перебрать `Walk(node.Left)` с `yield return`, затем само значение, затем `Walk(node.Right)`."
       ],
       "check": {
         "kind": "harness",
-        "file": "bst.test.cs"
+        "file": "search-tree.test.cs"
       }
     }
   ]

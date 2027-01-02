@@ -1,0 +1,58 @@
+{
+  "title": "Очередь: первым пришёл, первым ушёл",
+  "summary": "Научитесь пользоваться deque для очередей и скользящих окон.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "deque",
+      "type": "theory",
+      "title": "Двусторонняя очередь",
+      "file": "deque.md"
+    },
+    {
+      "key": "why-deque",
+      "type": "quiz",
+      "title": "Почему не список",
+      "question": "Почему для очереди из 100 000 заявок лучше взять `deque`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`deque` сортирует заявки",
+          "correct": false,
+          "explanation": "Порядок остаётся порядком добавления."
+        },
+        {
+          "text": "Список не может хранить столько элементов",
+          "correct": false,
+          "explanation": "Может, вопрос только в цене операций."
+        },
+        {
+          "text": "`popleft()` не сдвигает остальные элементы",
+          "correct": true,
+          "explanation": "У списка `pop(0)` каждый раз сдвигает весь хвост."
+        },
+        {
+          "text": "В `deque` быстрее доступ по номеру",
+          "correct": false,
+          "explanation": "Наоборот, к середине `deque` обращается медленнее списка."
+        }
+      ]
+    },
+    {
+      "key": "moving-average",
+      "type": "code",
+      "title": "Скользящее среднее",
+      "file": "moving-average.md",
+      "starter": "moving-average.start.py",
+      "solution": "moving-average.solution.py",
+      "hints": [
+        "Сейчас хранятся все измерения, а нужны только последние.",
+        "`deque(maxlen=size)` сам вытеснит старые."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "moving-average.test.py"
+      }
+    }
+  ]
+}

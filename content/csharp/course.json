@@ -1,0 +1,89 @@
+{
+  "slug": "csharp",
+  "title": "C# и ASP.NET Core",
+  "description": "От первой строки на C# до веб-сервиса на ASP.NET Core. Первая часть учит языку короткими уроками с задачами прямо в браузере. Вторая разбирает веб-разработку на .NET: API, базы данных, кэш, тесты, очереди сообщений и выпуск. Опыт программирования не нужен.",
+  "language": "csharp",
+  "level": "С нуля до уверенного среднего",
+  "modules": [
+    {
+      "slug": "start",
+      "title": "Первые шаги",
+      "lessons": ["first-program", "compile-errors", "variables", "interpolation", "read-input", "practice-start"]
+    },
+    {
+      "slug": "numbers-conditions",
+      "title": "Числа и условия",
+      "lessons": ["arithmetic", "decimals", "number-limits", "if-else", "logic", "switch-ternary", "practice-conditions"]
+    },
+    {
+      "slug": "loops",
+      "title": "Циклы",
+      "lessons": ["while-loop", "for-loop", "accumulate", "break-continue", "practice-loops"]
+    },
+    {
+      "slug": "methods",
+      "title": "Методы",
+      "lessons": ["first-method", "return-value", "default-params", "out-params", "recursion", "practice-methods"]
+    },
+    {
+      "slug": "strings",
+      "title": "Работа с текстом",
+      "lessons": ["string-chars", "string-methods", "split-join", "string-builder", "string-compare", "practice-strings"]
+    },
+    {
+      "slug": "collections",
+      "title": "Коллекции",
+      "lessons": ["arrays", "lists", "dictionary", "counting", "sets", "queue-stack", "grid", "practice-collections"]
+    },
+    {
+      "slug": "classes",
+      "title": "Классы",
+      "lessons": ["class-objects", "constructors", "properties", "encapsulation", "static-tostring", "practice-classes"]
+    },
+    {
+      "slug": "types",
+      "title": "Виды типов",
+      "lessons": ["value-reference", "enums", "tuples", "records", "structs", "practice-types"]
+    },
+    {
+      "slug": "oop",
+      "title": "Наследование и интерфейсы",
+      "lessons": ["inheritance", "virtual-override", "abstract", "interfaces", "type-check", "practice-oop"]
+    },
+    {
+      "slug": "errors-null",
+      "title": "Ошибки и null",
+      "lessons": ["null-basics", "null-operators", "nullable-values", "try-catch", "throw", "using-dispose", "practice-errors"]
+    },
+    {
+      "slug": "generics-delegates",
+      "title": "Обобщения и делегаты",
+      "lessons": ["generic-methods", "generic-classes", "delegates", "closures", "events", "practice-delegates"]
+    },
+    {
+      "slug": "linq",
+      "title": "LINQ",
+      "lessons": ["linq-where-select", "linq-order", "linq-aggregate", "linq-group", "linq-join", "linq-deferred", "practice-linq"]
+    },
+    {
+      "slug": "modern-csharp",
+      "title": "Современный C#",
+      "lessons": ["property-patterns", "list-patterns", "iterators", "extensions", "namespaces", "practice-modern"]
+    },
+    {
+      "slug": "async",
+      "title": "Асинхронность",
+      "lessons": ["why-async", "when-all", "async-errors", "cancellation", "async-streams", "practice-async"]
+    },
+    {
+      "slug": "algorithms",
+      "title": "Алгоритмы и структуры данных",
+      "lessons": ["big-o", "binary-search", "sorting", "linked-list", "trees", "graphs", "practice-algorithms"]
+    },
+    {
+      "slug": "projects",
+      "title": "Настоящие проекты",
+      "lessons": ["dates", "json", "dotnet-cli", "projects-nuget", "unit-tests", "design-for-tests", "final-console"]
+    }
+  ]
+}

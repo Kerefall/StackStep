@@ -1,0 +1,58 @@
+{
+  "title": "Подмена зависимостей в тестах",
+  "summary": "Научитесь проверять код, который отправляет письма и ходит в сеть.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "mock",
+      "type": "theory",
+      "title": "Объект-заглушка",
+      "file": "mock.md"
+    },
+    {
+      "key": "what-to-mock",
+      "type": "quiz",
+      "title": "Что подменить",
+      "question": "Функция `report(rows, clock)` считает сумму и ставит в заголовок текущее время. Что стоит заменить в тесте?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Функцию `sum`",
+          "correct": false,
+          "explanation": "Это часть проверяемой логики, подменять её незачем."
+        },
+        {
+          "text": "Саму `report`",
+          "correct": false,
+          "explanation": "Тогда тест проверит заглушку, а не ваш код."
+        },
+        {
+          "text": "`clock`",
+          "correct": true,
+          "explanation": "Время каждый раз разное, с заглушкой результат предсказуем."
+        },
+        {
+          "text": "Список `rows` на `Mock`",
+          "correct": false,
+          "explanation": "Данные проще передать настоящие."
+        }
+      ]
+    },
+    {
+      "key": "greeting-clock",
+      "type": "code",
+      "title": "Тест со временем",
+      "file": "greeting-clock.md",
+      "starter": "greeting-clock.start.py",
+      "solution": "greeting-clock.solution.py",
+      "hints": [
+        "Вызовите `get_hour()` один раз и сохраните результат.",
+        "Дальше обычная цепочка `if` и `elif`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "greeting-clock.test.py"
+      }
+    }
+  ]
+}

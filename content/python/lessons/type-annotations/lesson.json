@@ -1,0 +1,53 @@
+{
+  "title": "Аннотации типов",
+  "summary": "Научитесь указывать типы в функциях и поймёте, что они делают, а что нет.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "annotations",
+      "type": "theory",
+      "title": "Подсказки, а не проверки",
+      "file": "annotations.md"
+    },
+    {
+      "key": "runtime-check",
+      "type": "quiz",
+      "title": "Что произойдёт",
+      "question": "Функция объявлена как `def half(n: int) -> int: return n / 2`. Что вернёт `half(3)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`1`",
+          "correct": false,
+          "explanation": "Python не приводит результат к указанному типу."
+        },
+        {
+          "text": "Будет `TypeError`",
+          "correct": false,
+          "explanation": "Во время работы аннотации не проверяются."
+        },
+        {
+          "text": "`1.5`",
+          "correct": true,
+          "explanation": "Аннотация результата ничего не меняет, деление дало `float`. Проверяющая программа указала бы на несоответствие."
+        }
+      ]
+    },
+    {
+      "key": "annotate",
+      "type": "code",
+      "title": "Подпишите функцию",
+      "file": "annotate.md",
+      "starter": "annotate.start.py",
+      "solution": "annotate.solution.py",
+      "hints": [
+        "Тип пишут после имени через двоеточие, значение по умолчанию — после типа.",
+        "Тип результата ставят между скобкой и двоеточием: `-> str`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "annotate.test.py"
+      }
+    }
+  ]
+}

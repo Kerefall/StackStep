@@ -1,0 +1,54 @@
+{
+  "title": "Прочитать JSON",
+  "summary": "json.Unmarshal, пропущенные поля и проверка данных.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "unmarshal",
+      "type": "theory",
+      "title": "Из текста в структуру",
+      "file": "unmarshal.md"
+    },
+    {
+      "key": "missing-field",
+      "type": "quiz",
+      "title": "Поля нет",
+      "question": "В `cfg.Port` было 8080. Что там окажется после разбора `{\"host\":\"a\"}`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "0",
+          "correct": false,
+          "explanation": "`Unmarshal` не обнуляет поля, которых нет в тексте."
+        },
+        {
+          "text": "8080",
+          "correct": true,
+          "explanation": "Отсутствующее поле не трогают."
+        },
+        {
+          "text": "Вернётся ошибка",
+          "correct": false,
+          "explanation": "Обязательных полей в пакете `json` нет, проверка на вас."
+        }
+      ]
+    },
+    {
+      "key": "parse-event",
+      "type": "code",
+      "title": "Событие из очереди",
+      "file": "parse-event.md",
+      "starter": "parse-event.start.go",
+      "solution": "parse-event.solution.go",
+      "hints": [
+        "Опишите вспомогательную структуру той же формы, что и JSON: поле `User` само является структурой с полем `Name`.",
+        "Значение по умолчанию задайте до разбора: `raw.Count = 1`.",
+        "После разбора проверьте `Kind` и соберите `Event`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-event.test.go"
+      }
+    }
+  ]
+}

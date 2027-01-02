@@ -7,8 +7,8 @@ type Audit struct {
 func (a *Audit) Touch() { a.Changes++ }
 
 type Note struct {
-	Audit Audit
-	Text  string
+	Audit
+	Text string
 }
 
 func (n *Note) SetText(text string) {

@@ -1,0 +1,58 @@
+{
+  "title": "Почему программа тормозит: сложность",
+  "summary": "Научитесь оценивать, как растёт время работы вместе с данными.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "complexity",
+      "type": "theory",
+      "title": "Считаем шаги, а не секунды",
+      "file": "complexity.md"
+    },
+    {
+      "key": "hidden-loop",
+      "type": "quiz",
+      "title": "Спрятанный цикл",
+      "question": "Какова сложность фрагмента, если `a` и `b` — списки из `n` элементов?\n\n```text\nfor x in a:\n    if x in b:\n        print(x)\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "O(n²)",
+          "correct": true,
+          "explanation": "`x in b` для списка — тоже перебор, и он выполняется на каждом шаге."
+        },
+        {
+          "text": "O(n)",
+          "correct": false,
+          "explanation": "Цикл виден один, но второй спрятан в операторе `in`."
+        },
+        {
+          "text": "O(log n)",
+          "correct": false,
+          "explanation": "Половины здесь никто не отбрасывает."
+        },
+        {
+          "text": "O(1)",
+          "correct": false,
+          "explanation": "Число шагов зависит от размера списков."
+        }
+      ]
+    },
+    {
+      "key": "common-fast",
+      "type": "code",
+      "title": "Ускорить поиск общих",
+      "file": "common-fast.md",
+      "starter": "common-fast.start.py",
+      "solution": "common-fast.solution.py",
+      "hints": [
+        "Медленная часть — `x in b` для списка.",
+        "Один раз превратите `b` в множество до цикла."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "common-fast.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Практика: типы в деле",
+  "summary": "Соедините аннотации, dataclass и чистые функции.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "typed-report",
+      "type": "code",
+      "title": "Отчёт по продажам",
+      "file": "typed-report.md",
+      "starter": "typed-report.start.py",
+      "solution": "typed-report.solution.py",
+      "hints": [
+        "Сначала сложите суммы по городам в словаре.",
+        "Отсортируйте пары ключом `(-сумма, город)` и возьмите срез."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "typed-report.test.py"
+      }
+    },
+    {
+      "key": "typing-review",
+      "type": "quiz",
+      "title": "Что проверяется и когда",
+      "question": "Какие утверждения верны?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "Pydantic проверяет данные во время работы",
+          "correct": true,
+          "explanation": "Поэтому он годится для данных снаружи."
+        },
+        {
+          "text": "Python сам отклонит вызов с неверным типом",
+          "correct": false,
+          "explanation": "Аннотации интерпретатор не проверяет."
+        },
+        {
+          "text": "mypy находит несоответствия, не запуская программу",
+          "correct": true,
+          "explanation": "Это статическая проверка."
+        },
+        {
+          "text": "Аннотации обязательны во всех функциях",
+          "correct": false,
+          "explanation": "Типизация постепенная, подписывать можно частями."
+        }
+      ]
+    }
+  ]
+}

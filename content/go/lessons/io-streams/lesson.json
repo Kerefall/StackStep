@@ -1,0 +1,54 @@
+{
+  "title": "Читать и писать потоками",
+  "summary": "io.Reader, io.Writer и буферизация.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "reader-writer",
+      "type": "theory",
+      "title": "Один код для любых источников",
+      "file": "reader-writer.md"
+    },
+    {
+      "key": "flush",
+      "type": "quiz",
+      "title": "Пустой файл",
+      "question": "Программа пишет десять строк через `bufio.NewWriter(file)`, но файл остаётся пустым. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`bufio` пишет только строки длиннее 4 КБ",
+          "correct": false,
+          "explanation": "Он принимает любые данные, но накапливает их в памяти."
+        },
+        {
+          "text": "Не вызван `Flush()`",
+          "correct": true,
+          "explanation": "Данные остались в буфере и не дошли до файла."
+        },
+        {
+          "text": "Нужно писать через `fmt.Println`",
+          "correct": false,
+          "explanation": "Она печатает на экран, а не в файл."
+        }
+      ]
+    },
+    {
+      "key": "grep",
+      "type": "code",
+      "title": "Поиск строк",
+      "file": "grep.md",
+      "starter": "grep.start.go",
+      "solution": "grep.solution.go",
+      "hints": [
+        "Сканер создаётся над `r`, а не над `os.Stdin`: `bufio.NewScanner(r)`.",
+        "Печатайте через `fmt.Fprintf(w, \"%d:%s\\n\", n, in.Text())`.",
+        "В конце верните `in.Err()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "grep.test.go"
+      }
+    }
+  ]
+}

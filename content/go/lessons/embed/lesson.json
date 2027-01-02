@@ -1,0 +1,37 @@
+{
+  "title": "Вложить файлы в программу",
+  "summary": "Директива go:embed и когда она удобна.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "embed-basics",
+      "type": "theory",
+      "title": "Файлы внутри исполняемого файла",
+      "file": "embed-basics.md"
+    },
+    {
+      "key": "embed-when",
+      "type": "quiz",
+      "title": "Что вкладывать",
+      "question": "Что разумно вложить через `go:embed`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Пароль от базы данных",
+          "correct": false,
+          "explanation": "Его сможет извлечь любой, у кого есть исполняемый файл."
+        },
+        {
+          "text": "HTML-шаблоны писем",
+          "correct": true,
+          "explanation": "Они меняются вместе с кодом и нужны программе всегда."
+        },
+        {
+          "text": "Файл, который пользователь редактирует во время работы",
+          "correct": false,
+          "explanation": "Вложенное содержимое изменить нельзя."
+        }
+      ]
+    }
+  ]
+}

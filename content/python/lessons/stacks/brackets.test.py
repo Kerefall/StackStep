@@ -1,0 +1,5 @@
+test("Верно", lambda: assert_equal(balanced("a[0] + (b * {c})"), True))
+test("Перепутан порядок", lambda: assert_equal(balanced("([)]"), False))
+test("Не закрыта", lambda: assert_equal(balanced("((x)"), False))
+test("Лишняя закрывающая", lambda: assert_equal(balanced("x)"), False))
+test("Без скобок", lambda: assert_equal(balanced("текст"), True))

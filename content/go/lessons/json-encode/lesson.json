@@ -1,0 +1,53 @@
+{
+  "title": "Превратить структуру в JSON",
+  "summary": "json.Marshal и теги полей.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "marshal",
+      "type": "theory",
+      "title": "Из структуры в текст",
+      "file": "marshal.md"
+    },
+    {
+      "key": "lower-field",
+      "type": "quiz",
+      "title": "Пустой объект",
+      "question": "Тип `struct { name string; age int }` превращается в `{}`. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нужны теги `json`",
+          "correct": false,
+          "explanation": "Теги меняют имена, но доступа к закрытым полям не дают."
+        },
+        {
+          "text": "Имена полей начинаются со строчной буквы",
+          "correct": true,
+          "explanation": "Пакет `json` видит только поля с заглавной."
+        },
+        {
+          "text": "`Marshal` пропускает нулевые значения",
+          "correct": false,
+          "explanation": "Их пропускает только `omitempty`."
+        }
+      ]
+    },
+    {
+      "key": "product-json",
+      "type": "code",
+      "title": "Карточка товара",
+      "file": "product-json.md",
+      "starter": "product-json.start.go",
+      "solution": "product-json.solution.go",
+      "hints": [
+        "Менять функцию не нужно, достаточно добавить теги к полям.",
+        "Для старой цены: `json:\"old_price,omitempty\"` в обратных кавычках."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "product-json.test.go"
+      }
+    }
+  ]
+}

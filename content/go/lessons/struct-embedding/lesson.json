@@ -41,8 +41,8 @@
       "starter": "timestamps.start.go",
       "solution": "timestamps.solution.go",
       "hints": [
-        "Встроенное поле записывают одним типом, без имени: `Audit`.",
-        "После этого метод доступен напрямую: `n.Touch()`."
+        "Метод встроенного типа доступен напрямую: `n.Touch()`.",
+        "Если `n.Text == text`, выйдите из метода до изменений."
       ],
       "check": {
         "kind": "harness",

@@ -1,0 +1,59 @@
+{
+  "title": "Массив и список Python",
+  "summary": "Поймёте, как список лежит в памяти и какие операции с ним дороги.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "array-inside",
+      "type": "theory",
+      "title": "Ячейки подряд",
+      "file": "array-inside.md"
+    },
+    {
+      "key": "cheap-op",
+      "type": "quiz",
+      "title": "Дорогая операция",
+      "question": "Список содержит миллион элементов. Какая операция потребует больше всего работы?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`items.append(1)`",
+          "correct": false,
+          "explanation": "Добавление в конец в среднем стоит O(1)."
+        },
+        {
+          "text": "`items[500_000]`",
+          "correct": false,
+          "explanation": "Адрес вычисляется сразу, середина не хуже начала."
+        },
+        {
+          "text": "`items.pop(0)`",
+          "correct": true,
+          "explanation": "Почти миллион элементов сдвинется на одну позицию."
+        },
+        {
+          "text": "`items.pop()`",
+          "correct": false,
+          "explanation": "Последний элемент убирается без сдвигов."
+        }
+      ]
+    },
+    {
+      "key": "rotate",
+      "type": "code",
+      "title": "Сдвиг по кругу",
+      "file": "rotate.md",
+      "starter": "rotate.start.py",
+      "solution": "rotate.solution.py",
+      "hints": [
+        "Повторять сдвиг по одному через `insert(0, ...)` медленно. Хватит двух срезов.",
+        "Полный круг ничего не меняет, поэтому возьмите остаток `k % len(items)`.",
+        "Для пустого списка остаток посчитать нельзя, проверьте его первым."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "rotate.test.py"
+      }
+    }
+  ]
+}

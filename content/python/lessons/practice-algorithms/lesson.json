@@ -1,0 +1,56 @@
+{
+  "title": "Практика: алгоритмы",
+  "summary": "Примените рекурсию, поиск и сортировку в трёх задачах.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "folder-size",
+      "type": "code",
+      "title": "Размер папки",
+      "file": "folder-size.md",
+      "starter": "folder-size.start.py",
+      "solution": "folder-size.solution.py",
+      "hints": [
+        "Для вложенной папки вызовите ту же функцию.",
+        "Различить файл и папку поможет `isinstance(item, dict)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "folder-size.test.py"
+      }
+    },
+    {
+      "key": "merge-intervals",
+      "type": "code",
+      "title": "Объединить встречи",
+      "file": "merge-intervals.md",
+      "starter": "merge-intervals.start.py",
+      "solution": "merge-intervals.solution.py",
+      "hints": [
+        "После сортировки по началу пересекаться могут только соседние отрезки.",
+        "Если начало не больше конца последнего отрезка в ответе, продлите его.",
+        "Новый отрезок может лежать целиком внутри старого, поэтому конец берите через `max`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "merge-intervals.test.py"
+      }
+    },
+    {
+      "key": "stairs",
+      "type": "code",
+      "title": "Сколько путей по лестнице",
+      "file": "stairs.md",
+      "starter": "stairs.start.py",
+      "solution": "stairs.solution.py",
+      "hints": [
+        "Последний шаг был на одну ступень или на две. Значит, ответ — сумма двух меньших задач.",
+        "Без кеша число вызовов растёт взрывным образом. Добавьте `@cache` из `functools`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "stairs.test.py"
+      }
+    }
+  ]
+}

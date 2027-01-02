@@ -1,0 +1,58 @@
+{
+  "title": "Типы для коллекций и None",
+  "summary": "Научитесь описывать списки, словари и значения, которых может не быть.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "containers-optional",
+      "type": "theory",
+      "title": "Что внутри",
+      "file": "containers-optional.md"
+    },
+    {
+      "key": "optional-use",
+      "type": "quiz",
+      "title": "Забыли про None",
+      "question": "Функция имеет тип результата `str | None`. К чему придерётся проверка типов в строке `find(names, \"А\").upper()`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Метод `upper` возвращает новую строку",
+          "correct": false,
+          "explanation": "Это нормально, на тип не влияет."
+        },
+        {
+          "text": "В `find` передано два аргумента",
+          "correct": false,
+          "explanation": "Столько их и объявлено."
+        },
+        {
+          "text": "Ни к чему",
+          "correct": false,
+          "explanation": "Именно такие места проверка и находит."
+        },
+        {
+          "text": "Результат может быть `None`, а у него нет `upper`",
+          "correct": true,
+          "explanation": "Нужно сначала проверить: `if name is not None:`."
+        }
+      ]
+    },
+    {
+      "key": "safe-lookup",
+      "type": "code",
+      "title": "Телефон с запасным вариантом",
+      "file": "safe-lookup.md",
+      "starter": "safe-lookup.start.py",
+      "solution": "safe-lookup.solution.py",
+      "hints": [
+        "Тип словаря: `dict[str, str]`, тип результата: `str | None`.",
+        "Проверьте `None` до вызова `replace`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "safe-lookup.test.py"
+      }
+    }
+  ]
+}

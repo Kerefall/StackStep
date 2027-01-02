@@ -1,0 +1,58 @@
+{
+  "title": "Три стиля программирования",
+  "summary": "Научитесь узнавать процедурный, объектный и функциональный подходы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "styles",
+      "type": "theory",
+      "title": "Одна задача, три решения",
+      "file": "styles.md"
+    },
+    {
+      "key": "pure-function",
+      "type": "quiz",
+      "title": "Чистая функция",
+      "question": "Какая из функций чистая?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`def add(x): cache.append(x)`",
+          "correct": false,
+          "explanation": "Меняет внешний список."
+        },
+        {
+          "text": "`def now(): return datetime.now()`",
+          "correct": false,
+          "explanation": "Ответ каждый раз разный, хотя аргументов нет."
+        },
+        {
+          "text": "`def tax(p): return p * 0.2`",
+          "correct": true,
+          "explanation": "Результат зависит только от аргумента, снаружи ничего не меняется."
+        },
+        {
+          "text": "`def clear(items): items.clear()`",
+          "correct": false,
+          "explanation": "Изменяет переданный список."
+        }
+      ]
+    },
+    {
+      "key": "pipeline",
+      "type": "code",
+      "title": "Без побочных эффектов",
+      "file": "pipeline.md",
+      "starter": "pipeline.start.py",
+      "solution": "pipeline.solution.py",
+      "hints": [
+        "Нужен не только новый список, но и новые словари внутри.",
+        "`{**item, \"price\": ...}` копирует словарь и заменяет одно поле."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "pipeline.test.py"
+      }
+    }
+  ]
+}

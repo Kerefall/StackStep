@@ -150,6 +150,47 @@
         "itertools",
         "practice-iteration"
       ]
+    },
+    {
+      "slug": "oop",
+      "title": "Классы и объекты",
+      "lessons": [
+        "first-class",
+        "methods",
+        "class-attributes",
+        "encapsulation",
+        "properties",
+        "inheritance",
+        "polymorphism",
+        "class-and-static-methods",
+        "special-methods",
+        "dataclasses",
+        "composition",
+        "practice-oop"
+      ]
+    },
+    {
+      "slug": "decorators-and-context",
+      "title": "Декораторы и контекстные менеджеры",
+      "lessons": [
+        "closures",
+        "first-decorator",
+        "decorator-arguments",
+        "with-statement",
+        "contextmanager",
+        "practice-wrappers"
+      ]
+    },
+    {
+      "slug": "regex",
+      "title": "Регулярные выражения",
+      "lessons": [
+        "regex-first",
+        "regex-classes",
+        "regex-groups",
+        "regex-sub",
+        "practice-regex"
+      ]
     }
   ]
 }

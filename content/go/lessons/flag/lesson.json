@@ -1,0 +1,37 @@
+{
+  "title": "Добавить параметры командной строки",
+  "summary": "Пакет flag: имена, значения по умолчанию и справка.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "flag-basics",
+      "type": "theory",
+      "title": "Флаги программы",
+      "file": "flag-basics.md"
+    },
+    {
+      "key": "flag-order",
+      "type": "quiz",
+      "title": "Флаг после аргумента",
+      "question": "Программу из примера запустили так: `go run . привет -n 3`. Что будет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`привет` напечатается трижды",
+          "correct": false,
+          "explanation": "Разбор остановился на слове `привет`."
+        },
+        {
+          "text": "Один раз напечатается `привет -n 3`",
+          "correct": true,
+          "explanation": "Всё после первого обычного аргумента попало в `flag.Args()`."
+        },
+        {
+          "text": "Ошибка: неизвестный флаг",
+          "correct": false,
+          "explanation": "До `-n` пакет `flag` не дошёл."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Открыть файл и узнать аргументы",
+  "summary": "Пакет os: файлы, аргументы и переменные окружения.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "os-files",
+      "type": "theory",
+      "title": "Файлы",
+      "file": "os-files.md"
+    },
+    {
+      "key": "os-env",
+      "type": "theory",
+      "title": "Аргументы и окружение",
+      "file": "os-env.md"
+    },
+    {
+      "key": "defer-close",
+      "type": "quiz",
+      "title": "Где поставить defer",
+      "question": "Почему `defer f.Close()` пишут после проверки `err`, а не сразу после `os.Open`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Иначе файл закроется раньше времени",
+          "correct": false,
+          "explanation": "`defer` в любом случае сработает в конце функции."
+        },
+        {
+          "text": "При ошибке `f` равен `nil`, закрывать нечего",
+          "correct": true,
+          "explanation": "Сначала убеждаются, что файл открыт."
+        },
+        {
+          "text": "Компилятор требует такого порядка",
+          "correct": false,
+          "explanation": "Он допустит оба варианта."
+        }
+      ]
+    },
+    {
+      "key": "exit-defer",
+      "type": "quiz",
+      "title": "os.Exit и defer",
+      "question": "В `main` есть `defer saveReport()`, а затем при ошибке вызывается `os.Exit(1)`. Что будет с отчётом?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сохранится: `defer` срабатывает всегда",
+          "correct": false,
+          "explanation": "`os.Exit` — исключение, он завершает программу мгновенно."
+        },
+        {
+          "text": "Не сохранится",
+          "correct": true,
+          "explanation": "Отложенные вызовы при `os.Exit` пропускаются. Вынесите работу в функцию `run() error`, а `os.Exit` вызывайте после неё."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Рекурсия для вложенных данных",
+  "summary": "Научитесь обходить структуры неизвестной глубины.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "nested-walk",
+      "type": "theory",
+      "title": "Где рекурсия незаменима",
+      "file": "nested-walk.md"
+    },
+    {
+      "key": "memo-effect",
+      "type": "quiz",
+      "title": "Что даёт кеш",
+      "question": "Почему `@cache` так сильно ускоряет рекурсивную `fib(n)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Каждое значение вычисляется один раз, остальные берутся из памяти",
+          "correct": true,
+          "explanation": "Вместо миллионов вызовов остаётся порядка `n`."
+        },
+        {
+          "text": "Вызовы начинают выполняться параллельно",
+          "correct": false,
+          "explanation": "Порядок выполнения не меняется."
+        },
+        {
+          "text": "Python превращает рекурсию в цикл",
+          "correct": false,
+          "explanation": "Рекурсия остаётся, и ограничение глубины тоже."
+        }
+      ]
+    },
+    {
+      "key": "deep-find",
+      "type": "code",
+      "title": "Найти все ключи",
+      "file": "deep-find.md",
+      "starter": "deep-find.start.py",
+      "solution": "deep-find.solution.py",
+      "hints": [
+        "Случаев три: словарь, список и всё остальное. Для остального ответ — пустой список.",
+        "В словаре проверьте ключ, а затем вызовите функцию для значения."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "deep-find.test.py"
+      }
+    }
+  ]
+}

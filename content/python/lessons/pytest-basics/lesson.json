@@ -1,0 +1,53 @@
+{
+  "title": "pytest: тесты короче",
+  "summary": "Узнаете, почему большинство проектов выбирает pytest и как он выглядит.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "pytest-style",
+      "type": "theory",
+      "title": "Обычные функции и assert",
+      "file": "pytest-style.md"
+    },
+    {
+      "key": "why-five",
+      "type": "quiz",
+      "title": "Откуда пять",
+      "question": "В примере три функции `test_...`, но pytest сообщает о пяти тестах. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Фикстура считается тестом",
+          "correct": false,
+          "explanation": "Фикстура готовит данные и отдельно не учитывается."
+        },
+        {
+          "text": "`parametrize` с тремя строками даёт три теста",
+          "correct": true,
+          "explanation": "Вместе с `test_sum` и `test_error` получается пять."
+        },
+        {
+          "text": "Каждый `assert` считается отдельно",
+          "correct": false,
+          "explanation": "Считаются тесты, а не проверки внутри них."
+        }
+      ]
+    },
+    {
+      "key": "mini-parametrize",
+      "type": "code",
+      "title": "Таблица случаев без pytest",
+      "file": "mini-parametrize.md",
+      "starter": "mini-parametrize.start.py",
+      "solution": "mini-parametrize.solution.py",
+      "hints": [
+        "Имя функции лежит в `fn.__name__`.",
+        "`{argument!r}` внутри f-строки — то же, что `repr(argument)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mini-parametrize.test.py"
+      }
+    }
+  ]
+}

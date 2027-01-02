@@ -1,0 +1,58 @@
+{
+  "title": "Зачем нужны тесты",
+  "summary": "Научитесь проверять код кодом с помощью assert.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "assert",
+      "type": "theory",
+      "title": "Проверка, которую можно повторить",
+      "file": "assert.md"
+    },
+    {
+      "key": "good-cases",
+      "type": "quiz",
+      "title": "Какой случай важнее",
+      "question": "Функция `is_adult(age)` проверяет `age >= 18`. Тесты есть для 5 и 40. Какой добавить первым?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "41",
+          "correct": false,
+          "explanation": "Почти то же, что 40, новой информации не даст."
+        },
+        {
+          "text": "18",
+          "correct": true,
+          "explanation": "На границе легче всего ошибиться: написать `>` вместо `>=`."
+        },
+        {
+          "text": "6",
+          "correct": false,
+          "explanation": "Такой случай уже представлен числом 5."
+        },
+        {
+          "text": "100",
+          "correct": false,
+          "explanation": "Далеко от границы, ошибку в знаке не заметит."
+        }
+      ]
+    },
+    {
+      "key": "write-tests",
+      "type": "code",
+      "title": "Тест, который ловит ошибку",
+      "file": "write-tests.md",
+      "starter": "write-tests.start.py",
+      "solution": "write-tests.solution.py",
+      "hints": [
+        "Чтобы поймать забытую сортировку, дайте список не по порядку.",
+        "Чтобы поймать забытую чётную длину, дайте четыре элемента."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "write-tests.test.py"
+      }
+    }
+  ]
+}

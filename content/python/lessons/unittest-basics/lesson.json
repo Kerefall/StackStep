@@ -1,0 +1,54 @@
+{
+  "title": "Модуль unittest",
+  "summary": "Научитесь писать тесты стандартными средствами Python.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "testcase",
+      "type": "theory",
+      "title": "Класс с тестами",
+      "file": "testcase.md"
+    },
+    {
+      "key": "setup-runs",
+      "type": "quiz",
+      "title": "Сколько раз setUp",
+      "question": "В классе три метода `test_...` и один `setUp`. Сколько раз выполнится `setUp`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "1",
+          "correct": false,
+          "explanation": "Один раз на класс выполняется `setUpClass`."
+        },
+        {
+          "text": "0, его нужно вызвать самому",
+          "correct": false,
+          "explanation": "`unittest` вызывает его автоматически."
+        },
+        {
+          "text": "3",
+          "correct": true,
+          "explanation": "Перед каждым тестом, чтобы он начинал с чистого состояния."
+        }
+      ]
+    },
+    {
+      "key": "cart-test",
+      "type": "code",
+      "title": "Тесты для корзины",
+      "file": "cart-test.md",
+      "starter": "cart-test.start.py",
+      "solution": "cart-test.solution.py",
+      "hints": [
+        "Имена методов должны начинаться с `test_`.",
+        "Исключение проверяет `with self.assertRaises(ValueError):`.",
+        "Создавайте корзину через `Cart()` в `setUp` или в самом тесте."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "cart-test.test.py"
+      }
+    }
+  ]
+}

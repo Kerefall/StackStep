@@ -1,0 +1,53 @@
+{
+  "title": "Работать с датами и длительностями",
+  "summary": "time.Time, time.Duration и необычный шаблон формата.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "time-basics",
+      "type": "theory",
+      "title": "Момент и длительность",
+      "file": "time-basics.md"
+    },
+    {
+      "key": "layout",
+      "type": "quiz",
+      "title": "Шаблон даты",
+      "question": "Какой шаблон даст `31/12/25`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`\"DD/MM/YY\"`",
+          "correct": false,
+          "explanation": "Эти буквы ничего не значат и напечатаются как есть."
+        },
+        {
+          "text": "`\"02/01/06\"`",
+          "correct": true,
+          "explanation": "День 02, месяц 01, год 06 из образца."
+        },
+        {
+          "text": "`\"01/02/06\"`",
+          "correct": false,
+          "explanation": "01 — это месяц, получится `12/31/25`."
+        }
+      ]
+    },
+    {
+      "key": "deadline-days",
+      "type": "code",
+      "title": "Сколько дней до срока",
+      "file": "deadline-days.md",
+      "starter": "deadline-days.start.go",
+      "solution": "deadline-days.solution.go",
+      "hints": [
+        "Разберите обе строки через `time.Parse(time.DateOnly, ...)` и проверьте ошибки.",
+        "Разность моментов: `to.Sub(from)`. Часы в ней даёт метод `Hours()`, он возвращает `float64`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "deadline-days.test.go"
+      }
+    }
+  ]
+}

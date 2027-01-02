@@ -1,0 +1,54 @@
+{
+  "title": "Связный список",
+  "summary": "Научитесь строить цепочку узлов и понимать, чем она отличается от массива.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "nodes",
+      "type": "theory",
+      "title": "Каждый знает следующего",
+      "file": "nodes.md"
+    },
+    {
+      "key": "order-of-links",
+      "type": "quiz",
+      "title": "Порядок присваиваний",
+      "question": "Нужно вставить узел `new` сразу после узла `a`. В каком порядке менять ссылки?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`new.next = a.next`, затем `a.next = new`",
+          "correct": true,
+          "explanation": "Сначала новый узел запоминает продолжение, потом его подключают."
+        },
+        {
+          "text": "Достаточно `a.next = new`",
+          "correct": false,
+          "explanation": "Остаток списка после `a` пропадёт."
+        },
+        {
+          "text": "`a.next = new`, затем `new.next = a.next`",
+          "correct": false,
+          "explanation": "Ссылка на продолжение уже потеряна, `new` укажет сам на себя."
+        }
+      ]
+    },
+    {
+      "key": "reverse-list",
+      "type": "code",
+      "title": "Развернуть список",
+      "file": "reverse-list.md",
+      "starter": "reverse-list.start.py",
+      "solution": "reverse-list.solution.py",
+      "hints": [
+        "Идите по списку и у каждого узла направляйте `next` на предыдущий.",
+        "Прежде чем менять `next`, сохраните ссылку на следующий узел, иначе остаток потеряется.",
+        "Когда узлы кончились, новая голова — последний пройденный узел."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "reverse-list.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Отсортировать что угодно",
+  "summary": "slices.Sort, своя функция сравнения и несколько ключей.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "sort-func",
+      "type": "theory",
+      "title": "Порядок задаёт функция",
+      "file": "sort-func.md"
+    },
+    {
+      "key": "stable",
+      "type": "quiz",
+      "title": "Равные элементы",
+      "question": "Письма уже упорядочены по времени. Нужно отсортировать их по важности, сохранив порядок времени внутри каждой важности. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`slices.Sort`",
+          "correct": false,
+          "explanation": "Для структур она не подходит, и порядок равных не гарантирует."
+        },
+        {
+          "text": "`slices.SortFunc` по важности",
+          "correct": false,
+          "explanation": "Равные по важности письма могут поменяться местами."
+        },
+        {
+          "text": "`slices.SortStableFunc` по важности",
+          "correct": true,
+          "explanation": "Устойчивая сортировка не переставляет равные элементы."
+        }
+      ]
+    },
+    {
+      "key": "sort-files",
+      "type": "code",
+      "title": "Список файлов",
+      "file": "sort-files.md",
+      "starter": "sort-files.start.go",
+      "solution": "sort-files.solution.go",
+      "hints": [
+        "`bool` нельзя передать в `cmp.Compare`. Если `a.IsDir != b.IsDir`, верните −1 или 1 сами.",
+        "Для остальных правил соедините два `cmp.Compare` через `cmp.Or`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "sort-files.test.go"
+      }
+    }
+  ]
+}

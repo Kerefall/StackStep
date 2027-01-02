@@ -1,0 +1,53 @@
+{
+  "title": "Примеры, которые проверяют себя: doctest",
+  "summary": "Научитесь писать в docstring примеры, которые не устареют.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "doctest-basics",
+      "type": "theory",
+      "title": "Документация как тест",
+      "file": "doctest-basics.md"
+    },
+    {
+      "key": "doctest-quotes",
+      "type": "quiz",
+      "title": "Почему не сошлось",
+      "question": "В docstring написано `>>> low(\"ДА\")`, а ниже — `\"да\"` в двойных кавычках. Функция верна, но `doctest` сообщает об ошибке. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В примере не хватает `print`",
+          "correct": false,
+          "explanation": "Он не обязателен: выводится значение выражения."
+        },
+        {
+          "text": "`doctest` не работает со строками",
+          "correct": false,
+          "explanation": "Работает, просто сравнивает то, что выводит Python."
+        },
+        {
+          "text": "Python показывает строку в одинарных кавычках, а сравнивается текст",
+          "correct": true,
+          "explanation": "Ожидаемый результат нужно записать как `'да'`."
+        }
+      ]
+    },
+    {
+      "key": "add-doctest",
+      "type": "code",
+      "title": "Добавьте примеры",
+      "file": "add-doctest.md",
+      "starter": "add-doctest.start.py",
+      "solution": "add-doctest.solution.py",
+      "hints": [
+        "Строка с вызовом начинается с `>>> `, результат — на следующей строке.",
+        "Строки Python показывает в одинарных кавычках."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "add-doctest.test.py"
+      }
+    }
+  ]
+}

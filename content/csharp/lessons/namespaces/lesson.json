@@ -13,7 +13,7 @@
       "key": "missing",
       "type": "quiz",
       "title": "Тип не найден",
-      "question": "Компилятор пишет: `The type or namespace name 'StringBuilder' could not be found`. Что делать?",
+      "question": "Компилятор пишет: `Не удалось найти тип или имя пространства имен \"StringBuilder\"`. Что делать?",
       "multiple": false,
       "options": [
         {

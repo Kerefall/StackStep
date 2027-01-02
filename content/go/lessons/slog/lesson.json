@@ -1,0 +1,42 @@
+{
+  "title": "Вести журнал событий",
+  "summary": "Структурированные записи с пакетом log/slog.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "slog-basics",
+      "type": "theory",
+      "title": "Запись с полями",
+      "file": "slog-basics.md"
+    },
+    {
+      "key": "log-message",
+      "type": "quiz",
+      "title": "Хорошая запись",
+      "question": "Какой вызов лучше для поиска по журналу?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`log.Info(fmt.Sprintf(\"user %d logged in\", id))`",
+          "correct": false,
+          "explanation": "Каждое сообщение уникально, сгруппировать их трудно."
+        },
+        {
+          "text": "`log.Info(\"user logged in\", \"user_id\", id)`",
+          "correct": true,
+          "explanation": "Сообщение постоянное, номер — отдельное поле."
+        },
+        {
+          "text": "`log.Info(\"user logged in\", \"password\", pass)`",
+          "correct": false,
+          "explanation": "Секретам в журнале не место."
+        },
+        {
+          "text": "`log.Info(\"user logged in\", id)`",
+          "correct": false,
+          "explanation": "Ключ без пары: запись получит поле `!BADKEY`."
+        }
+      ]
+    }
+  ]
+}

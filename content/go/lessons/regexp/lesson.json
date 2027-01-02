@@ -1,0 +1,54 @@
+{
+  "title": "Искать по шаблону",
+  "summary": "Регулярные выражения: проверка, поиск и замена.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "re-basics",
+      "type": "theory",
+      "title": "Шаблоны текста",
+      "file": "re-basics.md"
+    },
+    {
+      "key": "anchors",
+      "type": "quiz",
+      "title": "Проверка кода",
+      "question": "Код из четырёх цифр проверяют шаблоном `\\d{4}`. Какую строку он ошибочно пропустит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`12a4`",
+          "correct": false,
+          "explanation": "Четырёх цифр подряд здесь нет, проверка не пройдёт."
+        },
+        {
+          "text": "`abc12345`",
+          "correct": true,
+          "explanation": "Внутри есть четыре цифры подряд. Нужно `^\\d{4}$`."
+        },
+        {
+          "text": "`123`",
+          "correct": false,
+          "explanation": "Цифр всего три."
+        }
+      ]
+    },
+    {
+      "key": "phones",
+      "type": "code",
+      "title": "Найти телефоны",
+      "file": "phones.md",
+      "starter": "phones.start.go",
+      "solution": "phones.solution.go",
+      "hints": [
+        "Плюс — особый символ, перед ним нужна обратная черта: `\\+7`.",
+        "Группы для цифр: `(\\d{3}) (\\d{3})-(\\d{2})-(\\d{2})`.",
+        "`FindAllStringSubmatch(text, -1)` возвращает срез совпадений, в каждом группы с номерами 1–4."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "phones.test.go"
+      }
+    }
+  ]
+}

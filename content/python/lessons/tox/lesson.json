@@ -1,0 +1,66 @@
+{
+  "title": "tox: проверка на разных версиях Python",
+  "summary": "Узнаете, как одной командой прогнать тесты в нескольких окружениях.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "tox-config",
+      "type": "theory",
+      "title": "Чистое окружение для каждой проверки",
+      "file": "tox-config.md"
+    },
+    {
+      "key": "tox-vs-pytest",
+      "type": "quiz",
+      "title": "Кто за что отвечает",
+      "question": "Как соотносятся tox и pytest?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "tox готовит окружения и запускает в них команды, например pytest",
+          "correct": true,
+          "explanation": "Сами проверки выполняет pytest, а tox повторяет их на разных версиях."
+        },
+        {
+          "text": "tox — более быстрая замена pytest",
+          "correct": false,
+          "explanation": "Тесты он сам не ищет и не выполняет."
+        },
+        {
+          "text": "Они решают одну задачу, нужно выбрать один",
+          "correct": false,
+          "explanation": "Их обычно используют вместе."
+        },
+        {
+          "text": "pytest устанавливает версии Python для tox",
+          "correct": false,
+          "explanation": "Версии ставят отдельно, например через pyenv или uv."
+        }
+      ]
+    },
+    {
+      "key": "tox-need",
+      "type": "quiz",
+      "title": "Нужен ли tox",
+      "question": "Какому проекту tox полезнее всего?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Библиотеке, которая обещает работать на Python 3.12–3.15",
+          "correct": true,
+          "explanation": "Каждую обещанную версию нужно проверять отдельно."
+        },
+        {
+          "text": "Скрипту на 20 строк для себя",
+          "correct": false,
+          "explanation": "Настройка займёт больше времени, чем сам скрипт."
+        },
+        {
+          "text": "Сайту, который работает на одном сервере с одной версией",
+          "correct": false,
+          "explanation": "Проверять другие версии незачем."
+        }
+      ]
+    }
+  ]
+}

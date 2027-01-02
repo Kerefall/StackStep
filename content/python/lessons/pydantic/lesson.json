@@ -1,0 +1,54 @@
+{
+  "title": "Pydantic: проверка данных по типам",
+  "summary": "Узнаете, как аннотации превращаются в настоящую проверку входных данных.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "pydantic-model",
+      "type": "theory",
+      "title": "Когда подсказок мало",
+      "file": "pydantic-model.md"
+    },
+    {
+      "key": "where-validate",
+      "type": "quiz",
+      "title": "Где проверять",
+      "question": "В каком месте программы Pydantic принесёт больше всего пользы?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Для переменных внутри одной функции",
+          "correct": false,
+          "explanation": "Здесь вы сами создаёте данные, аннотаций хватит."
+        },
+        {
+          "text": "В цикле, который складывает миллион чисел",
+          "correct": false,
+          "explanation": "Проверка каждого значения лишь замедлит расчёт."
+        },
+        {
+          "text": "При разборе JSON, пришедшего от клиента",
+          "correct": true,
+          "explanation": "Содержимому снаружи доверять нельзя, проверка нужна сразу на входе."
+        }
+      ]
+    },
+    {
+      "key": "mini-validate",
+      "type": "code",
+      "title": "Мини-проверка",
+      "file": "mini-validate.md",
+      "starter": "mini-validate.start.py",
+      "solution": "mini-validate.solution.py",
+      "hints": [
+        "Идите по `schema.items()`: тогда лишние поля отпадут сами.",
+        "`kind(data[field])` может вызвать `KeyError`, `ValueError` или `TypeError` (например, `int(None)`).",
+        "Не останавливайтесь на первой ошибке: соберите все."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mini-validate.test.py"
+      }
+    }
+  ]
+}
