@@ -10,3 +10,7 @@ dist/
 *.wasm
 coverage/
 /frontend/public/runtimes/
+bin/
+obj/
+.build/
+*.tsbuildinfo

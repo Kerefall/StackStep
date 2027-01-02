@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../frontend/src/runners/csharp/core/references.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>checker</AssemblyName>
+    <TieredPGO>false</TieredPGO>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+</Project>
