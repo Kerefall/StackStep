@@ -3,6 +3,7 @@
 import { OutputBuffer } from '../output'
 import { loadRuntime } from '../python/assets'
 import { lockDown } from '../sandbox'
+import type { Outcome } from '../types'
 import { OUTPUT_LIMIT, type ProgramMessage } from '../worker-host'
 
 export type CSharpRequest =
@@ -18,6 +19,8 @@ export type CSharpMessage =
   | { type: 'prepare' }
   | { type: 'ready' }
   | { type: 'compiled'; errors: string }
+  /** Среда остановилась вместе с программой, воркер больше не годится. */
+  | { type: 'crashed'; outcome: Outcome }
 
 interface Host {
   Compile(code: string, harness: string | null): Promise<string>
@@ -32,11 +35,13 @@ interface DotnetBuilder {
 }
 
 const EAGER_WRITES = 1000
-const WARM_UP = 'foreach (var n in new[] { 1, 2 }.Select(x => x + 1)) Console.Write($"{n}");'
+const WARM_UP = 'static class A { public static int[] F() => new[] { 1, 2 }.Select(x => x + 1).ToArray(); }'
+const WARM_UP_CHECK = 'await Check.Test("", () => Check.Equal(2, A.F()[0]));'
 
 const post = self.postMessage.bind(self) as (m: CSharpMessage) => void
 let ready: Promise<Host> | null = null
 let fatal = ''
+let onCrash: (() => void) | null = null
 
 async function load(): Promise<Host> {
   const { base, files } = await loadRuntime('csharp', (loaded, total) => { post({ type: 'download', loaded, total }) })
@@ -46,7 +51,14 @@ async function load(): Promise<Host> {
     .withEnvironmentVariable('TZ', 'UTC')
     .withConfig({ loadAllSatelliteResources: true })
     // Сюда среда пишет причину аварийной остановки, например переполнение стека.
-    .withModuleConfig({ print: () => undefined, printErr: (s: string) => { if (fatal.length < 2000) fatal += `${s}\n` } })
+    .withModuleConfig({
+      print: () => undefined,
+      printErr: (s: string) => {
+        if (fatal.length < 2000) fatal += `${s}\n`
+        if (s.includes('FATAL UNHANDLED EXCEPTION')) onCrash?.()
+      },
+      onAbort: () => onCrash?.(), onExit: () => onCrash?.(),
+    })
     .withResourceLoader((type, _name, uri) => {
       if (type === 'dotnetjs') return uri
       const data = files.get(new URL(uri, base).href.slice(base.length))
@@ -65,14 +77,19 @@ async function run(host: Host, stdin: string): Promise<void> {
   const out = new OutputBuffer((fd, text) => { post({ type: 'out', fd, text }) }, OUTPUT_LIMIT)
   let writes = 0
   const timer = setInterval(() => { out.flush() }, 100)
-  const crash = (e: unknown) => {
+  let over = false
+  const crash = (e?: unknown) => {
+    if (over) return
+    over = true
     clearInterval(timer)
     out.flush()
-    const text = `${fatal}${String(e)}`
-    if (e instanceof RangeError || /StackOverflow|stack overflow|call stack|recursion/i.test(text)) { post({ type: 'done', exitCode: 1, outcome: 'stack-overflow' }); return }
-    post({ type: 'out', fd: 2, text: text.slice(0, 2000) })
-    post({ type: 'done', exitCode: 1 })
+    const text = `${fatal}${e === undefined ? '' : String(e)}`
+    if (e instanceof RangeError || /StackOverflow|stack overflow|call stack|recursion/i.test(text)) { post({ type: 'crashed', outcome: 'stack-overflow' }); return }
+    const reason = /Unhandled Exception:\s*(.+)/.exec(text)?.[1] ?? text.slice(0, 2000)
+    post({ type: 'out', fd: 2, text: `Unhandled exception. ${reason}\n` })
+    post({ type: 'crashed', outcome: 'exit' })
   }
+  onCrash = crash
   const onError = (e: Event) => { e.preventDefault(); crash((e as PromiseRejectionEvent).reason ?? (e as ErrorEvent).error) }
   self.addEventListener('error', onError)
   self.addEventListener('unhandledrejection', onError)
@@ -82,16 +99,20 @@ async function run(host: Host, stdin: string): Promise<void> {
       out.write(fd, text)
       if (writes++ < EAGER_WRITES) out.flush()
     })
+    if (over) return
+    over = true
     out.flush()
     post({ type: 'done', exitCode: exitCode & 0xFF })
   } catch (e) { crash(e) } finally {
+    onCrash = null
     clearInterval(timer)
     self.removeEventListener('error', onError)
     self.removeEventListener('unhandledrejection', onError)
   }
 }
 
-self.onmessage = async ({ data }: MessageEvent<CSharpRequest>) => {
+// Не self.onmessage: увидев его, dotnet.js принимает воркер за свой поток и запуск зависает.
+self.addEventListener('message', async ({ data }: MessageEvent<CSharpRequest>) => {
   let host: Host
   try { host = await (ready ??= load()) } catch (e) {
     ready = null
@@ -101,11 +122,11 @@ self.onmessage = async ({ data }: MessageEvent<CSharpRequest>) => {
   try {
     switch (data.type) {
       case 'load': post({ type: 'ready' }); break
-      case 'warm': await host.Compile(WARM_UP, null); break
+      case 'warm': await host.Compile(WARM_UP, WARM_UP_CHECK); break
       case 'compile': post({ type: 'compiled', errors: await host.Compile(data.code, data.harness) }); break
       case 'run': await run(host, data.stdin); break
     }
   } catch (e) {
     post({ type: 'unavailable', message: `Компилятор C# остановился: ${(e as Error).message}` })
   }
-}
+})

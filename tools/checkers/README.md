@@ -210,7 +210,11 @@ await test("увеличивает счётчик", async () => {
 - Библиотеки перечислены в `core/references.props`: коллекции (включая Concurrent и Immutable), LINQ, `System.Text.Json`, `Regex`, `Channels`, `DataAnnotations`, `BigInteger`, `SHA256`, `dynamic`, `Expression`. Остального нет: `HttpClient`, EF Core, ASP.NET Core, `ILogger`, DI, xUnit.
 - Ошибкой компиляции `SS0001` станут `File`, `Directory`, `Thread.Start`, `Task.Wait`, `Environment.Exit`, а также всё, что .NET помечает неподдерживаемым в браузере (`Console.Clear`, `ReadKey`, `ForegroundColor` и другие).
 - Поток один. Ждите задачи только через `await`: `.Result` и `GetAwaiter().GetResult()` у незавершённой задачи не сработают. `Task.Run`, `Task.Delay`, `WhenAll`, `SemaphoreSlim.WaitAsync` работают.
-- Культура инвариантная (`1.5`, `1,234.50`, месяцы по-английски), часовой пояс UTC.
+- Культура инвариантная (`1.5`, `1,234.50`, месяцы по-английски), часовой пояс UTC. Другие культуры (`ru-RU`) создаются, но форматируют как инвариантная.
 - `JsonSerializer` пишет кириллицу как `\u0410`; для читаемого вывода задайте `Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping`.
 - В harness: `Check.Test(name, () => {...})` или с `async`, `Equal(expected, actual, message = "")` (коллекции и словари — по содержимому), `Equal(double, double, tolerance)`, `NotEqual`, `True`, `False`, `Throws<T>(...)` (возвращает исключение; для асинхронного кода `await Check.Throws<T>(async () => ...)`). Вызовы `Check.Test` всегда с `await`. Порядок в `Equal`: сначала ожидаемое.
-- Незакрытый бесконечной рекурсией стек завершает программу в обоих окружениях.
+- Бесконечная рекурсия и исключение в `async void` останавливают программу целиком, перехватить их нельзя.
+
+## Среды в браузере
+
+`frontend/scripts/build-python-runtime.sh` и `build-csharp-runtime.sh` собирают `frontend/public/runtimes/<python|csharp>/<hash>/` и `manifest.json`. Файлы не коммитятся. Загрузка: Python 6,0 МБ, C# 8,8 МБ (gzip), один раз. Каждая программа на Python получает новый интерпретатор; программы на C# выполняет один воркер, который заменяется после таймаута или падения.

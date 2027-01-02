@@ -68,8 +68,8 @@ function compile(code: string, harness: string | null, opts: RunOptions): Promis
 function execute(stdin: string, opts: RunOptions): Promise<ProgramResult> {
   let stdout = '', stderr = '', size = 0, startedAt = 0
   return request<ProgramResult>({ type: 'run', stdin }, opts, (m, done, kill, limit) => {
-    const finish = (outcome: Outcome, exitCode: number) => {
-      if (outcome !== 'exit') kill()
+    const finish = (outcome: Outcome, exitCode: number, crashed = outcome !== 'exit') => {
+      if (crashed) kill()
       done({ outcome, exitCode, stdout, stderr, ms: performance.now() - startedAt })
     }
     if (m.type === 'start') {
@@ -82,6 +82,7 @@ function execute(stdin: string, opts: RunOptions): Promise<ProgramResult> {
       else stderr += text
       if (size >= OUTPUT_LIMIT) finish('output-limit', -1)
     } else if (m.type === 'done') finish(m.outcome ?? 'exit', m.exitCode)
+    else if (m.type === 'crashed') finish(m.outcome, 1, true)
   })
 }
 

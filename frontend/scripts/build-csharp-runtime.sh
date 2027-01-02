@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Собирает .NET и компилятор Roslyn под WebAssembly для запуска C# в браузере.
-# Нужны bash, node и .NET SDK 10 (папка в переменной DOTNET10 или dotnet в PATH). Рабочие нагрузки не нужны.
+# Нужны bash, gzip и .NET SDK 10 (папка в переменной DOTNET10 или dotnet в PATH). Рабочие нагрузки не нужны.
 # Результат: public/runtimes/csharp/<hash>/ и manifest.json.
 set -euo pipefail
 
@@ -27,28 +27,29 @@ cd "$scripts_dir/../src/runners/csharp/wasm"
 "$dotnet" publish runtime.csproj -c Release --disable-build-servers -v q -o "$tmp/out" \
   -p:BaseIntermediateOutputPath="$tmp/obj/" -p:BaseOutputPath="$tmp/bin/" -p:ContinuousIntegrationBuild=true
 
-cat > "$tmp/pack.mjs" <<'JS'
-import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { gzipSync } from 'node:zlib'
+# Упаковка без node: в образе .NET SDK его нет.
+src="$tmp/out/wwwroot/_framework"
+[ -f "$src/dotnet.js" ] || { echo "В сборке нет dotnet.js" >&2; exit 1; }
+if command -v sha256sum > /dev/null; then sha256() { sha256sum "$@"; }; else sha256() { shasum -a 256 "$@"; }; fi
+bytes() { wc -c < "$1" | tr -d ' '; }
 
-const [src, out] = process.argv.slice(2)
-const names = readdirSync(src, { recursive: true }).filter(f => /\.(js|wasm|dat)$/.test(f)).sort()
-if (!names.includes('dotnet.js')) throw new Error('в сборке нет dotnet.js')
-const hash = createHash('sha256')
-const files = names.map(file => { const data = readFileSync(join(src, file)); hash.update(file).update(data); return { file, data } })
-const id = hash.digest('hex').slice(0, 16)
-const list = files.map(({ file, data }) => {
-  const to = join(out, id, file), gz = gzipSync(data, { level: 9 })
-  mkdirSync(dirname(to), { recursive: true })
-  writeFileSync(to, data)
-  writeFileSync(`${to}.gz`, gz)
-  return { file, size: data.length, gzSize: gz.length }
-})
-const version = /"(10\.[^"]+)"/.exec(readFileSync(join(src, 'dotnet.runtime.js'), 'utf8'))?.[1] ?? '10'
-writeFileSync(join(out, 'manifest.json'), JSON.stringify({ hash: id, version, files: list }, null, 2) + '\n')
-for (const d of readdirSync(out, { withFileTypes: true })) if (d.isDirectory() && d.name !== id) rmSync(join(out, d.name), { recursive: true })
-console.log(`Готово: ${id}, файлов ${list.length}, сжато ${(list.reduce((s, f) => s + f.gzSize, 0) / 1e6).toFixed(1)} МБ`)
-JS
-node "$tmp/pack.mjs" "$tmp/out/wwwroot/_framework" "$out"
+cd "$src"
+find . -type f \( -name '*.js' -o -name '*.wasm' -o -name '*.dat' \) | sed 's|^\./||' | LC_ALL=C sort > "$tmp/files"
+id="$(while IFS= read -r f; do sha256 "$f"; done < "$tmp/files" | sha256 | cut -c1-16)"
+version="$("$dotnet" --version)"
+
+rm -rf "${out:?}"/*
+total=0
+entries=""
+while IFS= read -r f; do
+  to="$out/$id/$f"
+  mkdir -p "$(dirname "$to")"
+  cp "$f" "$to"
+  gzip -9 -n -c "$f" > "$to.gz"
+  gz="$(bytes "$to.gz")"
+  total=$((total + gz))
+  entries="$entries${entries:+,
+}    { \"file\": \"$f\", \"size\": $(bytes "$f"), \"gzSize\": $gz }"
+done < "$tmp/files"
+printf '{\n  "hash": "%s",\n  "version": "%s",\n  "files": [\n%s\n  ]\n}\n' "$id" "$version" "$entries" > "$out/manifest.json"
+echo "Готово: $id, файлов $(wc -l < "$tmp/files" | tr -d ' '), сжато $((total / 1000)) КБ"
