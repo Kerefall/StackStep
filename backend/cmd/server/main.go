@@ -15,6 +15,7 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
+	"github.com/Kerefall/StackStep/backend/internal/assistant"
 	"github.com/Kerefall/StackStep/backend/internal/config"
 	"github.com/Kerefall/StackStep/backend/internal/httpapi"
 	"github.com/Kerefall/StackStep/backend/internal/store"
@@ -58,7 +59,8 @@ func run(syncOnly bool) error {
 	if syncOnly {
 		return st.SyncDir(ctx, cfg.ContentDir)
 	}
-	api, err := httpapi.New(st, httpapi.Options{Production: cfg.Production, Serverless: cfg.Serverless, StaticDir: cfg.StaticDir})
+	api, err := httpapi.New(st, httpapi.Options{Production: cfg.Production, Serverless: cfg.Serverless, StaticDir: cfg.StaticDir,
+		Assistant: assistant.New(assistant.Options{GeminiKey: cfg.GeminiKey, GroqKey: cfg.GroqKey})})
 	if err != nil {
 		return err
 	}

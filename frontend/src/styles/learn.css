@@ -172,15 +172,42 @@ summary.test-title { cursor: pointer }
 .progress-list .bar { max-width: 30rem; margin: .5rem 0 }
 .progress-list .button { border-color: var(--accent) }
 
+/* Помощник: разговор прокручивается, поле ввода остаётся на месте. */
+.ask-help { margin: 1rem 0 0 }
+.ask-help + .step-footer { margin-top: 1.5rem }
+dialog.assistant[open] { display: flex; flex-direction: column; overflow: hidden }
+.assistant .dialog-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .6rem; overflow-y: auto }
+.assistant .dialog-body > header { flex: none }
+.assistant .dialog-body > header h2 { margin-bottom: 0 }
+.assistant-log { position: relative; flex: 1 0 8rem; height: 8rem; overflow-y: auto; overscroll-behavior: contain; border-block: 1px solid var(--line); padding: .75rem .1rem }
+.turn { min-width: 0; margin-bottom: 1rem; overflow-wrap: anywhere }
+.turn-who { margin: 0 0 .2rem; color: var(--muted); font-size: .8125rem; font-weight: 550 }
+.turn-text { margin: 0; white-space: pre-wrap }
+.turn .prose { font-size: 1rem; line-height: 1.6 }
+.turn .code-block { margin-bottom: 1rem }
+.assistant-log .notice .link-button { display: block }
+.assistant [aria-disabled='true'] { opacity: .5; cursor: default }
+.assistant form { display: grid; gap: .5rem }
+.assistant textarea { resize: none }
+.assistant-note { margin: 0; color: var(--muted); font-size: .8125rem; line-height: 1.4 }
+
 /* Высота нажатия не меньше 40px, отрицательные поля не дают сдвинуть вёрстку. */
 @media (pointer: coarse) {
   .lesson-place a { padding: 8px 0; margin: -8px 0 }
   summary.test-title { padding: 7px 0; margin: -7px 0 }
   .git-repo summary { padding: 9px 0; margin: -3px 0 }
+  .ask-help .button, .assistant .button, .assistant .link-button, .report + .link-button { min-height: 2.5rem }
 }
 
 @media (max-width: 560px) {
   .lesson-module { display: none }
+  /* На телефоне место нужнее ответу, чем кнопкам. */
+  .assistant .dialog-body { padding: .6rem 1rem .75rem }
+  .assistant .dialog-body > .actions { flex: none; flex-wrap: nowrap; overflow-x: auto; margin: 0 -1rem; padding: 2px 1rem }
+  .assistant .actions .button { flex: none }
+  .assistant form { grid-template-columns: minmax(0, 1fr) auto; align-items: stretch }
+  .assistant form .button { padding-inline: .8rem }
+  .assistant-note { font-size: .75rem; line-height: 1.35 }
   .lesson-place { flex: 1; flex-wrap: nowrap; justify-content: space-between }
   .lesson-place a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
   .lesson-place button { flex: none }

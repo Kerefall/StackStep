@@ -12,6 +12,7 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
+	"github.com/Kerefall/StackStep/backend/internal/assistant"
 	"github.com/Kerefall/StackStep/backend/internal/content"
 	"github.com/Kerefall/StackStep/backend/internal/store"
 )
@@ -20,7 +21,8 @@ type Options struct {
 	Production bool
 	Serverless bool // Vercel: адрес клиента берётся из заголовка платформы
 	StaticDir  string
-	BcryptCost int // 0 — значение по умолчанию (12)
+	BcryptCost int               // 0 — значение по умолчанию (12)
+	Assistant  *assistant.Client // nil — помощник выключен
 }
 
 type Server struct {
@@ -32,6 +34,7 @@ type Server struct {
 	dummyHash  []byte
 	bcryptSem  chan struct{}
 	limits     limits
+	assistant  *assistant.Client
 }
 
 func New(st *store.Store, o Options) (*Server, error) {
@@ -52,6 +55,7 @@ func New(st *store.Store, o Options) (*Server, error) {
 		dummyHash:  dummy,
 		bcryptSem:  make(chan struct{}, 2),
 		limits:     newLimits(),
+		assistant:  o.Assistant,
 	}, nil
 }
 
@@ -72,6 +76,8 @@ func (s *Server) Handler() http.Handler {
 	handle("GET /api/progress", s.listProgress)
 	handle("PUT /api/progress/{course}/{lesson}/{step}", s.saveProgress)
 	handle("POST /api/progress/merge", s.mergeProgress)
+	handle("GET /api/assistant", s.assistantInfo)
+	handle("POST /api/assistant", s.askAssistant)
 
 	admin("GET /api/admin/stats", s.adminStats)
 	admin("GET /api/admin/users", s.adminUsers)

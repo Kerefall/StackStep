@@ -107,6 +107,10 @@ JSON, camelCase. Ошибка: `{ "error": { "code": "...", "message": "по-р�
 | `GET /api/progress` | `{items:[{course,lesson,step,completed,code,updatedAt}]}` |
 | `PUT /api/progress/{course}/{lesson}/{step}` | `{completed?,code?}` → `{item}`; `completed` не сбрасывается из true в false; `code` ≤ 64 КБ |
 | `POST /api/progress/merge` | `{items:[{course,lesson,step,completed,code,updatedAt}]}` → `{items}` (весь прогресс); completed = OR, код новее побеждает; до 6000 элементов и до 16 МБ тела на запрос (больше — 400/413), больший объём клиент делит на несколько запросов |
+| `GET /api/assistant` | `{enabled,provider}`; без ключей `{enabled:false,provider:""}` |
+| `POST /api/assistant` | `{course,lesson,step,mode:"hint"\|"error"\|"explain"\|"ask",question?,code?,result?,history?:[{role:"user"\|"assistant",text}]}` → `{answer}` |
+
+Помощник: урок берётся из БД по `course/lesson/step` (только опубликованный). Пределы запроса: тело 64 КБ, `question` ≤ 1000 символов (обязателен при `ask`), `code` ≤ 16 КБ, `result` ≤ 4 КБ, `history` ≤ 8 реплик по 4000 символов. Лимиты вопросов: гость по IP — 20 за 10 минут и 60 в сутки, вошедший — 15 и 60, весь сайт — 600 в сутки (429 `rate_limited` для личных, 503 `assistant_busy` для общего и при отказе моделей; 404, если помощник выключен). Разговор нигде не хранится; ссылки и картинки из ответов интерфейс не открывает и не загружает.
 
 Админ (`role=admin`, иначе 401/403):
 
@@ -141,7 +145,7 @@ JSON, camelCase. Ошибка: `{ "error": { "code": "...", "message": "по-р�
 
 ## Окружение сервера
 
-`PORT` (8080), `DATABASE_URL`, `APP_ENV` (`development|production`), `STATIC_DIR` (`../frontend/dist`), `CONTENT_DIR` (`../content`), `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+`PORT` (8080), `DATABASE_URL`, `APP_ENV` (`development|production`), `STATIC_DIR` (`../frontend/dist`), `CONTENT_DIR` (`../content`), `ADMIN_EMAIL`, `ADMIN_PASSWORD`. Необязательные ключи помощника: `GEMINI_API_KEY`, `GROQ_API_KEY` (сначала спрашивается Gemini; без ключей помощник выключен).
 
 ## Запуск Go в браузере
 

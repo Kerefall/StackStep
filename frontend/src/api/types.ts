@@ -62,3 +62,17 @@ export interface AdminLesson {
   id: Id; moduleId: Id; courseId: Id; slug: string; title: string; summary: string; minutes: number
   language: Language; steps: Step[]
 }
+
+export interface AssistantInfo { enabled: boolean; provider: string }
+export type AskMode = 'hint' | 'error' | 'explain' | 'ask'
+export interface AskTurn { role: 'user' | 'assistant'; text: string }
+export interface AskBody {
+  course: string
+  lesson: string
+  step: string
+  mode: AskMode
+  question: string
+  code?: string
+  result?: string
+  history: AskTurn[]
+}

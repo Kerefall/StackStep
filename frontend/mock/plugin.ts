@@ -47,6 +47,18 @@ const load = (root: string): Any[] => existsSync(root)
   ? readdirSync(root).filter(d => existsSync(join(root, d, 'course.json'))).flatMap(d => { try { return [loadCourse(join(root, d))] } catch (e) { console.warn(`[mock] ${d}: ${(e as Error).message}`); return [] } })
   : []
 
+const ASSISTANT_ANSWER = `Представьте **переменную** как коробку с подписью: в неё можно положить значение и достать обратно.
+
+\`\`\`js
+const message = 'очень длинная строка, чтобы проверить, как блок кода прокручивается в узкой панели помощника'
+console.log(message)
+\`\`\`
+
+- Сначала прочитайте условие ещё раз.
+- Потом проверьте один шаг, а не всё сразу.
+
+Ссылка из ответа видна как текст: [документация](https://example.test).`
+
 export function createMock() {
   const order = ['go', 'js', 'sql', 'git', 'python', 'react', 'csharp']
   const found = load(CONTENT)
@@ -98,6 +110,12 @@ export function createMock() {
 
     if (route === 'GET health') return { status: 'ok' }
     if (route === 'GET me') return { user: user ? pub(user) : null }
+    if (route === 'GET assistant') return { enabled: true, provider: 'пробный режим' }
+    if (route === 'POST assistant') {
+      await new Promise(r => setTimeout(r, 600))
+      if (String(body.question).toLowerCase().includes('ошибка')) return fail(503, 'assistant_busy', 'Помощник сейчас занят. Попробуйте через несколько минут.')
+      return { answer: ASSISTANT_ANSWER }
+    }
     if (a === 'auth') {
       if (b === 'login') {
         const u = users.find(x => x.email === String(body.email).toLowerCase() && x.password === body.password)

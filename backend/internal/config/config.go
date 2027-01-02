@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 )
 
 type Config struct {
@@ -17,6 +18,8 @@ type Config struct {
 	ContentDir    string
 	AdminEmail    string
 	AdminPassword string
+	GeminiKey     string // оба ключа необязательны; без них помощник выключен
+	GroqKey       string
 }
 
 func Load() (Config, error) {
@@ -27,6 +30,8 @@ func Load() (Config, error) {
 		ContentDir:    env("CONTENT_DIR", "../content"),
 		AdminEmail:    os.Getenv("ADMIN_EMAIL"),
 		AdminPassword: os.Getenv("ADMIN_PASSWORD"),
+		GeminiKey:     strings.TrimSpace(os.Getenv("GEMINI_API_KEY")),
+		GroqKey:       strings.TrimSpace(os.Getenv("GROQ_API_KEY")),
 	}
 	port, err := strconv.Atoi(env("PORT", "8080"))
 	if err != nil || port < 1 || port > 65535 {

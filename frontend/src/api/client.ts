@@ -6,7 +6,13 @@ export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string) { super(message) }
 }
 
-interface Options { signal?: AbortSignal; retry?: boolean; keepalive?: boolean }
+interface Options {
+  signal?: AbortSignal
+  retry?: boolean
+  keepalive?: boolean
+  /** Долгий ответ здесь обычен и не значит, что сервер спит. */
+  quiet?: boolean
+}
 
 const listeners = new Set<() => void>()
 const slow = new Set<symbol>()
@@ -51,7 +57,7 @@ async function once<T>(method: string, path: string, body: unknown, o: Options):
 
 async function request<T>(method: string, path: string, body?: unknown, o: Options = {}): Promise<T> {
   const id = Symbol(path)
-  const timer = setTimeout(() => { setSlow(id, true) }, SLOW_AFTER)
+  const timer = o.quiet ? undefined : setTimeout(() => { setSlow(id, true) }, SLOW_AFTER)
   const deadline = Date.now() + RETRY_WINDOW
   try {
     for (let attempt = 0; ; attempt++) {

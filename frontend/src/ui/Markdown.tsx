@@ -21,9 +21,11 @@ const blocks: Components = {
   table: ({ children }) => <div className="table-scroll" tabIndex={0} role="region" aria-label="Таблица"><table>{children}</table></div>,
 }
 const inline: Components = { ...blocks, p: ({ children }) => <>{children}</> }
+// Ссылкам из ответов модели доверять нельзя: показываем только их текст.
+const untrusted: Components = { ...blocks, a: ({ children }) => <span>{children}</span> }
 const plugins = [remarkGfm]
 
-export function Markdown({ text, compact = false }: { text: string; compact?: boolean }) {
-  const body = <ReactMarkdown remarkPlugins={plugins} skipHtml disallowedElements={['img']} components={compact ? inline : blocks}>{text}</ReactMarkdown>
+export function Markdown({ text, compact = false, plainLinks = false }: { text: string; compact?: boolean; plainLinks?: boolean }) {
+  const body = <ReactMarkdown remarkPlugins={plugins} skipHtml disallowedElements={['img']} components={plainLinks ? untrusted : compact ? inline : blocks}>{text}</ReactMarkdown>
   return compact ? body : <div className="prose">{body}</div>
 }

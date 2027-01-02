@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { CodeData } from '../api/types'
 import { previews, workspaces } from '../runners/registry'
+import type { Report } from '../runners/types'
 import { fitsServer } from '../state/progress'
 import CodeBlock from '../ui/highlight'
 import { Markdown } from '../ui/Markdown'
@@ -20,6 +21,8 @@ interface Props {
   completed: boolean
   onDraft: (code: string) => void
   onPass: () => void
+  /** Открывает помощника. Не задан, если помощник выключен. */
+  onHelp?: (snapshot: { code: string; report?: Report; explainError?: boolean }) => void
 }
 
 function Hints({ hints }: { hints: string[] }) {
@@ -54,13 +57,14 @@ function Solution({ code, lang }: { code: string; lang: string }) {
   return <button type="button" className="link-button" onClick={() => { setState('ask') }}>Показать решение</button>
 }
 
-export function CodeStep({ data, draft, completed, onDraft, onPass }: Props) {
+export function CodeStep({ data, draft, completed, onDraft, onPass, onHelp }: Props) {
   const { language, check, starter } = data
   const [code, setCode] = useState(draft || starter)
   const inputs = check.kind === 'stdout' ? check.tests.map(t => t.stdin ?? '').filter(Boolean) : []
   const [stdin, setStdin] = useState(inputs[0] ?? '')
   const [confirmReset, setConfirmReset] = useState(false)
   const run = useRun()
+  const [failed, setFailed] = useState<Report>()
   const results = useRef<HTMLDivElement>(null)
   const pending = useRef<{ code: string; save: (code: string) => void; timer: ReturnType<typeof setTimeout> } | null>(null)
   const task = useMemo(() => ({ language: data.language, starter: data.starter, solution: data.solution, check: data.check }), [data])
@@ -90,6 +94,7 @@ export function CodeStep({ data, draft, completed, onDraft, onPass }: Props) {
     flush()
     const report = await run.start({ mode, task, code, stdin })
     if (report?.passed) onPass()
+    if (report && mode === 'check') setFailed(report.passed ? undefined : report)
     if (report) requestAnimationFrame(() => { results.current?.scrollIntoView({ block: 'nearest' }) })
   }
   const Workspace = workspaceViews[language]
@@ -102,6 +107,7 @@ export function CodeStep({ data, draft, completed, onDraft, onPass }: Props) {
         <Markdown text={data.statement} />
         <Hints hints={data.hints} />
         <Solution code={data.solution} lang={FENCE[language]} />
+        {onHelp && <p className="ask-help"><button type="button" className="button small quiet" onClick={() => { onHelp({ code, report: failed }) }}>Спросить помощника</button></p>}
       </div>
       <div className="task-work">
         <div className="workbench">
@@ -116,7 +122,7 @@ export function CodeStep({ data, draft, completed, onDraft, onPass }: Props) {
             {code !== starter && !confirmReset && <button type="button" className="link-button push" disabled={run.busy} onClick={() => { setConfirmReset(true) }}>{language === 'git' ? 'Начать заново' : 'Вернуть исходный код'}</button>}
             {confirmReset && (
               <span className="push confirm-inline" role="group" aria-label="Сбросить изменения?">Ваш вариант удалится.
-                <button type="button" className="link-button" autoFocus onClick={() => { change(starter); run.clear(); setConfirmReset(false) }}>Сбросить</button>
+                <button type="button" className="link-button" autoFocus onClick={() => { change(starter); run.clear(); setFailed(undefined); setConfirmReset(false) }}>Сбросить</button>
                 <button type="button" className="link-button" onClick={() => { setConfirmReset(false) }}>Отмена</button>
               </span>
             )}
@@ -133,6 +139,9 @@ export function CodeStep({ data, draft, completed, onDraft, onPass }: Props) {
           <div aria-live="polite">
             {run.error && <p className="notice error">{run.error}</p>}
             {run.report && <ReportView report={run.report} />}
+            {onHelp && run.report?.mode === 'check' && !run.report.passed && (
+              <button type="button" className="link-button" onClick={() => { onHelp({ code, report: run.report, explainError: true }) }}>Разобрать ошибку с помощником</button>
+            )}
           </div>
           {!run.busy && !run.report && !run.error && completed && <p className="muted">Вы уже решили эту задачу.</p>}
         </div>

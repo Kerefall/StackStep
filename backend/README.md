@@ -23,6 +23,10 @@ go run ./cmd/server         # http://localhost:8080
 
 Начать с пустой БД: остановите `devdb` и удалите `backend/tmp/devdb`.
 
+## ИИ-помощник
+
+Необязателен. Включается, если задан хотя бы один ключ: `GEMINI_API_KEY` (Google Gemini) или `GROQ_API_KEY` (Groq); сначала спрашивается Gemini. Без ключей остальной сайт работает как обычно. На Vercel ключи добавляются в Environment Variables.
+
 ## Тесты
 
 ```sh
@@ -39,6 +43,7 @@ go test -race ./...
 | `cmd/server` | Точка входа |
 | `cmd/devdb` | Локальный PostgreSQL |
 | `internal/config` | Переменные окружения |
+| `internal/assistant` | ИИ-помощник: модели и запросы к ним |
 | `internal/content` | Чтение и проверка курсов |
 | `internal/store` | SQL, миграции, загрузка курсов в БД |
 | `internal/httpapi` | API, сессии, лимиты, статика |

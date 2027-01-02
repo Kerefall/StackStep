@@ -1,6 +1,6 @@
 import { http } from './client'
 import type {
-  AdminCourse, AdminCourseDetail, AdminLesson, AdminLessonRow, AdminModule, AdminStats, AdminUser, CourseDetail, CourseSummary,
+  AdminCourse, AdminCourseDetail, AdminLesson, AdminLessonRow, AdminModule, AdminStats, AdminUser, AskBody, AssistantInfo, CourseDetail, CourseSummary,
   Id, LessonPayload, ProgressItem, Step, User,
 } from './types'
 
@@ -15,6 +15,8 @@ export const api = {
   courses: () => http.get<{ courses: CourseSummary[] }>('/courses').then(r => r.courses),
   course: (slug: string) => http.get<{ course: CourseDetail }>(`/courses/${enc(slug)}`).then(r => r.course),
   lesson: (course: string, lesson: string) => http.get<LessonPayload>(`/courses/${enc(course)}/lessons/${enc(lesson)}`),
+  assistantInfo: () => http.get<AssistantInfo>('/assistant'),
+  ask: (body: AskBody, signal: AbortSignal) => http.post<{ answer: string }>('/assistant', body, { signal, retry: false, quiet: true }).then(r => r.answer),
   progress: {
     list: () => http.get<{ items: ProgressItem[] }>('/progress').then(r => r.items),
     put: (i: Pick<ProgressItem, 'course' | 'lesson' | 'step'>, patch: { completed?: true; code?: string }, keepalive = false) =>

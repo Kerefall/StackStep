@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState, type ComponentProps } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { api } from '../api'
 import type { Step } from '../api/types'
+import type { Help } from '../lesson/Assistant'
 import { CodeStep } from '../lesson/CodeStep'
 import { Finish } from '../lesson/Finish'
 import { QuizStep } from '../lesson/QuizStep'
@@ -13,6 +14,8 @@ import { Bar, Dialog, LoadError, Loading } from '../ui/common'
 import { Markdown } from '../ui/Markdown'
 import { Outline } from '../ui/Outline'
 
+const Assistant = lazy(() => import('../lesson/Assistant'))
+
 export default function LessonPage() {
   const { course: slug, lesson: lessonSlug, step: stepKey } = useParams() as { course: string; lesson: string; step?: string }
   const finished = new URLSearchParams(useLocation().search).has('finish')
@@ -21,6 +24,10 @@ export default function LessonPage() {
   const { data, error, reload } = useResource(`lesson:${slug}/${lessonSlug}`, () => api.lesson(slug, lessonSlug))
   const { data: outline } = useResource(`course:${slug}`, () => api.course(slug))
   const { items, ready, unsynced } = useProgress()
+  // Если запрос не удался, помощника просто нет.
+  const { data: ai } = useResource('assistant', api.assistantInfo)
+  const [help, setHelp] = useState<Help | null>(null)
+  const [helped, setHelped] = useState(false)
   const nextSlug = data?.next?.slug
   useEffect(() => {
     // Загружаем следующий урок заранее, чтобы он открылся сразу.
@@ -49,6 +56,12 @@ export default function LessonPage() {
   const total = outline && courseSteps(items, outline)
   const isCode = step.type === 'code' && !finished
   const ok = done(step)
+  const chatKey = `${slug}/${lessonSlug}/${step.key}`
+  const shown = !!help && !finished && `${help.course}/${help.lesson}/${help.step}` === chatKey
+  if (help && !shown) setHelp(null)
+  const onHelp = ai?.enabled
+    ? (snapshot: Pick<Help, 'code' | 'report' | 'explainError'> = {}) => { setHelped(true); setHelp({ ...ref, type: step.type, ...snapshot }) }
+    : undefined
 
   return (
     <div className="lesson" data-lang={course.language} data-wide={isCode || undefined}>
@@ -85,7 +98,8 @@ export default function LessonPage() {
           <article key={step.key} className="step">
             <h2 className="step-title">{step.title}</h2>
             <StepBody step={step} completed={ok} draft={items.get(`${slug}/${lessonSlug}/${step.key}`)?.code ?? null}
-              onDraft={code => { progress.update(ref, { code }) }} onPass={complete} />
+              onDraft={code => { progress.update(ref, { code }) }} onPass={complete} onHelp={onHelp} />
+            {onHelp && step.type !== 'code' && <p className="ask-help"><button type="button" className="button small quiet" onClick={() => { onHelp() }}>Спросить помощника</button></p>}
           </article>
           <footer className="step-footer">
             {index > 0 ? <Link className="button quiet" to={`${base}/${lesson.steps[index - 1]!.key}`}>Назад</Link>
@@ -99,14 +113,28 @@ export default function LessonPage() {
       <Dialog open={contents} onClose={() => { setContents(false) }} title={course.title} className="drawer">
         {outline ? <Outline course={outline} currentLesson={lessonSlug} openModule={module.slug} onNavigate={() => { setContents(false) }} /> : <Loading />}
       </Dialog>
+      {ai?.enabled && helped && (
+        <Suspense fallback={null}>
+          <Assistant chatKey={chatKey} help={shown ? help : null} provider={ai.provider} onClose={() => { setHelp(null) }} />
+        </Suspense>
+      )}
     </div>
   )
 }
 
-function StepBody({ step, completed, draft, onDraft, onPass }: { step: Step; completed: boolean; draft: string | null; onDraft: (c: string) => void; onPass: () => void }) {
+interface BodyProps {
+  step: Step
+  completed: boolean
+  draft: string | null
+  onDraft: (c: string) => void
+  onPass: () => void
+  onHelp: ComponentProps<typeof CodeStep>['onHelp']
+}
+
+function StepBody({ step, completed, draft, onDraft, onPass, onHelp }: BodyProps) {
   switch (step.type) {
     case 'theory': return <Markdown text={step.data.markdown} />
     case 'quiz': return <QuizStep data={step.data} completed={completed} onPass={onPass} />
-    case 'code': return <CodeStep data={step.data} completed={completed} draft={draft} onDraft={onDraft} onPass={onPass} />
+    case 'code': return <CodeStep data={step.data} completed={completed} draft={draft} onDraft={onDraft} onPass={onPass} onHelp={onHelp} />
   }
 }
