@@ -1,0 +1,53 @@
+{
+  "title": "Scrutor и Autofac",
+  "summary": "Узнаём, когда встроенного контейнера мало и чем его дополнить.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "scrutor",
+      "type": "theory",
+      "title": "Дополнить или заменить",
+      "file": "scrutor.md"
+    },
+    {
+      "key": "pick",
+      "type": "quiz",
+      "title": "Что взять",
+      "question": "В проекте на встроенном контейнере нужно лишь добавить кэш вокруг одного репозитория, не меняя его код. Что разумнее?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Перейти на Autofac",
+          "correct": false,
+          "explanation": "Замена контейнера ради одного декоратора избыточна."
+        },
+        {
+          "text": "Подключить Scrutor и вызвать `Decorate`",
+          "correct": true,
+          "explanation": "Встроенный контейнер остаётся, добавляется только нужная возможность."
+        },
+        {
+          "text": "Дописать кэш внутрь репозитория",
+          "correct": false,
+          "explanation": "Тогда класс отвечает сразу за два дела, а по условию код менять нельзя."
+        }
+      ]
+    },
+    {
+      "key": "decorator",
+      "type": "code",
+      "title": "Декоратор с кэшем",
+      "file": "decorator.md",
+      "starter": "decorator.start.cs",
+      "solution": "decorator.solution.cs",
+      "hints": [
+        "Заведите внутри словарь «товар → цена».",
+        "Если `TryGetValue` вернул `false`, спросите `inner` и запомните ответ."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "decorator.test.cs"
+      }
+    }
+  ]
+}

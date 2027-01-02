@@ -1,0 +1,59 @@
+{
+  "title": "Hangfire, Quartz и Coravel",
+  "summary": "Выбираем планировщик и читаем расписания cron.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "schedulers",
+      "type": "theory",
+      "title": "Три планировщика",
+      "file": "schedulers.md"
+    },
+    {
+      "key": "cron",
+      "type": "theory",
+      "title": "Пять чисел расписания",
+      "file": "cron.md"
+    },
+    {
+      "key": "restart",
+      "type": "quiz",
+      "title": "Письма с чеками",
+      "question": "Письма должны уйти, даже если сервер перезапустится сразу после заказа. Что подходит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Coravel без дополнительной очереди",
+          "correct": false,
+          "explanation": "Он держит всё в памяти."
+        },
+        {
+          "text": "Hangfire",
+          "correct": true,
+          "explanation": "Задание записано в базу и выполнится после запуска."
+        },
+        {
+          "text": "`Task.Run` в обработчике",
+          "correct": false,
+          "explanation": "Такая задача исчезнет вместе с процессом."
+        }
+      ]
+    },
+    {
+      "key": "cron-match",
+      "type": "code",
+      "title": "Читаем cron",
+      "file": "cron-match.md",
+      "starter": "cron-match.start.cs",
+      "solution": "cron-match.solution.cs",
+      "hints": [
+        "Каждое поле разрежьте по запятой: достаточно, чтобы подошла хотя бы одна часть.",
+        "Проверку одной части вынесите в отдельный метод: `*`, `*/n`, `a-b` или число."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "cron-match.test.cs"
+      }
+    }
+  ]
+}

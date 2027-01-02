@@ -1,0 +1,29 @@
+{
+  "title": "Пишем свой контейнер",
+  "summary": "Разбираем контейнер изнутри: создаём объекты трёх времён жизни.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "inside",
+      "type": "theory",
+      "title": "Фабрики и словари",
+      "file": "inside.md"
+    },
+    {
+      "key": "container",
+      "type": "code",
+      "title": "Контейнер с областями",
+      "file": "container.md",
+      "starter": "container.start.cs",
+      "solution": "container.solution.cs",
+      "hints": [
+        "Проверьте `Lifetime`: для Transient просто вызовите фабрику.",
+        "Для двух других выберите словарь: `container.Singletons` или `scoped`. Нет объекта — создайте и запомните."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "container.test.cs"
+      }
+    }
+  ]
+}

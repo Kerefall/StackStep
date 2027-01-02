@@ -1,0 +1,53 @@
+{
+  "title": "Тестовые данные: AutoFixture и Bogus",
+  "summary": "Создаём объекты для тестов без ручного заполнения.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "generators",
+      "type": "theory",
+      "title": "Данные по заказу",
+      "file": "generators.md"
+    },
+    {
+      "key": "explicit",
+      "type": "quiz",
+      "title": "Иногда падает",
+      "question": "Тест берёт случайную сумму заказа и ждёт скидку. Иногда он падает. Что исправить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Запускать тест повторно, пока не пройдёт",
+          "correct": false,
+          "explanation": "Причина останется, а тесту перестанут верить."
+        },
+        {
+          "text": "Задать сумму, при которой положена скидка, явно",
+          "correct": true,
+          "explanation": "Результат перестанет зависеть от случая."
+        },
+        {
+          "text": "Убрать проверку скидки",
+          "correct": false,
+          "explanation": "Тогда тест ничего не проверяет."
+        }
+      ]
+    },
+    {
+      "key": "seeded",
+      "type": "code",
+      "title": "Повторяемая случайность",
+      "file": "seeded.md",
+      "starter": "seeded.start.cs",
+      "solution": "seeded.solution.cs",
+      "hints": [
+        "Передайте зерно в `new Random(seed)`.",
+        "Верхняя граница `Next` не входит в диапазон, поэтому `Next(18, 66)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "seeded.test.cs"
+      }
+    }
+  ]
+}

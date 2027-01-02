@@ -1,0 +1,61 @@
+{
+  "title": "Razor Pages: страницы на сервере",
+  "summary": "Создаём HTML-страницы с помощью разметки Razor.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "razor",
+      "type": "theory",
+      "title": "HTML со вставками C#",
+      "file": "razor.md"
+    },
+    {
+      "key": "xss",
+      "type": "quiz",
+      "title": "Текст от пользователя",
+      "question": "Посетитель назвал книгу `<script>alert(1)</script>`. Страница выводит `@title`. Что увидят остальные?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Всплывающее окно",
+          "correct": false,
+          "explanation": "Так было бы с `@Html.Raw(title)`, который отключает защиту."
+        },
+        {
+          "text": "Сам текст `<script>alert(1)</script>`",
+          "correct": true,
+          "explanation": "Razor заменяет угловые скобки безопасными символами."
+        },
+        {
+          "text": "Пустую строку",
+          "correct": false,
+          "explanation": "Текст не удаляется, а экранируется."
+        }
+      ]
+    },
+    {
+      "key": "versus",
+      "type": "quiz",
+      "title": "Razor Pages или MVC",
+      "question": "Нужен внутренний сайт из десятка страниц с формами. Почему чаще берут Razor Pages?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Код и разметка страницы лежат рядом, лишних частей меньше",
+          "correct": true,
+          "explanation": "MVC полезнее, когда одни действия обслуживают много представлений."
+        },
+        {
+          "text": "MVC не умеет выводить HTML",
+          "correct": false,
+          "explanation": "Умеет и пользуется тем же Razor."
+        },
+        {
+          "text": "Razor Pages работает без сервера",
+          "correct": false,
+          "explanation": "Страницы собираются на сервере при каждом запросе."
+        }
+      ]
+    }
+  ]
+}

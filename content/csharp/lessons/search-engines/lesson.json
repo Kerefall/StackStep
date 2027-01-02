@@ -1,0 +1,53 @@
+{
+  "title": "Поиск: Elasticsearch, Solr, Sphinx",
+  "summary": "Понимаем, как работает полнотекстовый поиск, и сравниваем движки.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "inverted",
+      "type": "theory",
+      "title": "Указатель наоборот",
+      "file": "inverted.md"
+    },
+    {
+      "key": "main-store",
+      "type": "quiz",
+      "title": "Единственное хранилище",
+      "question": "Почему не стоит хранить заказы только в Elasticsearch?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он не умеет хранить числа",
+          "correct": false,
+          "explanation": "Умеет и числа, и даты."
+        },
+        {
+          "text": "Он создан для поиска: нет привычных транзакций, а новые данные видны в поиске не сразу",
+          "correct": true,
+          "explanation": "Заказы держат в базе, а в движок отправляют копию."
+        },
+        {
+          "text": "Он работает только с английским",
+          "correct": false,
+          "explanation": "Для русского языка есть готовая обработка слов."
+        }
+      ]
+    },
+    {
+      "key": "inverted-index",
+      "type": "code",
+      "title": "Обратный индекс",
+      "file": "inverted-index.md",
+      "starter": "inverted-index.start.cs",
+      "solution": "inverted-index.solution.cs",
+      "hints": [
+        "Множество для первого слова **скопируйте**, а с остальными пересекайте через `IntersectWith`.",
+        "Если изменить множество из самого индекса, следующие запросы вернут неверный ответ."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "inverted-index.test.cs"
+      }
+    }
+  ]
+}

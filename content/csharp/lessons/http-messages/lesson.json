@@ -1,0 +1,53 @@
+{
+  "title": "HTTP: о чём говорят браузер и сервер",
+  "summary": "Читаем запрос и ответ и понимаем, зачем нужен HTTPS.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "request",
+      "type": "theory",
+      "title": "Запрос и ответ",
+      "file": "request.md"
+    },
+    {
+      "key": "https",
+      "type": "quiz",
+      "title": "Что защищает HTTPS",
+      "question": "Сайт работает по HTTPS. От чего это **не** защищает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "От чтения пароля в открытой сети Wi-Fi",
+          "correct": false,
+          "explanation": "Как раз защищает: содержимое зашифровано."
+        },
+        {
+          "text": "От подмены страницы провайдером",
+          "correct": false,
+          "explanation": "Тоже защищает, изменение данных будет замечено."
+        },
+        {
+          "text": "От ошибок в самом коде сайта",
+          "correct": true,
+          "explanation": "Шифруется только передача. Уязвимость на сервере остаётся уязвимостью."
+        }
+      ]
+    },
+    {
+      "key": "parse-query",
+      "type": "code",
+      "title": "Разобрать адрес",
+      "file": "parse-query.md",
+      "starter": "parse-query.start.cs",
+      "solution": "parse-query.solution.cs",
+      "hints": [
+        "Сначала отделите путь: `url.Split('?', 2)`.",
+        "Каждую пару режьте так же: `Split('=', 2)`. Второй части может не быть."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-query.test.cs"
+      }
+    }
+  ]
+}

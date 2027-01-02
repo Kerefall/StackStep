@@ -1,0 +1,53 @@
+{
+  "title": "Kubernetes: много контейнеров",
+  "summary": "Описываем желаемое состояние и даём системе его поддерживать.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "desired",
+      "type": "theory",
+      "title": "Сколько должно быть копий",
+      "file": "desired.md"
+    },
+    {
+      "key": "crash",
+      "type": "quiz",
+      "title": "Копия упала",
+      "question": "В описании три реплики, одна перестала работать. Что произойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Kubernetes создаст новую взамен",
+          "correct": true,
+          "explanation": "Он приводит действительное состояние к описанному."
+        },
+        {
+          "text": "Останутся две, пока человек не добавит третью",
+          "correct": false,
+          "explanation": "Для этого и нужно описание желаемого."
+        },
+        {
+          "text": "Перезапустится весь кластер",
+          "correct": false,
+          "explanation": "Сбой одной копии не затрагивает остальные."
+        }
+      ]
+    },
+    {
+      "key": "reconcile",
+      "type": "code",
+      "title": "Приводим к желаемому",
+      "file": "reconcile.md",
+      "starter": "reconcile.start.cs",
+      "solution": "reconcile.solution.cs",
+      "hints": [
+        "Здоровые считаются так: `pods.Count(p => p)`.",
+        "Не хватает `Math.Max(0, desired - healthy)`. Останавливают нездоровые и лишние здоровые."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "reconcile.test.cs"
+      }
+    }
+  ]
+}

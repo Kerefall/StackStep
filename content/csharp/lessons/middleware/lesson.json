@@ -1,0 +1,53 @@
+{
+  "title": "Конвейер middleware",
+  "summary": "Понимаем, через какие звенья проходит каждый запрос.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "pipeline",
+      "type": "theory",
+      "title": "Звенья одной цепи",
+      "file": "pipeline.md"
+    },
+    {
+      "key": "first",
+      "type": "quiz",
+      "title": "Почему первым",
+      "question": "Обработчик исключений подключили **последним**. Что изменится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, он ловит все ошибки сервера",
+          "correct": false,
+          "explanation": "Звено видит только то, что происходит внутри его вызова `next`."
+        },
+        {
+          "text": "Ошибки предыдущих звеньев он не поймает",
+          "correct": true,
+          "explanation": "Они стоят раньше и выполняются снаружи него."
+        },
+        {
+          "text": "Сервер не запустится",
+          "correct": false,
+          "explanation": "Порядок не проверяется при запуске, поэтому ошибку и трудно заметить."
+        }
+      ]
+    },
+    {
+      "key": "build-pipeline",
+      "type": "code",
+      "title": "Собрать конвейер",
+      "file": "build-pipeline.md",
+      "starter": "build-pipeline.start.cs",
+      "solution": "build-pipeline.solution.cs",
+      "hints": [
+        "Идите по `parts` с конца. На каждом шаге новый обработчик вызывает звено и передаёт ему предыдущий обработчик.",
+        "Лямбда захватывает переменные, поэтому сохраните текущие звено и обработчик в отдельные `var part` и `var next` внутри цикла."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "build-pipeline.test.cs"
+      }
+    }
+  ]
+}

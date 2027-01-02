@@ -1,0 +1,61 @@
+{
+  "title": "MVC и контроллеры",
+  "summary": "Знакомимся с классическим устройством приложений ASP.NET Core.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "mvc",
+      "type": "theory",
+      "title": "Модель, представление, контроллер",
+      "file": "mvc.md"
+    },
+    {
+      "key": "role",
+      "type": "quiz",
+      "title": "Чья это работа",
+      "question": "Расчёт скидки по правилам магазина. Где ему место в MVC?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В контроллере",
+          "correct": false,
+          "explanation": "Контроллер должен быть тонким: принять запрос и передать дальше."
+        },
+        {
+          "text": "В представлении",
+          "correct": false,
+          "explanation": "Страница только показывает готовое."
+        },
+        {
+          "text": "В модели, то есть в классах с правилами",
+          "correct": true,
+          "explanation": "Там расчёт можно проверить тестом без сервера и использовать в другом месте."
+        }
+      ]
+    },
+    {
+      "key": "template",
+      "type": "quiz",
+      "title": "Что подставится",
+      "question": "Класс называется `OrdersController`, над ним `[Route(\"api/[controller]\")]`, над методом `[HttpGet(\"{id}\")]`. По какому адресу он ответит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`/OrdersController/5`",
+          "correct": false,
+          "explanation": "Слово `Controller` отбрасывается, а `api` добавляется из маршрута."
+        },
+        {
+          "text": "`/api/orders/5`",
+          "correct": true,
+          "explanation": "Имя класса без суффикса, регистр в адресе не важен."
+        },
+        {
+          "text": "`/api/controller/5`",
+          "correct": false,
+          "explanation": "Квадратные скобки — место для подстановки имени."
+        }
+      ]
+    }
+  ]
+}

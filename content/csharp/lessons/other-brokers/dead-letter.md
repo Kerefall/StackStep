@@ -1,0 +1,1 @@
+Напишите `Processor.Run(IEnumerable<string> messages, Func<string, bool> handle, int maxAttempts)`. Каждое сообщение передавайте в `handle`, пока тот не вернёт `true`, но не больше `maxAttempts` раз. Верните список сообщений, которые обработать не удалось.

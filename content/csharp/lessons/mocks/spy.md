@@ -1,0 +1,1 @@
+Сделайте класс `SpySender : ISender`: он запоминает письма в свойстве `List<string> Sent` строками `email: текст`. Если адрес входит в набор `Broken`, метод `Send` бросает `InvalidOperationException` и письмо не запоминается.

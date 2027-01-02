@@ -1,0 +1,53 @@
+{
+  "title": "Кэш в памяти",
+  "summary": "Запоминаем готовые ответы и решаем, когда они устаревают.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "cache",
+      "type": "theory",
+      "title": "Не считать дважды",
+      "file": "cache.md"
+    },
+    {
+      "key": "key",
+      "type": "quiz",
+      "title": "Чужая корзина",
+      "question": "Корзину кэшируют под ключом `\"cart\"`. Чем это закончится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Кэш быстро переполнится",
+          "correct": false,
+          "explanation": "Запись всего одна, дело не в размере."
+        },
+        {
+          "text": "Все покупатели увидят корзину того, кто зашёл первым",
+          "correct": true,
+          "explanation": "Ключ должен содержать пользователя: `$\"cart:{userId}\"`."
+        },
+        {
+          "text": "Ничем, кэш сам различает пользователей",
+          "correct": false,
+          "explanation": "Кэш знает только ключ."
+        }
+      ]
+    },
+    {
+      "key": "ttl-cache",
+      "type": "code",
+      "title": "Кэш со сроком жизни",
+      "file": "ttl-cache.md",
+      "starter": "ttl-cache.start.cs",
+      "solution": "ttl-cache.solution.cs",
+      "hints": [
+        "Запоминайте вместе со значением время создания.",
+        "Запись свежая, если `now() - item.Created < ttl`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "ttl-cache.test.cs"
+      }
+    }
+  ]
+}

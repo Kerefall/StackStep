@@ -1,0 +1,53 @@
+{
+  "title": "Маршруты и параметры",
+  "summary": "Связываем адрес с обработчиком и получаем данные из запроса.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "route",
+      "type": "theory",
+      "title": "Откуда берутся параметры",
+      "file": "route.md"
+    },
+    {
+      "key": "source",
+      "type": "quiz",
+      "title": "Откуда значение",
+      "question": "`app.MapPut(\"/users/{id}\", (int id, bool notify, UserData data) => ...)`. Откуда возьмётся `notify`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Из тела запроса",
+          "correct": false,
+          "explanation": "Тело достанется сложному типу `UserData`."
+        },
+        {
+          "text": "Из параметров после `?`",
+          "correct": true,
+          "explanation": "Простой тип, которого нет в маршруте, читается из строки запроса."
+        },
+        {
+          "text": "Из заголовков",
+          "correct": false,
+          "explanation": "Для этого нужен атрибут `[FromHeader]`."
+        }
+      ]
+    },
+    {
+      "key": "mini-router",
+      "type": "code",
+      "title": "Свой маршрутизатор",
+      "file": "mini-router.md",
+      "starter": "mini-router.start.cs",
+      "solution": "mini-router.solution.cs",
+      "hints": [
+        "Разрежьте оба адреса по `/` и сравните число частей.",
+        "Имя параметра без скобок: `part[1..^1]`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mini-router.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "gRPC: быстрые вызовы между сервисами",
+  "summary": "Описываем сервис договором и вызываем его как обычный метод.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "grpc-idea",
+      "type": "theory",
+      "title": "Договор в файле proto",
+      "file": "grpc-idea.md"
+    },
+    {
+      "key": "number",
+      "type": "quiz",
+      "title": "Номер поля",
+      "question": "Поле `count = 1` переименовали в `amount = 1`. Поймёт ли старый клиент новые сообщения?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да: передаётся номер, а не имя",
+          "correct": true,
+          "explanation": "Имя важно только для кода. А вот смена номера сломала бы обмен."
+        },
+        {
+          "text": "Нет, имена должны совпадать",
+          "correct": false,
+          "explanation": "Так было бы в JSON."
+        },
+        {
+          "text": "Только после перезапуска клиента",
+          "correct": false,
+          "explanation": "Перезапуск ни на что не влияет."
+        }
+      ]
+    },
+    {
+      "key": "browser",
+      "type": "quiz",
+      "title": "Открытый API",
+      "question": "Сторонние сайты должны обращаться к вашему сервису прямо из браузера. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "gRPC, он быстрее",
+          "correct": false,
+          "explanation": "Браузер не даёт нужного доступа к HTTP/2 для обычного gRPC."
+        },
+        {
+          "text": "REST с JSON",
+          "correct": true,
+          "explanation": "Его поддерживает любой браузер и любой язык."
+        },
+        {
+          "text": "Файл на общем диске",
+          "correct": false,
+          "explanation": "Браузеру он недоступен."
+        }
+      ]
+    }
+  ]
+}

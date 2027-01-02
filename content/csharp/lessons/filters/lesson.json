@@ -1,0 +1,59 @@
+{
+  "title": "Фильтры и атрибуты",
+  "summary": "Выносим повторяющиеся проверки из обработчиков.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "attribute",
+      "type": "theory",
+      "title": "Пометка на коде",
+      "file": "attribute.md"
+    },
+    {
+      "key": "filter",
+      "type": "theory",
+      "title": "До и после обработчика",
+      "file": "filter.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Middleware или фильтр",
+      "question": "Нужно измерять время **каждого** запроса, включая выдачу картинок. Что подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Middleware",
+          "correct": true,
+          "explanation": "Он видит все запросы, в том числе те, что не дошли до обработчика."
+        },
+        {
+          "text": "Фильтр действия",
+          "correct": false,
+          "explanation": "Картинку отдаёт звено файлов, до фильтров дело не дойдёт."
+        },
+        {
+          "text": "Атрибут `[Required]`",
+          "correct": false,
+          "explanation": "Он описывает проверку данных."
+        }
+      ]
+    },
+    {
+      "key": "endpoint-filter",
+      "type": "code",
+      "title": "Обернуть обработчик",
+      "file": "endpoint-filter.md",
+      "starter": "endpoint-filter.start.cs",
+      "solution": "endpoint-filter.solution.cs",
+      "hints": [
+        "Это та же идея, что в конвейере middleware: оборачивайте с конца списка.",
+        "В `NonNegative` поможет `args.Any(a => a < 0)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "endpoint-filter.test.cs"
+      }
+    }
+  ]
+}

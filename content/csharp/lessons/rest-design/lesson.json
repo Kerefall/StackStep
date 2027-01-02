@@ -1,0 +1,61 @@
+{
+  "title": "REST: адреса и действия",
+  "summary": "Проектируем понятный API из ресурсов и стандартных методов.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "rest",
+      "type": "theory",
+      "title": "Существительные, а не глаголы",
+      "file": "rest.md"
+    },
+    {
+      "key": "address",
+      "type": "quiz",
+      "title": "Лучший адрес",
+      "question": "Нужно отменить бронирование 8, и запись должна исчезнуть. Какой запрос соответствует REST?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`GET /cancelBooking?id=8`",
+          "correct": false,
+          "explanation": "`GET` не должен менять данные: его может повторить браузер или поисковый робот."
+        },
+        {
+          "text": "`POST /bookings/8/delete`",
+          "correct": false,
+          "explanation": "Действие повторено в адресе, хотя для него есть метод."
+        },
+        {
+          "text": "`DELETE /bookings/8`",
+          "correct": true,
+          "explanation": "Адрес называет ресурс, метод — действие."
+        }
+      ]
+    },
+    {
+      "key": "errors",
+      "type": "quiz",
+      "title": "Ответ при ошибке",
+      "question": "Клиент прислал заказ без адреса доставки. Что лучше вернуть?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`200` и `{\"error\": \"нет адреса\"}`",
+          "correct": false,
+          "explanation": "Программа-клиент решит, что всё хорошо."
+        },
+        {
+          "text": "`400` и описание в формате ProblemDetails",
+          "correct": true,
+          "explanation": "Код говорит об ошибке в запросе, тело поясняет, что исправить."
+        },
+        {
+          "text": "`500` без тела",
+          "correct": false,
+          "explanation": "Сервер исправен, ошибка на стороне клиента."
+        }
+      ]
+    }
+  ]
+}

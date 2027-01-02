@@ -1,0 +1,53 @@
+{
+  "title": "Полный набор операций",
+  "summary": "Собираем API заметок: чтение, создание, изменение и удаление.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "crud",
+      "type": "theory",
+      "title": "Группа маршрутов",
+      "file": "crud.md"
+    },
+    {
+      "key": "dto",
+      "type": "quiz",
+      "title": "Зачем отдельный тип",
+      "question": "Что случится, если принимать от клиента прямо сущность `User` с полем `IsAdmin`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, лишние поля пропускаются",
+          "correct": false,
+          "explanation": "Поле в классе есть, оно будет заполнено."
+        },
+        {
+          "text": "Клиент сможет прислать `\"isAdmin\": true` и повысить свои права",
+          "correct": true,
+          "explanation": "Поэтому входной тип содержит только то, что разрешено менять."
+        },
+        {
+          "text": "Ошибка компиляции",
+          "correct": false,
+          "explanation": "Компилятор не знает, какие поля опасны."
+        }
+      ]
+    },
+    {
+      "key": "notes-service",
+      "type": "code",
+      "title": "Логика заметок",
+      "file": "notes-service.md",
+      "starter": "notes-service.start.cs",
+      "solution": "notes-service.solution.cs",
+      "hints": [
+        "Номер храните в отдельном поле и только увеличивайте. Размер словаря для этого не годится.",
+        "`Remove` возвращает `true`, если элемент был: этого достаточно, чтобы выбрать код."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "notes-service.test.cs"
+      }
+    }
+  ]
+}

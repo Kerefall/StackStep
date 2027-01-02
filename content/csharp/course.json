@@ -84,6 +84,81 @@
       "slug": "projects",
       "title": "Настоящие проекты",
       "lessons": ["dates", "json", "dotnet-cli", "projects-nuget", "unit-tests", "design-for-tests", "final-console"]
+    },
+    {
+      "slug": "web-basics",
+      "title": "Веб и командная работа",
+      "lessons": ["git-history", "code-hosting", "http-messages", "http-methods"]
+    },
+    {
+      "slug": "aspnet-basics",
+      "title": "Основы ASP.NET Core",
+      "lessons": ["first-web-app", "routing", "middleware", "configuration"]
+    },
+    {
+      "slug": "dependency-injection",
+      "title": "Внедрение зависимостей",
+      "lessons": ["di-container", "service-lifetimes", "mini-container", "scrutor-autofac"]
+    },
+    {
+      "slug": "api",
+      "title": "Создаём API",
+      "lessons": ["rest-design", "minimal-crud", "openapi-scalar", "mvc-controllers", "filters", "auth"]
+    },
+    {
+      "slug": "pages-ui",
+      "title": "Страницы и интерфейсы",
+      "lessons": ["razor-pages", "blazor", "maui", "template-engines"]
+    },
+    {
+      "slug": "databases",
+      "title": "Базы данных",
+      "lessons": ["relational-basics", "database-design", "procedures-triggers", "relational-engines"]
+    },
+    {
+      "slug": "data-access",
+      "title": "Доступ к данным из .NET",
+      "lessons": ["ef-core-start", "ef-migrations", "ef-loading", "change-tracker", "dapper-and-others"]
+    },
+    {
+      "slug": "nosql-search",
+      "title": "NoSQL и поиск",
+      "lessons": ["nosql-documents", "cassandra-couchdb", "litedb-marten", "cloud-databases", "search-engines"]
+    },
+    {
+      "slug": "caching-logging",
+      "title": "Кэш и журналы",
+      "lessons": ["memory-cache", "distributed-cache", "distributed-lock", "structured-logging", "serilog-nlog"]
+    },
+    {
+      "slug": "app-libraries",
+      "title": "Библиотеки приложения",
+      "lessons": ["manual-mapping", "mapperly-automapper", "fluent-validation", "mediatr", "polly"]
+    },
+    {
+      "slug": "communication",
+      "title": "Связь между программами",
+      "lessons": ["http-client-factory", "gridify-odata", "graphql", "grpc", "signalr"]
+    },
+    {
+      "slug": "background-jobs",
+      "title": "Фоновые задачи",
+      "lessons": ["background-service", "hangfire-quartz"]
+    },
+    {
+      "slug": "testing",
+      "title": "Тестирование",
+      "lessons": ["test-frameworks", "mocks", "test-data", "integration-tests", "aspire", "browser-tests", "bdd"]
+    },
+    {
+      "slug": "microservices",
+      "title": "Микросервисы",
+      "lessons": ["microservices", "message-brokers", "other-brokers", "bus-libraries", "api-gateway", "distributed-frameworks"]
+    },
+    {
+      "slug": "delivery",
+      "title": "Качество, сборка и выпуск",
+      "lessons": ["code-style", "docker", "kubernetes", "ci-cd", "ci-systems", "build-and-bench"]
     }
   ]
 }

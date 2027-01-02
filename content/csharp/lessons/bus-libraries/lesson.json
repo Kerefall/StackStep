@@ -1,0 +1,59 @@
+{
+  "title": "MassTransit, NServiceBus и EasyNetQ",
+  "summary": "Пишем обработчики сообщений без возни с брокером и не выполняем работу дважды.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "libraries",
+      "type": "theory",
+      "title": "Уровень выше",
+      "file": "libraries.md"
+    },
+    {
+      "key": "twice",
+      "type": "theory",
+      "title": "Сообщение придёт дважды",
+      "file": "twice.md"
+    },
+    {
+      "key": "lost-ack",
+      "type": "quiz",
+      "title": "Двойной чек",
+      "question": "Покупатель получил два чека за один заказ. Самая вероятная причина?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сообщение доставлено повторно, а обработчик это не учёл",
+          "correct": true,
+          "explanation": "Подтверждение могло не дойти до брокера."
+        },
+        {
+          "text": "Брокер всегда доставляет по два раза",
+          "correct": false,
+          "explanation": "Обычно доставка одна, повтор случается при сбоях."
+        },
+        {
+          "text": "Покупатель открыл письмо дважды",
+          "correct": false,
+          "explanation": "Открытие не создаёт новых писем."
+        }
+      ]
+    },
+    {
+      "key": "idempotent",
+      "type": "code",
+      "title": "Не выполнять дважды",
+      "file": "idempotent.md",
+      "starter": "idempotent.start.cs",
+      "solution": "idempotent.solution.cs",
+      "hints": [
+        "Сначала проверьте, есть ли номер в `done`.",
+        "Номер добавляйте только после `work()`: при исключении до этой строки дело не дойдёт."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "idempotent.test.cs"
+      }
+    }
+  ]
+}

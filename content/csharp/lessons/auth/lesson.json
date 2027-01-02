@@ -1,0 +1,53 @@
+{
+  "title": "Кто вы и что вам можно",
+  "summary": "Различаем аутентификацию и авторизацию и защищаем маршруты.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "auth-two",
+      "type": "theory",
+      "title": "Два разных вопроса",
+      "file": "auth-two.md"
+    },
+    {
+      "key": "jwt",
+      "type": "quiz",
+      "title": "Можно ли подделать токен",
+      "question": "Пользователь раскодировал свой JWT и заменил роль `user` на `admin`. Что будет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сервер примет его как администратора",
+          "correct": false,
+          "explanation": "Подпись считалась по старому содержимому."
+        },
+        {
+          "text": "Сервер отвергнет токен",
+          "correct": true,
+          "explanation": "Подпись больше не соответствует данным, а ключа у пользователя нет."
+        },
+        {
+          "text": "Раскодировать JWT невозможно",
+          "correct": false,
+          "explanation": "Возможно: он закодирован, но не зашифрован."
+        }
+      ]
+    },
+    {
+      "key": "policies",
+      "type": "code",
+      "title": "Проверка прав",
+      "file": "policies.md",
+      "starter": "policies.start.cs",
+      "solution": "policies.solution.cs",
+      "hints": [
+        "Проверяйте правила в том порядке, в котором они записаны, и сразу возвращайте код.",
+        "Роль сравнивайте, только если она задана: `role != null && user.Role != role`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "policies.test.cs"
+      }
+    }
+  ]
+}

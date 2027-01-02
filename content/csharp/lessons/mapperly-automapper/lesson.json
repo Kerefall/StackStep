@@ -1,0 +1,53 @@
+{
+  "title": "Mapperly и AutoMapper",
+  "summary": "Выбираем библиотеку, когда писать преобразования вручную надоело.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "two-mappers",
+      "type": "theory",
+      "title": "Код при сборке или во время работы",
+      "file": "two-mappers.md"
+    },
+    {
+      "key": "rename",
+      "type": "quiz",
+      "title": "Переименовали свойство",
+      "question": "В `Book` свойство `Pages` стало `PageCount`, а в `BookDto` осталось `Pages`. Какой подход раньше всех укажет на ошибку?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "AutoMapper без тестов",
+          "correct": false,
+          "explanation": "В лучшем случае вы увидите нули в ответе."
+        },
+        {
+          "text": "Ручной код или Mapperly: уже при сборке",
+          "correct": true,
+          "explanation": "Ручной код не скомпилируется, Mapperly выдаст предупреждение."
+        },
+        {
+          "text": "Никакой, это видно только пользователям",
+          "correct": false,
+          "explanation": "Проверка при сборке как раз избавляет от этого."
+        }
+      ]
+    },
+    {
+      "key": "auto-map",
+      "type": "code",
+      "title": "Маппер по именам",
+      "file": "auto-map.md",
+      "starter": "auto-map.start.cs",
+      "solution": "auto-map.solution.cs",
+      "hints": [
+        "Переберите свойства источника и для каждого ищите свойство получателя с тем же именем.",
+        "Проверьте два условия: свойство нашлось и `PropertyType` совпал."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "auto-map.test.cs"
+      }
+    }
+  ]
+}

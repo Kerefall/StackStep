@@ -1,0 +1,61 @@
+{
+  "title": "Документация API: OpenAPI и Scalar",
+  "summary": "Получаем описание API автоматически и открываем его в браузере.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "openapi",
+      "type": "theory",
+      "title": "Описание, которое не устаревает",
+      "file": "openapi.md"
+    },
+    {
+      "key": "roles",
+      "type": "quiz",
+      "title": "Кто за что отвечает",
+      "question": "Чем OpenAPI отличается от Scalar?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Это два названия одного инструмента",
+          "correct": false,
+          "explanation": "Один описывает, другой показывает."
+        },
+        {
+          "text": "OpenAPI — формат описания, Scalar — страница, которая его показывает",
+          "correct": true,
+          "explanation": "Scalar можно заменить на Swagger UI, описание останется прежним."
+        },
+        {
+          "text": "Scalar создаёт маршруты, OpenAPI их проверяет",
+          "correct": false,
+          "explanation": "Маршруты пишете вы, ни тот ни другой их не создаёт."
+        }
+      ]
+    },
+    {
+      "key": "generate",
+      "type": "quiz",
+      "title": "Польза файла",
+      "question": "Команде мобильного приложения нужен клиент к вашему API. Чем поможет `/openapi/v1.json`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Его нужно переписать в код вручную",
+          "correct": false,
+          "explanation": "Вручную можно, но файл нужен как раз, чтобы этого не делать."
+        },
+        {
+          "text": "Он заменяет сам сервер",
+          "correct": false,
+          "explanation": "Это только описание."
+        },
+        {
+          "text": "По нему генератор создаст классы запросов и ответов",
+          "correct": true,
+          "explanation": "Инструменты есть для многих языков, включая Kotlin, Swift и C#."
+        }
+      ]
+    }
+  ]
+}

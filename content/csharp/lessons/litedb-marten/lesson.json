@@ -1,0 +1,61 @@
+{
+  "title": "LiteDB и Marten",
+  "summary": "Храним документы в одном файле или внутри PostgreSQL.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "embedded",
+      "type": "theory",
+      "title": "Документы без отдельного сервера",
+      "file": "embedded.md"
+    },
+    {
+      "key": "pick",
+      "type": "quiz",
+      "title": "Что куда",
+      "question": "Настольная программа учёта рецептов для одного пользователя, без сервера. Что подходит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "LiteDB",
+          "correct": true,
+          "explanation": "Один файл рядом с программой, ничего устанавливать не нужно."
+        },
+        {
+          "text": "Marten",
+          "correct": false,
+          "explanation": "Ему нужен работающий сервер PostgreSQL."
+        },
+        {
+          "text": "Cassandra",
+          "correct": false,
+          "explanation": "Её смысл в десятках серверов."
+        }
+      ]
+    },
+    {
+      "key": "events",
+      "type": "quiz",
+      "title": "Хранение событий",
+      "question": "Что даёт запись событий вместо готового остатка?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "База занимает меньше места",
+          "correct": false,
+          "explanation": "Обычно больше: хранится вся история."
+        },
+        {
+          "text": "Можно узнать, как получилось текущее состояние, и восстановить любое прошлое",
+          "correct": true,
+          "explanation": "История не теряется, как при перезаписи."
+        },
+        {
+          "text": "Чтение остатка становится проще",
+          "correct": false,
+          "explanation": "Наоборот, его нужно вычислять, поэтому держат готовые проекции."
+        }
+      ]
+    }
+  ]
+}

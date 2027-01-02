@@ -1,0 +1,53 @@
+{
+  "title": "CI/CD и GitHub Actions",
+  "summary": "Проверяем и выпускаем код автоматически после каждого изменения.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "pipeline",
+      "type": "theory",
+      "title": "Конвейер вместо ручной работы",
+      "file": "pipeline.md"
+    },
+    {
+      "key": "red",
+      "type": "quiz",
+      "title": "Тест упал",
+      "question": "В конвейере шаги: тесты, потом выпуск. Тесты упали. Что будет с выпуском по умолчанию?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Не запустится",
+          "correct": true,
+          "explanation": "Сломанная версия не дойдёт до пользователей."
+        },
+        {
+          "text": "Запустится, но с предупреждением",
+          "correct": false,
+          "explanation": "После ошибки следующие шаги пропускаются."
+        },
+        {
+          "text": "Выпустится только часть файлов",
+          "correct": false,
+          "explanation": "Шаг либо выполняется, либо нет."
+        }
+      ]
+    },
+    {
+      "key": "run-pipeline",
+      "type": "code",
+      "title": "Выполняем конвейер",
+      "file": "run-pipeline.md",
+      "starter": "run-pipeline.start.cs",
+      "solution": "run-pipeline.solution.cs",
+      "hints": [
+        "Заведите переменную `bool failed` и проверяйте её до вызова шага.",
+        "Порядок веток: уже был провал, шаг прошёл, шаг не прошёл."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "run-pipeline.test.cs"
+      }
+    }
+  ]
+}

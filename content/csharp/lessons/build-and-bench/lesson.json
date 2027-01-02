@@ -1,0 +1,59 @@
+{
+  "title": "Nuke и BenchmarkDotNet",
+  "summary": "Пишем сценарий сборки на C# и честно измеряем скорость кода.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "nuke",
+      "type": "theory",
+      "title": "Сборка на C#",
+      "file": "nuke.md"
+    },
+    {
+      "key": "benchmark",
+      "type": "theory",
+      "title": "Измеряем, а не гадаем",
+      "file": "benchmark.md"
+    },
+    {
+      "key": "debug",
+      "type": "quiz",
+      "title": "Странные цифры",
+      "question": "Замер запущен в режиме Debug. Можно ли верить результату?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет: код не оптимизирован",
+          "correct": true,
+          "explanation": "Измеряйте сборку Release."
+        },
+        {
+          "text": "Да, режим не влияет на скорость",
+          "correct": false,
+          "explanation": "В Debug оптимизации отключены."
+        },
+        {
+          "text": "Да, если запустить дважды",
+          "correct": false,
+          "explanation": "Повтор не включит оптимизации."
+        }
+      ]
+    },
+    {
+      "key": "targets",
+      "type": "code",
+      "title": "Цели с зависимостями",
+      "file": "targets.md",
+      "starter": "targets.start.cs",
+      "solution": "targets.solution.cs",
+      "hints": [
+        "Напишите рекурсивную функцию: сначала обойти зависимости, потом добавить саму цель.",
+        "Если цель уже есть в списке, сразу выходите."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "targets.test.cs"
+      }
+    }
+  ]
+}

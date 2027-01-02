@@ -1,0 +1,53 @@
+{
+  "title": "ActiveMQ, Azure Service Bus и NetMQ",
+  "summary": "Знакомимся с другими способами передавать сообщения.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "three",
+      "type": "theory",
+      "title": "Ещё три варианта",
+      "file": "three.md"
+    },
+    {
+      "key": "brokerless",
+      "type": "quiz",
+      "title": "Без посредника",
+      "question": "Получатель на NetMQ выключен, а отправитель перезапустился. Почему сообщения могут пропасть?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет отдельного сервера, который сохранил бы их",
+          "correct": true,
+          "explanation": "Неотправленное жило в памяти отправителя."
+        },
+        {
+          "text": "NetMQ передаёт только числа",
+          "correct": false,
+          "explanation": "Передаются любые байты и строки."
+        },
+        {
+          "text": "Получатель должен быть написан на Java",
+          "correct": false,
+          "explanation": "NetMQ — библиотека для .NET."
+        }
+      ]
+    },
+    {
+      "key": "dead-letter",
+      "type": "code",
+      "title": "Очередь мёртвых писем",
+      "file": "dead-letter.md",
+      "starter": "dead-letter.start.cs",
+      "solution": "dead-letter.solution.cs",
+      "hints": [
+        "Внутри `foreach` нужен цикл попыток со счётчиком до `maxAttempts`.",
+        "Запомните успех в переменной `bool done` и остановите цикл, когда она стала `true`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "dead-letter.test.cs"
+      }
+    }
+  ]
+}

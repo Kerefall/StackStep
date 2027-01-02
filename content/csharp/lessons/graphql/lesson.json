@@ -1,0 +1,53 @@
+{
+  "title": "GraphQL: клиент выбирает поля",
+  "summary": "Разбираем язык запросов и две библиотеки для .NET.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "graphql-idea",
+      "type": "theory",
+      "title": "Один адрес, точный ответ",
+      "file": "graphql-idea.md"
+    },
+    {
+      "key": "when",
+      "type": "quiz",
+      "title": "Когда GraphQL оправдан",
+      "question": "Где GraphQL даст больше всего пользы?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сервис с тремя простыми адресами для одного клиента",
+          "correct": false,
+          "explanation": "REST здесь проще и дешевле."
+        },
+        {
+          "text": "Сайт, телефон и часы показывают разные наборы полей из связанных данных",
+          "correct": true,
+          "explanation": "Каждый клиент запросит своё без новых адресов на сервере."
+        },
+        {
+          "text": "Загрузка больших видеофайлов",
+          "correct": false,
+          "explanation": "Для файлов удобнее обычный HTTP."
+        }
+      ]
+    },
+    {
+      "key": "select-fields",
+      "type": "code",
+      "title": "Только нужные поля",
+      "file": "select-fields.md",
+      "starter": "select-fields.start.cs",
+      "solution": "select-fields.solution.cs",
+      "hints": [
+        "Создайте новый словарь и перебирайте **запрошенные** поля, а не данные.",
+        "Для вложенных полей вызовите `Pick` ещё раз: это рекурсия."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "select-fields.test.cs"
+      }
+    }
+  ]
+}

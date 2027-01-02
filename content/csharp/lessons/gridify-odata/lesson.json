@@ -1,0 +1,53 @@
+{
+  "title": "Отбор и страницы: Gridify и OData",
+  "summary": "Даём клиенту фильтровать список, не создавая отдельный адрес на каждый случай.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "filtering",
+      "type": "theory",
+      "title": "Запрос в строке адреса",
+      "file": "filtering.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Отчёты в Excel",
+      "question": "Бухгалтерия хочет сама подключаться к данным из Excel и отбирать их. Что подходит лучше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Gridify",
+          "correct": false,
+          "explanation": "Его язык отбора Excel не знает."
+        },
+        {
+          "text": "OData",
+          "correct": true,
+          "explanation": "Excel умеет подключаться к таким источникам напрямую."
+        },
+        {
+          "text": "Отдельный адрес на каждый отчёт",
+          "correct": false,
+          "explanation": "Каждый новый отчёт потребует программиста."
+        }
+      ]
+    },
+    {
+      "key": "query-page",
+      "type": "code",
+      "title": "Страница списка",
+      "file": "query-page.md",
+      "starter": "query-page.start.cs",
+      "solution": "query-page.solution.cs",
+      "hints": [
+        "`Math.Clamp(pageSize, 1, 100)` удержит размер в границах.",
+        "Деление с округлением вверх: `(count + size - 1) / size`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "query-page.test.cs"
+      }
+    }
+  ]
+}

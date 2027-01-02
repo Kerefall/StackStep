@@ -1,0 +1,53 @@
+{
+  "title": "Общий вход: YARP и Ocelot",
+  "summary": "Ставим перед сервисами один адрес, который раздаёт запросы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "gateway",
+      "type": "theory",
+      "title": "Один адрес для всех",
+      "file": "gateway.md"
+    },
+    {
+      "key": "duty",
+      "type": "quiz",
+      "title": "Что поручить шлюзу",
+      "question": "Что из этого подходит для API Gateway?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Расчёт скидки на заказ",
+          "correct": false,
+          "explanation": "Это бизнес-правило сервиса заказов."
+        },
+        {
+          "text": "Ограничение числа запросов от одного клиента",
+          "correct": true,
+          "explanation": "Общая защита на входе."
+        },
+        {
+          "text": "Хранение таблицы товаров",
+          "correct": false,
+          "explanation": "Данными владеет сервис каталога."
+        }
+      ]
+    },
+    {
+      "key": "gateway-route",
+      "type": "code",
+      "title": "Кому переслать",
+      "file": "gateway-route.md",
+      "starter": "gateway-route.start.cs",
+      "solution": "gateway-route.solution.cs",
+      "hints": [
+        "Отберите подходящие префиксы: `path == p || path.StartsWith(p + \"/\")`.",
+        "Отсортируйте их по длине по убыванию и возьмите `FirstOrDefault()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "gateway-route.test.cs"
+      }
+    }
+  ]
+}

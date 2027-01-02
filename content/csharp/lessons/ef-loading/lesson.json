@@ -1,0 +1,59 @@
+{
+  "title": "Загрузка связанных данных",
+  "summary": "Загружаем связи тремя способами и избегаем лишних запросов.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "three-ways",
+      "type": "theory",
+      "title": "Жадно, явно, лениво",
+      "file": "three-ways.md"
+    },
+    {
+      "key": "n-plus-one",
+      "type": "theory",
+      "title": "Проблема N + 1",
+      "file": "n-plus-one.md"
+    },
+    {
+      "key": "count",
+      "type": "quiz",
+      "title": "Посчитайте запросы",
+      "question": "50 заказов загружены через `ToListAsync()`, затем в цикле читается `order.Customer.Name` при ленивой загрузке. У всех заказов разные покупатели. Сколько запросов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "1",
+          "correct": false,
+          "explanation": "Так было бы с `Include`."
+        },
+        {
+          "text": "50",
+          "correct": false,
+          "explanation": "Забыт первый запрос за самими заказами."
+        },
+        {
+          "text": "51",
+          "correct": true,
+          "explanation": "Один за заказами и по одному на каждого покупателя."
+        }
+      ]
+    },
+    {
+      "key": "fix-n-plus-one",
+      "type": "code",
+      "title": "Избавиться от N + 1",
+      "file": "fix-n-plus-one.md",
+      "starter": "fix-n-plus-one.start.cs",
+      "solution": "fix-n-plus-one.solution.cs",
+      "hints": [
+        "Сначала сохраните заказы в список, потом одним вызовом загрузите всех нужных покупателей.",
+        "Из покупателей сделайте словарь по `Id`, и искать в цикле станет быстро."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "fix-n-plus-one.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": ".NET MAUI: приложения для телефона",
+  "summary": "Узнаём, как писать программы для Android, iOS, Windows и macOS на C#.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "maui",
+      "type": "theory",
+      "title": "Один проект, четыре платформы",
+      "file": "maui.md"
+    },
+    {
+      "key": "web",
+      "type": "quiz",
+      "title": "MAUI или Blazor",
+      "question": "Заказчик хочет, чтобы программа открывалась по ссылке в браузере, без установки. Что взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": ".NET MAUI",
+          "correct": false,
+          "explanation": "Он создаёт устанавливаемые приложения, а не сайты."
+        },
+        {
+          "text": "Blazor",
+          "correct": true,
+          "explanation": "Его компоненты работают на странице сайта."
+        },
+        {
+          "text": "Xamarin.Forms",
+          "correct": false,
+          "explanation": "Это прекращённый предшественник MAUI, и тоже не для веба."
+        }
+      ]
+    }
+  ]
+}

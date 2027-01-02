@@ -1,0 +1,53 @@
+{
+  "title": "Очереди сообщений: RabbitMQ и Kafka",
+  "summary": "Передаём работу между сервисами так, чтобы она не терялась.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "queue",
+      "type": "theory",
+      "title": "Письмо вместо звонка",
+      "file": "queue.md"
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Порядок событий",
+      "question": "События одного заказа в Kafka должны читаться по порядку. Что сделать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Использовать номер заказа как ключ сообщения",
+          "correct": true,
+          "explanation": "Все события заказа окажутся в одном разделе."
+        },
+        {
+          "text": "Добавить побольше разделов",
+          "correct": false,
+          "explanation": "Порядок между разделами не гарантируется."
+        },
+        {
+          "text": "Отправлять сообщения без ключа",
+          "correct": false,
+          "explanation": "Они разойдутся по разным разделам."
+        }
+      ]
+    },
+    {
+      "key": "partitions",
+      "type": "code",
+      "title": "Раскладываем по разделам",
+      "file": "partitions.md",
+      "starter": "partitions.start.cs",
+      "solution": "partitions.solution.cs",
+      "hints": [
+        "Заведите массив списков, по одному на раздел.",
+        "Для чтения подойдёт `logs[partition].Skip(offset).ToList()`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "partitions.test.cs"
+      }
+    }
+  ]
+}

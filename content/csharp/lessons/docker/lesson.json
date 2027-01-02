@@ -1,0 +1,61 @@
+{
+  "title": "Docker: приложение в контейнере",
+  "summary": "Упаковываем приложение так, чтобы оно везде запускалось одинаково.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "image",
+      "type": "theory",
+      "title": "Образ и контейнер",
+      "file": "image.md"
+    },
+    {
+      "key": "port",
+      "type": "quiz",
+      "title": "Какой адрес открыть",
+      "question": "Контейнер запущен с `-p 5000:8080`. По какому адресу открыть приложение на своём компьютере?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`http://localhost:5000`",
+          "correct": true,
+          "explanation": "Слева порт компьютера, справа порт внутри контейнера."
+        },
+        {
+          "text": "`http://localhost:8080`",
+          "correct": false,
+          "explanation": "Это порт внутри контейнера."
+        },
+        {
+          "text": "`http://localhost:80`",
+          "correct": false,
+          "explanation": "Такой порт не пробрасывали."
+        }
+      ]
+    },
+    {
+      "key": "secret",
+      "type": "quiz",
+      "title": "Пароль и образ",
+      "question": "Где держать пароль от базы для приложения в контейнере?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Записать в `Dockerfile`",
+          "correct": false,
+          "explanation": "Он останется в слоях образа, его увидит любой, у кого образ есть."
+        },
+        {
+          "text": "Передавать при запуске через переменные окружения или хранилище секретов",
+          "correct": true,
+          "explanation": "Образ остаётся общим, а секрет — отдельно."
+        },
+        {
+          "text": "Положить в `appsettings.json` внутри образа",
+          "correct": false,
+          "explanation": "Это тоже часть образа."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Методы и коды ответа",
+  "summary": "Выбираем метод запроса и отвечаем правильным кодом.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "codes",
+      "type": "theory",
+      "title": "Действие и итог",
+      "file": "codes.md"
+    },
+    {
+      "key": "auth",
+      "type": "quiz",
+      "title": "401 или 403",
+      "question": "Сотрудник вошёл в систему, но пытается открыть раздел бухгалтерии, куда ему нельзя. Какой код вернуть?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`401`",
+          "correct": false,
+          "explanation": "Он означает «неизвестно, кто вы». Здесь пользователь известен."
+        },
+        {
+          "text": "`403`",
+          "correct": true,
+          "explanation": "Кто это — понятно, но прав недостаточно."
+        },
+        {
+          "text": "`500`",
+          "correct": false,
+          "explanation": "Сервер работает правильно, это не его ошибка."
+        }
+      ]
+    },
+    {
+      "key": "status",
+      "type": "code",
+      "title": "Подобрать код",
+      "file": "status.md",
+      "starter": "status.start.cs",
+      "solution": "status.solution.cs",
+      "hints": [
+        "Можно сопоставлять кортеж: `(method, exists, valid) switch`. Знак `_` — «любое значение».",
+        "Проверку данных для `POST` и `PUT` поставьте раньше проверки существования."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "status.test.cs"
+      }
+    }
+  ]
+}

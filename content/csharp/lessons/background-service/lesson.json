@@ -1,0 +1,53 @@
+{
+  "title": "Фоновая служба",
+  "summary": "Выполняем работу вне запросов: по расписанию и из очереди.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "hosted",
+      "type": "theory",
+      "title": "Работа без посетителя",
+      "file": "hosted.md"
+    },
+    {
+      "key": "lost",
+      "type": "quiz",
+      "title": "Перезапуск сервера",
+      "question": "Обработчик положил в `Channel` сто писем, и сервер перезапустили. Что станет с письмами?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отправятся после запуска",
+          "correct": false,
+          "explanation": "Канал хранится в памяти и на диск не пишется."
+        },
+        {
+          "text": "Неотправленные пропадут",
+          "correct": true,
+          "explanation": "Важные задания храните в базе или в очереди сообщений."
+        },
+        {
+          "text": "Вернутся в обработчик",
+          "correct": false,
+          "explanation": "Он давно ответил покупателю."
+        }
+      ]
+    },
+    {
+      "key": "job-queue",
+      "type": "code",
+      "title": "Очередь заданий",
+      "file": "job-queue.md",
+      "starter": "job-queue.start.cs",
+      "solution": "job-queue.solution.cs",
+      "hints": [
+        "Оберните вызов задания в `try` и `catch`.",
+        "В `catch` сравните номер попытки с `maxAttempts`: либо снова в очередь с `attempt + 1`, либо в `Failed`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "job-queue.test.cs"
+      }
+    }
+  ]
+}

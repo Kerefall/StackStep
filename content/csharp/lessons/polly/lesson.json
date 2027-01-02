@@ -1,0 +1,54 @@
+{
+  "title": "Устойчивость и Polly",
+  "summary": "Готовимся к сбоям чужих сервисов: повтор, тайм-аут, предохранитель.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "resilience",
+      "type": "theory",
+      "title": "Сеть ненадёжна",
+      "file": "resilience.md"
+    },
+    {
+      "key": "retry-safe",
+      "type": "quiz",
+      "title": "Что можно повторять",
+      "question": "Запрос «списать 500 рублей» завершился тайм-аутом. Можно ли просто повторить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, раз ответа нет, списания не было",
+          "correct": false,
+          "explanation": "Деньги могли списать, а потерялся только ответ."
+        },
+        {
+          "text": "Нельзя никогда",
+          "correct": false,
+          "explanation": "Можно, если подготовиться."
+        },
+        {
+          "text": "Только если запрос содержит уникальный ключ, по которому сервер узнает повтор",
+          "correct": true,
+          "explanation": "Тогда второе списание не выполнится."
+        }
+      ]
+    },
+    {
+      "key": "circuit-breaker",
+      "type": "code",
+      "title": "Предохранитель",
+      "file": "circuit-breaker.md",
+      "starter": "circuit-breaker.start.cs",
+      "solution": "circuit-breaker.solution.cs",
+      "hints": [
+        "Сначала проверьте: ошибок уже `limit` и пауза не прошла — бросайте `InvalidOperationException`.",
+        "Само действие выполняйте в `try`. При успехе обнулите `failures`, в `catch` увеличьте и запомните время.",
+        "Чтобы передать исключение дальше, напишите `throw;` без имени."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "circuit-breaker.test.cs"
+      }
+    }
+  ]
+}

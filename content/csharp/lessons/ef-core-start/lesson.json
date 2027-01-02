@@ -1,0 +1,61 @@
+{
+  "title": "ORM и первые шаги с EF Core",
+  "summary": "Работаем с таблицами как с обычными классами.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "orm",
+      "type": "theory",
+      "title": "Объекты вместо строк",
+      "file": "orm.md"
+    },
+    {
+      "key": "where-filter",
+      "type": "quiz",
+      "title": "Где сработает отбор",
+      "question": "Чем плох запрос `db.Books.ToList().Where(b => b.Price < 500)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Не скомпилируется",
+          "correct": false,
+          "explanation": "Всё корректно, и в этом коварство."
+        },
+        {
+          "text": "Сначала вся таблица загрузится в память, и лишь потом отбор",
+          "correct": true,
+          "explanation": "`ToList` выполнил запрос раньше `Where`. Поменяйте их местами."
+        },
+        {
+          "text": "Ничем, порядок не важен",
+          "correct": false,
+          "explanation": "Для базы в миллион строк разница огромна."
+        }
+      ]
+    },
+    {
+      "key": "lifetime",
+      "type": "quiz",
+      "title": "Время жизни контекста",
+      "question": "Почему `DbContext` не регистрируют как Singleton?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он занимает слишком много места на диске",
+          "correct": false,
+          "explanation": "К диску его время жизни не относится."
+        },
+        {
+          "text": "Он не рассчитан на одновременную работу и копит загруженные объекты",
+          "correct": true,
+          "explanation": "Запросы пользователей мешали бы друг другу, а память росла бы."
+        },
+        {
+          "text": "EF Core запрещает это при компиляции",
+          "correct": false,
+          "explanation": "Компилятор этого не проверяет."
+        }
+      ]
+    }
+  ]
+}

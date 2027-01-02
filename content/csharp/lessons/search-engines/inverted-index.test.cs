@@ -1,0 +1,10 @@
+var s = new SearchIndex();
+s.Add(3, "Зелёный чай");
+s.Add(1, "чёрный чай чай");
+s.Add(2, "Зелёный горошек");
+string Show(string q) => string.Join(",", s.Search(q));
+await Check.Test("одно слово", () => Check.Equal("1,3", Show("чай")));
+await Check.Test("два слова", () => Check.Equal("3", Show("ЧАЙ зелёный")));
+await Check.Test("нет такого", () => Check.Equal("", Show("чай кофе")));
+await Check.Test("пустой запрос", () => Check.Equal("", Show(" ")));
+await Check.Test("индекс не портится поиском", () => { Show("чай зелёный"); Check.Equal("1,3", Show("чай")); });

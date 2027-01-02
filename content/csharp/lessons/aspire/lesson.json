@@ -1,0 +1,61 @@
+{
+  "title": "Aspire: всё приложение одной командой",
+  "summary": "Запускаем сервисы и их зависимости вместе и проверяем их тестом.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "apphost",
+      "type": "theory",
+      "title": "Описание приложения кодом",
+      "file": "apphost.md"
+    },
+    {
+      "key": "reference",
+      "type": "quiz",
+      "title": "Что делает WithReference",
+      "question": "Зачем в примере `.WithReference(db)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Копирует таблицы базы в проект",
+          "correct": false,
+          "explanation": "Код и данные остаются на своих местах."
+        },
+        {
+          "text": "Передаёт сервису, как подключиться к базе",
+          "correct": true,
+          "explanation": "Строку подключения не нужно писать вручную."
+        },
+        {
+          "text": "Добавляет NuGet-пакет для PostgreSQL",
+          "correct": false,
+          "explanation": "Пакеты клиента подключают в самом сервисе."
+        }
+      ]
+    },
+    {
+      "key": "when",
+      "type": "quiz",
+      "title": "Когда пригодится",
+      "question": "Какому проекту Aspire даст больше всего пользы?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Консольной программе, считающей скидку",
+          "correct": false,
+          "explanation": "Ей нечего запускать вместе."
+        },
+        {
+          "text": "Трём сервисам с базой, очередью и кэшем",
+          "correct": true,
+          "explanation": "Он запустит их вместе и свяжет между собой."
+        },
+        {
+          "text": "Библиотеке для NuGet",
+          "correct": false,
+          "explanation": "Библиотеку не запускают как приложение."
+        }
+      ]
+    }
+  ]
+}

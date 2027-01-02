@@ -1,0 +1,53 @@
+{
+  "title": "Распределённая блокировка",
+  "summary": "Не даём двум серверам выполнить одно и то же дело.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "lock",
+      "type": "theory",
+      "title": "Ключ от переговорной",
+      "file": "lock.md"
+    },
+    {
+      "key": "why-not-lock",
+      "type": "quiz",
+      "title": "Почему не lock",
+      "question": "Почему слово `lock` из C# не защитит отчёт от повторной отправки тремя серверами?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Оно слишком медленное",
+          "correct": false,
+          "explanation": "Оно быстрое, но действует не там."
+        },
+        {
+          "text": "Оно действует только внутри одного процесса",
+          "correct": true,
+          "explanation": "О соседних серверах оно ничего не знает."
+        },
+        {
+          "text": "Его нельзя использовать в ASP.NET Core",
+          "correct": false,
+          "explanation": "Можно, например для защиты общих данных Singleton."
+        }
+      ]
+    },
+    {
+      "key": "lease",
+      "type": "code",
+      "title": "Аренда со сроком",
+      "file": "lease.md",
+      "starter": "lease.start.cs",
+      "solution": "lease.solution.cs",
+      "hints": [
+        "Блокировка мешает только при двух условиях сразу: срок не вышел и владелец другой.",
+        "Для снятия нужны тоже два условия: срок не вышел и владелец тот же."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "lease.test.cs"
+      }
+    }
+  ]
+}

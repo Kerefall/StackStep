@@ -1,0 +1,53 @@
+{
+  "title": "xUnit, NUnit и MSTest",
+  "summary": "Пишем тесты в настоящих фреймворках и узнаём их различия.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "frameworks",
+      "type": "theory",
+      "title": "Три фреймворка",
+      "file": "frameworks.md"
+    },
+    {
+      "key": "data",
+      "type": "quiz",
+      "title": "Один тест, много данных",
+      "question": "Нужно проверить скидку на десяти разных суммах. Как это сделать в xUnit?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Написать десять методов с `[Fact]`",
+          "correct": false,
+          "explanation": "Сработает, но код придётся копировать."
+        },
+        {
+          "text": "Один метод с `[Theory]` и десятью `[InlineData]`",
+          "correct": true,
+          "explanation": "Каждый набор данных считается отдельным тестом."
+        },
+        {
+          "text": "Один `[Fact]` с циклом",
+          "correct": false,
+          "explanation": "После первой ошибки остальные суммы не проверятся, а в отчёте будет один тест."
+        }
+      ]
+    },
+    {
+      "key": "run-cases",
+      "type": "code",
+      "title": "Все случаи до конца",
+      "file": "run-cases.md",
+      "starter": "run-cases.start.cs",
+      "solution": "run-cases.solution.cs",
+      "hints": [
+        "Пройдите по случаям циклом `foreach` и внутри него поставьте `try` и `catch`.",
+        "Строку добавляйте только при несовпадении: `failed.Add($\"{input}: ждали {expected}, получили {actual}\")`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "run-cases.test.cs"
+      }
+    }
+  ]
+}

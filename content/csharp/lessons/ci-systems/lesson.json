@@ -1,0 +1,61 @@
+{
+  "title": "Azure Pipelines, GitLab CI и CircleCI",
+  "summary": "Узнаём тот же конвейер в других системах.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "files",
+      "type": "theory",
+      "title": "Одна идея, разные файлы",
+      "file": "files.md"
+    },
+    {
+      "key": "file",
+      "type": "quiz",
+      "title": "Узнайте систему",
+      "question": "В репозитории лежит файл `.gitlab-ci.yml`. Что это?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Описание конвейера GitLab",
+          "correct": true,
+          "explanation": "Имя файла GitLab ищет по умолчанию."
+        },
+        {
+          "text": "Список игнорируемых файлов",
+          "correct": false,
+          "explanation": "Для этого есть `.gitignore`."
+        },
+        {
+          "text": "Настройки приложения ASP.NET Core",
+          "correct": false,
+          "explanation": "Они обычно в `appsettings.json`."
+        }
+      ]
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Что выбрать",
+      "question": "Код команды лежит на GitLab, где уже есть свои серверы сборки. Что проще всего?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "GitLab CI/CD",
+          "correct": true,
+          "explanation": "Он встроен, ничего отдельно подключать не нужно."
+        },
+        {
+          "text": "Перенести код ради другой системы",
+          "correct": false,
+          "explanation": "Переезд дороже, чем отличия между системами."
+        },
+        {
+          "text": "Собирать и выпускать вручную",
+          "correct": false,
+          "explanation": "Ручная работа ведёт к ошибкам."
+        }
+      ]
+    }
+  ]
+}

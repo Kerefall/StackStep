@@ -1,0 +1,53 @@
+{
+  "title": "Сценарии: Reqnroll и LightBDD",
+  "summary": "Записываем требования так, чтобы их читал не только программист.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "scenarios",
+      "type": "theory",
+      "title": "Дано, когда, тогда",
+      "file": "scenarios.md"
+    },
+    {
+      "key": "good",
+      "type": "quiz",
+      "title": "Хороший сценарий",
+      "question": "Какая строка лучше подходит для сценария, который читает заказчик?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Then поле total объекта cart равно 900",
+          "correct": false,
+          "explanation": "Заказчик не знает, что такое поле и объект."
+        },
+        {
+          "text": "Then к оплате 900 рублей",
+          "correct": true,
+          "explanation": "Описывает поведение, а не устройство кода."
+        },
+        {
+          "text": "Then метод GetTotal вернул значение без исключения",
+          "correct": false,
+          "explanation": "Это деталь реализации."
+        }
+      ]
+    },
+    {
+      "key": "steps",
+      "type": "code",
+      "title": "Маленький исполнитель сценариев",
+      "file": "steps.md",
+      "starter": "steps.start.cs",
+      "solution": "steps.solution.cs",
+      "hints": [
+        "Переберите шаги и проверьте `line.StartsWith(prefix)`.",
+        "Число берётся срезом: `int.Parse(line[prefix.Length..])`. После вызова сделайте `return`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "steps.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Журнал: что происходит на сервере",
+  "summary": "Записываем события так, чтобы в них можно было искать.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "ilogger",
+      "type": "theory",
+      "title": "Уровни и поля",
+      "file": "ilogger.md"
+    },
+    {
+      "key": "template",
+      "type": "quiz",
+      "title": "Правильная запись",
+      "question": "Какая запись позволит потом найти все события пользователя 42?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`log.LogInformation($\"Вход {userId}\")`",
+          "correct": false,
+          "explanation": "Получится просто текст, отдельного поля не будет."
+        },
+        {
+          "text": "`log.LogInformation(\"Вход {UserId}\", userId)`",
+          "correct": true,
+          "explanation": "Значение сохранится в поле `UserId`."
+        },
+        {
+          "text": "`log.LogInformation(\"Вход \" + userId)`",
+          "correct": false,
+          "explanation": "Склейка тоже даёт только текст."
+        }
+      ]
+    },
+    {
+      "key": "log-template",
+      "type": "code",
+      "title": "Шаблон сообщения",
+      "file": "log-template.md",
+      "starter": "log-template.start.cs",
+      "solution": "log-template.solution.cs",
+      "hints": [
+        "Двигайтесь по шаблону слева направо: найдите `{`, затем `}`, добавьте текст и очередной аргумент.",
+        "Когда аргументы кончились, допишите остаток шаблона без изменений."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "log-template.test.cs"
+      }
+    }
+  ]
+}

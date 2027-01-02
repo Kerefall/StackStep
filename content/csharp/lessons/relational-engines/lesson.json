@@ -1,0 +1,77 @@
+{
+  "title": "SQL Server, PostgreSQL, MySQL, MariaDB",
+  "summary": "Сравниваем популярные реляционные базы и выбираем свою.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "engines",
+      "type": "theory",
+      "title": "Четыре известные базы",
+      "file": "engines.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Новый проект",
+      "question": "Стартап делает сервис на .NET, хочет открытую базу без лицензионных ограничений, с хранением JSON. Что предложить первым?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "SQL Server Developer",
+          "correct": false,
+          "explanation": "Эту редакцию нельзя использовать в рабочей среде."
+        },
+        {
+          "text": "PostgreSQL",
+          "correct": true,
+          "explanation": "Открытая, с сильной поддержкой JSON и хорошим пакетом для .NET."
+        },
+        {
+          "text": "MariaDB как замену PostgreSQL без изменений",
+          "correct": false,
+          "explanation": "Это родственник MySQL, а не PostgreSQL."
+        }
+      ]
+    },
+    {
+      "key": "replace",
+      "type": "quiz",
+      "title": "Переезд с MySQL на MariaDB",
+      "question": "Можно ли просто заменить MySQL 8 на свежую MariaDB?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, это одна и та же база",
+          "correct": false,
+          "explanation": "Они разошлись много лет назад."
+        },
+        {
+          "text": "Нужно проверить: часть возможностей и типов различается",
+          "correct": true,
+          "explanation": "Базы близки, но совместимость неполная."
+        },
+        {
+          "text": "Нет, у них разный язык запросов",
+          "correct": false,
+          "explanation": "Основа SQL общая, большинство запросов совпадает."
+        }
+      ]
+    },
+    {
+      "key": "connection-string",
+      "type": "code",
+      "title": "Строка подключения",
+      "file": "connection-string.md",
+      "starter": "connection-string.start.cs",
+      "solution": "connection-string.solution.cs",
+      "hints": [
+        "Режьте по `;`, затем каждую пару по `=` не больше чем на две части.",
+        "Сравнение ключей вынесите в отдельный метод с `OrdinalIgnoreCase`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "connection-string.test.cs"
+      }
+    }
+  ]
+}

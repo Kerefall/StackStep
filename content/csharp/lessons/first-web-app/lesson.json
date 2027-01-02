@@ -1,0 +1,61 @@
+{
+  "title": "Первый веб-сервер",
+  "summary": "Запускаем сервер на ASP.NET Core и отвечаем на запросы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "web-app",
+      "type": "theory",
+      "title": "Три строки до ответа",
+      "file": "web-app.md"
+    },
+    {
+      "key": "halves",
+      "type": "quiz",
+      "title": "Где подключать сервисы",
+      "question": "Куда поместить строку `builder.Services.AddSingleton<Catalog>();`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "До вызова `builder.Build()`",
+          "correct": true,
+          "explanation": "После сборки список сервисов закрыт для изменений."
+        },
+        {
+          "text": "После `app.Run()`",
+          "correct": false,
+          "explanation": "Эта команда работает, пока сервер не остановят, до следующей строки дело не дойдёт."
+        },
+        {
+          "text": "В любое место",
+          "correct": false,
+          "explanation": "Порядок важен: сначала настройка, затем сборка."
+        }
+      ]
+    },
+    {
+      "key": "json",
+      "type": "quiz",
+      "title": "Что увидит клиент",
+      "question": "Обработчик возвращает `new { Title = \"Мы\", Pages = 200 }`. Что придёт в ответе?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Текст `{ Title = Мы, Pages = 200 }`",
+          "correct": false,
+          "explanation": "Это результат `ToString`, веб-сервер им не пользуется."
+        },
+        {
+          "text": "JSON `{\"title\":\"Мы\",\"pages\":200}`",
+          "correct": true,
+          "explanation": "Объект сериализуется, имена начинаются с маленькой буквы."
+        },
+        {
+          "text": "Ошибка, вернуть можно только строку",
+          "correct": false,
+          "explanation": "Любой объект превращается в JSON."
+        }
+      ]
+    }
+  ]
+}

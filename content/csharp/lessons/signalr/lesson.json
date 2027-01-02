@@ -1,0 +1,53 @@
+{
+  "title": "WebSocket и SignalR",
+  "summary": "Отправляем сообщения клиенту, не дожидаясь его запроса.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "realtime",
+      "type": "theory",
+      "title": "Сервер говорит первым",
+      "file": "realtime.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Что выбрать для чата",
+      "question": "Почему для чата на .NET обычно берут SignalR, а не чистый WebSocket?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "WebSocket не умеет передавать текст",
+          "correct": false,
+          "explanation": "Умеет, текст и двоичные данные."
+        },
+        {
+          "text": "Группы, переподключение и вызов методов уже готовы",
+          "correct": true,
+          "explanation": "С чистым WebSocket всё это пришлось бы писать самому."
+        },
+        {
+          "text": "SignalR не использует WebSocket",
+          "correct": false,
+          "explanation": "Использует, когда он доступен."
+        }
+      ]
+    },
+    {
+      "key": "chat-rooms",
+      "type": "code",
+      "title": "Комнаты чата",
+      "file": "chat-rooms.md",
+      "starter": "chat-rooms.start.cs",
+      "solution": "chat-rooms.solution.cs",
+      "hints": [
+        "`HashSet` сам не допустит повторного входа.",
+        "В `Send` сначала проверьте, что комната есть и отправитель в ней."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "chat-rooms.test.cs"
+      }
+    }
+  ]
+}

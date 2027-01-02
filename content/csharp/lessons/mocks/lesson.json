@@ -1,0 +1,53 @@
+{
+  "title": "Подмены и понятные проверки",
+  "summary": "Заменяем внешние сервисы в тестах и пишем читаемые проверки.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "fakes",
+      "type": "theory",
+      "title": "Подмена вместо настоящего",
+      "file": "fakes.md"
+    },
+    {
+      "key": "what",
+      "type": "quiz",
+      "title": "Что подменять",
+      "question": "Что в тесте расчёта заказа разумнее всего заменить подменой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Класс `Money` с суммой и валютой",
+          "correct": false,
+          "explanation": "Это простое значение, настоящий объект быстрый и надёжный."
+        },
+        {
+          "text": "Клиент платёжной системы",
+          "correct": true,
+          "explanation": "Он ходит по сети и может списать настоящие деньги."
+        },
+        {
+          "text": "Список товаров в корзине",
+          "correct": false,
+          "explanation": "Обычный список создать проще, чем подмену."
+        }
+      ]
+    },
+    {
+      "key": "spy",
+      "type": "code",
+      "title": "Подмена своими руками",
+      "file": "spy.md",
+      "starter": "spy.start.cs",
+      "solution": "spy.solution.cs",
+      "hints": [
+        "Сначала проверьте `Broken.Contains(email)` и бросьте исключение.",
+        "После проверки добавьте строку: `Sent.Add($\"{email}: {text}\")`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "spy.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Посредник и MediatR",
+  "summary": "Отделяем приём запроса от его выполнения.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "mediator",
+      "type": "theory",
+      "title": "Запрос — отдельный объект",
+      "file": "mediator.md"
+    },
+    {
+      "key": "value",
+      "type": "quiz",
+      "title": "Стоит ли подключать",
+      "question": "Сервис из пяти маршрутов, каждый вызывает один метод. Что даст MediatR?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ускорит ответы",
+          "correct": false,
+          "explanation": "Лишний слой скорости не прибавит."
+        },
+        {
+          "text": "Почти ничего, кроме дополнительных классов",
+          "correct": true,
+          "explanation": "Польза появляется, когда много запросов с общим поведением."
+        },
+        {
+          "text": "Он обязателен для Minimal API",
+          "correct": false,
+          "explanation": "Нет, обработчики прекрасно вызывают сервисы напрямую."
+        }
+      ]
+    },
+    {
+      "key": "own-mediator",
+      "type": "code",
+      "title": "Свой посредник",
+      "file": "own-mediator.md",
+      "starter": "own-mediator.start.cs",
+      "solution": "own-mediator.solution.cs",
+      "hints": [
+        "Ключ словаря — `typeof(TRequest)`, при отправке — `request.GetType()`.",
+        "Оберните обработчик лямбдой: `request => handler((TRequest)request)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "own-mediator.test.cs"
+      }
+    }
+  ]
+}

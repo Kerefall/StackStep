@@ -1,0 +1,53 @@
+{
+  "title": "Единый стиль: StyleCop",
+  "summary": "Настраиваем проверку стиля, чтобы не спорить о нём в команде.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "analyzers",
+      "type": "theory",
+      "title": "Правила проверяет компилятор",
+      "file": "analyzers.md"
+    },
+    {
+      "key": "disagree",
+      "type": "quiz",
+      "title": "Неподходящее правило",
+      "question": "Команда договорилась называть поля с `_`, а StyleCop предупреждает. Что сделать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отключить это правило в `.editorconfig`",
+          "correct": true,
+          "explanation": "Решение команды записано и действует для всех."
+        },
+        {
+          "text": "Удалить StyleCop целиком",
+          "correct": false,
+          "explanation": "Пропадут и все полезные проверки."
+        },
+        {
+          "text": "Не обращать внимания на предупреждения",
+          "correct": false,
+          "explanation": "В потоке замечаний потеряются важные."
+        }
+      ]
+    },
+    {
+      "key": "private-names",
+      "type": "code",
+      "title": "Свой анализатор",
+      "file": "private-names.md",
+      "starter": "private-names.start.cs",
+      "solution": "private-names.solution.cs",
+      "hints": [
+        "Обычный цикл `for` даёт номер строки: `i + 1`.",
+        "Пробел в конце проверяет `EndsWith(' ')`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "private-names.test.cs"
+      }
+    }
+  ]
+}

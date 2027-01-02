@@ -1,0 +1,54 @@
+{
+  "title": "Шаблонизаторы: Scriban и Fluid",
+  "summary": "Заполняем письма и документы по шаблону и пишем свой маленький шаблонизатор.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "engines",
+      "type": "theory",
+      "title": "Когда Razor неудобен",
+      "file": "engines.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Кто пишет шаблон",
+      "question": "Шаблоны уведомлений меняют менеджеры в админке. Почему не Razor?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Razor не умеет подставлять имя",
+          "correct": false,
+          "explanation": "Умеет, и делает это хорошо."
+        },
+        {
+          "text": "Шаблон Razor — это код C#, он сможет выполнить на сервере что угодно",
+          "correct": true,
+          "explanation": "Ограниченный язык Liquid или Scriban намного безопаснее."
+        },
+        {
+          "text": "Razor работает только с контроллерами",
+          "correct": false,
+          "explanation": "Он работает и в страницах, и в компонентах."
+        }
+      ]
+    },
+    {
+      "key": "mini-template",
+      "type": "code",
+      "title": "Свой шаблонизатор",
+      "file": "mini-template.md",
+      "starter": "mini-template.start.cs",
+      "solution": "mini-template.solution.cs",
+      "hints": [
+        "Двигайтесь слева направо: найдите `{{`, затем `}}`, добавьте текст до вставки, потом значение.",
+        "Первым экранируйте `&`, иначе испортите уже вставленные `&lt;`.",
+        "Собирайте ответ в `StringBuilder` и запоминайте позицию сразу после `}}`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mini-template.test.cs"
+      }
+    }
+  ]
+}

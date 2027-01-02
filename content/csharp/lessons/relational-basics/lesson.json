@@ -1,0 +1,61 @@
+{
+  "title": "Таблицы и SQL",
+  "summary": "Понимаем, как устроена реляционная база, и читаем первые запросы.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "tables",
+      "type": "theory",
+      "title": "Строки, столбцы, ключи",
+      "file": "tables.md"
+    },
+    {
+      "key": "where",
+      "type": "quiz",
+      "title": "Забытое условие",
+      "question": "Что сделает `UPDATE books SET price = 0;`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ошибку: не указано, какую книгу менять",
+          "correct": false,
+          "explanation": "Запрос правильный, условие не обязательно."
+        },
+        {
+          "text": "Обнулит цену у всех книг",
+          "correct": true,
+          "explanation": "Без `WHERE` изменение относится ко всем строкам."
+        },
+        {
+          "text": "Изменит только первую строку",
+          "correct": false,
+          "explanation": "У таблицы нет понятия «первая строка» без сортировки."
+        }
+      ]
+    },
+    {
+      "key": "injection",
+      "type": "quiz",
+      "title": "Опасная склейка",
+      "question": "Почему нельзя строить запрос как `$\"SELECT * FROM users WHERE name = '{name}'\"`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Так запрос работает медленнее",
+          "correct": false,
+          "explanation": "Главная беда не в скорости."
+        },
+        {
+          "text": "Введённый текст может стать частью команды",
+          "correct": true,
+          "explanation": "Это SQL-инъекция. Значения передают параметрами: `WHERE name = @name`."
+        },
+        {
+          "text": "SQL не понимает апострофов",
+          "correct": false,
+          "explanation": "Понимает, в этом и опасность: апостроф закрывает строку раньше времени."
+        }
+      ]
+    }
+  ]
+}

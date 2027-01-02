@@ -1,0 +1,59 @@
+{
+  "title": "Dapper, RepoDB и NHibernate",
+  "summary": "Сравниваем EF Core с другими способами работать с базой.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "micro-orm",
+      "type": "theory",
+      "title": "Свой SQL и готовые объекты",
+      "file": "micro-orm.md"
+    },
+    {
+      "key": "nhibernate",
+      "type": "theory",
+      "title": "NHibernate: старший коллега",
+      "file": "nhibernate.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Тяжёлый отчёт",
+      "question": "Отчёт требует SQL на 60 строк с оконными функциями. Остальной проект на EF Core. Что разумнее?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Переписать весь проект на Dapper",
+          "correct": false,
+          "explanation": "Ради одного отчёта терять миграции и слежение незачем."
+        },
+        {
+          "text": "Выполнить этот запрос через Dapper, остальное оставить",
+          "correct": true,
+          "explanation": "Инструменты спокойно уживаются в одном проекте."
+        },
+        {
+          "text": "Загрузить таблицы в память и посчитать в LINQ",
+          "correct": false,
+          "explanation": "На больших данных это медленно и дорого."
+        }
+      ]
+    },
+    {
+      "key": "mini-dapper",
+      "type": "code",
+      "title": "Строки в объекты",
+      "file": "mini-dapper.md",
+      "starter": "mini-dapper.start.cs",
+      "solution": "mini-dapper.solution.cs",
+      "hints": [
+        "Сделайте словарь свойств по имени с `StringComparer.OrdinalIgnoreCase`.",
+        "Для каждого столбца найдите свойство через `TryGetValue` и вызовите `SetValue(item, value)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mini-dapper.test.cs"
+      }
+    }
+  ]
+}

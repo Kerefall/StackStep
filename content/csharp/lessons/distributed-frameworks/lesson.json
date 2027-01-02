@@ -1,0 +1,59 @@
+{
+  "title": "Orleans, Dapr и Steeltoe",
+  "summary": "Узнаём готовые основы для распределённых приложений.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "orleans",
+      "type": "theory",
+      "title": "Orleans: объекты на многих серверах",
+      "file": "orleans.md"
+    },
+    {
+      "key": "helpers",
+      "type": "theory",
+      "title": "Dapr и Steeltoe",
+      "file": "helpers.md"
+    },
+    {
+      "key": "pick",
+      "type": "quiz",
+      "title": "Что выбрать",
+      "question": "Миллион игроков, у каждого своё состояние, команды одного игрока нельзя выполнять одновременно. Что подходит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Orleans",
+          "correct": true,
+          "explanation": "Зерно на игрока обрабатывает его команды по очереди."
+        },
+        {
+          "text": "YARP",
+          "correct": false,
+          "explanation": "Это прокси, состояния объектов он не хранит."
+        },
+        {
+          "text": "Общий статический `Dictionary`",
+          "correct": false,
+          "explanation": "Он живёт на одном сервере и пропадает при перезапуске."
+        }
+      ]
+    },
+    {
+      "key": "mini-grains",
+      "type": "code",
+      "title": "Зёрна в миниатюре",
+      "file": "mini-grains.md",
+      "starter": "mini-grains.start.cs",
+      "solution": "mini-grains.solution.cs",
+      "hints": [
+        "Храните созданные объекты в `Dictionary<int, T>`.",
+        "`TryGetValue` подскажет, есть ли объект. Если нет, создайте и положите в словарь."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mini-grains.test.cs"
+      }
+    }
+  ]
+}

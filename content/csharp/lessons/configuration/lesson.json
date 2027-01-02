@@ -1,0 +1,59 @@
+{
+  "title": "Настройки приложения",
+  "summary": "Храним настройки вне кода и меняем их без пересборки.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "settings",
+      "type": "theory",
+      "title": "Слои настроек",
+      "file": "settings.md"
+    },
+    {
+      "key": "secrets",
+      "type": "theory",
+      "title": "Где держать пароли",
+      "file": "secrets.md"
+    },
+    {
+      "key": "priority",
+      "type": "quiz",
+      "title": "Какое значение победит",
+      "question": "В `appsettings.json` указано `PageSize` = 20, в `appsettings.Production.json` — 30, переменная окружения `Shop__PageSize` равна 50. Сервер запущен в `Production`. Что прочитает программа?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "20",
+          "correct": false,
+          "explanation": "Общий файл — самый слабый из трёх источников."
+        },
+        {
+          "text": "30",
+          "correct": false,
+          "explanation": "Файл среды перекрывает общий, но уступает переменным окружения."
+        },
+        {
+          "text": "50",
+          "correct": true,
+          "explanation": "Переменные окружения читаются позже файлов."
+        }
+      ]
+    },
+    {
+      "key": "layers",
+      "type": "code",
+      "title": "Слои настроек",
+      "file": "layers.md",
+      "starter": "layers.start.cs",
+      "solution": "layers.solution.cs",
+      "hints": [
+        "Заведите один общий словарь и записывайте в него слои по порядку.",
+        "Перед записью приведите ключ: `key.Replace(\"__\", \":\")`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "layers.test.cs"
+      }
+    }
+  ]
+}

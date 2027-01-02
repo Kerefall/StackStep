@@ -1,0 +1,53 @@
+{
+  "title": "Проверка данных и FluentValidation",
+  "summary": "Описываем правила для входных данных отдельно от обработчиков.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "validation",
+      "type": "theory",
+      "title": "Все ошибки сразу",
+      "file": "validation.md"
+    },
+    {
+      "key": "place",
+      "type": "quiz",
+      "title": "Браузер уже проверил",
+      "question": "Форма на сайте не даёт ввести отрицательный возраст. Нужна ли проверка на сервере?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет, данные уже проверены",
+          "correct": false,
+          "explanation": "Запрос можно отправить и без формы, например через `curl`."
+        },
+        {
+          "text": "Да, проверка в браузере — только удобство",
+          "correct": true,
+          "explanation": "Защищает лишь та проверка, которую нельзя обойти."
+        },
+        {
+          "text": "Только если сайтом пользуются дети",
+          "correct": false,
+          "explanation": "Возраст посетителей ни при чём."
+        }
+      ]
+    },
+    {
+      "key": "rules",
+      "type": "code",
+      "title": "Свои правила",
+      "file": "rules.md",
+      "starter": "rules.start.cs",
+      "solution": "rules.solution.cs",
+      "hints": [
+        "`Rule` добавляет кортеж в список и возвращает `this`.",
+        "Отберите нарушенные правила, сгруппируйте по полю и превратите группы в словарь."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "rules.test.cs"
+      }
+    }
+  ]
+}

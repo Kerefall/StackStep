@@ -1,0 +1,53 @@
+{
+  "title": "Code First и миграции",
+  "summary": "Меняем структуру базы вместе с кодом и сохраняем эти изменения.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "migrations",
+      "type": "theory",
+      "title": "История структуры",
+      "file": "migrations.md"
+    },
+    {
+      "key": "rename",
+      "type": "quiz",
+      "title": "Опасная миграция",
+      "question": "Свойство `Name` переименовали в `Title`, и миграция содержит `DropColumn(\"Name\")` и `AddColumn(\"Title\")`. Что делать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Применить: EF Core сам перенесёт данные",
+          "correct": false,
+          "explanation": "При удалении столбца его данные исчезнут."
+        },
+        {
+          "text": "Заменить эти шаги на `RenameColumn`",
+          "correct": true,
+          "explanation": "Столбец сменит имя, а данные останутся."
+        },
+        {
+          "text": "Удалить базу и создать заново",
+          "correct": false,
+          "explanation": "Для рабочей базы это потеря всех данных."
+        }
+      ]
+    },
+    {
+      "key": "apply-migrations",
+      "type": "code",
+      "title": "Применяем миграции",
+      "file": "apply-migrations.md",
+      "starter": "apply-migrations.start.cs",
+      "solution": "apply-migrations.solution.cs",
+      "hints": [
+        "`a.Except(b)` даёт элементы `a`, которых нет в `b`.",
+        "Неизвестные миграции — это `applied.Except(all)`. Если есть хоть одна, бросьте исключение."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "apply-migrations.test.cs"
+      }
+    }
+  ]
+}

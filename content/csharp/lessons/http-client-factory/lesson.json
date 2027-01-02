@@ -1,0 +1,61 @@
+{
+  "title": "Обращаемся к чужому API",
+  "summary": "Вызываем другие сервисы через HttpClient и не теряем подключения.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "factory",
+      "type": "theory",
+      "title": "Один клиент на всех",
+      "file": "factory.md"
+    },
+    {
+      "key": "status",
+      "type": "quiz",
+      "title": "Ответ 500",
+      "question": "Чужой сервис вернул код 500. Что сделает `await http.GetAsync(url)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Бросит исключение",
+          "correct": false,
+          "explanation": "Исключение будет при обрыве связи или тайм-ауте, но не из-за кода ответа."
+        },
+        {
+          "text": "Вернёт ответ с `StatusCode` = 500",
+          "correct": true,
+          "explanation": "Проверить его должны вы сами."
+        },
+        {
+          "text": "Повторит запрос",
+          "correct": false,
+          "explanation": "Повторы нужно настроить отдельно."
+        }
+      ]
+    },
+    {
+      "key": "every-time",
+      "type": "quiz",
+      "title": "Новый клиент каждый раз",
+      "question": "Код делает `using var http = new HttpClient();` в каждом запросе. Когда проявится проблема?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сразу при первом запуске",
+          "correct": false,
+          "explanation": "Один-два запроса пройдут без замечаний."
+        },
+        {
+          "text": "Под нагрузкой: закончатся свободные порты",
+          "correct": true,
+          "explanation": "Закрытые подключения ещё некоторое время занимают их."
+        },
+        {
+          "text": "Никогда, `using` всё освобождает",
+          "correct": false,
+          "explanation": "Объект освобождён, но порт операционная система удерживает."
+        }
+      ]
+    }
+  ]
+}

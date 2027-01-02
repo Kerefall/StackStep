@@ -1,0 +1,83 @@
+{
+  "title": "Общий кэш: Redis и Memcached",
+  "summary": "Делим один кэш между несколькими серверами.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "shared",
+      "type": "theory",
+      "title": "Кэш снаружи",
+      "file": "shared.md"
+    },
+    {
+      "key": "hybrid",
+      "type": "theory",
+      "title": "Два уровня и защита от толпы",
+      "file": "hybrid.md"
+    },
+    {
+      "key": "stampede",
+      "type": "quiz",
+      "title": "Давка у кэша",
+      "question": "Как `HybridCache` защищает базу, когда запись устарела и пришла тысяча запросов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отвечает ошибкой всем, кроме первого",
+          "correct": false,
+          "explanation": "Остальные тоже получат данные, чуть позже."
+        },
+        {
+          "text": "Пропускает к базе один запрос, остальные ждут его результат",
+          "correct": true,
+          "explanation": "Вместо тысячи тяжёлых запросов будет один."
+        },
+        {
+          "text": "Никогда не удаляет записи",
+          "correct": false,
+          "explanation": "Срок жизни действует как обычно."
+        }
+      ]
+    },
+    {
+      "key": "second-level",
+      "type": "quiz",
+      "title": "Правка в обход",
+      "question": "Запрос помечен `Cacheable()`. Администратор изменил цену прямо в базе командой SQL. Что увидит сайт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Новую цену сразу",
+          "correct": false,
+          "explanation": "О правке в обход EF Core библиотека не узнает."
+        },
+        {
+          "text": "Старую цену, пока не выйдет срок записи",
+          "correct": true,
+          "explanation": "Кэш очищается при `SaveChanges`, а его не было."
+        },
+        {
+          "text": "Ошибку несовпадения",
+          "correct": false,
+          "explanation": "Сравнивать кэш с базой никто не будет."
+        }
+      ]
+    },
+    {
+      "key": "single-flight",
+      "type": "code",
+      "title": "Один запрос на всех",
+      "file": "single-flight.md",
+      "starter": "single-flight.start.cs",
+      "solution": "single-flight.solution.cs",
+      "hints": [
+        "Словарь хранит задачи. Одну задачу могут ждать сразу несколько вызывающих.",
+        "Идёт ли загрузка, показывает `!task.IsCompleted`. Завершение с ошибкой тоже считается завершением."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "single-flight.test.cs"
+      }
+    }
+  ]
+}

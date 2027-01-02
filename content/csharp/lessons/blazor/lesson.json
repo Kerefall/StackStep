@@ -1,0 +1,61 @@
+{
+  "title": "Blazor и компоненты Razor",
+  "summary": "Строим интерактивный интерфейс на C# вместо JavaScript.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "component",
+      "type": "theory",
+      "title": "Кусочек интерфейса",
+      "file": "component.md"
+    },
+    {
+      "key": "mode",
+      "type": "quiz",
+      "title": "Выбор режима",
+      "question": "Приложение для склада должно работать при пропадающей связи. Какой режим подходит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Interactive Server",
+          "correct": false,
+          "explanation": "При обрыве связи интерфейс перестанет отвечать."
+        },
+        {
+          "text": "Interactive WebAssembly",
+          "correct": true,
+          "explanation": "Код уже в браузере и работает без постоянного соединения. Данные для отправки нужно сохранить самому."
+        },
+        {
+          "text": "Статический",
+          "correct": false,
+          "explanation": "Без сервера страница даже не откроется, и щелчки она не обрабатывает."
+        }
+      ]
+    },
+    {
+      "key": "when-blazor",
+      "type": "quiz",
+      "title": "Когда Blazor не лучший выбор",
+      "question": "Какому проекту Blazor подходит **меньше** всего?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Внутренняя система учёта, команда знает только C#",
+          "correct": false,
+          "explanation": "Это самый удачный случай: один язык на всё."
+        },
+        {
+          "text": "Публичный лендинг, где важен каждый килобайт загрузки",
+          "correct": true,
+          "explanation": "Статическая страница с каплей JavaScript будет легче."
+        },
+        {
+          "text": "Панель администратора с формами и таблицами",
+          "correct": false,
+          "explanation": "Типичная задача для Blazor."
+        }
+      ]
+    }
+  ]
+}

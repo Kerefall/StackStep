@@ -1,0 +1,1 @@
+Напишите `Topic(int partitions)`. Метод `int Send(int key, string value)` кладёт значение в раздел `key % partitions` и возвращает номер раздела. Ключ не отрицательный. Метод `List<string> Read(int partition, int offset)` возвращает записи раздела, начиная с позиции `offset`, и **ничего не удаляет**.

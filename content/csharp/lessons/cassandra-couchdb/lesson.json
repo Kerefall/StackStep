@@ -1,0 +1,53 @@
+{
+  "title": "Cassandra и CouchDB",
+  "summary": "Сравниваем базу для огромных потоков и базу с синхронизацией.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "two-bases",
+      "type": "theory",
+      "title": "Две разные задачи",
+      "file": "two-bases.md"
+    },
+    {
+      "key": "query-first",
+      "type": "quiz",
+      "title": "Таблица под запрос",
+      "question": "В Cassandra таблица `readings` имеет ключ раздела `sensor_id`. Какой запрос будет быстрым?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Все показания выше 30 градусов",
+          "correct": false,
+          "explanation": "Придётся обойти все серверы, по умолчанию база такое запрещает."
+        },
+        {
+          "text": "Последние показания датчика `kitchen`",
+          "correct": true,
+          "explanation": "Ключ раздела известен, данные лежат вместе на одном сервере."
+        },
+        {
+          "text": "Средняя температура по всем датчикам",
+          "correct": false,
+          "explanation": "Нужен полный обход данных."
+        }
+      ]
+    },
+    {
+      "key": "revisions",
+      "type": "code",
+      "title": "Версии документов",
+      "file": "revisions.md",
+      "starter": "revisions.start.cs",
+      "solution": "revisions.solution.cs",
+      "hints": [
+        "Вычислите ожидаемую версию: для нового документа это `null`, иначе текущий номер.",
+        "Если присланная версия не равна ожидаемой, верните `409`, ничего не записывая."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "revisions.test.cs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Как EF Core замечает изменения",
+  "summary": "Разбираемся с отслеживанием сущностей и сохранением.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "tracker",
+      "type": "theory",
+      "title": "Контекст помнит всё загруженное",
+      "file": "tracker.md"
+    },
+    {
+      "key": "no-save",
+      "type": "quiz",
+      "title": "Почему не сохранилось",
+      "question": "Книгу загрузили через `AsNoTracking()`, изменили цену и вызвали `SaveChangesAsync()`. Что произойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Цена обновится",
+          "correct": false,
+          "explanation": "Контекст не следит за этим объектом."
+        },
+        {
+          "text": "Ничего: контекст не знает об изменении",
+          "correct": true,
+          "explanation": "Сущность в состоянии `Detached`, сохранять нечего."
+        },
+        {
+          "text": "Возникнет исключение",
+          "correct": false,
+          "explanation": "Ошибки не будет, поэтому причину ищут долго."
+        }
+      ]
+    },
+    {
+      "key": "tiny-tracker",
+      "type": "code",
+      "title": "Маленький Change Tracker",
+      "file": "tiny-tracker.md",
+      "starter": "tiny-tracker.start.cs",
+      "solution": "tiny-tracker.solution.cs",
+      "hints": [
+        "Методы `Add`, `Set` и `Remove` меняют только словарь `current`.",
+        "В `Save` переберите номера из обоих словарей: `original.Keys.Union(current.Keys).Order()`.",
+        "Нет в `original` — `INSERT`, нет в `current` — `DELETE`, значения разные — `UPDATE`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "tiny-tracker.test.cs"
+      }
+    }
+  ]
+}

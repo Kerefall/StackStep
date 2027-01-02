@@ -1,0 +1,53 @@
+{
+  "title": "Облачные базы: Cosmos DB и DynamoDB",
+  "summary": "Понимаем, за что платят в облаке и почему важен ключ раздела.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "cloud",
+      "type": "theory",
+      "title": "База как услуга",
+      "file": "cloud.md"
+    },
+    {
+      "key": "key",
+      "type": "quiz",
+      "title": "Ключ раздела для чата",
+      "question": "Сообщения чата читают всегда внутри одной беседы. Что взять ключом раздела?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Дату сообщения",
+          "correct": false,
+          "explanation": "Все сегодняшние сообщения попадут в один раздел и перегрузят его."
+        },
+        {
+          "text": "Номер беседы",
+          "correct": true,
+          "explanation": "Значений много, и каждый запрос его знает."
+        },
+        {
+          "text": "Признак «прочитано»",
+          "correct": false,
+          "explanation": "Всего два значения, данные распределятся на два раздела."
+        }
+      ]
+    },
+    {
+      "key": "partitions",
+      "type": "code",
+      "title": "Равномерен ли ключ",
+      "file": "partitions.md",
+      "starter": "partitions.start.cs",
+      "solution": "partitions.solution.cs",
+      "hints": [
+        "Сгруппируйте ключи и отсортируйте группы по размеру.",
+        "Долю считайте так: `count * 100 / keys.Count`. Сначала умножение, потом деление."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "partitions.test.cs"
+      }
+    }
+  ]
+}

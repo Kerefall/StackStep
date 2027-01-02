@@ -1,0 +1,67 @@
+{
+  "title": "Время жизни сервисов",
+  "summary": "Различаем Transient, Scoped и Singleton и выбираем нужный.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "lifetimes",
+      "type": "theory",
+      "title": "Сколько живёт объект",
+      "file": "lifetimes.md"
+    },
+    {
+      "key": "captive",
+      "type": "theory",
+      "title": "Пленённая зависимость",
+      "file": "captive.md"
+    },
+    {
+      "key": "choose",
+      "type": "quiz",
+      "title": "Выберите время жизни",
+      "question": "Курсы валют загружаются раз в час и нужны всем запросам. Чем зарегистрировать хранилище курсов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Transient",
+          "correct": false,
+          "explanation": "При каждом обращении хранилище будет пустым."
+        },
+        {
+          "text": "Scoped",
+          "correct": false,
+          "explanation": "Курсы придётся загружать заново для каждого запроса."
+        },
+        {
+          "text": "Singleton",
+          "correct": true,
+          "explanation": "Один общий объект хранит курсы между запросами. Данные внутри нужно защитить от одновременного изменения."
+        }
+      ]
+    },
+    {
+      "key": "captive-check",
+      "type": "quiz",
+      "title": "Найдите ошибку",
+      "question": "Какая зависимость опасна?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Scoped зависит от Singleton",
+          "correct": false,
+          "explanation": "Singleton живёт дольше, это безопасно."
+        },
+        {
+          "text": "Transient зависит от Scoped",
+          "correct": false,
+          "explanation": "В пределах одного запроса всё в порядке."
+        },
+        {
+          "text": "Singleton зависит от Scoped",
+          "correct": true,
+          "explanation": "Короткоживущий сервис окажется навсегда внутри долгоживущего."
+        }
+      ]
+    }
+  ]
+}
