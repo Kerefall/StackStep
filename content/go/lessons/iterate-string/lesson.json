@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`int(r)`",
-          "correct": false,
-          "explanation": "Это номер символа в Unicode, для `'5'` он равен 53."
-        },
-        {
           "text": "`int(r - '0')`",
           "correct": true,
           "explanation": "Цифры идут подряд, поэтому разность с `'0'` и есть значение."
+        },
+        {
+          "text": "`int(r)`",
+          "correct": false,
+          "explanation": "Это номер символа в Unicode, для `'5'` он равен 53."
         },
         {
           "text": "`string(r)`",

@@ -22,14 +22,14 @@
           "explanation": "`Car` и `Engine` — разные типы, встраивание не делает их взаимозаменяемыми."
         },
         {
-          "text": "`check(c.Engine)`",
-          "correct": true,
-          "explanation": "Встроенное поле доступно по имени своего типа."
-        },
-        {
           "text": "`check(Engine(c))`",
           "correct": false,
           "explanation": "Преобразовать структуры с разными полями нельзя."
+        },
+        {
+          "text": "`check(c.Engine)`",
+          "correct": true,
+          "explanation": "Встроенное поле доступно по имени своего типа."
         }
       ]
     },

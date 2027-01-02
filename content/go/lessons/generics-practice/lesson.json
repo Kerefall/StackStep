@@ -27,11 +27,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "Интерфейсом: `func store(s Saver) error`",
-          "correct": true,
-          "explanation": "Нужен только вызов метода, интерфейс выражает это проще."
-        },
-        {
           "text": "`func store[T Saver](s T) error`",
           "correct": false,
           "explanation": "Сработает, но параметр типа ничего не добавляет."
@@ -40,6 +35,11 @@
           "text": "`func store(s any) error` и приведение типа",
           "correct": false,
           "explanation": "Компилятор не проверит, что метод `Save` есть."
+        },
+        {
+          "text": "Интерфейсом: `func store(s Saver) error`",
+          "correct": true,
+          "explanation": "Нужен только вызов метода, интерфейс выражает это проще."
         }
       ]
     }

@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`total/n > 5 && n != 0`",
-          "correct": false,
-          "explanation": "Левая часть вычисляется первой, и деление произойдёт до проверки."
-        },
-        {
           "text": "`n != 0 && total/n > 5`",
           "correct": true,
           "explanation": "Левая часть ложна, поэтому правая не вычисляется."
+        },
+        {
+          "text": "`total/n > 5 && n != 0`",
+          "correct": false,
+          "explanation": "Левая часть вычисляется первой, и деление произойдёт до проверки."
         },
         {
           "text": "`n != 0 || total/n > 5`",

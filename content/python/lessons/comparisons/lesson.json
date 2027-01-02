@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`False`",
-          "correct": true,
-          "explanation": "Слева строка, справа число. Они не равны, хотя выглядят похоже."
-        },
-        {
           "text": "`42`",
           "correct": false,
           "explanation": "Результат сравнения — `True` или `False`, а не само значение."
@@ -30,6 +25,11 @@
           "text": "`True`",
           "correct": false,
           "explanation": "Python не переводит строку в число сам."
+        },
+        {
+          "text": "`False`",
+          "correct": true,
+          "explanation": "Слева строка, справа число. Они не равны, хотя выглядят похоже."
         },
         {
           "text": "Будет ошибка `TypeError`",

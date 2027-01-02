@@ -23,14 +23,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "С `net/http` и `ServeMux`",
-          "correct": true,
-          "explanation": "Возможностей хватает, зависимостей нет. Перейти на фреймворк можно позже."
-        },
-        {
           "text": "С Fiber, он быстрее всех",
           "correct": false,
           "explanation": "Время ответа почти наверняка определит база данных."
+        },
+        {
+          "text": "С `net/http` и `ServeMux`",
+          "correct": true,
+          "explanation": "Возможностей хватает, зависимостей нет. Перейти на фреймворк можно позже."
         },
         {
           "text": "С Beego, вдруг понадобится ORM и шаблоны",

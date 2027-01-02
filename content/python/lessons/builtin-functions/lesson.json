@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`[(1, 'a'), (2, 'b')]`",
-          "correct": true,
-          "explanation": "`zip` закончил, когда закончился короткий список."
-        },
-        {
           "text": "`[(1, 'a'), (2, 'b'), (3, None)]`",
           "correct": false,
           "explanation": "Недостающее `zip` не дополняет. Так умеет `zip_longest` из модуля `itertools`."
+        },
+        {
+          "text": "`[(1, 'a'), (2, 'b')]`",
+          "correct": true,
+          "explanation": "`zip` закончил, когда закончился короткий список."
         },
         {
           "text": "`[1, 'a', 2, 'b']`",

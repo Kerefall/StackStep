@@ -22,14 +22,14 @@
           "explanation": "`GetLength(1)` — второй размер, а размеры перемножаются."
         },
         {
-          "text": "5 и 5",
-          "correct": false,
-          "explanation": "`Length` считает все ячейки."
-        },
-        {
           "text": "5 и 15",
           "correct": true,
           "explanation": "Столбцов 5, всего ячеек 3 × 5."
+        },
+        {
+          "text": "5 и 5",
+          "correct": false,
+          "explanation": "`Length` считает все ячейки."
         }
       ]
     },

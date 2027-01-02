@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "409 Conflict",
-          "correct": true,
-          "explanation": "Заявка верна, но противоречит тому, что уже есть на сервере."
-        },
-        {
           "text": "400 Bad Request",
           "correct": false,
           "explanation": "В самой заявке ошибок нет, исправлять поля не нужно."
+        },
+        {
+          "text": "409 Conflict",
+          "correct": true,
+          "explanation": "Заявка верна, но противоречит тому, что уже есть на сервере."
         },
         {
           "text": "404 Not Found",

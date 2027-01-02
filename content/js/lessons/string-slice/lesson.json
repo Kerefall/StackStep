@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`'Scri'`",
-          "correct": false,
-          "explanation": "Символ с индексом 7 не входит: конец не включается."
-        },
-        {
           "text": "`'Scr'`",
           "correct": true,
           "explanation": "Берутся индексы 4, 5 и 6. Их ровно 7 − 4 = 3."
+        },
+        {
+          "text": "`'Scri'`",
+          "correct": false,
+          "explanation": "Символ с индексом 7 не входит: конец не включается."
         },
         {
           "text": "`'aScr'`",

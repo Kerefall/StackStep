@@ -22,14 +22,14 @@
           "explanation": "Такой результат дал бы `map`."
         },
         {
-          "text": "`[1, 2]`",
-          "correct": false,
-          "explanation": "Исходный массив `forEach` тоже не возвращает."
-        },
-        {
           "text": "`undefined`",
           "correct": true,
           "explanation": "`forEach` нужен только ради действий, он ничего не возвращает."
+        },
+        {
+          "text": "`[1, 2]`",
+          "correct": false,
+          "explanation": "Исходный массив `forEach` тоже не возвращает."
         }
       ]
     },

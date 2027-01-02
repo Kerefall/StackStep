@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`[5, 6]`",
+          "correct": true,
+          "explanation": "Срез `x[:]` создал новый список, исходный не тронут."
+        },
+        {
           "text": "`[9, 6]`",
           "correct": false,
           "explanation": "Так было бы при `y = x`."
@@ -25,11 +30,6 @@
           "text": "`[9, 5, 6]`",
           "correct": false,
           "explanation": "Присваивание по индексу ничего не вставляет."
-        },
-        {
-          "text": "`[5, 6]`",
-          "correct": true,
-          "explanation": "Срез `x[:]` создал новый список, исходный не тронут."
         }
       ]
     },

@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "Ничего",
+          "correct": true,
+          "explanation": "Метод с `yield` начинает работать только при переборе результата."
+        },
+        {
           "text": "`старт`",
           "correct": false,
           "explanation": "Даже первая строка метода ждёт начала перебора."
@@ -25,11 +30,6 @@
           "text": "Все числа",
           "correct": false,
           "explanation": "Никто их не запросил."
-        },
-        {
-          "text": "Ничего",
-          "correct": true,
-          "explanation": "Метод с `yield` начинает работать только при переборе результата."
         }
       ]
     },

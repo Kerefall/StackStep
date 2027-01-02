@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`object`",
-          "correct": false,
-          "explanation": "Компилятор выбирает самый точный подходящий тип."
-        },
-        {
           "text": "`int`",
           "correct": true,
           "explanation": "Оба аргумента — целые числа."
+        },
+        {
+          "text": "`object`",
+          "correct": false,
+          "explanation": "Компилятор выбирает самый точный подходящий тип."
         },
         {
           "text": "`T` определится при запуске",

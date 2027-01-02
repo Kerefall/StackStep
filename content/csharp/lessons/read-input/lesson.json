@@ -23,14 +23,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`7`",
-          "correct": false,
-          "explanation": "Обе переменные — строки, сложения чисел здесь нет."
-        },
-        {
           "text": "`34`",
           "correct": true,
           "explanation": "`+` склеивает две строки."
+        },
+        {
+          "text": "`7`",
+          "correct": false,
+          "explanation": "Обе переменные — строки, сложения чисел здесь нет."
         },
         {
           "text": "Программа не скомпилируется",

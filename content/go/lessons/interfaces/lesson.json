@@ -22,14 +22,14 @@
           "explanation": "Слова `implements` в Go нет."
         },
         {
-          "text": "Объявить у `Email` метод `Send(text string) error`",
-          "correct": true,
-          "explanation": "Совпадения имени, параметров и результата достаточно."
-        },
-        {
           "text": "Метод `Send(text string)` без результата тоже подойдёт",
           "correct": false,
           "explanation": "Сигнатура должна совпадать полностью, включая `error`."
+        },
+        {
+          "text": "Объявить у `Email` метод `Send(text string) error`",
+          "correct": true,
+          "explanation": "Совпадения имени, параметров и результата достаточно."
         }
       ]
     },

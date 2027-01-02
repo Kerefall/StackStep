@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`word[word.length]`",
-          "correct": false,
-          "explanation": "Индексы начинаются с нуля, последний равен `length - 1`. Здесь получится `undefined`."
-        },
-        {
           "text": "`word.at(-1)`",
           "correct": true,
           "explanation": "Отрицательный индекс отсчитывается с конца."
+        },
+        {
+          "text": "`word[word.length]`",
+          "correct": false,
+          "explanation": "Индексы начинаются с нуля, последний равен `length - 1`. Здесь получится `undefined`."
         },
         {
           "text": "`word[-1]`",

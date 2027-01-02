@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`nil`",
-          "correct": false,
-          "explanation": "У числовых типов не бывает `nil`."
-        },
-        {
           "text": "`0`",
           "correct": true,
           "explanation": "Пропущенные поля получают нулевое значение своего типа."
+        },
+        {
+          "text": "`nil`",
+          "correct": false,
+          "explanation": "У числовых типов не бывает `nil`."
         },
         {
           "text": "Код не скомпилируется",

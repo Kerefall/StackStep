@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`\"DD/MM/YY\"`",
-          "correct": false,
-          "explanation": "Эти буквы ничего не значат и напечатаются как есть."
-        },
-        {
           "text": "`\"02/01/06\"`",
           "correct": true,
           "explanation": "День 02, месяц 01, год 06 из образца."
+        },
+        {
+          "text": "`\"DD/MM/YY\"`",
+          "correct": false,
+          "explanation": "Эти буквы ничего не значат и напечатаются как есть."
         },
         {
           "text": "`\"01/02/06\"`",

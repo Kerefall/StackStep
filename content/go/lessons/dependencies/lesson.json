@@ -23,14 +23,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Ничего, хватит `go get example.com/lib@latest`",
-          "correct": false,
-          "explanation": "`latest` останется в пределах первой главной версии."
-        },
-        {
           "text": "Путь импорта: `example.com/lib/v2`",
           "correct": true,
           "explanation": "Главная версия, начиная со второй, — часть пути."
+        },
+        {
+          "text": "Ничего, хватит `go get example.com/lib@latest`",
+          "correct": false,
+          "explanation": "`latest` останется в пределах первой главной версии."
         },
         {
           "text": "Имя пакета в вызовах станет `v2.`",

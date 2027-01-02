@@ -22,14 +22,14 @@
           "explanation": "Удваивается копия, срез остаётся прежним."
         },
         {
-          "text": "`for i := range s { s[i] *= 2 }`",
-          "correct": true,
-          "explanation": "Запись идёт в сам элемент."
-        },
-        {
           "text": "`for i := range s { i *= 2 }`",
           "correct": false,
           "explanation": "Здесь удваивается номер, а не значение."
+        },
+        {
+          "text": "`for i := range s { s[i] *= 2 }`",
+          "correct": true,
+          "explanation": "Запись идёт в сам элемент."
         }
       ]
     },

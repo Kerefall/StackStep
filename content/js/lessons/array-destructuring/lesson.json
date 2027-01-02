@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`20`",
-          "correct": false,
-          "explanation": "Пустое место между запятыми пропускает второй элемент."
-        },
-        {
           "text": "`30`",
           "correct": true,
           "explanation": "`a` получает первый, второй пропущен, `b` — третий."
+        },
+        {
+          "text": "`20`",
+          "correct": false,
+          "explanation": "Пустое место между запятыми пропускает второй элемент."
         },
         {
           "text": "`undefined`",

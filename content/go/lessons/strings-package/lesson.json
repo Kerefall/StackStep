@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`\"  анна \"`",
-          "correct": true,
-          "explanation": "Функции вернули новые строки, но их никто не сохранил. Переменная `name` осталась прежней."
-        },
-        {
           "text": "`\"АННА\"`",
           "correct": false,
           "explanation": "Для этого результат нужно присвоить: `name = strings.ToUpper(strings.TrimSpace(name))`."
@@ -30,6 +25,11 @@
           "text": "`\"анна\"`",
           "correct": false,
           "explanation": "`TrimSpace` не изменяет переданную строку: строки в Go неизменяемы."
+        },
+        {
+          "text": "`\"  анна \"`",
+          "correct": true,
+          "explanation": "Функции вернули новые строки, но их никто не сохранил. Переменная `name` осталась прежней."
         },
         {
           "text": "`\"  АННА \"`",

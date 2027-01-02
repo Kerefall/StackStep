@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`var s = new Shape();`",
+          "correct": true,
+          "explanation": "Объект абстрактного класса создать нельзя."
+        },
+        {
           "text": "`Shape s = new Square(2);`",
           "correct": false,
           "explanation": "Переменная абстрактного типа может указывать на наследника."
@@ -25,11 +30,6 @@
           "text": "`List<Shape> list = [];`",
           "correct": false,
           "explanation": "Список создаёт пустой набор, а не фигуру."
-        },
-        {
-          "text": "`var s = new Shape();`",
-          "correct": true,
-          "explanation": "Объект абстрактного класса создать нельзя."
         }
       ]
     },

@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`load`",
-          "correct": true,
-          "explanation": "Ответ получен, а его код нужно проверить через `status`."
-        },
-        {
           "text": "`error`",
           "correct": false,
           "explanation": "Оно означает, что ответа нет, например из-за обрыва сети."
@@ -30,6 +25,11 @@
           "text": "Никакого",
           "correct": false,
           "explanation": "Завершение запроса всегда сопровождается событием."
+        },
+        {
+          "text": "`load`",
+          "correct": true,
+          "explanation": "Ответ получен, а его код нужно проверить через `status`."
         }
       ]
     },

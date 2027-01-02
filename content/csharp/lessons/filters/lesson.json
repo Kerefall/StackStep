@@ -23,14 +23,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Middleware",
-          "correct": true,
-          "explanation": "Он видит все запросы, в том числе те, что не дошли до обработчика."
-        },
-        {
           "text": "Фильтр действия",
           "correct": false,
           "explanation": "Картинку отдаёт звено файлов, до фильтров дело не дойдёт."
+        },
+        {
+          "text": "Middleware",
+          "correct": true,
+          "explanation": "Он видит все запросы, в том числе те, что не дошли до обработчика."
         },
         {
           "text": "Атрибут `[Required]`",

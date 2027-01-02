@@ -22,11 +22,6 @@
           "explanation": "Ищется поле с именем `currency`, его нет. Результат — `undefined`."
         },
         {
-          "text": "`rates[currency]`",
-          "correct": true,
-          "explanation": "Скобки вычисляют выражение: получается `rates['eur']`."
-        },
-        {
           "text": "`rates['currency']`",
           "correct": false,
           "explanation": "В кавычках — буквальное имя поля, а не значение переменной."
@@ -35,6 +30,11 @@
           "text": "`rates.[currency]`",
           "correct": false,
           "explanation": "Такая запись без `?` — синтаксическая ошибка."
+        },
+        {
+          "text": "`rates[currency]`",
+          "correct": true,
+          "explanation": "Скобки вычисляют выражение: получается `rates['eur']`."
         }
       ]
     },

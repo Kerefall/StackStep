@@ -22,14 +22,14 @@
           "explanation": "Tornado обслуживает всех в одном потоке."
         },
         {
-          "text": "Они получат ошибку 404",
-          "correct": false,
-          "explanation": "Адреса на месте, просто ответить некому."
-        },
-        {
           "text": "Их запросы будут ждать",
           "correct": true,
           "explanation": "Поток один, и он занят. Расчёт выносят через `run_in_executor` или в другой процесс."
+        },
+        {
+          "text": "Они получат ошибку 404",
+          "correct": false,
+          "explanation": "Адреса на месте, просто ответить некому."
         }
       ]
     },
@@ -41,6 +41,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "Проверку данных и документацию API пришлось бы добавлять самим",
+          "correct": true,
+          "explanation": "У FastAPI это есть сразу."
+        },
+        {
           "text": "Tornado не поддерживает обычные HTTP-запросы, только WebSocket",
           "correct": false,
           "explanation": "Это полноценный HTTP-сервер."
@@ -49,11 +54,6 @@
           "text": "Tornado несовместим с `asyncio`, поэтому не годится для API",
           "correct": false,
           "explanation": "Он использует тот же цикл событий."
-        },
-        {
-          "text": "Проверку данных и документацию API пришлось бы добавлять самим",
-          "correct": true,
-          "explanation": "У FastAPI это есть сразу."
         }
       ]
     }

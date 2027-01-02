@@ -22,14 +22,14 @@
           "explanation": "Для этого нужно `x = await price()`."
         },
         {
-          "text": "`function`",
-          "correct": false,
-          "explanation": "`price` без скобок — функция, а её вызов создаёт корутину."
-        },
-        {
           "text": "`coroutine`",
           "correct": true,
           "explanation": "Без `await` получаем объект корутины, а не число."
+        },
+        {
+          "text": "`function`",
+          "correct": false,
+          "explanation": "`price` без скобок — функция, а её вызов создаёт корутину."
         }
       ]
     },

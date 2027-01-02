@@ -40,6 +40,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`globalThis`",
+          "correct": true,
+          "explanation": "Стандартное имя, одинаковое во всех окружениях."
+        },
+        {
           "text": "`window`",
           "correct": false,
           "explanation": "Такого имени нет в Node.js и в воркерах."
@@ -48,11 +53,6 @@
           "text": "`global`",
           "correct": false,
           "explanation": "Это имя есть в Node.js, но не в браузере."
-        },
-        {
-          "text": "`globalThis`",
-          "correct": true,
-          "explanation": "Стандартное имя, одинаковое во всех окружениях."
         }
       ]
     }

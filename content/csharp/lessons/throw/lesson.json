@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`new Exception(\"ошибка\")`",
-          "correct": false,
-          "explanation": "Слишком общий тип: вызывающий не поймёт, что случилось."
-        },
-        {
           "text": "`new ArgumentOutOfRangeException(nameof(age))`",
           "correct": true,
           "explanation": "Аргумент вне допустимого диапазона — именно эта ситуация."
+        },
+        {
+          "text": "`new Exception(\"ошибка\")`",
+          "correct": false,
+          "explanation": "Слишком общий тип: вызывающий не поймёт, что случилось."
         },
         {
           "text": "`new NullReferenceException()`",

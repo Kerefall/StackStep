@@ -22,14 +22,14 @@
           "explanation": "Один описывает, другой показывает."
         },
         {
-          "text": "OpenAPI — формат, Scalar — страница для него",
-          "correct": true,
-          "explanation": "Scalar можно заменить на Swagger UI, описание останется прежним."
-        },
-        {
           "text": "Scalar создаёт маршруты API, а OpenAPI проверяет входящие запросы",
           "correct": false,
           "explanation": "Маршруты пишете вы, ни тот ни другой их не создаёт."
+        },
+        {
+          "text": "OpenAPI — формат, Scalar — страница для него",
+          "correct": true,
+          "explanation": "Scalar можно заменить на Swagger UI, описание останется прежним."
         }
       ]
     },

@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Ждёт значение",
-          "correct": false,
-          "explanation": "Так было бы без `default`."
-        },
-        {
           "text": "Сразу выполняет `default`",
           "correct": true,
           "explanation": "Получается проверка «есть ли что-нибудь» без ожидания."
+        },
+        {
+          "text": "Ждёт значение",
+          "correct": false,
+          "explanation": "Так было бы без `default`."
         },
         {
           "text": "Получает нулевое значение",

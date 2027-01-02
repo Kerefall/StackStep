@@ -22,14 +22,14 @@
           "explanation": "Функция не возвращает аргумент сама по себе."
         },
         {
-          "text": "Ничего",
-          "correct": false,
-          "explanation": "`print` выведет то, что вернула функция, а это `None`."
-        },
-        {
           "text": "`None`",
           "correct": true,
           "explanation": "Произведение посчитано, но не возвращено. Без `return` функция отдаёт `None`."
+        },
+        {
+          "text": "Ничего",
+          "correct": false,
+          "explanation": "`print` выведет то, что вернула функция, а это `None`."
         },
         {
           "text": "`10`",

@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "gevent",
-          "correct": false,
-          "explanation": "Это сетевая библиотека, а не фреймворк."
-        },
-        {
           "text": "Django",
           "correct": true,
           "explanation": "Роли, ORM и админка готовы, их не придётся собирать."
+        },
+        {
+          "text": "gevent",
+          "correct": false,
+          "explanation": "Это сетевая библиотека, а не фреймворк."
         },
         {
           "text": "Dash",
@@ -56,14 +56,14 @@
           "explanation": "Возможно, но проверку и документацию придётся добавлять отдельно."
         },
         {
-          "text": "Django без дополнений",
-          "correct": false,
-          "explanation": "Для удобного API к нему обычно добавляют ещё один пакет."
-        },
-        {
           "text": "FastAPI",
           "correct": true,
           "explanation": "Проверка и документация получаются из аннотаций."
+        },
+        {
+          "text": "Django без дополнений",
+          "correct": false,
+          "explanation": "Для удобного API к нему обычно добавляют ещё один пакет."
         }
       ]
     }

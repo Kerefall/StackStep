@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`invited - came`",
-          "correct": true,
-          "explanation": "Убираем из приглашённых всех, кто пришёл."
-        },
-        {
           "text": "`invited & came`",
           "correct": false,
           "explanation": "Это те, кто приглашён и пришёл."
@@ -35,6 +30,11 @@
           "text": "`invited ^ came`",
           "correct": false,
           "explanation": "Сюда попадут и незваные гости тоже."
+        },
+        {
+          "text": "`invited - came`",
+          "correct": true,
+          "explanation": "Убираем из приглашённых всех, кто пришёл."
         }
       ]
     },

@@ -22,14 +22,14 @@
           "explanation": "Python не знает, как площадь связана со сторонами."
         },
         {
-          "text": "Ошибка `AttributeError`",
-          "correct": true,
-          "explanation": "У свойства `area` есть только чтение, записать нельзя."
-        },
-        {
           "text": "Ничего, присваивание молча пропустится",
           "correct": false,
           "explanation": "Python сообщит об ошибке."
+        },
+        {
+          "text": "Ошибка `AttributeError`",
+          "correct": true,
+          "explanation": "У свойства `area` есть только чтение, записать нельзя."
         },
         {
           "text": "Площадь станет равна 10",

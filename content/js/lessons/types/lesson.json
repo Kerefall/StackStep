@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`'number'`",
-          "correct": false,
-          "explanation": "Тип определяют кавычки, а не содержание текста."
-        },
-        {
           "text": "`'string'`",
           "correct": true,
           "explanation": "Значение записано в кавычках, значит, это строка."
+        },
+        {
+          "text": "`'number'`",
+          "correct": false,
+          "explanation": "Тип определяют кавычки, а не содержание текста."
         },
         {
           "text": "`'undefined'`",
@@ -46,14 +46,14 @@
           "explanation": "`null` появляется, только если его записал программист."
         },
         {
-          "text": "`0`",
-          "correct": false,
-          "explanation": "Числа сами по себе не подставляются."
-        },
-        {
           "text": "`undefined`",
           "correct": true,
           "explanation": "Это значение переменной, которой ещё ничего не присвоили."
+        },
+        {
+          "text": "`0`",
+          "correct": false,
+          "explanation": "Числа сами по себе не подставляются."
         },
         {
           "text": "Пустую строку",

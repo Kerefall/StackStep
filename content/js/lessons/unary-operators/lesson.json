@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`13 4`",
-          "correct": true,
-          "explanation": "`i++` вернул старое значение 3, а `i` стала равна 4."
-        },
-        {
           "text": "`14 4`",
           "correct": false,
           "explanation": "Так было бы с `++i`."
+        },
+        {
+          "text": "`13 4`",
+          "correct": true,
+          "explanation": "`i++` вернул старое значение 3, а `i` стала равна 4."
         },
         {
           "text": "`13 3`",

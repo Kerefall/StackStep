@@ -23,6 +23,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "Singleton",
+          "correct": true,
+          "explanation": "Один общий объект хранит курсы между запросами. Данные внутри нужно защитить от одновременного изменения."
+        },
+        {
           "text": "Transient",
           "correct": false,
           "explanation": "При каждом обращении хранилище будет пустым."
@@ -31,11 +36,6 @@
           "text": "Scoped",
           "correct": false,
           "explanation": "Курсы придётся загружать заново для каждого запроса."
-        },
-        {
-          "text": "Singleton",
-          "correct": true,
-          "explanation": "Один общий объект хранит курсы между запросами. Данные внутри нужно защитить от одновременного изменения."
         }
       ]
     },
@@ -47,6 +47,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "Singleton зависит от Scoped",
+          "correct": true,
+          "explanation": "Короткоживущий сервис окажется навсегда внутри долгоживущего."
+        },
+        {
           "text": "Scoped зависит от Singleton",
           "correct": false,
           "explanation": "Singleton живёт дольше, это безопасно."
@@ -55,11 +60,6 @@
           "text": "Transient зависит от Scoped",
           "correct": false,
           "explanation": "В пределах одного запроса всё в порядке."
-        },
-        {
-          "text": "Singleton зависит от Scoped",
-          "correct": true,
-          "explanation": "Короткоживущий сервис окажется навсегда внутри долгоживущего."
         }
       ]
     }

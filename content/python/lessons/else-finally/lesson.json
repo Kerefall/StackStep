@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`результат`",
-          "correct": false,
-          "explanation": "`return` не отменяет `finally`."
-        },
-        {
           "text": "`уборка результат`",
           "correct": true,
           "explanation": "`finally` успевает выполниться до того, как функция отдаст значение."
+        },
+        {
+          "text": "`результат`",
+          "correct": false,
+          "explanation": "`return` не отменяет `finally`."
         },
         {
           "text": "`результат уборка`",

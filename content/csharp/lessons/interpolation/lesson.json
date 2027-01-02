@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`Console.WriteLine($\"Цена: {price}\");`",
+          "correct": true,
+          "explanation": "Есть и `$`, и фигурные скобки вокруг имени."
+        },
+        {
           "text": "`Console.WriteLine(\"Цена: {price}\");`",
           "correct": false,
           "explanation": "Без `$` напечатается сам текст `{price}`."
@@ -30,11 +35,6 @@
           "text": "`Console.WriteLine(Цена: {price});`",
           "correct": false,
           "explanation": "Текст должен быть в кавычках, это не скомпилируется."
-        },
-        {
-          "text": "`Console.WriteLine($\"Цена: {price}\");`",
-          "correct": true,
-          "explanation": "Есть и `$`, и фигурные скобки вокруг имени."
         }
       ]
     },

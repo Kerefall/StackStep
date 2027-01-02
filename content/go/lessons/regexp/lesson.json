@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`12a4`",
-          "correct": false,
-          "explanation": "Четырёх цифр подряд здесь нет, проверка не пройдёт."
-        },
-        {
           "text": "`abc12345`",
           "correct": true,
           "explanation": "Внутри есть четыре цифры подряд. Нужно `^\\d{4}$`."
+        },
+        {
+          "text": "`12a4`",
+          "correct": false,
+          "explanation": "Четырёх цифр подряд здесь нет, проверка не пройдёт."
         },
         {
           "text": "`123`",

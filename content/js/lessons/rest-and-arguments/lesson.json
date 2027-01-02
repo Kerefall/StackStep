@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "У стрелки нет своего `arguments`",
-          "correct": true,
-          "explanation": "Стрелка возьмёт `arguments` внешней обычной функции, а если её нет, возникнет ошибка."
-        },
-        {
           "text": "Ничего: это лишь более короткая запись той же функции",
           "correct": false,
           "explanation": "У стрелочных функций нет собственных `arguments` и `this`."
@@ -30,6 +25,11 @@
           "text": "Вернётся текст вместо числа",
           "correct": false,
           "explanation": "Дело не в типе, а в том, чей это `arguments`."
+        },
+        {
+          "text": "У стрелки нет своего `arguments`",
+          "correct": true,
+          "explanation": "Стрелка возьмёт `arguments` внешней обычной функции, а если её нет, возникнет ошибка."
         }
       ]
     },

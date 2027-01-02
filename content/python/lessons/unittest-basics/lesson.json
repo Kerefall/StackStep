@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "3",
+          "correct": true,
+          "explanation": "Перед каждым тестом, чтобы он начинал с чистого состояния."
+        },
+        {
           "text": "1",
           "correct": false,
           "explanation": "Один раз на класс выполняется `setUpClass`."
@@ -25,11 +30,6 @@
           "text": "0, его нужно вызвать самому",
           "correct": false,
           "explanation": "`unittest` вызывает его автоматически."
-        },
-        {
-          "text": "3",
-          "correct": true,
-          "explanation": "Перед каждым тестом, чтобы он начинал с чистого состояния."
         }
       ]
     },

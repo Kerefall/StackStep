@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`0 1 2 `",
+          "correct": true,
+          "explanation": "`break` завершает только `switch`, после него печать выполняется на каждой итерации."
+        },
+        {
           "text": "`0 `",
           "correct": false,
           "explanation": "`break` относится к `switch`, а не к циклу, поэтому цикл продолжается."
@@ -30,11 +35,6 @@
           "text": "`1 2 3 `",
           "correct": false,
           "explanation": "`range 3` перебирает числа с нуля."
-        },
-        {
-          "text": "`0 1 2 `",
-          "correct": true,
-          "explanation": "`break` завершает только `switch`, после него печать выполняется на каждой итерации."
         }
       ]
     },

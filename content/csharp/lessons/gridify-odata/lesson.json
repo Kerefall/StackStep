@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Gridify",
-          "correct": false,
-          "explanation": "Его язык отбора Excel не знает."
-        },
-        {
           "text": "OData",
           "correct": true,
           "explanation": "Excel умеет подключаться к таким источникам напрямую."
+        },
+        {
+          "text": "Gridify",
+          "correct": false,
+          "explanation": "Его язык отбора Excel не знает."
         },
         {
           "text": "Отдельный адрес на каждый отчёт",

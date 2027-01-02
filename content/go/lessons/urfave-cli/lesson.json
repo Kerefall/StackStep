@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Пакет `flag`",
-          "correct": true,
-          "explanation": "Команд нет, зависимость не нужна."
-        },
-        {
           "text": "Cobra",
           "correct": false,
           "explanation": "Её сила во вложенных командах, которых здесь нет."
+        },
+        {
+          "text": "Пакет `flag`",
+          "correct": true,
+          "explanation": "Команд нет, зависимость не нужна."
         },
         {
           "text": "`urfave/cli` с тремя вложенными командами",

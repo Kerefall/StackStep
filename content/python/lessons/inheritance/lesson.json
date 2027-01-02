@@ -27,14 +27,14 @@
           "explanation": "Он делает это, только если у наследника нет своего."
         },
         {
-          "text": "`AttributeError`: нет атрибута `name`",
-          "correct": true,
-          "explanation": "Родительский `__init__` не выполнился, и имя никто не записал."
-        },
-        {
           "text": "Вместо имени будет `None`",
           "correct": false,
           "explanation": "Отсутствующий атрибут вызывает ошибку, а не `None`."
+        },
+        {
+          "text": "`AttributeError`: нет атрибута `name`",
+          "correct": true,
+          "explanation": "Родительский `__init__` не выполнился, и имя никто не записал."
         }
       ]
     },

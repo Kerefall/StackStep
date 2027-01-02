@@ -22,14 +22,14 @@
           "explanation": "`List.Sort` не обещает сохранять порядок равных."
         },
         {
-          "text": "`people.OrderBy(p => p.Age)`",
-          "correct": true,
-          "explanation": "LINQ-сортировка устойчива: равные остаются в исходном порядке."
-        },
-        {
           "text": "Никак, нужен только свой алгоритм",
           "correct": false,
           "explanation": "Устойчивая сортировка есть в LINQ."
+        },
+        {
+          "text": "`people.OrderBy(p => p.Age)`",
+          "correct": true,
+          "explanation": "LINQ-сортировка устойчива: равные остаются в исходном порядке."
         }
       ]
     },

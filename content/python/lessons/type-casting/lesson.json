@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Будет ошибка `ValueError`",
-          "correct": false,
-          "explanation": "Ошибку даёт строка `\"7.99\"`, а число перевести можно."
-        },
-        {
           "text": "`7`",
           "correct": true,
           "explanation": "`int` просто отбрасывает дробную часть."
+        },
+        {
+          "text": "Будет ошибка `ValueError`",
+          "correct": false,
+          "explanation": "Ошибку даёт строка `\"7.99\"`, а число перевести можно."
         },
         {
           "text": "`8`",

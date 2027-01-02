@@ -22,14 +22,14 @@
           "explanation": "Результат зависит только от аргумента."
         },
         {
-          "text": "`string Greet(string name, int hour)`",
-          "correct": false,
-          "explanation": "Час передан снаружи, подставить можно любой."
-        },
-        {
           "text": "`string NewCode() => $\"A{new Random().Next(1000)}\";`",
           "correct": true,
           "explanation": "Случайное число создаётся внутри, и результат нельзя предсказать."
+        },
+        {
+          "text": "`string Greet(string name, int hour)`",
+          "correct": false,
+          "explanation": "Час передан снаружи, подставить можно любой."
         }
       ]
     },

@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`10`",
-          "correct": true,
-          "explanation": "Внутри функции работает своя локальная `total`, глобальная не меняется."
-        },
-        {
           "text": "Будет `UnboundLocalError`",
           "correct": false,
           "explanation": "Ошибки нет: локальной `total` сначала присвоили 5."
@@ -35,6 +30,11 @@
           "text": "`6`",
           "correct": false,
           "explanation": "Это значение вернула функция, но результат никто не сохранил."
+        },
+        {
+          "text": "`10`",
+          "correct": true,
+          "explanation": "Внутри функции работает своя локальная `total`, глобальная не меняется."
         }
       ]
     },

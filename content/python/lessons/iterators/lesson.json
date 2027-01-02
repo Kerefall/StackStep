@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`6 0`",
+          "correct": true,
+          "explanation": "Первый `sum` забрал все значения, второму ничего не досталось."
+        },
+        {
           "text": "`6 6`",
           "correct": false,
           "explanation": "Так было бы со списком: `list(map(...))`."
@@ -25,11 +30,6 @@
           "text": "`6 None`",
           "correct": false,
           "explanation": "Сумма пустого набора равна нулю, а не `None`."
-        },
-        {
-          "text": "`6 0`",
-          "correct": true,
-          "explanation": "Первый `sum` забрал все значения, второму ничего не досталось."
         }
       ]
     },

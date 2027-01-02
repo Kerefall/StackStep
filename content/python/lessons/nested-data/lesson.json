@@ -22,11 +22,6 @@
           "explanation": "Словарь ищет по ключу, а ключа `1` нет."
         },
         {
-          "text": "`user[\"phones\"][0][\"number\"]`",
-          "correct": true,
-          "explanation": "Ключ `phones` даёт список, `[0]` — первый словарь в нём, `number` — само значение."
-        },
-        {
           "text": "`user[\"phones\"][\"number\"]`",
           "correct": false,
           "explanation": "`phones` — список, у него нет строковых индексов. Будет `TypeError`."
@@ -35,6 +30,11 @@
           "text": "`user[\"number\"]`",
           "correct": false,
           "explanation": "Ключ `number` лежит глубже, на верхнем уровне его нет."
+        },
+        {
+          "text": "`user[\"phones\"][0][\"number\"]`",
+          "correct": true,
+          "explanation": "Ключ `phones` даёт список, `[0]` — первый словарь в нём, `number` — само значение."
         }
       ]
     },

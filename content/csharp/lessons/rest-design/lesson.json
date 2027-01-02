@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`DELETE /bookings/8`",
+          "correct": true,
+          "explanation": "Адрес называет ресурс, метод — действие."
+        },
+        {
           "text": "`GET /cancelBooking?id=8`",
           "correct": false,
           "explanation": "`GET` не должен менять данные: его может повторить браузер или поисковый робот."
@@ -25,11 +30,6 @@
           "text": "`POST /bookings/8/delete`",
           "correct": false,
           "explanation": "Действие повторено в адресе, хотя для него есть метод."
-        },
-        {
-          "text": "`DELETE /bookings/8`",
-          "correct": true,
-          "explanation": "Адрес называет ресурс, метод — действие."
         }
       ]
     },

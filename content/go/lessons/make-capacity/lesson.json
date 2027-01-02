@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`[0 0 5] 3`",
+          "correct": true,
+          "explanation": "`make([]int, 2)` создаёт два нуля, пятёрка становится третьим элементом."
+        },
+        {
           "text": "`[5] 1`",
           "correct": false,
           "explanation": "Так было бы при `make([]int, 0, 2)`."
@@ -25,11 +30,6 @@
           "text": "`[5 0] 2`",
           "correct": false,
           "explanation": "`append` не заполняет существующие элементы, а добавляет после них."
-        },
-        {
-          "text": "`[0 0 5] 3`",
-          "correct": true,
-          "explanation": "`make([]int, 2)` создаёт два нуля, пятёрка становится третьим элементом."
         },
         {
           "text": "`[0 0] 2`",

@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`math.sqrt(9)`",
-          "correct": false,
-          "explanation": "Само имя `math` этой строкой не создано, будет `NameError`."
-        },
-        {
           "text": "`sqrt(9)`",
           "correct": true,
           "explanation": "Имя `sqrt` импортировано напрямую."
+        },
+        {
+          "text": "`math.sqrt(9)`",
+          "correct": false,
+          "explanation": "Само имя `math` этой строкой не создано, будет `NameError`."
         },
         {
           "text": "`math.pi`",

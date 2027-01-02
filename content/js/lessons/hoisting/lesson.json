@@ -22,14 +22,14 @@
           "explanation": "Готовыми с начала доступны только объявления вида `function getName() {}`."
         },
         {
-          "text": "Напечатается `undefined`",
-          "correct": false,
-          "explanation": "Так ведёт себя чтение `var` до присваивания."
-        },
-        {
           "text": "Ошибка `ReferenceError`",
           "correct": true,
           "explanation": "Имя занято `const`, но до своей строки недоступно."
+        },
+        {
+          "text": "Напечатается `undefined`",
+          "correct": false,
+          "explanation": "Так ведёт себя чтение `var` до присваивания."
         }
       ]
     },

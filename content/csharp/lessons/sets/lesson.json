@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`false`, 2",
+          "correct": true,
+          "explanation": "Элемент уже был, множество не изменилось."
+        },
+        {
           "text": "`true`, 3",
           "correct": false,
           "explanation": "Двойка уже есть, повторы множество не хранит."
@@ -25,11 +30,6 @@
           "text": "Возникнет ошибка",
           "correct": false,
           "explanation": "Повторное добавление допустимо, оно просто ничего не меняет."
-        },
-        {
-          "text": "`false`, 2",
-          "correct": true,
-          "explanation": "Элемент уже был, множество не изменилось."
         }
       ]
     },

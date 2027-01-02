@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Из `Pipfile.lock`",
-          "correct": true,
-          "explanation": "Там точные версии и контрольные суммы всех пакетов."
-        },
-        {
           "text": "Из `requirements.txt`",
           "correct": false,
           "explanation": "В проекте Pipenv этот файл не главный."
+        },
+        {
+          "text": "Из `Pipfile.lock`",
+          "correct": true,
+          "explanation": "Там точные версии и контрольные суммы всех пакетов."
         },
         {
           "text": "Из `Pipfile`",
@@ -41,11 +41,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "Продолжать, а переход планировать, если появится причина",
-          "correct": true,
-          "explanation": "Инструмент поддерживается, менять его ради моды незачем."
-        },
-        {
           "text": "Срочно переписать всё: Pipenv уже удалён из PyPI",
           "correct": false,
           "explanation": "Он доступен и обновляется."
@@ -54,6 +49,11 @@
           "text": "Немедленно перейти на `pip install` без всякого файла блокировки",
           "correct": false,
           "explanation": "Это шаг назад: пропадут точные версии."
+        },
+        {
+          "text": "Продолжать, а переход планировать, если появится причина",
+          "correct": true,
+          "explanation": "Инструмент поддерживается, менять его ради моды незачем."
         }
       ]
     }

@@ -22,14 +22,14 @@
           "explanation": "Здесь один параметр `string` и результат `int`."
         },
         {
-          "text": "`Action<string, int>`",
-          "correct": false,
-          "explanation": "`Action` ничего не возвращает, а лямбда даёт `bool`."
-        },
-        {
           "text": "`Func<string, int, bool>`",
           "correct": true,
           "explanation": "Два параметра и последним — тип результата."
+        },
+        {
+          "text": "`Action<string, int>`",
+          "correct": false,
+          "explanation": "`Action` ничего не возвращает, а лямбда даёт `bool`."
         }
       ]
     },

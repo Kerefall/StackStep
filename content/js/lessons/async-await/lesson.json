@@ -22,14 +22,14 @@
           "explanation": "Его пришлось бы дождаться через `await`."
         },
         {
-          "text": "Промис",
-          "correct": true,
-          "explanation": "Поэтому `user.name` даст `undefined`, и ошибки сразу не будет."
-        },
-        {
           "text": "`undefined`",
           "correct": false,
           "explanation": "Функция вернула значение — промис."
+        },
+        {
+          "text": "Промис",
+          "correct": true,
+          "explanation": "Поэтому `user.name` даст `undefined`, и ошибки сразу не будет."
         }
       ]
     },

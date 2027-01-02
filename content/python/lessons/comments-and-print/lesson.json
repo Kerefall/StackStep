@@ -23,6 +23,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`a-b`",
+          "correct": true,
+          "explanation": "`sep` ставится между значениями, а после последнего — обычный переход на новую строку."
+        },
+        {
           "text": "`a b-`",
           "correct": false,
           "explanation": "Так вышло бы с `end=\"-\"` и обычным `sep`."
@@ -31,11 +36,6 @@
           "text": "`a-b-`",
           "correct": false,
           "explanation": "После последнего значения ставится `end`, а не `sep`."
-        },
-        {
-          "text": "`a-b`",
-          "correct": true,
-          "explanation": "`sep` ставится между значениями, а после последнего — обычный переход на новую строку."
         },
         {
           "text": "`-a-b`",

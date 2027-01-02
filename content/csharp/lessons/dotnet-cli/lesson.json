@@ -23,14 +23,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`dotnet new console`",
-          "correct": false,
-          "explanation": "Она создаёт новый проект, а не запускает готовый."
-        },
-        {
           "text": "`dotnet run`",
           "correct": true,
           "explanation": "Она сама скачает зависимости, соберёт и запустит."
+        },
+        {
+          "text": "`dotnet new console`",
+          "correct": false,
+          "explanation": "Она создаёт новый проект, а не запускает готовый."
         },
         {
           "text": "`dotnet publish`",

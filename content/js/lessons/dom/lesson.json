@@ -22,14 +22,14 @@
           "explanation": "Разметка из комментария попадёт на страницу, возможно, с вредным кодом."
         },
         {
-          "text": "`box.textContent = comment`",
-          "correct": true,
-          "explanation": "Строка будет показана как текст, теги не сработают."
-        },
-        {
           "text": "`document.write(comment)`",
           "correct": false,
           "explanation": "Это устаревший способ, который тоже вставляет разметку."
+        },
+        {
+          "text": "`box.textContent = comment`",
+          "correct": true,
+          "explanation": "Строка будет показана как текст, теги не сработают."
         }
       ]
     },
@@ -41,11 +41,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "Метод вернул `null`: такого элемента нет",
-          "correct": true,
-          "explanation": "Возможна опечатка в селекторе или слишком ранний запуск скрипта."
-        },
-        {
           "text": "У `classList` нет метода `add`, класс добавляют иначе",
           "correct": false,
           "explanation": "Есть, это обычный способ добавить класс."
@@ -54,6 +49,11 @@
           "text": "`querySelector` не ищет по id",
           "correct": false,
           "explanation": "Ищет по любому селектору CSS."
+        },
+        {
+          "text": "Метод вернул `null`: такого элемента нет",
+          "correct": true,
+          "explanation": "Возможна опечатка в селекторе или слишком ранний запуск скрипта."
         }
       ]
     },

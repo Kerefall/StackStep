@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`float64(sum) / float64(n)`",
+          "correct": true,
+          "explanation": "Оба операнда преобразованы до деления, поэтому деление дробное."
+        },
+        {
           "text": "`sum / n`",
           "correct": false,
           "explanation": "Оба операнда целые, поэтому результат `4`."
@@ -25,11 +30,6 @@
           "text": "`float64(sum / n)`",
           "correct": false,
           "explanation": "Сначала выполнится целочисленное деление, затем `4` превратится в `4.0`. Дробная часть уже потеряна."
-        },
-        {
-          "text": "`float64(sum) / float64(n)`",
-          "correct": true,
-          "explanation": "Оба операнда преобразованы до деления, поэтому деление дробное."
         },
         {
           "text": "`float64(sum) / n`",

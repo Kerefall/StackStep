@@ -22,14 +22,14 @@
           "explanation": "Сумма вычислена, но не возвращена."
         },
         {
-          "text": "`3`",
-          "correct": false,
-          "explanation": "Прежнее значение не передаётся дальше само."
-        },
-        {
           "text": "`undefined`",
           "correct": true,
           "explanation": "В колбэке с фигурными скобками нет `return`."
+        },
+        {
+          "text": "`3`",
+          "correct": false,
+          "explanation": "Прежнее значение не передаётся дальше само."
         }
       ]
     },

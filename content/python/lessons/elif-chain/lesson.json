@@ -22,11 +22,6 @@
           "explanation": "Условие `x > 50` тоже верно, но до него дело не дойдёт."
         },
         {
-          "text": "`A`",
-          "correct": true,
-          "explanation": "Первое условие верно, дальше Python не смотрит."
-        },
-        {
           "text": "`A B`",
           "correct": false,
           "explanation": "Так было бы с двумя отдельными `if`, а здесь цепочка."
@@ -35,6 +30,11 @@
           "text": "`C`",
           "correct": false,
           "explanation": "`else` срабатывает, только если не подошло ничего."
+        },
+        {
+          "text": "`A`",
+          "correct": true,
+          "explanation": "Первое условие верно, дальше Python не смотрит."
         }
       ]
     },

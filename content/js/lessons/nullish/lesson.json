@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`attempts ?? 3`",
+          "correct": true,
+          "explanation": "Правая часть берётся только для `null` и `undefined`, ноль сохраняется."
+        },
+        {
           "text": "`attempts || 3`",
           "correct": false,
           "explanation": "При `attempts`, равном 0, получится 3: ноль — ложное значение."
@@ -25,11 +30,6 @@
           "text": "`attempts && 3`",
           "correct": false,
           "explanation": "Для любого ненулевого числа результатом станет 3, а для `undefined` — `undefined`."
-        },
-        {
-          "text": "`attempts ?? 3`",
-          "correct": true,
-          "explanation": "Правая часть берётся только для `null` и `undefined`, ноль сохраняется."
         },
         {
           "text": "`attempts === 0 ? 3 : attempts`",

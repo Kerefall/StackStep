@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`Queue<T>`",
-          "correct": false,
-          "explanation": "Она вернёт самое **первое** действие."
-        },
-        {
           "text": "`Stack<T>`",
           "correct": true,
           "explanation": "Последнее действие окажется сверху, и `Pop` вернёт его первым."
+        },
+        {
+          "text": "`Queue<T>`",
+          "correct": false,
+          "explanation": "Она вернёт самое **первое** действие."
         },
         {
           "text": "`HashSet<T>`",

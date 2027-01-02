@@ -22,14 +22,14 @@
           "explanation": "`in` отвечает только `True` или `False`."
         },
         {
-          "text": "Будет ошибка `KeyError`",
-          "correct": false,
-          "explanation": "Проверка `in` ошибок не вызывает, для того она и нужна."
-        },
-        {
           "text": "`False`",
           "correct": true,
           "explanation": "`in` ищет среди ключей, а 35 — это значение."
+        },
+        {
+          "text": "Будет ошибка `KeyError`",
+          "correct": false,
+          "explanation": "Проверка `in` ошибок не вызывает, для того она и нужна."
         },
         {
           "text": "`True`",

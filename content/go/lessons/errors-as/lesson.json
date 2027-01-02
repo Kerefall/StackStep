@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`errors.Is(err, RetryError)`",
-          "correct": false,
-          "explanation": "`Is` сравнивает с конкретным значением, а не с типом."
-        },
-        {
           "text": "`errors.As(err, &retryErr)`",
           "correct": true,
           "explanation": "После успеха можно прочитать `retryErr.After`."
+        },
+        {
+          "text": "`errors.Is(err, RetryError)`",
+          "correct": false,
+          "explanation": "`Is` сравнивает с конкретным значением, а не с типом."
         },
         {
           "text": "`strings.Contains(err.Error(), \"retry\")`",

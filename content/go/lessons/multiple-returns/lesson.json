@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`0, false`",
-          "correct": false,
-          "explanation": "`n` успели присвоить 7."
-        },
-        {
           "text": "`7, false`",
           "correct": true,
           "explanation": "Возвращаются текущие значения именованных результатов, а `ok` осталось нулевым."
+        },
+        {
+          "text": "`0, false`",
+          "correct": false,
+          "explanation": "`n` успели присвоить 7."
         },
         {
           "text": "Код не скомпилируется",

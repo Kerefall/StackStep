@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`isNaN(x)`",
-          "correct": false,
-          "explanation": "Она приводит аргумент к числу, поэтому `isNaN('abc')` — тоже `true`."
-        },
-        {
           "text": "`Number.isNaN(x)`",
           "correct": true,
           "explanation": "Преобразования нет, для строк и `undefined` ответ `false`."
+        },
+        {
+          "text": "`isNaN(x)`",
+          "correct": false,
+          "explanation": "Она приводит аргумент к числу, поэтому `isNaN('abc')` — тоже `true`."
         },
         {
           "text": "`x !== NaN`",

@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`import sum from './math.js';`",
-          "correct": false,
-          "explanation": "Так берут экспорт по умолчанию, а его здесь нет."
-        },
-        {
           "text": "`import { sum } from './math.js';`",
           "correct": true,
           "explanation": "Именованный экспорт берётся в фигурных скобках."
+        },
+        {
+          "text": "`import sum from './math.js';`",
+          "correct": false,
+          "explanation": "Так берут экспорт по умолчанию, а его здесь нет."
         },
         {
           "text": "`import './math.js';`",
@@ -41,11 +41,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "Только в этом файле",
-          "correct": true,
-          "explanation": "У каждого модуля своя область видимости."
-        },
-        {
           "text": "Во всех модулях страницы",
           "correct": false,
           "explanation": "Для этого её нужно экспортировать и импортировать."
@@ -54,6 +49,11 @@
           "text": "В глобальном объекте `window`",
           "correct": false,
           "explanation": "Объявления модуля туда не попадают."
+        },
+        {
+          "text": "Только в этом файле",
+          "correct": true,
+          "explanation": "У каждого модуля своя область видимости."
         }
       ]
     }

@@ -22,14 +22,14 @@
           "explanation": "Пустой адрес так же спрячет проблему."
         },
         {
-          "text": "`settings[\"host\"]`",
-          "correct": true,
-          "explanation": "Если ключа нет, программа сразу остановится с понятной ошибкой `KeyError`."
-        },
-        {
           "text": "`settings.get(\"host\")`",
           "correct": false,
           "explanation": "Вернётся `None`, и ошибка всплывёт позже, далеко от настоящей причины."
+        },
+        {
+          "text": "`settings[\"host\"]`",
+          "correct": true,
+          "explanation": "Если ключа нет, программа сразу остановится с понятной ошибкой `KeyError`."
         }
       ]
     },

@@ -22,14 +22,14 @@
           "explanation": "Сначала вычислится `18 <= age`, а затем `true` или `false` сравнится с 30. Результат всегда `true`."
         },
         {
-          "text": "`age >= 18 || age <= 30`",
-          "correct": false,
-          "explanation": "С «или» подойдёт любое число."
-        },
-        {
           "text": "`age >= 18 && age <= 30`",
           "correct": true,
           "explanation": "Должны выполняться оба условия."
+        },
+        {
+          "text": "`age >= 18 || age <= 30`",
+          "correct": false,
+          "explanation": "С «или» подойдёт любое число."
         }
       ]
     },

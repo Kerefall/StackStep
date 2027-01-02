@@ -47,14 +47,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Step over",
-          "correct": false,
-          "explanation": "Строка выполнится целиком, внутрь функции вы не попадёте."
-        },
-        {
           "text": "Step into",
           "correct": true,
           "explanation": "Отладчик перейдёт к первой строке `calc`."
+        },
+        {
+          "text": "Step over",
+          "correct": false,
+          "explanation": "Строка выполнится целиком, внутрь функции вы не попадёте."
         },
         {
           "text": "Step out",

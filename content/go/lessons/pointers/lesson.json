@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`7 2`",
-          "correct": false,
-          "explanation": "После `p = &b` указатель смотрит на `b`, и 7 попадает туда."
-        },
-        {
           "text": "`5 7`",
           "correct": true,
           "explanation": "`*p = ...` меняет значение по адресу, `p = ...` меняет сам адрес."
+        },
+        {
+          "text": "`7 2`",
+          "correct": false,
+          "explanation": "После `p = &b` указатель смотрит на `b`, и 7 попадает туда."
         },
         {
           "text": "`1 2`",

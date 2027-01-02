@@ -23,6 +23,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`count = \"десять\";`",
+          "correct": true,
+          "explanation": "`var` вывел тип `int`, строку в такую переменную положить нельзя."
+        },
+        {
           "text": "`count = 25;`",
           "correct": false,
           "explanation": "Это обычное присваивание другого целого числа."
@@ -31,11 +36,6 @@
           "text": "`count = count;`",
           "correct": false,
           "explanation": "Бесполезно, но допустимо: компилятор лишь предупредит."
-        },
-        {
-          "text": "`count = \"десять\";`",
-          "correct": true,
-          "explanation": "`var` вывел тип `int`, строку в такую переменную положить нельзя."
         }
       ]
     },

@@ -23,6 +23,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "Читать могут все, менять — только код внутри класса",
+          "correct": true,
+          "explanation": "`private set` закрывает запись снаружи."
+        },
+        {
           "text": "Никто не может изменить `Level`",
           "correct": false,
           "explanation": "Методы самого класса могут."
@@ -31,11 +36,6 @@
           "text": "Его можно менять откуда угодно, раз оно `public`",
           "correct": false,
           "explanation": "`public` относится к чтению, у `set` своё ограничение."
-        },
-        {
-          "text": "Читать могут все, менять — только код внутри класса",
-          "correct": true,
-          "explanation": "`private set` закрывает запись снаружи."
         }
       ]
     },

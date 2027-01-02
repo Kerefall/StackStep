@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "Отключить это правило в `.editorconfig`",
-          "correct": true,
-          "explanation": "Решение команды записано и действует для всех."
-        },
-        {
           "text": "Удалить StyleCop целиком",
           "correct": false,
           "explanation": "Пропадут и все полезные проверки."
@@ -30,6 +25,11 @@
           "text": "Не обращать внимания на предупреждения",
           "correct": false,
           "explanation": "В потоке замечаний потеряются важные."
+        },
+        {
+          "text": "Отключить это правило в `.editorconfig`",
+          "correct": true,
+          "explanation": "Решение команды записано и действует для всех."
         }
       ]
     },

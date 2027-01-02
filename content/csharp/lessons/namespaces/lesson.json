@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Переустановить .NET",
-          "correct": false,
-          "explanation": "Тип входит в стандартную поставку, просто его имя не подключено."
-        },
-        {
           "text": "Добавить `using System.Text;`",
           "correct": true,
           "explanation": "Это пространство имён не входит в список подключаемых автоматически."
+        },
+        {
+          "text": "Переустановить .NET",
+          "correct": false,
+          "explanation": "Тип входит в стандартную поставку, просто его имя не подключено."
         },
         {
           "text": "Объявить свой класс `StringBuilder`",
@@ -46,14 +46,14 @@
           "explanation": "По умолчанию видимость ограничена своим проектом."
         },
         {
-          "text": "Нет, без `public` он виден только внутри",
-          "correct": true,
-          "explanation": "По умолчанию действует `internal`."
-        },
-        {
           "text": "Увидит, если добавить `using`",
           "correct": false,
           "explanation": "`using` сокращает имя, но доступа не прибавляет."
+        },
+        {
+          "text": "Нет, без `public` он виден только внутри",
+          "correct": true,
+          "explanation": "По умолчанию действует `internal`."
         }
       ]
     }

@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`(id) => { id }`",
-          "correct": false,
-          "explanation": "Скобки здесь — тело функции, результат — `undefined`."
-        },
-        {
           "text": "`(id) => ({ id })`",
           "correct": true,
           "explanation": "Круглые скобки показывают, что внутри выражение."
+        },
+        {
+          "text": "`(id) => { id }`",
+          "correct": false,
+          "explanation": "Скобки здесь — тело функции, результат — `undefined`."
         },
         {
           "text": "`(id) => { id: id }`",

@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`1`",
-          "correct": true,
-          "explanation": "Возвращается индекс первого вхождения, счёт идёт с нуля."
-        },
-        {
           "text": "`2`",
           "correct": false,
           "explanation": "Это число вхождений, `indexOf` возвращает место первого."
@@ -35,6 +30,11 @@
           "text": "`true`",
           "correct": false,
           "explanation": "Логическое значение вернул бы метод `includes`."
+        },
+        {
+          "text": "`1`",
+          "correct": true,
+          "explanation": "Возвращается индекс первого вхождения, счёт идёт с нуля."
         }
       ]
     },

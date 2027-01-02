@@ -23,14 +23,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Уровень `Warn` у zerolog выключен по умолчанию, его надо включить",
-          "correct": false,
-          "explanation": "По умолчанию он включён."
-        },
-        {
           "text": "Цепочка не завершена вызовом `Msg` или `Send`",
           "correct": true,
           "explanation": "Без него событие только подготовлено."
+        },
+        {
+          "text": "Уровень `Warn` у zerolog выключен по умолчанию, его надо включить",
+          "correct": false,
+          "explanation": "По умолчанию он включён."
         },
         {
           "text": "Zerolog не принимает строковые поля, для них нужен другой метод",
@@ -47,11 +47,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`log/slog`",
-          "correct": true,
-          "explanation": "Он уже есть в Go, а скорости хватает большинству сервисов."
-        },
-        {
           "text": "Zap, чтобы не упереться в скорость",
           "correct": false,
           "explanation": "Сначала измерьте. Лишняя зависимость ради предположения ни к чему."
@@ -60,6 +55,11 @@
           "text": "`fmt.Println`",
           "correct": false,
           "explanation": "Нет ни уровней, ни полей, ни времени."
+        },
+        {
+          "text": "`log/slog`",
+          "correct": true,
+          "explanation": "Он уже есть в Go, а скорости хватает большинству сервисов."
         }
       ]
     }

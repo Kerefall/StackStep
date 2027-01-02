@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "В `pyproject.toml` диапазоны, а в `uv.lock` точные версии",
-          "correct": true,
-          "explanation": "С ним у всех, включая сервер, одинаковый набор пакетов."
-        },
-        {
           "text": "Без файла `uv.lock` команда `uv run` откажется запускаться",
           "correct": false,
           "explanation": "uv создаст файл сам, но версии могут оказаться другими."
+        },
+        {
+          "text": "В `pyproject.toml` диапазоны, а в `uv.lock` точные версии",
+          "correct": true,
+          "explanation": "С ним у всех, включая сервер, одинаковый набор пакетов."
         },
         {
           "text": "В `uv.lock` лежат сами пакеты, и скачивать их не придётся",
@@ -41,6 +41,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`uv run main.py`",
+          "correct": true,
+          "explanation": "Команда сама использует окружение проекта."
+        },
+        {
           "text": "`uv main.py`",
           "correct": false,
           "explanation": "Такой команды нет, нужен `run`."
@@ -49,11 +54,6 @@
           "text": "Просто `python main.py`",
           "correct": false,
           "explanation": "Без активации `.venv` запустится общий Python, где пакета нет."
-        },
-        {
-          "text": "`uv run main.py`",
-          "correct": true,
-          "explanation": "Команда сама использует окружение проекта."
         }
       ]
     }

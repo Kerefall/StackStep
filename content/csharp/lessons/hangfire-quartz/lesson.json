@@ -28,14 +28,14 @@
           "explanation": "Он держит всё в памяти."
         },
         {
-          "text": "Hangfire",
-          "correct": true,
-          "explanation": "Задание записано в базу и выполнится после запуска."
-        },
-        {
           "text": "`Task.Run` в обработчике",
           "correct": false,
           "explanation": "Такая задача исчезнет вместе с процессом."
+        },
+        {
+          "text": "Hangfire",
+          "correct": true,
+          "explanation": "Задание записано в базу и выполнится после запуска."
         }
       ]
     },

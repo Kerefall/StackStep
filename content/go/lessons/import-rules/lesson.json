@@ -22,14 +22,14 @@
           "explanation": "Псевдоним меняет имя, зависимость остаётся."
         },
         {
-          "text": "В `user` описать интерфейс с методом `Count`, а реализацию передать снаружи",
-          "correct": true,
-          "explanation": "Тогда `user` не импортирует `order`, связывает их `main`."
-        },
-        {
           "text": "Перенести `import` пакета `order` внутрь функции, где он нужен",
           "correct": false,
           "explanation": "В Go импорты бывают только в начале файла."
+        },
+        {
+          "text": "В `user` описать интерфейс с методом `Count`, а реализацию передать снаружи",
+          "correct": true,
+          "explanation": "Тогда `user` не импортирует `order`, связывает их `main`."
         }
       ]
     },
@@ -46,14 +46,14 @@
           "explanation": "Папка `internal` ограничивает доступ дополнительно."
         },
         {
-          "text": "Пакеты внутри `example.com/shop`",
-          "correct": true,
-          "explanation": "Это проверяет сама команда `go`."
-        },
-        {
           "text": "Только `main.go`",
           "correct": false,
           "explanation": "Подойдёт любой пакет этого модуля."
+        },
+        {
+          "text": "Пакеты внутри `example.com/shop`",
+          "correct": true,
+          "explanation": "Это проверяет сама команда `go`."
         }
       ]
     }

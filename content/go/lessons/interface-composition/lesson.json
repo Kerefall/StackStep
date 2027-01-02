@@ -22,14 +22,14 @@
           "explanation": "Тогда текст из памяти или сети не передать."
         },
         {
-          "text": "`io.Reader`",
-          "correct": true,
-          "explanation": "Функции нужно только чтение, а подходит любой источник."
-        },
-        {
           "text": "`io.ReadWriteCloser`",
           "correct": false,
           "explanation": "Лишние требования: писать и закрывать функция не собирается."
+        },
+        {
+          "text": "`io.Reader`",
+          "correct": true,
+          "explanation": "Функции нужно только чтение, а подходит любой источник."
         },
         {
           "text": "`any`",

@@ -22,14 +22,14 @@
           "explanation": "Остальные параметры получат значения по умолчанию."
         },
         {
-          "text": "`Send(\"Оля\", urgent: true);`",
-          "correct": false,
-          "explanation": "Именованный аргумент позволяет пропустить `text`."
-        },
-        {
           "text": "`Send(urgent: true);`",
           "correct": true,
           "explanation": "Параметр `to` обязательный, у него нет значения по умолчанию."
+        },
+        {
+          "text": "`Send(\"Оля\", urgent: true);`",
+          "correct": false,
+          "explanation": "Именованный аргумент позволяет пропустить `text`."
         }
       ]
     },

@@ -22,14 +22,14 @@
           "explanation": "Так будет, если написать просто `a.append(3)`."
         },
         {
-          "text": "`None`",
-          "correct": true,
-          "explanation": "`append` изменил список и вернул `None`, а присваивание записало этот `None` в `a`."
-        },
-        {
           "text": "`[1, 2]`",
           "correct": false,
           "explanation": "Список изменился, но имя `a` на него уже не указывает."
+        },
+        {
+          "text": "`None`",
+          "correct": true,
+          "explanation": "`append` изменил список и вернул `None`, а присваивание записало этот `None` в `a`."
         }
       ]
     },

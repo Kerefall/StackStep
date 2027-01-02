@@ -22,14 +22,14 @@
           "explanation": "Скобки вызывают `tax`, причём без нужного аргумента: это ошибка компиляции."
         },
         {
-          "text": "`apply(100, tax)`",
-          "correct": true,
-          "explanation": "Имя без скобок — сама функция."
-        },
-        {
           "text": "`apply(100, \"tax\")`",
           "correct": false,
           "explanation": "Строка с именем функцией не является."
+        },
+        {
+          "text": "`apply(100, tax)`",
+          "correct": true,
+          "explanation": "Имя без скобок — сама функция."
         }
       ]
     },

@@ -39,6 +39,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`undefined`",
+          "correct": true,
+          "explanation": "Из-за этого опечатка в имени поля не вызывает ошибку сразу."
+        },
+        {
           "text": "Ошибку `ReferenceError`",
           "correct": false,
           "explanation": "Она возникает для неизвестных переменных, а не полей."
@@ -47,11 +52,6 @@
           "text": "`null`",
           "correct": false,
           "explanation": "`null` нужно записать явно."
-        },
-        {
-          "text": "`undefined`",
-          "correct": true,
-          "explanation": "Из-за этого опечатка в имени поля не вызывает ошибку сразу."
         }
       ]
     }

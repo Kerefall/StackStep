@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "Файл пуст",
-          "correct": true,
-          "explanation": "Режим `\"w\"` очищает файл уже при открытии."
-        },
-        {
           "text": "Сто прежних строк",
           "correct": false,
           "explanation": "Они исчезли ещё до первого `write`."
@@ -30,6 +25,11 @@
           "text": "Файл удалён",
           "correct": false,
           "explanation": "Он остаётся на месте, только без содержимого."
+        },
+        {
+          "text": "Файл пуст",
+          "correct": true,
+          "explanation": "Режим `\"w\"` очищает файл уже при открытии."
         }
       ]
     },

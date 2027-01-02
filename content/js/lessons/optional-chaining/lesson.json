@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`product?.discount ?? 5`",
+          "correct": true,
+          "explanation": "`?.` защищает от отсутствия товара, `??` сохраняет ноль и заменяет только `null` и `undefined`."
+        },
+        {
           "text": "`product.discount ?? 5`",
           "correct": false,
           "explanation": "Если `product` — `undefined`, чтение поля вызовет `TypeError`."
@@ -30,11 +35,6 @@
           "text": "`product?.discount`",
           "correct": false,
           "explanation": "Ошибки не будет, но вместо 5 получится `undefined` или `null`."
-        },
-        {
-          "text": "`product?.discount ?? 5`",
-          "correct": true,
-          "explanation": "`?.` защищает от отсутствия товара, `??` сохраняет ноль и заменяет только `null` и `undefined`."
         }
       ]
     },

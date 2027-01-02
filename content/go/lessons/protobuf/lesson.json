@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`string author = 2`: номер освободился",
-          "correct": false,
-          "explanation": "Старые программы примут автора за название."
-        },
-        {
           "text": "`string author = 4`, а номер 2 пометить `reserved`",
           "correct": true,
           "explanation": "Никто не перепутает старые и новые данные."
+        },
+        {
+          "text": "`string author = 2`: номер освободился",
+          "correct": false,
+          "explanation": "Старые программы примут автора за название."
         },
         {
           "text": "Перенумеровать все поля заново, чтобы в номерах не было пропусков",

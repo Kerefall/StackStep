@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`HashSet<string>`",
-          "correct": true,
-          "explanation": "Проверка наличия не зависит от размера набора."
-        },
-        {
           "text": "`List<string>`",
           "correct": false,
           "explanation": "`Contains` просматривает элементы по одному, на миллионе это медленно."
+        },
+        {
+          "text": "`HashSet<string>`",
+          "correct": true,
+          "explanation": "Проверка наличия не зависит от размера набора."
         },
         {
           "text": "`Queue<string>`",

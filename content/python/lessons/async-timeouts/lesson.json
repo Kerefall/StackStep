@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "Отмена на ближайшем ожидании, `finally` выполнится",
+          "correct": true,
+          "explanation": "Отмена приходит как исключение `CancelledError` в точке `await`."
+        },
+        {
           "text": "Продолжит работать в фоне, а `finally` не выполнится никогда",
           "correct": false,
           "explanation": "`timeout` именно отменяет ожидание, а не бросает задачу."
@@ -25,11 +30,6 @@
           "text": "Её мгновенно уничтожат без уборки",
           "correct": false,
           "explanation": "Исключение проходит через `finally`, как обычно."
-        },
-        {
-          "text": "Отмена на ближайшем ожидании, `finally` выполнится",
-          "correct": true,
-          "explanation": "Отмена приходит как исключение `CancelledError` в точке `await`."
         }
       ]
     },

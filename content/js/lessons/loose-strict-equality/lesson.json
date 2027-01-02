@@ -27,14 +27,14 @@
           "explanation": "Для `0` и `''` это истинно, а для `null` — ложно."
         },
         {
-          "text": "`value == null`",
-          "correct": true,
-          "explanation": "`null` и `undefined` нестрого равны только друг другу."
-        },
-        {
           "text": "`value === null`",
           "correct": false,
           "explanation": "`undefined` строго не равно `null`."
+        },
+        {
+          "text": "`value == null`",
+          "correct": true,
+          "explanation": "`null` и `undefined` нестрого равны только друг другу."
         }
       ]
     },

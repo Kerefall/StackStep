@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "Ровно 8",
-          "correct": true,
-          "explanation": "`map` заменяет каждый элемент результатом колбэка."
-        },
-        {
           "text": "От 0 до 8",
           "correct": false,
           "explanation": "Так работает `filter`."
@@ -30,6 +25,11 @@
           "text": "Зависит от колбэка",
           "correct": false,
           "explanation": "Если колбэк ничего не вернёт, элемент станет `undefined`, но место останется."
+        },
+        {
+          "text": "Ровно 8",
+          "correct": true,
+          "explanation": "`map` заменяет каждый элемент результатом колбэка."
         }
       ]
     },

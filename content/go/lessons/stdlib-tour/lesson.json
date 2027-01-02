@@ -17,6 +17,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "Посмотреть `go doc encoding/csv`",
+          "correct": true,
+          "explanation": "Пакет учитывает кавычки и переносы строк внутри полей."
+        },
+        {
           "text": "Написать разбор через `strings.Split(line, \",\")`",
           "correct": false,
           "explanation": "Запятая внутри кавычек сломает такой разбор."
@@ -25,11 +30,6 @@
           "text": "Найти популярную библиотеку",
           "correct": false,
           "explanation": "Лишняя зависимость: решение уже установлено вместе с Go."
-        },
-        {
-          "text": "Посмотреть `go doc encoding/csv`",
-          "correct": true,
-          "explanation": "Пакет учитывает кавычки и переносы строк внутри полей."
         }
       ]
     }

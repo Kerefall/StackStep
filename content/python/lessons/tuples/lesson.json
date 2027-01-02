@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`False`",
-          "correct": false,
-          "explanation": "Кортежем было бы `(5,)`."
-        },
-        {
           "text": "`True`",
           "correct": true,
           "explanation": "Скобки без запятой ничего не создают, это обычное число 5."
+        },
+        {
+          "text": "`False`",
+          "correct": false,
+          "explanation": "Кортежем было бы `(5,)`."
         },
         {
           "text": "Будет ошибка",

@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": ".NET MAUI",
-          "correct": false,
-          "explanation": "Он создаёт устанавливаемые приложения, а не сайты."
-        },
-        {
           "text": "Blazor",
           "correct": true,
           "explanation": "Его компоненты работают на странице сайта."
+        },
+        {
+          "text": ".NET MAUI",
+          "correct": false,
+          "explanation": "Он создаёт устанавливаемые приложения, а не сайты."
         },
         {
           "text": "Xamarin.Forms",

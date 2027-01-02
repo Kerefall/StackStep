@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`Version.compare(a, b)`",
-          "correct": true,
-          "explanation": "Статический метод принадлежит самому классу."
-        },
-        {
           "text": "`new Version().compare(a, b)`",
           "correct": false,
           "explanation": "У экземпляров такого метода нет."
@@ -30,6 +25,11 @@
           "text": "`a.compare(b)`",
           "correct": false,
           "explanation": "Это был бы обычный метод экземпляра."
+        },
+        {
+          "text": "`Version.compare(a, b)`",
+          "correct": true,
+          "explanation": "Статический метод принадлежит самому классу."
         }
       ]
     },

@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`2 3 4`",
-          "correct": true,
-          "explanation": "Правая граница не входит."
-        },
-        {
           "text": "`2 5`",
           "correct": false,
           "explanation": "Это границы, а перебираются все числа между ними."
@@ -30,6 +25,11 @@
           "text": "`2 3 4 5`",
           "correct": false,
           "explanation": "Чтобы получить пятёрку, нужно `range(2, 6)`."
+        },
+        {
+          "text": "`2 3 4`",
+          "correct": true,
+          "explanation": "Правая граница не входит."
         },
         {
           "text": "`0 1 2 3 4`",

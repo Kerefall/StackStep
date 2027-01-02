@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`1 3`",
-          "correct": false,
-          "explanation": "Так выходили бы элементы из очереди."
-        },
-        {
           "text": "`3 1`",
           "correct": true,
           "explanation": "Двойку сняли раньше, сверху осталась тройка, под ней единица."
+        },
+        {
+          "text": "`1 3`",
+          "correct": false,
+          "explanation": "Так выходили бы элементы из очереди."
         },
         {
           "text": "`3 2`",

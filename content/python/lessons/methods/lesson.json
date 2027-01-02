@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`0`",
-          "correct": true,
-          "explanation": "Без `self.` результат попал в локальную переменную и пропал."
-        },
-        {
           "text": "Будет ошибка",
           "correct": false,
           "explanation": "Создать локальную переменную можно, поэтому ошибки не видно."
@@ -30,6 +25,11 @@
           "text": "`1`",
           "correct": false,
           "explanation": "Для этого нужно `self.value = self.value + 1`."
+        },
+        {
+          "text": "`0`",
+          "correct": true,
+          "explanation": "Без `self.` результат попал в локальную переменную и пропал."
         }
       ]
     },

@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Чистый WebSocket умеет передавать только байты, но не текст",
-          "correct": false,
-          "explanation": "Умеет, текст и двоичные данные."
-        },
-        {
           "text": "Группы и переподключение уже готовы",
           "correct": true,
           "explanation": "С чистым WebSocket всё это пришлось бы писать самому."
+        },
+        {
+          "text": "Чистый WebSocket умеет передавать только байты, но не текст",
+          "correct": false,
+          "explanation": "Умеет, текст и двоичные данные."
         },
         {
           "text": "SignalR не использует WebSocket",

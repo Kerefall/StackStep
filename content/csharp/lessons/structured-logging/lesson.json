@@ -22,14 +22,14 @@
           "explanation": "Получится просто текст, отдельного поля не будет."
         },
         {
-          "text": "`log.LogInformation(\"Вход {UserId}\", userId)`",
-          "correct": true,
-          "explanation": "Значение сохранится в поле `UserId`."
-        },
-        {
           "text": "`log.LogInformation(\"Вход \" + userId)`",
           "correct": false,
           "explanation": "Склейка тоже даёт только текст."
+        },
+        {
+          "text": "`log.LogInformation(\"Вход {UserId}\", userId)`",
+          "correct": true,
+          "explanation": "Значение сохранится в поле `UserId`."
         }
       ]
     },

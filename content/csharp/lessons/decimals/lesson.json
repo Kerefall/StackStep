@@ -23,6 +23,11 @@
       "multiple": false,
       "options": [
         {
+          "text": "`(double)sum / count`",
+          "correct": true,
+          "explanation": "`sum` становится `double` до деления, и деление выполняется как дробное."
+        },
+        {
           "text": "`sum / count`",
           "correct": false,
           "explanation": "Целое на целое даёт целое: 3."
@@ -31,11 +36,6 @@
           "text": "`(double)(sum / count)`",
           "correct": false,
           "explanation": "Сначала в скобках получится 3, и только потом 3 станет дробным числом 3.0."
-        },
-        {
-          "text": "`(double)sum / count`",
-          "correct": true,
-          "explanation": "`sum` становится `double` до деления, и деление выполняется как дробное."
         }
       ]
     },

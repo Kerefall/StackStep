@@ -27,14 +27,14 @@
           "explanation": "Это включает признак: результат не бывает нулём."
         },
         {
-          "text": "`flags & HIDDEN !== 0`",
-          "correct": false,
-          "explanation": "Сначала выполнится `HIDDEN !== 0`, и `flags` соединится через `&` с `true`, то есть с 1."
-        },
-        {
           "text": "`(flags & HIDDEN) !== 0`",
           "correct": true,
           "explanation": "Остаётся только нужный бит, и он сравнивается с нулём."
+        },
+        {
+          "text": "`flags & HIDDEN !== 0`",
+          "correct": false,
+          "explanation": "Сначала выполнится `HIDDEN !== 0`, и `flags` соединится через `&` с `true`, то есть с 1."
         }
       ]
     },

@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Весь объект `AbortController`",
-          "correct": false,
-          "explanation": "Тогда отменять смогла бы и сама операция, а это право вызывающего кода."
-        },
-        {
           "text": "Только `controller.signal`",
           "correct": true,
           "explanation": "Сигнал позволяет узнать об отмене, но не вызвать её."
+        },
+        {
+          "text": "Весь объект `AbortController`",
+          "correct": false,
+          "explanation": "Тогда отменять смогла бы и сама операция, а это право вызывающего кода."
         },
         {
           "text": "Функцию `abort`",

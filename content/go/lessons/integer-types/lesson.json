@@ -46,14 +46,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`int`",
-          "correct": true,
-          "explanation": "Это выбор по умолчанию: диапазона хватает, а длины и номера в Go тоже имеют тип `int`."
-        },
-        {
           "text": "`uint8`",
           "correct": false,
           "explanation": "После 255 заказов счёт начнётся заново."
+        },
+        {
+          "text": "`int`",
+          "correct": true,
+          "explanation": "Это выбор по умолчанию: диапазона хватает, а длины и номера в Go тоже имеют тип `int`."
         },
         {
           "text": "`float64`",

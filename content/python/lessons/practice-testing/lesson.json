@@ -48,14 +48,14 @@
           "explanation": "Описание функции утонет в проверках."
         },
         {
-          "text": "`tox`",
-          "correct": false,
-          "explanation": "Он запускает проверки в окружениях, а не описывает их."
-        },
-        {
           "text": "`pytest` с `parametrize`",
           "correct": true,
           "explanation": "Таблица случаев, и каждый виден в отчёте отдельно."
+        },
+        {
+          "text": "`tox`",
+          "correct": false,
+          "explanation": "Он запускает проверки в окружениях, а не описывает их."
         },
         {
           "text": "Десять классов `unittest.TestCase`",

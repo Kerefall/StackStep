@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Цикл прерван через `break`",
-          "correct": false,
-          "explanation": "Наоборот: `break` отменяет `else`."
-        },
-        {
           "text": "Цикл дошёл до конца, и `break` не сработал",
           "correct": true,
           "explanation": "Именно это условие и проверяет `else`."
+        },
+        {
+          "text": "Цикл прерван через `break`",
+          "correct": false,
+          "explanation": "Наоборот: `break` отменяет `else`."
         },
         {
           "text": "Условие последнего `if` внутри оказалось ложным",

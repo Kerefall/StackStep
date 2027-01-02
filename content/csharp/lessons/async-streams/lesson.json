@@ -22,14 +22,14 @@
           "explanation": "Весь миллион окажется в памяти до первой отправки."
         },
         {
-          "text": "`IEnumerable<Row>`",
-          "correct": false,
-          "explanation": "Чтение из базы будет занимать поток на время ожидания."
-        },
-        {
           "text": "`IAsyncEnumerable<Row>`",
           "correct": true,
           "explanation": "Строки идут по одной, а ожидание не занимает поток."
+        },
+        {
+          "text": "`IEnumerable<Row>`",
+          "correct": false,
+          "explanation": "Чтение из базы будет занимать поток на время ожидания."
         }
       ]
     },

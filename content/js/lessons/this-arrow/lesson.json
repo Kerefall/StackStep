@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "У стрелки нет своего `this`",
-          "correct": true,
-          "explanation": "Она берёт `this` снаружи литерала, а это не `cat`."
-        },
-        {
           "text": "Стрелочная функция не может быть полем объекта",
           "correct": false,
           "explanation": "Может, но методом с `this` она работать не будет."
+        },
+        {
+          "text": "У стрелки нет своего `this`",
+          "correct": true,
+          "explanation": "Она берёт `this` снаружи литерала, а это не `cat`."
         },
         {
           "text": "Нужны фигурные скобки и `return`",

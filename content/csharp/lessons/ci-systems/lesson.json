@@ -41,14 +41,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "GitLab CI/CD",
-          "correct": true,
-          "explanation": "Он встроен, ничего отдельно подключать не нужно."
-        },
-        {
           "text": "Перенести код ради другой системы",
           "correct": false,
           "explanation": "Переезд дороже, чем отличия между системами."
+        },
+        {
+          "text": "GitLab CI/CD",
+          "correct": true,
+          "explanation": "Он встроен, ничего отдельно подключать не нужно."
         },
         {
           "text": "Собирать и выпускать вручную",

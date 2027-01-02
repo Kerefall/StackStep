@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`Number('30 лет')`",
-          "correct": true,
-          "explanation": "Вернёт `NaN`, и ошибку можно показать пользователю."
-        },
-        {
           "text": "`Number.parseInt('30 лет', 10)`",
           "correct": false,
           "explanation": "Вернёт 30 и не заметит лишнего текста."
+        },
+        {
+          "text": "`Number('30 лет')`",
+          "correct": true,
+          "explanation": "Вернёт `NaN`, и ошибку можно показать пользователю."
         },
         {
           "text": "`Number.parseFloat('30 лет')`",

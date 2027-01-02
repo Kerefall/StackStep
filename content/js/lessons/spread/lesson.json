@@ -22,6 +22,11 @@
           "explanation": "При совпадении ключей побеждает последний, и настройки пользователя будут затёрты."
         },
         {
+          "text": "`{ ...defaults, ...options }`",
+          "correct": true,
+          "explanation": "Создаётся новый объект, значения пользователя идут последними и побеждают."
+        },
+        {
           "text": "`Object.assign(defaults, options)`",
           "correct": false,
           "explanation": "`Object.assign` записывает поля в первый объект, то есть портит `defaults`."
@@ -30,11 +35,6 @@
           "text": "`{ defaults, options }`",
           "correct": false,
           "explanation": "Получится объект с двумя вложенными полями `defaults` и `options`."
-        },
-        {
-          "text": "`{ ...defaults, ...options }`",
-          "correct": true,
-          "explanation": "Создаётся новый объект, значения пользователя идут последними и побеждают."
         }
       ]
     },

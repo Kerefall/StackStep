@@ -23,11 +23,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "Только `report1.txt`",
-          "correct": true,
-          "explanation": "Знак `?` заменяет ровно один символ."
-        },
-        {
           "text": "`report1.txt` и `report12.txt`",
           "correct": false,
           "explanation": "Два символа одному `?` не соответствуют."
@@ -41,6 +36,11 @@
           "text": "Все три файла",
           "correct": false,
           "explanation": "Для этого нужна звёздочка: `report*.txt`."
+        },
+        {
+          "text": "Только `report1.txt`",
+          "correct": true,
+          "explanation": "Знак `?` заменяет ровно один символ."
         }
       ]
     },

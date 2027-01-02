@@ -22,14 +22,14 @@
           "explanation": "Десятичную запись даёт `strconv.Itoa(65)`."
         },
         {
-          "text": "`\"A\"`",
-          "correct": true,
-          "explanation": "Номер 65 в Unicode принадлежит латинской букве A."
-        },
-        {
           "text": "`65`",
           "correct": false,
           "explanation": "Результат преобразования — строка, а не число."
+        },
+        {
+          "text": "`\"A\"`",
+          "correct": true,
+          "explanation": "Номер 65 в Unicode принадлежит латинской букве A."
         }
       ]
     },

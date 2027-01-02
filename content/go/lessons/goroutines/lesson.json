@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Всегда напечатается `привет`",
-          "correct": false,
-          "explanation": "`main` никого не ждёт."
-        },
-        {
           "text": "Ничего не напечатается",
           "correct": true,
           "explanation": "`main` завершится раньше, чем горутина успеет начать."
+        },
+        {
+          "text": "Всегда напечатается `привет`",
+          "correct": false,
+          "explanation": "`main` никого не ждёт."
         },
         {
           "text": "Ошибка компиляции",

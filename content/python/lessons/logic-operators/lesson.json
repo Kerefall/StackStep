@@ -17,11 +17,6 @@
       "multiple": false,
       "options": [
         {
-          "text": "`True`",
-          "correct": true,
-          "explanation": "Сначала `False and False` даёт `False`, затем `True or False` даёт `True`."
-        },
-        {
           "text": "Будет ошибка",
           "correct": false,
           "explanation": "Запись верная, просто читать её неудобно."
@@ -30,6 +25,11 @@
           "text": "`False`",
           "correct": false,
           "explanation": "Так вышло бы со скобками: `(True or False) and False`."
+        },
+        {
+          "text": "`True`",
+          "correct": true,
+          "explanation": "Сначала `False and False` даёт `False`, затем `True or False` даёт `True`."
         }
       ]
     },

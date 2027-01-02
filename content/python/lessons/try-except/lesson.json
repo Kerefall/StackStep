@@ -27,14 +27,14 @@
           "explanation": "После ошибки блок `try` не продолжается."
         },
         {
-          "text": "`C D`",
-          "correct": false,
-          "explanation": "`A` выведено до ошибки и никуда не исчезает."
-        },
-        {
           "text": "`A C D`",
           "correct": true,
           "explanation": "Ошибка прервала `try` перед `B`, управление перешло в `except` и затем дальше."
+        },
+        {
+          "text": "`C D`",
+          "correct": false,
+          "explanation": "`A` выведено до ошибки и никуда не исчезает."
         }
       ]
     },

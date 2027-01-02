@@ -22,14 +22,14 @@
           "explanation": "Меняет внешний список."
         },
         {
-          "text": "`def now(): return datetime.now()`",
-          "correct": false,
-          "explanation": "Ответ каждый раз разный, хотя аргументов нет."
-        },
-        {
           "text": "`def tax(p): return p * 0.2`",
           "correct": true,
           "explanation": "Результат зависит только от аргумента, снаружи ничего не меняется."
+        },
+        {
+          "text": "`def now(): return datetime.now()`",
+          "correct": false,
+          "explanation": "Ответ каждый раз разный, хотя аргументов нет."
         },
         {
           "text": "`def clear(items): items.clear()`",

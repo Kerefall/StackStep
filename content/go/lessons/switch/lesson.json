@@ -23,14 +23,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Выполняется следующая ветка, пока не встретится `break`",
-          "correct": false,
-          "explanation": "Так устроены C и JavaScript. В Go для этого нужно явное `fallthrough`."
-        },
-        {
           "text": "Программа выходит из `switch`",
           "correct": true,
           "explanation": "`break` писать не нужно."
+        },
+        {
+          "text": "Выполняется следующая ветка, пока не встретится `break`",
+          "correct": false,
+          "explanation": "Так устроены C и JavaScript. В Go для этого нужно явное `fallthrough`."
         },
         {
           "text": "Проверяются остальные ветки, и может сработать ещё одна",

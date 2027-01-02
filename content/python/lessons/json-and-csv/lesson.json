@@ -23,14 +23,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "Будет ошибка",
-          "correct": false,
-          "explanation": "Числовой ключ `dumps` молча сделает строкой."
-        },
-        {
           "text": "`{'1': 'a'}`",
           "correct": true,
           "explanation": "В JSON ключи бывают только строками, обратно в число они не превращаются."
+        },
+        {
+          "text": "Будет ошибка",
+          "correct": false,
+          "explanation": "Числовой ключ `dumps` молча сделает строкой."
         },
         {
           "text": "`{1: 'a'}`",

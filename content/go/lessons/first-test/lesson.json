@@ -17,14 +17,14 @@
       "multiple": false,
       "options": [
         {
-          "text": "`t.Errorf`",
-          "correct": false,
-          "explanation": "Тест продолжится и, скорее всего, упадёт на `nil`."
-        },
-        {
           "text": "`t.Fatalf`",
           "correct": true,
           "explanation": "Проверять поля без пользователя нет смысла."
+        },
+        {
+          "text": "`t.Errorf`",
+          "correct": false,
+          "explanation": "Тест продолжится и, скорее всего, упадёт на `nil`."
         },
         {
           "text": "`panic`",
@@ -46,14 +46,14 @@
           "explanation": "Имя файла правильное."
         },
         {
-          "text": "Имя должно начинаться с `Test`",
-          "correct": true,
-          "explanation": "Заглавная буква обязательна: `TestSum`."
-        },
-        {
           "text": "Нужно добавить вызов в `main`",
           "correct": false,
           "explanation": "Тесты находит сама команда `go test`."
+        },
+        {
+          "text": "Имя должно начинаться с `Test`",
+          "correct": true,
+          "explanation": "Заглавная буква обязательна: `TestSum`."
         }
       ]
     }
