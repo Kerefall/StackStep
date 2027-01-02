@@ -1,0 +1,6 @@
+[
+  {"type":"log","repo":"/remotes/github.com/team/app.git","ref":"main","contains":true,"subjects":["Добавить меню","Добавить телефон"],"name":"На сервере оба коммита"},
+  {"type":"file","repo":"/remotes/github.com/team/app.git","in":"main","path":"menu.html","name":"Меню коллеги сохранилось"},
+  {"type":"file","repo":"/remotes/github.com/team/app.git","in":"main","path":"phone.txt","name":"Ваш телефон отправлен"},
+  {"type":"same","a":"main","b":"origin/main","name":"Ваша main совпадает с серверной"}
+]

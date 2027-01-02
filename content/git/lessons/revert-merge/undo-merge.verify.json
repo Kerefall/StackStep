@@ -1,0 +1,6 @@
+[
+  {"type":"file","path":"promo.html","in":"main","not":true,"name":"promo.html убран"},
+  {"type":"file","path":"phone.txt","in":"main","name":"phone.txt на месте"},
+  {"type":"log","ref":"main","contains":true,"subjects":["Слить ветку promo","Добавить акцию"],"name":"История слияния сохранена"},
+  {"type":"commits","ref":"main","firstParent":true,"count":4,"name":"Добавлен один новый коммит"}
+]

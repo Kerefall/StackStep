@@ -1,0 +1,71 @@
+{
+  "title": "Дайте доступ к репозиторию",
+  "summary": "Соавторы и принцип наименьших прав.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "collaborators",
+      "type": "theory",
+      "title": "Пригласить человека",
+      "file": "collaborators.md"
+    },
+    {
+      "key": "least-rights",
+      "type": "quiz",
+      "title": "Выберите роль",
+      "question": "Сотрудница поддержки будет расставлять метки и закрывать повторы, код она не пишет. Какую роль дать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Admin, чтобы ничего не мешало",
+          "correct": false,
+          "explanation": "Даст право удалить репозиторий."
+        },
+        {
+          "text": "Read",
+          "correct": false,
+          "explanation": "Метки ставить не получится."
+        },
+        {
+          "text": "Triage",
+          "correct": true,
+          "explanation": "Управление issue и PR без записи в код."
+        },
+        {
+          "text": "Write",
+          "correct": false,
+          "explanation": "Позволит менять код, что ей не нужно."
+        }
+      ]
+    },
+    {
+      "key": "personal-owner",
+      "type": "quiz",
+      "title": "Права соавтора",
+      "question": "Вы пригласили друга соавтором в личный репозиторий. Чего он **не сможет**?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Удалить репозиторий",
+          "correct": true,
+          "explanation": "Это право остаётся у владельца."
+        },
+        {
+          "text": "Слить pull request",
+          "correct": false,
+          "explanation": "Может, если это не запрещают правила веток."
+        },
+        {
+          "text": "Закрыть issue",
+          "correct": false,
+          "explanation": "Вести задачи соавтору можно."
+        },
+        {
+          "text": "Отправить новую ветку",
+          "correct": false,
+          "explanation": "Запись в код у соавтора есть."
+        }
+      ]
+    }
+  ]
+}

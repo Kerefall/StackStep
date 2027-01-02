@@ -1,0 +1,5 @@
+[
+  {"type":"log","ref":"main","subjects":["Добавить оплату","Добавить корзину","Начать магазин"],"name":"В main снова три коммита"},
+  {"type":"file","path":"pay.js","name":"pay.js на диске"},
+  {"type":"head","branch":"main","name":"Вы на main"}
+]

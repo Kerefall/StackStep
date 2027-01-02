@@ -1,0 +1,6 @@
+[
+  {"type":"file","repo":"/remotes/github.com/team/bakery.git","in":"main","path":"pay.conf","content":"pay=ok","name":"На сервере рабочая оплата"},
+  {"type":"file","repo":"/remotes/github.com/team/bakery.git","in":"main","path":"menu.txt","name":"Меню не пострадало"},
+  {"type":"log","repo":"/remotes/github.com/team/bakery.git","ref":"main","contains":true,"subjects":["Ускорить оплату","Добавить меню"],"name":"История не переписана"},
+  {"type":"commits","repo":"/remotes/github.com/team/bakery.git","ref":"main","count":4,"name":"Добавлен один коммит отмены"}
+]

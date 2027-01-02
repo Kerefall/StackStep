@@ -1,0 +1,6 @@
+[
+  {"type":"log","ref":"reviews","subjects":["Показать рейтинг","Добавить отзывы","Добавить телефон","Создать сайт"],"name":"Два чистых коммита поверх свежей main"},
+  {"type":"file","path":"reviews.html","in":"reviews~1","content":"отзывы","name":"Опечатка исправлена в первом коммите"},
+  {"type":"same","a":"reviews","b":"origin/reviews","name":"Ветка на сервере обновлена"},
+  {"type":"commit","repo":"/remotes/github.com/team/site.git","ref":"main","message":"Добавить телефон","name":"main на сервере не тронута"}
+]

@@ -1,0 +1,77 @@
+{
+  "title": "Включите защиту репозитория",
+  "summary": "Dependabot, поиск секретов и анализ кода.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "tools",
+      "type": "theory",
+      "title": "Три вида угроз",
+      "file": "tools.md"
+    },
+    {
+      "key": "dependabot",
+      "type": "theory",
+      "title": "Обновления по расписанию",
+      "file": "dependabot.md"
+    },
+    {
+      "key": "which-tool",
+      "type": "quiz",
+      "title": "Какое средство",
+      "question": "В библиотеке, которую вы используете, нашли уязвимость. Что предупредит вас?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Правила ветки",
+          "correct": false,
+          "explanation": "Ограничивают отправку и слияние."
+        },
+        {
+          "text": "Secret scanning",
+          "correct": false,
+          "explanation": "Ищет ключи и пароли."
+        },
+        {
+          "text": "Dependabot alerts",
+          "correct": true,
+          "explanation": "Сверяет ваши зависимости с базой уязвимостей."
+        },
+        {
+          "text": "Code scanning",
+          "correct": false,
+          "explanation": "Анализирует ваш собственный код."
+        }
+      ]
+    },
+    {
+      "key": "push-blocked",
+      "type": "quiz",
+      "title": "Отправка остановлена",
+      "question": "`git push` отклонён: push protection нашла токен в коммите. Он настоящий. Что делать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Убрать токен из самого коммита",
+          "correct": true,
+          "explanation": "Помогут `--amend` или rebase. Если токен мог куда-то попасть, ещё и отзовите его."
+        },
+        {
+          "text": "Добавить новый коммит с удалением",
+          "correct": false,
+          "explanation": "Токен останется в предыдущем и снова остановит отправку."
+        },
+        {
+          "text": "Отправить с `--force`",
+          "correct": false,
+          "explanation": "Проверка сработает и тогда."
+        },
+        {
+          "text": "Нажать «разрешить» и отправить",
+          "correct": false,
+          "explanation": "Токен станет виден."
+        }
+      ]
+    }
+  ]
+}

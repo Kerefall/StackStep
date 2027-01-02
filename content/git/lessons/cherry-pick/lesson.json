@@ -1,0 +1,65 @@
+{
+  "title": "Возьмите один коммит",
+  "summary": "git cherry-pick копирует изменение в другую ветку.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "pick",
+      "type": "theory",
+      "title": "Только это",
+      "file": "pick.md"
+    },
+    {
+      "key": "when",
+      "type": "theory",
+      "title": "Когда уместно",
+      "file": "when.md"
+    },
+    {
+      "key": "copy-or-move",
+      "type": "quiz",
+      "title": "Копия или перенос",
+      "question": "После `git cherry-pick X` на `main` что с коммитом `X` в исходной ветке?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Удалится при следующем `git push`",
+          "correct": false,
+          "explanation": "Отправка ничего не удаляет."
+        },
+        {
+          "text": "Хеш тот же, коммит теперь в двух ветках",
+          "correct": false,
+          "explanation": "Одинаковый хеш возможен только при одинаковом родителе и данных."
+        },
+        {
+          "text": "Остался на месте, в `main` его копия",
+          "correct": true,
+          "explanation": "Родитель у копии другой, поэтому и хеш другой."
+        },
+        {
+          "text": "Переместился в `main`",
+          "correct": false,
+          "explanation": "Исходная ветка не меняется."
+        }
+      ]
+    },
+    {
+      "key": "pick-fix",
+      "type": "code",
+      "title": "Перенесите исправление",
+      "file": "pick-fix.md",
+      "starter": "pick-fix.start.sh",
+      "solution": "pick-fix.solution.sh",
+      "hints": [
+        "Найдите коммит: `git log --oneline redesign`.",
+        "Передайте его хеш или `redesign~1` в `git cherry-pick`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "pick-fix.setup.sh",
+        "verify": "pick-fix.verify.json"
+      }
+    }
+  ]
+}

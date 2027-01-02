@@ -1,0 +1,59 @@
+{
+  "title": "Переименуйте ветку",
+  "summary": "git branch -m и что делать с веткой на сервере.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "rename",
+      "type": "theory",
+      "title": "Новое имя",
+      "file": "rename.md"
+    },
+    {
+      "key": "rename-loss",
+      "type": "quiz",
+      "title": "Что с коммитами",
+      "question": "Что происходит с коммитами ветки при переименовании?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Копируются в новую ветку",
+          "correct": false,
+          "explanation": "Ветка остаётся той же, копий нет."
+        },
+        {
+          "text": "Ничего: меняется только имя указателя",
+          "correct": true,
+          "explanation": "Коммиты не знают, как называется ветка."
+        },
+        {
+          "text": "Остаются у старого имени",
+          "correct": false,
+          "explanation": "Старого имени больше нет, указатель один."
+        },
+        {
+          "text": "Получают новые хеши",
+          "correct": false,
+          "explanation": "Имя ветки в коммит не входит."
+        }
+      ]
+    },
+    {
+      "key": "fix-name",
+      "type": "code",
+      "title": "Исправьте опечатку",
+      "file": "fix-name.md",
+      "starter": "fix-name.start.sh",
+      "solution": "fix-name.solution.sh",
+      "hints": [
+        "Ветка не текущая, поэтому укажите и старое, и новое имя.",
+        "`git branch -m старое новое`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "fix-name.setup.sh",
+        "verify": "fix-name.verify.json"
+      }
+    }
+  ]
+}

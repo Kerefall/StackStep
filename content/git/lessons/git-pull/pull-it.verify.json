@@ -1,0 +1,5 @@
+[
+  {"type":"commit","ref":"main","message":"Добавить тему","name":"Локальная main обновлена"},
+  {"type":"head","branch":"task","name":"Вы в ветке task"},
+  {"type":"commits","ref":"task","count":1,"name":"Ветка task не изменилась"}
+]

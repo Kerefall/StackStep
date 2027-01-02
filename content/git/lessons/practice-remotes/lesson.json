@@ -1,0 +1,70 @@
+{
+  "title": "Практика: день в команде",
+  "summary": "Обновиться, сделать задачу, отправить ветку.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "team-day",
+      "type": "code",
+      "title": "Задача целиком",
+      "file": "team-day.md",
+      "starter": "team-day.start.sh",
+      "solution": "team-day.solution.sh",
+      "hints": [
+        "Начните с `git pull` на `main`.",
+        "Отправка: `git push -u origin footer`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "team-day.setup.sh",
+        "verify": "team-day.verify.json"
+      }
+    },
+    {
+      "key": "behind-branch",
+      "type": "code",
+      "title": "Ветка отстала",
+      "file": "behind-branch.md",
+      "starter": "behind-branch.start.sh",
+      "solution": "behind-branch.solution.sh",
+      "hints": [
+        "`git fetch` обновит `origin/main`, переходить на `main` не обязательно.",
+        "`git merge origin/main`, затем `git push`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "behind-branch.setup.sh",
+        "verify": "behind-branch.verify.json"
+      }
+    },
+    {
+      "key": "stale",
+      "type": "quiz",
+      "title": "Устаревшие сведения",
+      "question": "`git status` пишет `Your branch is up to date with 'origin/main'`, но коллега уверяет, что отправил коммит. Кто прав?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Никто, нужно клонировать заново",
+          "correct": false,
+          "explanation": "Хватит `git fetch`."
+        },
+        {
+          "text": "Вы: Git всегда показывает точное состояние сервера",
+          "correct": false,
+          "explanation": "`git status` к серверу не обращается."
+        },
+        {
+          "text": "Коллега забыл сделать `git pull`",
+          "correct": false,
+          "explanation": "На видимость его отправки это не влияет."
+        },
+        {
+          "text": "Возможно, оба: ваши сведения устарели",
+          "correct": true,
+          "explanation": "Выполните `git fetch`, и статус обновится."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"type":"log","ref":"main","subjects":["Добавить корзину","Добавить телефон","Начать магазин"],"name":"В main прямая история из трёх коммитов"},
+  {"type":"same","a":"main","b":"cart","name":"main и cart указывают на один коммит"},
+  {"type":"commit","ref":"main","parents":1,"name":"Merge-коммита нет"}
+]

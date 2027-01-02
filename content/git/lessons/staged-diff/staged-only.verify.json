@@ -1,0 +1,6 @@
+[
+  {"type":"commit","message":"Добавить расчёт скидки","files":["app.js"],"name":"Коммит создан"},
+  {"type":"commits","count":2,"name":"Всего в истории два коммита"},
+  {"type":"file","path":"app.js","in":"HEAD","contains":["function price(x)","function sale(x)"],"name":"Обе функции сохранены"},
+  {"type":"file","path":"app.js","in":"HEAD","contains":"DEBUG","not":true,"name":"Отладочной строки в коммите нет"}
+]

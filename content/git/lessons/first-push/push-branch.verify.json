@@ -1,0 +1,6 @@
+[
+  {"type":"same","a":"main","b":"origin/main","name":"main отправлена"},
+  {"type":"commit","repo":"/remotes/github.com/student/cafe.git","ref":"menu","message":"Добавить меню","name":"menu есть на сервере"},
+  {"type":"upstream","branch":"main","upstream":"origin/main","name":"main отслеживает origin/main"},
+  {"type":"upstream","branch":"menu","upstream":"origin/menu","name":"menu отслеживает origin/menu"}
+]

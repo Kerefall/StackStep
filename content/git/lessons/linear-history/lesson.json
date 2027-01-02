@@ -1,0 +1,77 @@
+{
+  "title": "Линейная и нелинейная история",
+  "summary": "Что видно в графе и что важнее для команды.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "two-shapes",
+      "type": "theory",
+      "title": "Две формы",
+      "file": "two-shapes.md"
+    },
+    {
+      "key": "tradeoff",
+      "type": "theory",
+      "title": "Что выбрать",
+      "file": "tradeoff.md"
+    },
+    {
+      "key": "linear-price",
+      "type": "quiz",
+      "title": "Цена прямой линии",
+      "question": "Чем приходится платить за линейную историю?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ростом размера репозитория вдвое",
+          "correct": false,
+          "explanation": "На размер это почти не влияет."
+        },
+        {
+          "text": "Невозможностью работать в ветках",
+          "correct": false,
+          "explanation": "Ветки остаются, меняется способ слияния."
+        },
+        {
+          "text": "Переписыванием коммитов",
+          "correct": true,
+          "explanation": "Поэтому так делают только с неопубликованной или личной веткой."
+        },
+        {
+          "text": "Потерей содержимого файлов",
+          "correct": false,
+          "explanation": "Файлы те же."
+        }
+      ]
+    },
+    {
+      "key": "first-parent",
+      "type": "quiz",
+      "title": "Читаем со слияниями",
+      "question": "Что покажет `git log --first-parent main`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только ветку, созданную первой",
+          "correct": false,
+          "explanation": "Речь о первом родителе merge-коммита."
+        },
+        {
+          "text": "Самый первый коммит проекта",
+          "correct": false,
+          "explanation": "Он будет внизу списка, но это не единственный коммит."
+        },
+        {
+          "text": "Коммиты и слияния основной линии",
+          "correct": true,
+          "explanation": "Получается краткий список влитых задач."
+        },
+        {
+          "text": "Только коммиты автора проекта",
+          "correct": false,
+          "explanation": "Автора выбирает `--author`."
+        }
+      ]
+    }
+  ]
+}

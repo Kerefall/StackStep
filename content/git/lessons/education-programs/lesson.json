@@ -1,0 +1,77 @@
+{
+  "title": "GitHub для преподавателя и вуза",
+  "summary": "Classroom, Campus Program и замены.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "classroom",
+      "type": "theory",
+      "title": "Что было в Classroom",
+      "file": "classroom.md"
+    },
+    {
+      "key": "campus",
+      "type": "theory",
+      "title": "Для учебного заведения",
+      "file": "campus.md"
+    },
+    {
+      "key": "after-classroom",
+      "type": "quiz",
+      "title": "Раздать задание",
+      "question": "Как сегодня выдать тридцати студентам одинаковое начало проекта?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Прислать архив и собирать ответы почтой",
+          "correct": false,
+          "explanation": "Пропадут история и автоматическая проверка."
+        },
+        {
+          "text": "Через GitHub Classroom",
+          "correct": false,
+          "explanation": "Сервис закрыт."
+        },
+        {
+          "text": "Сделать репозиторий-шаблон с тестами в Actions",
+          "correct": true,
+          "explanation": "У каждого будет своя копия и своя проверка."
+        },
+        {
+          "text": "Дать всем право записи в один `main`",
+          "correct": false,
+          "explanation": "Студенты затрут работу друг друга."
+        }
+      ]
+    },
+    {
+      "key": "who-applies",
+      "type": "quiz",
+      "title": "Заявка от вуза",
+      "question": "Кто подаёт заявку в Campus Program?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Староста группы",
+          "correct": false,
+          "explanation": "У него нет таких полномочий."
+        },
+        {
+          "text": "Любой студент",
+          "correct": false,
+          "explanation": "Для студентов есть Student Developer Pack."
+        },
+        {
+          "text": "Уполномоченный представитель вуза",
+          "correct": true,
+          "explanation": "Условия подписывают от имени всего заведения."
+        },
+        {
+          "text": "GitHub выбирает заведения сам",
+          "correct": false,
+          "explanation": "Нужна заявка."
+        }
+      ]
+    }
+  ]
+}

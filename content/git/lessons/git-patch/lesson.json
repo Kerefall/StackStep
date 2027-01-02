@@ -1,0 +1,77 @@
+{
+  "title": "Передайте изменения файлом",
+  "summary": "format-patch, am и apply.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "patch",
+      "type": "theory",
+      "title": "Коммит в письме",
+      "file": "patch.md"
+    },
+    {
+      "key": "apply",
+      "type": "theory",
+      "title": "Принять патч",
+      "file": "apply.md"
+    },
+    {
+      "key": "am-or-apply",
+      "type": "quiz",
+      "title": "Какая команда",
+      "question": "Вам прислали файл, созданный `git format-patch`. Нужно сохранить автора и сообщение. Что выполнить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git add файл`",
+          "correct": false,
+          "explanation": "Добавит в индекс сам патч."
+        },
+        {
+          "text": "`git am файл`",
+          "correct": true,
+          "explanation": "Создаст коммит с исходным автором и сообщением."
+        },
+        {
+          "text": "`git apply файл`",
+          "correct": false,
+          "explanation": "Изменит файлы, но автора и сообщение не перенесёт."
+        },
+        {
+          "text": "`git merge файл`",
+          "correct": false,
+          "explanation": "Сливаются ветки и коммиты, а не файлы патчей."
+        }
+      ]
+    },
+    {
+      "key": "patch-check",
+      "type": "quiz",
+      "title": "Осторожно с патчем",
+      "question": "Как узнать, применится ли `fix.patch`, ничего не меняя?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git am --abort`",
+          "correct": false,
+          "explanation": "Отменяет уже начатую операцию."
+        },
+        {
+          "text": "`git apply fix.patch` и отмена через `git restore .`",
+          "correct": false,
+          "explanation": "Сотрёт и ваши собственные правки."
+        },
+        {
+          "text": "`git status`",
+          "correct": false,
+          "explanation": "О патче он ничего не знает."
+        },
+        {
+          "text": "`git apply --check fix.patch`",
+          "correct": true,
+          "explanation": "Только проверяет и сообщает об ошибках."
+        }
+      ]
+    }
+  ]
+}

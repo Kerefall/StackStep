@@ -1,0 +1,65 @@
+{
+  "title": "Что делать, если push отклонён",
+  "summary": "Кто-то отправил коммиты раньше вас.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "rejected",
+      "type": "theory",
+      "title": "Не силой",
+      "file": "rejected.md"
+    },
+    {
+      "key": "solve",
+      "type": "theory",
+      "title": "Забрать, объединить, отправить",
+      "file": "solve.md"
+    },
+    {
+      "key": "why-rejected",
+      "type": "quiz",
+      "title": "Причина отказа",
+      "question": "Что означает `rejected ... (fetch first)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Слишком большой файл в коммите",
+          "correct": false,
+          "explanation": "Об этом GitHub сообщает отдельной ошибкой."
+        },
+        {
+          "text": "Ветка на сервере удалена",
+          "correct": false,
+          "explanation": "Тогда push создал бы её заново."
+        },
+        {
+          "text": "У вас нет прав на запись",
+          "correct": false,
+          "explanation": "Тогда сообщение говорило бы о доступе (`Permission denied`, 403)."
+        },
+        {
+          "text": "На сервере есть коммиты, которых нет у вас",
+          "correct": true,
+          "explanation": "Их нужно забрать до отправки."
+        }
+      ]
+    },
+    {
+      "key": "push-after-pull",
+      "type": "code",
+      "title": "Отправьте, ничего не потеряв",
+      "file": "push-after-pull.md",
+      "starter": "push-after-pull.start.sh",
+      "solution": "push-after-pull.solution.sh",
+      "hints": [
+        "Сначала получите изменения: `git pull --no-rebase` или `git pull --rebase`.",
+        "Затем снова `git push`. Принудительная отправка не нужна."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "push-after-pull.setup.sh",
+        "verify": "push-after-pull.verify.json"
+      }
+    }
+  ]
+}

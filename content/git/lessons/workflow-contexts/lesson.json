@@ -1,0 +1,77 @@
+{
+  "title": "Узнайте, кто и что запустил",
+  "summary": "Контексты github, runner, steps.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "context",
+      "type": "theory",
+      "title": "Данные о запуске",
+      "file": "context.md"
+    },
+    {
+      "key": "injection",
+      "type": "theory",
+      "title": "Чужой текст — не команда",
+      "file": "injection.md"
+    },
+    {
+      "key": "safe-title",
+      "type": "quiz",
+      "title": "Где ошибка",
+      "question": "Почему строка `run: git checkout ${{ github.head_ref }}` опасна?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`github.head_ref` всегда пуст",
+          "correct": false,
+          "explanation": "В событиях PR он содержит имя ветки."
+        },
+        {
+          "text": "Имя ветки задаёт автор PR",
+          "correct": true,
+          "explanation": "Оно попадёт в команду как есть. Передайте значение через `env` и возьмите в кавычки."
+        },
+        {
+          "text": "Контексты нельзя использовать в `run`",
+          "correct": false,
+          "explanation": "Можно, но не с чужим текстом."
+        },
+        {
+          "text": "`git checkout` не работает в Actions",
+          "correct": false,
+          "explanation": "Git там установлен."
+        }
+      ]
+    },
+    {
+      "key": "which-context",
+      "type": "quiz",
+      "title": "Нужное значение",
+      "question": "Вы хотите отметить образ хешем коммита. Какой контекст взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`github.event_name`",
+          "correct": false,
+          "explanation": "Название события, например `push`."
+        },
+        {
+          "text": "`github.actor`",
+          "correct": false,
+          "explanation": "Это имя пользователя."
+        },
+        {
+          "text": "`github.sha`",
+          "correct": true,
+          "explanation": "Полный хеш коммита, вызвавшего запуск."
+        },
+        {
+          "text": "`runner.os`",
+          "correct": false,
+          "explanation": "Система машины."
+        }
+      ]
+    }
+  ]
+}

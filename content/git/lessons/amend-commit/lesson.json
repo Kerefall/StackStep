@@ -1,0 +1,65 @@
+{
+  "title": "Поправьте последний коммит",
+  "summary": "git commit --amend и его ограничение.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "amend",
+      "type": "theory",
+      "title": "Забыли файл или опечатались",
+      "file": "amend.md"
+    },
+    {
+      "key": "new-hash",
+      "type": "theory",
+      "title": "Это новый коммит",
+      "file": "new-hash.md"
+    },
+    {
+      "key": "amend-pushed",
+      "type": "quiz",
+      "title": "Когда нельзя",
+      "question": "Вы отправили коммит в общую ветку `main`, через час заметили опечатку в сообщении. Как поступить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git commit --amend` и принудительная отправка",
+          "correct": false,
+          "explanation": "Вы замените коммит, на котором коллеги уже могли продолжить работу."
+        },
+        {
+          "text": "Оставить коммит как есть",
+          "correct": true,
+          "explanation": "Опечатка не стоит переписывания общей истории. Для ошибки в коде сделали бы новый коммит."
+        },
+        {
+          "text": "Удалить репозиторий и создать заново",
+          "correct": false,
+          "explanation": "Это уничтожит историю из-за мелочи."
+        },
+        {
+          "text": "`git commit --amend` и обычный `git push`",
+          "correct": false,
+          "explanation": "Сервер отклонит отправку: истории разошлись."
+        }
+      ]
+    },
+    {
+      "key": "amend-it",
+      "type": "code",
+      "title": "Забытый файл",
+      "file": "amend-it.md",
+      "starter": "amend-it.start.sh",
+      "solution": "amend-it.solution.sh",
+      "hints": [
+        "Сначала добавьте `cart.css` в индекс.",
+        "`git commit --amend -m \"Добавить корзину\"`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "amend-it.setup.sh",
+        "verify": "amend-it.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Узнайте, что нового на сервере",
+  "summary": "git fetch скачивает, но не сливает.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "fetch",
+      "type": "theory",
+      "title": "Посмотреть, не меняя",
+      "file": "fetch.md"
+    },
+    {
+      "key": "then",
+      "type": "theory",
+      "title": "Что дальше",
+      "file": "then.md"
+    },
+    {
+      "key": "fetch-effect",
+      "type": "quiz",
+      "title": "Что изменит fetch",
+      "question": "Что меняет `git fetch`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Локальную ветку `main`",
+          "correct": false,
+          "explanation": "Её двигают `merge`, `pull` и подобные команды."
+        },
+        {
+          "text": "Репозиторий на сервере",
+          "correct": false,
+          "explanation": "`fetch` только читает."
+        },
+        {
+          "text": "Файлы в рабочей папке",
+          "correct": false,
+          "explanation": "Они останутся прежними до слияния."
+        },
+        {
+          "text": "Ветки слежения, например `origin/main`",
+          "correct": true,
+          "explanation": "И добавляет в хранилище скачанные коммиты."
+        }
+      ]
+    },
+    {
+      "key": "fetch-look",
+      "type": "code",
+      "title": "Сначала посмотреть",
+      "file": "fetch-look.md",
+      "starter": "fetch-look.start.sh",
+      "solution": "fetch-look.solution.sh",
+      "hints": [
+        "`git fetch` обновит `origin/main`.",
+        "Новые коммиты: `git log main..origin/main`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "fetch-look.setup.sh",
+        "verify": "fetch-look.verify.json"
+      }
+    }
+  ]
+}

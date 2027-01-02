@@ -1,0 +1,77 @@
+{
+  "title": "Проверяйте код и отвечайте на замечания",
+  "summary": "Как устроена review и как писать комментарии.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "review",
+      "type": "theory",
+      "title": "Три решения",
+      "file": "review.md"
+    },
+    {
+      "key": "tone",
+      "type": "theory",
+      "title": "О коде, а не о человеке",
+      "file": "tone.md"
+    },
+    {
+      "key": "review-type",
+      "type": "quiz",
+      "title": "Какой итог выбрать",
+      "question": "В PR есть ошибка: любой посетитель может удалить чужой заказ. Остальное хорошо. Какое решение?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Comment: замечаний всего одно",
+          "correct": false,
+          "explanation": "Такое решение не показывает, что сливать нельзя."
+        },
+        {
+          "text": "Request changes с описанием проблемы",
+          "correct": true,
+          "explanation": "Это явный знак, что сначала нужно исправить."
+        },
+        {
+          "text": "Approve, а ошибку исправят потом",
+          "correct": false,
+          "explanation": "Уязвимость попадёт в основную ветку."
+        },
+        {
+          "text": "Закрыть PR без объяснений",
+          "correct": false,
+          "explanation": "Автор не поймёт, что исправить."
+        }
+      ]
+    },
+    {
+      "key": "comment-tone",
+      "type": "quiz",
+      "title": "Хороший комментарий",
+      "question": "Какое замечание полезнее?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "«Это список заказов. Может, назвать `orders`?»",
+          "correct": true,
+          "explanation": "Указаны причина и вариант."
+        },
+        {
+          "text": "«Почему опять?»",
+          "correct": false,
+          "explanation": "Комментарий о человеке, а не о коде."
+        },
+        {
+          "text": "«Я бы так не писал»",
+          "correct": false,
+          "explanation": "Это мнение без пользы для автора."
+        },
+        {
+          "text": "«Плохое имя»",
+          "correct": false,
+          "explanation": "Непонятно, чем плохо и что взамен."
+        }
+      ]
+    }
+  ]
+}

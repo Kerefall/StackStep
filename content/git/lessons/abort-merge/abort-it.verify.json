@@ -1,0 +1,6 @@
+[
+  {"type":"operation","is":"none","name":"Незавершённых операций нет"},
+  {"type":"ancestor","ancestor":"new-design","descendant":"main","name":"Ветка new-design влита"},
+  {"type":"ancestor","ancestor":"old-design","descendant":"main","not":true,"name":"Ветка old-design не влита"},
+  {"type":"file","path":"theme.txt","in":"main","content":"зелёный","name":"Тема осталась зелёной"}
+]

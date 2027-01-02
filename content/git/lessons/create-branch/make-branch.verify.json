@@ -1,0 +1,5 @@
+[
+  {"type":"commit","ref":"cart","message":"Добавить корзину","files":["cart.js"],"name":"В ветке cart есть новый коммит"},
+  {"type":"commits","ref":"main","count":1,"name":"Ветка main не изменилась"},
+  {"type":"commits","range":"main..cart","count":1,"name":"cart опережает main на один коммит"}
+]

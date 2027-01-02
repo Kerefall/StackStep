@@ -1,0 +1,5 @@
+[
+  {"type":"branches","equals":["main"],"name":"Осталась только main"},
+  {"type":"file","path":"menu.html","in":"main","name":"Меню сохранилось в main"},
+  {"type":"file","path":"test.txt","in":"main","not":true,"name":"Эксперимент не попал в main"}
+]

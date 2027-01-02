@@ -1,0 +1,65 @@
+{
+  "title": "Подключите удалённый репозиторий",
+  "summary": "Что такое remote и origin.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "remote",
+      "type": "theory",
+      "title": "Адрес с именем",
+      "file": "remote.md"
+    },
+    {
+      "key": "manage",
+      "type": "theory",
+      "title": "Управление",
+      "file": "manage.md"
+    },
+    {
+      "key": "remove-remote",
+      "type": "quiz",
+      "title": "Удалили origin",
+      "question": "Вы выполнили `git remote remove origin`. Что стало с репозиторием на GitHub?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Остался, но без ветки `main`",
+          "correct": false,
+          "explanation": "Серверные ветки не затронуты."
+        },
+        {
+          "text": "Стал приватным",
+          "correct": false,
+          "explanation": "Видимость команда не меняет."
+        },
+        {
+          "text": "Ничего: у вас пропала запись с адресом",
+          "correct": true,
+          "explanation": "Связь можно добавить снова."
+        },
+        {
+          "text": "Удалён",
+          "correct": false,
+          "explanation": "Удаление на GitHub делается только в настройках репозитория."
+        }
+      ]
+    },
+    {
+      "key": "add-remotes",
+      "type": "code",
+      "title": "Два адреса",
+      "file": "add-remotes.md",
+      "starter": "add-remotes.start.sh",
+      "solution": "add-remotes.solution.sh",
+      "hints": [
+        "Добавить: `git remote add имя адрес`.",
+        "Переименовать: `git remote rename old upstream`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "add-remotes.setup.sh",
+        "verify": "add-remotes.verify.json"
+      }
+    }
+  ]
+}

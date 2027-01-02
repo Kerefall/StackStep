@@ -1,0 +1,72 @@
+{
+  "title": "Практика: наведите порядок в проекте",
+  "summary": "Репозиторий, .gitignore и аккуратные коммиты вместе.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "new-project",
+      "type": "code",
+      "title": "Проект с нуля",
+      "file": "new-project.md",
+      "starter": "new-project.start.sh",
+      "solution": "new-project.solution.sh",
+      "hints": [
+        "Начните с `git init`, затем создайте `.gitignore`.",
+        "Первый коммит сделайте сразу после `git add .gitignore`.",
+        "Когда правило уже действует, `git add .` безопасен."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "new-project.setup.sh",
+        "verify": "new-project.verify.json"
+      }
+    },
+    {
+      "key": "split-work",
+      "type": "code",
+      "title": "Разберите накопившееся",
+      "file": "split-work.md",
+      "starter": "split-work.start.sh",
+      "solution": "split-work.solution.sh",
+      "hints": [
+        "Посмотрите `git status -s`: буква `D` означает удаление.",
+        "Удаление тоже добавляют в индекс: `git add old.js` или `git rm old.js`.",
+        "После каждого `git add` проверяйте `git diff --staged`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "split-work.setup.sh",
+        "verify": "split-work.verify.json"
+      }
+    },
+    {
+      "key": "last-check",
+      "type": "quiz",
+      "title": "Перед коммитом",
+      "question": "Какая привычка лучше всего защищает от случайного пароля в коммите?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Смотреть `git diff --staged` до коммита",
+          "correct": true,
+          "explanation": "Вы видите ровно то, что сохраняете."
+        },
+        {
+          "text": "Удалять файл сразу после коммита",
+          "correct": false,
+          "explanation": "Из истории он от этого не исчезнет."
+        },
+        {
+          "text": "Делать один большой коммит в конце дня",
+          "correct": false,
+          "explanation": "В большом коммите лишнее заметить труднее."
+        },
+        {
+          "text": "Всегда использовать `git add .`",
+          "correct": false,
+          "explanation": "Точка добавит и то, о чём вы забыли."
+        }
+      ]
+    }
+  ]
+}

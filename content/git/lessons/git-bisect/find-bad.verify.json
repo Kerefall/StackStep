@@ -1,0 +1,6 @@
+[
+  {"type":"file","path":"answer.txt","content":"Причесать код","name":"Виновный коммит найден"},
+  {"type":"operation","is":"none","name":"bisect завершён"},
+  {"type":"head","branch":"main","name":"Вы на main"},
+  {"type":"command","matches":"git bisect (good|bad|run|start)","ok":true,"name":"Использован git bisect"}
+]

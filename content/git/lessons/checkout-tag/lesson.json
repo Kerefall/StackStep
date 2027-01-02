@@ -1,0 +1,65 @@
+{
+  "title": "Откройте старую версию",
+  "summary": "Переход на тег и исправление выпуска.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "open",
+      "type": "theory",
+      "title": "Посмотреть и собрать",
+      "file": "open.md"
+    },
+    {
+      "key": "hotfix",
+      "type": "theory",
+      "title": "Исправить выпущенное",
+      "file": "hotfix.md"
+    },
+    {
+      "key": "tag-commit",
+      "type": "quiz",
+      "title": "Коммит на теге",
+      "question": "Вы перешли на `v1.0.0` через `git switch --detach`, исправили файл и сделали коммит. Сдвинулся ли тег?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, тег следует за коммитами",
+          "correct": false,
+          "explanation": "Так ведут себя ветки."
+        },
+        {
+          "text": "Да, но только аннотированный",
+          "correct": false,
+          "explanation": "Ни один вид тегов не двигается сам."
+        },
+        {
+          "text": "Коммит на теге сделать нельзя",
+          "correct": false,
+          "explanation": "Можно, но без ветки его легко потерять."
+        },
+        {
+          "text": "Нет, тег остался на месте",
+          "correct": true,
+          "explanation": "Новый коммит ни к чему не привязан, нужна ветка: `git switch -c hotfix`."
+        }
+      ]
+    },
+    {
+      "key": "release-hotfix",
+      "type": "code",
+      "title": "Выпустите исправление",
+      "file": "release-hotfix.md",
+      "starter": "release-hotfix.start.sh",
+      "solution": "release-hotfix.solution.sh",
+      "hints": [
+        "Ветку от тега создаёт `git switch -c hotfix v1.0.0`.",
+        "После коммита: `git tag -a v1.0.1 -m \"...\"`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "release-hotfix.setup.sh",
+        "verify": "release-hotfix.verify.json"
+      }
+    }
+  ]
+}

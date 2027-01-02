@@ -1,0 +1,65 @@
+{
+  "title": "Разные настройки для разных проектов",
+  "summary": "Глобальный и локальный уровень конфигурации и кто из них главнее.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "levels",
+      "type": "theory",
+      "title": "Три уровня",
+      "file": "levels.md"
+    },
+    {
+      "key": "origin",
+      "type": "theory",
+      "title": "Откуда взялось значение",
+      "file": "origin.md"
+    },
+    {
+      "key": "which-wins",
+      "type": "quiz",
+      "title": "Какая почта попадёт в коммит",
+      "question": "Глобально задано `user.email = me@home.example`, в репозитории `shop` локально — `me@work.example`. Какой адрес будет в коммитах?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В `shop` коммит не создастся из-за противоречия",
+          "correct": false,
+          "explanation": "Разные значения на разных уровнях — обычная ситуация."
+        },
+        {
+          "text": "Везде рабочий: он задан позже",
+          "correct": false,
+          "explanation": "Порядок ввода команд не важен, важен уровень."
+        },
+        {
+          "text": "В `shop` — рабочий, в остальных репозиториях — домашний",
+          "correct": true,
+          "explanation": "Локальная настройка перекрывает глобальную только в своём репозитории."
+        },
+        {
+          "text": "Везде домашний: глобальная настройка главнее",
+          "correct": false,
+          "explanation": "Наоборот, приоритет у более узкого уровня."
+        }
+      ]
+    },
+    {
+      "key": "local-email",
+      "type": "code",
+      "title": "Рабочая почта",
+      "file": "local-email.md",
+      "starter": "local-email.start.sh",
+      "solution": "local-email.solution.sh",
+      "hints": [
+        "Вам нужен уровень `--local`.",
+        "`git config --local user.email ...`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "local-email.setup.sh",
+        "verify": "local-email.verify.json"
+      }
+    }
+  ]
+}

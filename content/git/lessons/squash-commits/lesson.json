@@ -1,0 +1,65 @@
+{
+  "title": "Сожмите черновые коммиты",
+  "summary": "squash, fixup и --autosquash.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "squash",
+      "type": "theory",
+      "title": "Из пяти — один",
+      "file": "squash.md"
+    },
+    {
+      "key": "autosquash",
+      "type": "theory",
+      "title": "Заранее пометить исправление",
+      "file": "autosquash.md"
+    },
+    {
+      "key": "squash-d",
+      "type": "quiz",
+      "title": "Ветка «не влита»",
+      "question": "После `git merge --squash search` и коммита команда `git branch -d search` отказывается удалять ветку. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Слияние не завершено",
+          "correct": false,
+          "explanation": "Коммит сделан, оно завершено."
+        },
+        {
+          "text": "В ветке остались конфликты",
+          "correct": false,
+          "explanation": "Они проявились бы при слиянии."
+        },
+        {
+          "text": "Ветку защищает сервер",
+          "correct": false,
+          "explanation": "Удаляется локальная ветка."
+        },
+        {
+          "text": "Её коммиты не стали предками `main`",
+          "correct": true,
+          "explanation": "Изменения вошли новым коммитом. Проверьте содержимое и удаляйте через `-D`."
+        }
+      ]
+    },
+    {
+      "key": "squash-merge",
+      "type": "code",
+      "title": "Вся ветка одним коммитом",
+      "file": "squash-merge.md",
+      "starter": "squash-merge.start.sh",
+      "solution": "squash-merge.solution.sh",
+      "hints": [
+        "`git merge --squash search` подготовит изменения в индексе.",
+        "Затем нужен обычный `git commit -m`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "squash-merge.setup.sh",
+        "verify": "squash-merge.verify.json"
+      }
+    }
+  ]
+}

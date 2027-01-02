@@ -1,0 +1,66 @@
+{
+  "title": "Напишите первый workflow",
+  "summary": "Синтаксис YAML и устройство файла.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "yaml",
+      "type": "theory",
+      "title": "YAML за минуту",
+      "file": "yaml.md"
+    },
+    {
+      "key": "first",
+      "type": "theory",
+      "title": "Полный пример",
+      "file": "first.md"
+    },
+    {
+      "key": "checkout-needed",
+      "type": "quiz",
+      "title": "Нет файла package.json",
+      "question": "Первый шаг задания — `npm ci`, он падает: `package.json` не найден. В репозитории файл есть. Чего не хватает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Имени у workflow",
+          "correct": false,
+          "explanation": "`name` необязательно."
+        },
+        {
+          "text": "Файла `.gitignore`",
+          "correct": false,
+          "explanation": "К этой ошибке он не относится."
+        },
+        {
+          "text": "Прав на запись в репозиторий",
+          "correct": false,
+          "explanation": "Для чтения файлов запись не нужна."
+        },
+        {
+          "text": "Шага `actions/checkout` до установки",
+          "correct": true,
+          "explanation": "Он копирует репозиторий на машину."
+        }
+      ]
+    },
+    {
+      "key": "create-workflow",
+      "type": "code",
+      "title": "Добавьте файл процесса",
+      "file": "create-workflow.md",
+      "starter": "create-workflow.start.sh",
+      "solution": "create-workflow.solution.sh",
+      "hints": [
+        "Создайте папки: `mkdir -p .github/workflows`, затем `nano .github/workflows/ci.yml`.",
+        "Верхний уровень: `name`, `on`, `jobs`. Внутри задания: `runs-on` и `steps`.",
+        "Каждый шаг начинается с дефиса: `- run: npm test`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "create-workflow.setup.sh",
+        "verify": "create-workflow.verify.json"
+      }
+    }
+  ]
+}

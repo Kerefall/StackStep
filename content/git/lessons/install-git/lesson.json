@@ -1,0 +1,65 @@
+{
+  "title": "Как установить Git",
+  "summary": "Установка на Windows, macOS и Linux и проверка, что всё работает.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "install",
+      "type": "theory",
+      "title": "Три системы",
+      "file": "install.md"
+    },
+    {
+      "key": "check",
+      "type": "theory",
+      "title": "Проверка и справка",
+      "file": "check.md"
+    },
+    {
+      "key": "not-found",
+      "type": "quiz",
+      "title": "Команда не найдена",
+      "question": "Вы установили Git на Windows, но в уже открытом окне терминала видите `git: command not found`. Что попробовать сначала?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Зарегистрироваться на GitHub",
+          "correct": false,
+          "explanation": "Git работает без учётной записи."
+        },
+        {
+          "text": "Выполнить `git init`",
+          "correct": false,
+          "explanation": "Если команда `git` не найдена, не сработает ни одна её подкоманда."
+        },
+        {
+          "text": "Открыть новое окно терминала",
+          "correct": true,
+          "explanation": "Старое окно не знает о путях, которые добавил установщик."
+        },
+        {
+          "text": "Переустановить систему",
+          "correct": false,
+          "explanation": "Проблема почти всегда в пути к программе, а не в системе."
+        }
+      ]
+    },
+    {
+      "key": "check-version",
+      "type": "code",
+      "title": "Проверьте Git в терминале",
+      "file": "check-version.md",
+      "starter": "check-version.start.sh",
+      "solution": "check-version.solution.sh",
+      "hints": [
+        "Нужен параметр с двумя дефисами.",
+        "Команда: `git --version`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "check-version.setup.sh",
+        "verify": "check-version.verify.json"
+      }
+    }
+  ]
+}

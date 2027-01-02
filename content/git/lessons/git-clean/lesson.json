@@ -1,0 +1,59 @@
+{
+  "title": "Удалите лишние новые файлы",
+  "summary": "git clean и обязательная проверка перед ним.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "clean",
+      "type": "theory",
+      "title": "Сначала посмотреть",
+      "file": "clean.md"
+    },
+    {
+      "key": "clean-x",
+      "type": "quiz",
+      "title": "Опасный параметр",
+      "question": "Чем `git clean -fdx` опаснее, чем `git clean -fd`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничем, `x` лишь выводит подробности",
+          "correct": false,
+          "explanation": "`x` меняет набор удаляемых файлов."
+        },
+        {
+          "text": "Удаляет последний коммит",
+          "correct": false,
+          "explanation": "Историю `clean` не меняет."
+        },
+        {
+          "text": "Удаляет и проигнорированные файлы, например `.env`",
+          "correct": true,
+          "explanation": "Их нет в истории, восстановить будет неоткуда."
+        },
+        {
+          "text": "Отменяет правки в отслеживаемых файлах",
+          "correct": false,
+          "explanation": "Отслеживаемые файлы команда не трогает."
+        }
+      ]
+    },
+    {
+      "key": "clean-tmp",
+      "type": "code",
+      "title": "Уборка после эксперимента",
+      "file": "clean-tmp.md",
+      "starter": "clean-tmp.start.sh",
+      "solution": "clean-tmp.solution.sh",
+      "hints": [
+        "Посмотрите список: `git clean -n -d`.",
+        "Для удаления замените `-n` на `-f`. Параметр `-x` не нужен."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "clean-tmp.setup.sh",
+        "verify": "clean-tmp.verify.json"
+      }
+    }
+  ]
+}

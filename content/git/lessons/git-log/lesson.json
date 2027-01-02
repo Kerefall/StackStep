@@ -1,0 +1,65 @@
+{
+  "title": "Просмотрите историю",
+  "summary": "git log, его краткий вид и граф.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "log",
+      "type": "theory",
+      "title": "Полная запись",
+      "file": "log.md"
+    },
+    {
+      "key": "short",
+      "type": "theory",
+      "title": "Коротко и с графом",
+      "file": "short.md"
+    },
+    {
+      "key": "stuck",
+      "type": "quiz",
+      "title": "Терминал «завис»",
+      "question": "Вы выполнили `git log`, внизу экрана мигает двоеточие, команды не вводятся. Что случилось?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Git ждёт пароль",
+          "correct": false,
+          "explanation": "Для просмотра истории пароль не нужен."
+        },
+        {
+          "text": "Открыта программа просмотра",
+          "correct": true,
+          "explanation": "Так показываются длинные выводы, выйти можно клавишей `q`."
+        },
+        {
+          "text": "Идёт загрузка истории с сервера",
+          "correct": false,
+          "explanation": "История локальная, загружать нечего."
+        },
+        {
+          "text": "Git сломался, нужно закрыть терминал",
+          "correct": false,
+          "explanation": "Закрывать не нужно, программа просто ждёт клавиши."
+        }
+      ]
+    },
+    {
+      "key": "count-log",
+      "type": "code",
+      "title": "Найдите первый коммит",
+      "file": "count-log.md",
+      "starter": "count-log.start.sh",
+      "solution": "count-log.solution.sh",
+      "hints": [
+        "`git log --oneline` печатает новые коммиты сверху.",
+        "Нужна последняя строка вывода, без хеша."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "count-log.setup.sh",
+        "verify": "count-log.verify.json"
+      }
+    }
+  ]
+}

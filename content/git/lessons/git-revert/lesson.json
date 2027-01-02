@@ -1,0 +1,59 @@
+{
+  "title": "Отмените опубликованный коммит",
+  "summary": "git revert добавляет обратное изменение.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "revert",
+      "type": "theory",
+      "title": "Отмена без переписывания",
+      "file": "revert.md"
+    },
+    {
+      "key": "revert-or-reset",
+      "type": "quiz",
+      "title": "reset или revert",
+      "question": "Коммит с ошибкой отправлен в общую `main` вчера, после него есть три чужих коммита. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git reset --hard HEAD~4` и принудительную отправку",
+          "correct": false,
+          "explanation": "Сотрёт чужую работу из общей ветки."
+        },
+        {
+          "text": "`git revert` ошибочного коммита",
+          "correct": true,
+          "explanation": "Чужие коммиты на месте, история общая для всех."
+        },
+        {
+          "text": "Удалить файл с ошибкой из папки",
+          "correct": false,
+          "explanation": "Это не отмена: в файле могли быть и нужные части."
+        },
+        {
+          "text": "`git commit --amend`",
+          "correct": false,
+          "explanation": "Исправляет только последний коммит и тоже меняет историю."
+        }
+      ]
+    },
+    {
+      "key": "revert-one",
+      "type": "code",
+      "title": "Отмените одну правку",
+      "file": "revert-one.md",
+      "starter": "revert-one.start.sh",
+      "solution": "revert-one.solution.sh",
+      "hints": [
+        "Найдите коммит: `git log --oneline`. Это `HEAD~1`.",
+        "`git revert --no-edit HEAD~1`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "revert-one.setup.sh",
+        "verify": "revert-one.verify.json"
+      }
+    }
+  ]
+}

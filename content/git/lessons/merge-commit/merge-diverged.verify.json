@@ -1,0 +1,6 @@
+[
+  {"type":"commit","ref":"main","parents":2,"name":"Последний коммит main — merge-коммит"},
+  {"type":"ancestor","ancestor":"delivery","descendant":"main","name":"Ветка delivery влита в main"},
+  {"type":"file","path":"phone.txt","in":"main","name":"Телефон из main сохранился"},
+  {"type":"commits","ref":"delivery","count":2,"name":"Ветка delivery не изменилась"}
+]

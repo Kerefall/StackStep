@@ -1,0 +1,65 @@
+{
+  "title": "Слияние с отдельным коммитом",
+  "summary": "Что делает Git, когда обе ветки ушли вперёд.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "three-way",
+      "type": "theory",
+      "title": "Двое родителей",
+      "file": "three-way.md"
+    },
+    {
+      "key": "no-ff",
+      "type": "theory",
+      "title": "Merge-коммит по желанию",
+      "file": "no-ff.md"
+    },
+    {
+      "key": "when-merge",
+      "type": "quiz",
+      "title": "Появится ли merge-коммит",
+      "question": "В какой ситуации `git merge feature` без параметров создаст merge-коммит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Когда новые коммиты есть в обеих ветках",
+          "correct": true,
+          "explanation": "История разошлась, линии нужно соединить."
+        },
+        {
+          "text": "Всегда",
+          "correct": false,
+          "explanation": "Если возможна перемотка, нового коммита не будет."
+        },
+        {
+          "text": "Когда в `main` нет новых коммитов",
+          "correct": false,
+          "explanation": "Это как раз случай для перемотки."
+        },
+        {
+          "text": "Когда в `feature` больше одного коммита",
+          "correct": false,
+          "explanation": "Число коммитов неважно."
+        }
+      ]
+    },
+    {
+      "key": "merge-diverged",
+      "type": "code",
+      "title": "Соедините разошедшиеся ветки",
+      "file": "merge-diverged.md",
+      "starter": "merge-diverged.start.sh",
+      "solution": "merge-diverged.solution.sh",
+      "hints": [
+        "Проверьте, на какой вы ветке: вливать нужно в `main`.",
+        "`git switch main`, затем `git merge delivery`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "merge-diverged.setup.sh",
+        "verify": "merge-diverged.verify.json"
+      }
+    }
+  ]
+}

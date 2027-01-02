@@ -1,0 +1,7 @@
+[
+  {"type":"remote","remote":"upstream","url":"https://github.com/cafe/site.git","name":"upstream подключён"},
+  {"type":"log","repo":"/remotes/github.com/student/site.git","ref":"fix-title","subjects":["Исправить заголовок","Добавить телефон","Создать сайт"],"name":"Ветка в форке начата от свежей main"},
+  {"type":"file","repo":"/remotes/github.com/student/site.git","in":"fix-title","path":"title.txt","content":"Кафе","name":"Заголовок исправлен"},
+  {"type":"commits","ref":"main","count":2,"name":"Локальная main обновлена, своих коммитов в ней нет"},
+  {"type":"branches","repo":"/remotes/github.com/cafe/site.git","equals":["main"],"name":"В исходный проект напрямую ничего не отправлено"}
+]

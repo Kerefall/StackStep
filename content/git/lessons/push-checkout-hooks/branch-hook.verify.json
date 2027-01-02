@@ -1,0 +1,6 @@
+[
+  {"type":"hook","hook":"post-checkout","name":"Хук есть и может выполняться"},
+  {"type":"head","branch":"update","name":"Вы на ветке update"},
+  {"type":"command","matches":"(switch|checkout)","ok":true,"name":"Вы переключили ветку"},
+  {"type":"output","contains":"Проверьте зависимости","name":"Хук напечатал напоминание"}
+]

@@ -1,0 +1,60 @@
+{
+  "title": "Загляните внутрь коммита",
+  "summary": "git show и способы назвать коммит: HEAD, HEAD~1, хеш.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "show",
+      "type": "theory",
+      "title": "Один коммит целиком",
+      "file": "show.md"
+    },
+    {
+      "key": "tilde",
+      "type": "quiz",
+      "title": "Какой это коммит",
+      "question": "История от новых к старым: `E`, `D`, `C`, `B`, `A`. Вы на `E`. Что такое `HEAD~2`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`C`",
+          "correct": true,
+          "explanation": "Два шага назад от `E`: сначала `D`, затем `C`."
+        },
+        {
+          "text": "`D`",
+          "correct": false,
+          "explanation": "Это `HEAD~1`."
+        },
+        {
+          "text": "`B`",
+          "correct": false,
+          "explanation": "Это второй коммит с начала истории, а отсчёт идёт от текущего назад. `B` — это `HEAD~3`."
+        },
+        {
+          "text": "`A`",
+          "correct": false,
+          "explanation": "Это `HEAD~4`."
+        }
+      ]
+    },
+    {
+      "key": "old-version",
+      "type": "code",
+      "title": "Верните старый рецепт",
+      "file": "old-version.md",
+      "starter": "old-version.start.sh",
+      "solution": "old-version.solution.sh",
+      "hints": [
+        "Форма записи: `git show КОММИТ:файл`.",
+        "Первый коммит из трёх — это `HEAD~2`.",
+        "Вывод направьте в файл знаком `>`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "old-version.setup.sh",
+        "verify": "old-version.verify.json"
+      }
+    }
+  ]
+}

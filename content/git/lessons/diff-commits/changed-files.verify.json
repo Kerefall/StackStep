@@ -1,0 +1,3 @@
+[
+  {"type":"file","path":"changed.txt","content":"app.js\nstyle.css","name":"В changed.txt два изменённых файла"}
+]

@@ -1,0 +1,6 @@
+[
+  {"type":"tag","tag":"v1.0.1","annotated":true,"at":"hotfix","name":"Тег v1.0.1 стоит на ветке hotfix"},
+  {"type":"log","ref":"v1.0.1","subjects":["Исправить сумму","Выпустить расчёт"],"name":"В исправлении нет незаконченной второй версии"},
+  {"type":"file","path":"price.txt","in":"v1.0.1","content":"sum=a+b","name":"Ошибка исправлена"},
+  {"type":"file","path":"price.txt","in":"v1.0.0","content":"sum=a-b","name":"Старый тег не передвинут"}
+]

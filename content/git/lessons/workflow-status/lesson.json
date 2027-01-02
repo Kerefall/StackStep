@@ -1,0 +1,77 @@
+{
+  "title": "Разберитесь, почему запуск красный",
+  "summary": "Состояния, журнал и значок в README.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "status",
+      "type": "theory",
+      "title": "Где смотреть",
+      "file": "status.md"
+    },
+    {
+      "key": "badge",
+      "type": "theory",
+      "title": "Значок состояния",
+      "file": "badge.md"
+    },
+    {
+      "key": "first-error",
+      "type": "quiz",
+      "title": "С чего начать",
+      "question": "В журнале сорок строк с ошибками. Какую смотреть первой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Самую раннюю",
+          "correct": true,
+          "explanation": "Следующие нередко вызваны ею."
+        },
+        {
+          "text": "Последнюю: она самая свежая",
+          "correct": false,
+          "explanation": "Часто это лишь «процесс завершился с кодом 1»."
+        },
+        {
+          "text": "Никакую, нужно перезапустить",
+          "correct": false,
+          "explanation": "Ошибка в коде повторится."
+        },
+        {
+          "text": "Самую длинную",
+          "correct": false,
+          "explanation": "Длина ни о чём не говорит."
+        }
+      ]
+    },
+    {
+      "key": "pending-check",
+      "type": "quiz",
+      "title": "Вечное ожидание",
+      "question": "Обязательная проверка `test` висит в PR, где изменён только README. В workflow стоит `paths: [\"src/**\"]`. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Закончились минуты",
+          "correct": false,
+          "explanation": "Тогда об этом было бы сообщение."
+        },
+        {
+          "text": "Процесс не запустился из-за фильтра",
+          "correct": true,
+          "explanation": "А проверка обязательна и ждёт его. Уберите фильтр на уровне события и решайте внутри процесса."
+        },
+        {
+          "text": "README нельзя менять через PR",
+          "correct": false,
+          "explanation": "Можно."
+        },
+        {
+          "text": "Нужно подождать сутки",
+          "correct": false,
+          "explanation": "Запуска не будет вовсе."
+        }
+      ]
+    }
+  ]
+}

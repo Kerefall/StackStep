@@ -1,0 +1,6 @@
+[
+  {"type":"file","path":"contacts.txt","in":"main","content":"22-22","name":"Контакты вернулись"},
+  {"type":"file","path":"index.html","in":"main","content":"Кафе «Лист»","name":"Название не пострадало"},
+  {"type":"log","ref":"main","contains":true,"subjects":["Удалить контакты","Уточнить название"],"name":"История не переписана"},
+  {"type":"status","clean":true,"name":"Всё сохранено в коммит"}
+]

@@ -1,0 +1,77 @@
+{
+  "title": "Публичный или приватный",
+  "summary": "Кто видит код и что меняется при переключении.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "visibility",
+      "type": "theory",
+      "title": "Кто что видит",
+      "file": "visibility.md"
+    },
+    {
+      "key": "switch",
+      "type": "theory",
+      "title": "Смена видимости",
+      "file": "switch.md"
+    },
+    {
+      "key": "make-public",
+      "type": "quiz",
+      "title": "Перед публикацией",
+      "question": "Вы открываете приватный проект. В текущих файлах ключей нет, но год назад ключ лежал в `config.js`. Что правильно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Переименовать `config.js`",
+          "correct": false,
+          "explanation": "В истории останется прежний файл."
+        },
+        {
+          "text": "Добавить `config.js` в `.gitignore`",
+          "correct": false,
+          "explanation": "На прошлые коммиты это не действует."
+        },
+        {
+          "text": "Отозвать ключ до публикации",
+          "correct": true,
+          "explanation": "Отозванный ключ бесполезен, где бы он ни сохранился."
+        },
+        {
+          "text": "Публиковать: в файлах ключа нет",
+          "correct": false,
+          "explanation": "Он доступен в старом коммите."
+        }
+      ]
+    },
+    {
+      "key": "public-rights",
+      "type": "quiz",
+      "title": "Чужие права",
+      "question": "Ваш репозиторий публичный. Может ли случайный посетитель изменить файл в вашей ветке `main`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет, но он может предложить изменение",
+          "correct": true,
+          "explanation": "Решение принять его остаётся за вами."
+        },
+        {
+          "text": "Да, но только через сайт",
+          "correct": false,
+          "explanation": "Способ не важен, нужны права."
+        },
+        {
+          "text": "Да, публичный значит общий",
+          "correct": false,
+          "explanation": "Публичность даёт право смотреть, а не менять."
+        },
+        {
+          "text": "Нет, и предложить изменение он тоже не может",
+          "correct": false,
+          "explanation": "Предложить может через форк и pull request."
+        }
+      ]
+    }
+  ]
+}

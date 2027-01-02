@@ -1,0 +1,77 @@
+{
+  "title": "Используйте готовые действия",
+  "summary": "Marketplace и проверка чужого кода.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "marketplace",
+      "type": "theory",
+      "title": "Не писать заново",
+      "file": "marketplace.md"
+    },
+    {
+      "key": "trust",
+      "type": "theory",
+      "title": "Проверьте перед подключением",
+      "file": "trust.md"
+    },
+    {
+      "key": "pin-sha",
+      "type": "quiz",
+      "title": "Почему хеш",
+      "question": "Чем хеш коммита надёжнее тега `@v2`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Тег доступен только автору",
+          "correct": false,
+          "explanation": "Тегом пользуются все."
+        },
+        {
+          "text": "Хеш включает проверку безопасности",
+          "correct": false,
+          "explanation": "Проверять код всё равно нужно вам."
+        },
+        {
+          "text": "По хешу действие работает быстрее",
+          "correct": false,
+          "explanation": "На скорость это не влияет."
+        },
+        {
+          "text": "Тег можно перенести на другой код",
+          "correct": true,
+          "explanation": "Захват учётной записи автора не изменит вашу сборку."
+        }
+      ]
+    },
+    {
+      "key": "verified",
+      "type": "quiz",
+      "title": "Что значит отметка",
+      "question": "У действия стоит «Verified creator». Какой вывод верен?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Действие бесплатно навсегда",
+          "correct": false,
+          "explanation": "Об условиях отметка не говорит."
+        },
+        {
+          "text": "GitHub подтвердил, кто автор",
+          "correct": true,
+          "explanation": "Это повод доверять больше, но не слепо."
+        },
+        {
+          "text": "GitHub отвечает за ущерб",
+          "correct": false,
+          "explanation": "Ответственность остаётся на вас."
+        },
+        {
+          "text": "В коде нет ошибок",
+          "correct": false,
+          "explanation": "Код при этом не проверяется."
+        }
+      ]
+    }
+  ]
+}

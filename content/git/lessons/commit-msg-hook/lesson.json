@@ -1,0 +1,59 @@
+{
+  "title": "Проверьте сообщение коммита",
+  "summary": "Хук commit-msg и его аргумент.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "commit-msg",
+      "type": "theory",
+      "title": "Текст лежит в файле",
+      "file": "commit-msg.md"
+    },
+    {
+      "key": "which-hook",
+      "type": "quiz",
+      "title": "Какой хук",
+      "question": "Нужно требовать номер задачи в каждом сообщении. Какой хук подходит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`commit-msg`",
+          "correct": true,
+          "explanation": "Получает файл с готовым сообщением и может остановить коммит."
+        },
+        {
+          "text": "`pre-commit`",
+          "correct": false,
+          "explanation": "Он запускается до того, как сообщение написано."
+        },
+        {
+          "text": "`post-checkout`",
+          "correct": false,
+          "explanation": "Связан с переключением веток."
+        },
+        {
+          "text": "`post-commit`",
+          "correct": false,
+          "explanation": "Коммит уже создан, остановить поздно."
+        }
+      ]
+    },
+    {
+      "key": "pass-the-hook",
+      "type": "code",
+      "title": "Пройдите проверку",
+      "file": "pass-the-hook.md",
+      "starter": "pass-the-hook.start.sh",
+      "solution": "pass-the-hook.solution.sh",
+      "hints": [
+        "`cat .git/hooks/commit-msg` покажет правило.",
+        "Нужны решётка, номер и пробел: `#15 Добавить приложение`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "pass-the-hook.setup.sh",
+        "verify": "pass-the-hook.verify.json"
+      }
+    }
+  ]
+}

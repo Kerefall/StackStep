@@ -1,0 +1,6 @@
+[
+  {"type":"log","repo":"/remotes/github.com/team/site.git","ref":"footer","subjects":["Добавить подвал","Добавить шапку","Создать сайт"],"name":"Ветка footer на сервере начинается от свежей main"},
+  {"type":"commit","ref":"footer","files":["footer.html"],"name":"В коммите только footer.html"},
+  {"type":"upstream","branch":"footer","upstream":"origin/footer","name":"Отслеживание настроено"},
+  {"type":"commit","repo":"/remotes/github.com/team/site.git","ref":"main","message":"Добавить шапку","name":"Серверная main не изменилась"}
+]

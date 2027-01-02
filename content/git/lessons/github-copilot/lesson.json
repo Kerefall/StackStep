@@ -1,0 +1,83 @@
+{
+  "title": "Программируйте с помощником",
+  "summary": "GitHub Copilot, модели и проверка ответов.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "copilot",
+      "type": "theory",
+      "title": "Что умеет Copilot",
+      "file": "copilot.md"
+    },
+    {
+      "key": "models",
+      "type": "theory",
+      "title": "Модели и GitHub Models",
+      "file": "models.md"
+    },
+    {
+      "key": "check",
+      "type": "theory",
+      "title": "Отвечаете вы",
+      "file": "check.md"
+    },
+    {
+      "key": "accept",
+      "type": "quiz",
+      "title": "Код выглядит верным",
+      "question": "Copilot предложил функцию на 40 строк. Она похожа на правильную. Что дальше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Прочитать, проверить крайние случаи и запустить тесты",
+          "correct": true,
+          "explanation": "Ответственность за код остаётся на вас."
+        },
+        {
+          "text": "Принять: модель обучена на миллионах проектов",
+          "correct": false,
+          "explanation": "Это не гарантирует верности в вашем случае."
+        },
+        {
+          "text": "Попросить другую модель подтвердить и слить",
+          "correct": false,
+          "explanation": "Второе мнение полезно, но проверку не заменяет."
+        },
+        {
+          "text": "Отказаться: помощниками пользоваться нельзя",
+          "correct": false,
+          "explanation": "Можно, если проверять результат."
+        }
+      ]
+    },
+    {
+      "key": "old-models",
+      "type": "quiz",
+      "title": "Инструкция 2025 года",
+      "question": "В статье советуют вызвать модель через GitHub Models. Что верно сегодня?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сервис доступен только студентам",
+          "correct": false,
+          "explanation": "Он закрыт для всех."
+        },
+        {
+          "text": "Сервис закрыт, нужно искать другой способ",
+          "correct": true,
+          "explanation": "GitHub указывает на Azure AI Foundry и Copilot."
+        },
+        {
+          "text": "Его переименовали в Gist",
+          "correct": false,
+          "explanation": "Gist хранит фрагменты текста."
+        },
+        {
+          "text": "Нужно установить Git LFS",
+          "correct": false,
+          "explanation": "LFS нужен для больших файлов."
+        }
+      ]
+    }
+  ]
+}

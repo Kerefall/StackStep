@@ -1,0 +1,66 @@
+{
+  "title": "Пять команд терминала",
+  "summary": "Как перемещаться по папкам и создавать файлы: больше для начала не нужно.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "commands",
+      "type": "theory",
+      "title": "Где я и что вокруг",
+      "file": "commands.md"
+    },
+    {
+      "key": "redirect",
+      "type": "theory",
+      "title": "Записать текст в файл",
+      "file": "redirect.md"
+    },
+    {
+      "key": "overwrite",
+      "type": "quiz",
+      "title": "Одна стрелка или две",
+      "question": "В `todo.txt` две строки. Вы выполнили `echo \"позвонить\" > todo.txt`. Что теперь в файле?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Две прежние строки: терминал не разрешит перезапись",
+          "correct": false,
+          "explanation": "По умолчанию перезапись происходит молча."
+        },
+        {
+          "text": "Одна строка «позвонить»",
+          "correct": true,
+          "explanation": "`>` создаёт файл заново, старое содержимое пропадает."
+        },
+        {
+          "text": "Три строки, новая в начале",
+          "correct": false,
+          "explanation": "В начало файла ни `>`, ни `>>` не пишут."
+        },
+        {
+          "text": "Три строки, новая в конце",
+          "correct": false,
+          "explanation": "Дописывает `>>`, а здесь одна стрелка."
+        }
+      ]
+    },
+    {
+      "key": "make-notes",
+      "type": "code",
+      "title": "Создайте заметку",
+      "file": "make-notes.md",
+      "starter": "make-notes.start.sh",
+      "solution": "make-notes.solution.sh",
+      "hints": [
+        "Папку создаёт `mkdir notes`, перейти в неё поможет `cd notes`.",
+        "Первую строку запишите через `>`, вторую допишите через `>>`.",
+        "Вторая команда: `echo \"сделать проект\" >> plan.txt`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "make-notes.setup.sh",
+        "verify": "make-notes.verify.json"
+      }
+    }
+  ]
+}

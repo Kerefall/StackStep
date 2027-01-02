@@ -1,0 +1,7 @@
+[
+  {"type":"commit","ref":"main","message":"Исправить телефон","files":["phone.txt"],"name":"Исправление в main"},
+  {"type":"file","path":"phone.txt","in":"main","content":"33-33","name":"Номер верный"},
+  {"type":"head","branch":"menu","name":"Вы снова в menu"},
+  {"type":"file","path":"menu.txt","contains":"недописанн","name":"Незаконченная правка вернулась"},
+  {"type":"commits","ref":"menu","count":2,"name":"Недоделанное не попало в коммит"}
+]

@@ -1,0 +1,5 @@
+[
+  {"type":"remote","repo":"weather","remote":"origin","url":"https://github.com/team/weather.git","name":"Проект склонирован в weather"},
+  {"type":"head","repo":"weather","branch":"my-task","name":"Вы на ветке my-task"},
+  {"type":"commit","repo":"weather","message":"Начать проект","name":"История на месте"}
+]

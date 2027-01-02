@@ -1,0 +1,5 @@
+[
+  {"type":"commits","count":1,"name":"В истории один коммит"},
+  {"type":"commit","message":"Добавить главную страницу","files":["index.html"],"name":"В коммите index.html и нужное сообщение"},
+  {"type":"status","clean":true,"name":"Рабочая папка чистая"}
+]

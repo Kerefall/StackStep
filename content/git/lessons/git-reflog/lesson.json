@@ -1,0 +1,65 @@
+{
+  "title": "Найдите потерянный коммит",
+  "summary": "git reflog помнит, где был HEAD.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "reflog",
+      "type": "theory",
+      "title": "Журнал перемещений",
+      "file": "reflog.md"
+    },
+    {
+      "key": "rescue",
+      "type": "theory",
+      "title": "Вернуть",
+      "file": "rescue.md"
+    },
+    {
+      "key": "reflog-scope",
+      "type": "quiz",
+      "title": "Чего reflog не вернёт",
+      "question": "Что **не получится** восстановить через reflog?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Правки, которые вы не добавляли в Git",
+          "correct": true,
+          "explanation": "Журнал хранит положения HEAD, а не состояния файлов."
+        },
+        {
+          "text": "Последний коммит удалённой вчера ветки, на которой вы работали",
+          "correct": false,
+          "explanation": "HEAD на нём был, запись осталась."
+        },
+        {
+          "text": "Коммит, снятый `git reset --hard` час назад",
+          "correct": false,
+          "explanation": "Он есть в журнале."
+        },
+        {
+          "text": "Прежний вариант коммита после `--amend`",
+          "correct": false,
+          "explanation": "Старый коммит тоже записан."
+        }
+      ]
+    },
+    {
+      "key": "rescue-commits",
+      "type": "code",
+      "title": "Спасите работу",
+      "file": "rescue-commits.md",
+      "starter": "rescue-commits.start.sh",
+      "solution": "rescue-commits.solution.sh",
+      "hints": [
+        "Посмотрите `git reflog`: нужна строка с «Добавить оплату».",
+        "`git reset --hard` умеет принимать `HEAD@{1}` или хеш из журнала."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "rescue-commits.setup.sh",
+        "verify": "rescue-commits.verify.json"
+      }
+    }
+  ]
+}

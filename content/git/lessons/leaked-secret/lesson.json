@@ -1,0 +1,65 @@
+{
+  "title": "Если в репозиторий попал пароль",
+  "summary": "Порядок действий при утечке.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "first",
+      "type": "theory",
+      "title": "Сначала отозвать",
+      "file": "first.md"
+    },
+    {
+      "key": "clean",
+      "type": "theory",
+      "title": "Нужна ли чистка",
+      "file": "clean.md"
+    },
+    {
+      "key": "leak-order",
+      "type": "quiz",
+      "title": "Первый шаг",
+      "question": "Минуту назад вы отправили в публичный репозиторий ключ от облака. Что делать **первым**?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сделать репозиторий приватным",
+          "correct": false,
+          "explanation": "Ключ уже могли прочитать."
+        },
+        {
+          "text": "Отозвать ключ",
+          "correct": true,
+          "explanation": "Только это лишает его силы."
+        },
+        {
+          "text": "Удалить файл новым коммитом",
+          "correct": false,
+          "explanation": "Он останется в предыдущем."
+        },
+        {
+          "text": "Переписать историю и отправить с `--force`",
+          "correct": false,
+          "explanation": "Пока вы это делаете, ключ работает."
+        }
+      ]
+    },
+    {
+      "key": "unpushed-secret",
+      "type": "code",
+      "title": "Успели до отправки",
+      "file": "unpushed-secret.md",
+      "starter": "unpushed-secret.start.sh",
+      "solution": "unpushed-secret.solution.sh",
+      "hints": [
+        "Убрать из индекса, не удаляя с диска: `git rm --cached .env`.",
+        "Затем `.gitignore`, `git add` и `git commit --amend --no-edit`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "unpushed-secret.setup.sh",
+        "verify": "unpushed-secret.verify.json"
+      }
+    }
+  ]
+}

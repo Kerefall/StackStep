@@ -1,0 +1,77 @@
+{
+  "title": "Хуки на сервере",
+  "summary": "pre-receive, update и post-update.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "server",
+      "type": "theory",
+      "title": "Проверка, которую не обойти",
+      "file": "server.md"
+    },
+    {
+      "key": "usage",
+      "type": "theory",
+      "title": "Для чего post-update",
+      "file": "usage.md"
+    },
+    {
+      "key": "reject-push",
+      "type": "quiz",
+      "title": "Отклонить отправку",
+      "question": "На своём сервере нужно запретить коммиты без подписи задачи. Какой хук подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`post-receive`",
+          "correct": false,
+          "explanation": "Тоже запускается после."
+        },
+        {
+          "text": "`pre-receive`",
+          "correct": true,
+          "explanation": "Работает до обновления и может отклонить отправку."
+        },
+        {
+          "text": "`pre-commit`",
+          "correct": false,
+          "explanation": "Это клиентский хук, на сервере он не запускается."
+        },
+        {
+          "text": "`post-update`",
+          "correct": false,
+          "explanation": "К этому моменту ветка уже обновлена."
+        }
+      ]
+    },
+    {
+      "key": "github-hooks",
+      "type": "quiz",
+      "title": "А на GitHub",
+      "question": "Чем заменить `pre-receive` в репозитории на GitHub.com?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Хуком `post-checkout` у каждого",
+          "correct": false,
+          "explanation": "Он локальный и ничего не запрещает."
+        },
+        {
+          "text": "Правилами веток и обязательными проверками",
+          "correct": true,
+          "explanation": "Они действуют на стороне GitHub."
+        },
+        {
+          "text": "Письмом в поддержку с текстом хука",
+          "correct": false,
+          "explanation": "Такой услуги нет."
+        },
+        {
+          "text": "Папкой `.git/hooks` в репозитории",
+          "correct": false,
+          "explanation": "Она не отправляется на сервер."
+        }
+      ]
+    }
+  ]
+}

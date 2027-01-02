@@ -1,0 +1,71 @@
+{
+  "title": "Безопасная принудительная отправка",
+  "summary": "Почему --force опасен и чем его заменить.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "why",
+      "type": "theory",
+      "title": "Откуда берётся отказ",
+      "file": "why.md"
+    },
+    {
+      "key": "lease",
+      "type": "theory",
+      "title": "--force-with-lease",
+      "file": "lease.md"
+    },
+    {
+      "key": "rules",
+      "type": "theory",
+      "title": "Правила",
+      "file": "rules.md"
+    },
+    {
+      "key": "stale",
+      "type": "quiz",
+      "title": "Отказ stale info",
+      "question": "`--force-with-lease` ответил `rejected (stale info)`. Что делать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Повторить с `--force`",
+          "correct": false,
+          "explanation": "Сотрёт то, от чего вас только что защитили."
+        },
+        {
+          "text": "Подождать и попробовать снова",
+          "correct": false,
+          "explanation": "Состояние сервера само не вернётся."
+        },
+        {
+          "text": "Сделать `git fetch` и посмотреть",
+          "correct": true,
+          "explanation": "Там чужие коммиты, их нужно учесть."
+        },
+        {
+          "text": "Удалить ветку на сервере",
+          "correct": false,
+          "explanation": "Чужая работа пропадёт так же."
+        }
+      ]
+    },
+    {
+      "key": "amend-push",
+      "type": "code",
+      "title": "Обновите свой PR",
+      "file": "amend-push.md",
+      "starter": "amend-push.start.sh",
+      "solution": "amend-push.solution.sh",
+      "hints": [
+        "Сообщение меняет `git commit --amend -m`.",
+        "Обычный push отклонят. Используйте `git push --force-with-lease`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "amend-push.setup.sh",
+        "verify": "amend-push.verify.json"
+      }
+    }
+  ]
+}

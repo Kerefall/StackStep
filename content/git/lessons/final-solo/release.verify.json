@@ -1,0 +1,5 @@
+[
+  {"type":"log","repo":"/remotes/github.com/student/bakery.git","ref":"main","subjects":["Добавить форму заказа","Создать сайт пекарни"],"name":"В main на сервере два аккуратных коммита"},
+  {"type":"file","path":"order.html","in":"main","content":"форма","name":"Форма без опечатки"},
+  {"type":"tag","repo":"/remotes/github.com/student/bakery.git","tag":"v1.0.0","annotated":true,"at":"main","name":"Аннотированный тег v1.0.0 на сервере"}
+]

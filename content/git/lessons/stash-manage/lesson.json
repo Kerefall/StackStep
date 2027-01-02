@@ -1,0 +1,65 @@
+{
+  "title": "Управляйте полкой stash",
+  "summary": "Список, просмотр, apply, drop и конфликт.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "list",
+      "type": "theory",
+      "title": "Несколько записей",
+      "file": "list.md"
+    },
+    {
+      "key": "conflict",
+      "type": "theory",
+      "title": "Если pop дал конфликт",
+      "file": "conflict.md"
+    },
+    {
+      "key": "apply-pop",
+      "type": "quiz",
+      "title": "apply или pop",
+      "question": "Вам нужно применить одни и те же спрятанные правки в двух ветках. Что использовать в первой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git stash drop`",
+          "correct": false,
+          "explanation": "Удалит запись без применения."
+        },
+        {
+          "text": "`git stash apply`",
+          "correct": true,
+          "explanation": "Запись сохранится и пригодится ещё раз."
+        },
+        {
+          "text": "`git stash pop`",
+          "correct": false,
+          "explanation": "Запись удалится, для второй ветки ничего не останется."
+        },
+        {
+          "text": "`git stash clear`",
+          "correct": false,
+          "explanation": "Удалит все записи."
+        }
+      ]
+    },
+    {
+      "key": "pick-stash",
+      "type": "code",
+      "title": "Нужная запись",
+      "file": "pick-stash.md",
+      "starter": "pick-stash.start.sh",
+      "solution": "pick-stash.solution.sh",
+      "hints": [
+        "Номера записей покажет `git stash list`.",
+        "После `pop` номера сдвигаются: оставшаяся запись станет нулевой."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "pick-stash.setup.sh",
+        "verify": "pick-stash.verify.json"
+      }
+    }
+  ]
+}

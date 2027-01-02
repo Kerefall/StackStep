@@ -1,0 +1,5 @@
+[
+  {"type":"stash","count":0,"name":"Полка пуста"},
+  {"type":"file","path":"form.html","content":"форма поиска готова","name":"Форма поиска восстановлена"},
+  {"type":"file","path":"app.js","content":"app","name":"Старый опыт не применён"}
+]

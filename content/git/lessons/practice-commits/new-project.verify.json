@@ -1,0 +1,6 @@
+[
+  {"type":"log","subjects":["Добавить сайт","Настроить gitignore"],"name":"Два коммита в нужном порядке"},
+  {"type":"commit","ref":"HEAD~1","files":[".gitignore"],"name":"В первом только .gitignore"},
+  {"type":"commit","ref":"HEAD","files":["app.js","index.html"],"name":"Во втором страница и скрипт"},
+  {"type":"status","clean":true,"name":"Рабочая папка чистая"}
+]

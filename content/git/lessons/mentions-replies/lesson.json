@@ -1,0 +1,83 @@
+{
+  "title": "Общайтесь без лишнего шума",
+  "summary": "Упоминания, реакции и сохранённые ответы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "mentions",
+      "type": "theory",
+      "title": "Позвать человека",
+      "file": "mentions.md"
+    },
+    {
+      "key": "reactions",
+      "type": "theory",
+      "title": "Реакция вместо «+1»",
+      "file": "reactions.md"
+    },
+    {
+      "key": "saved",
+      "type": "theory",
+      "title": "Сохранённые ответы",
+      "file": "saved.md"
+    },
+    {
+      "key": "agree",
+      "type": "quiz",
+      "title": "Поддержать идею",
+      "question": "Вам нравится предложение в issue, добавить нечего. Как лучше поступить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Написать «+1»",
+          "correct": false,
+          "explanation": "Все подписчики получат уведомление без содержания."
+        },
+        {
+          "text": "Поставить реакцию",
+          "correct": true,
+          "explanation": "Поддержка видна, лишних уведомлений нет."
+        },
+        {
+          "text": "Упомянуть всех участников проекта",
+          "correct": false,
+          "explanation": "Отвлечёт людей, которым ничего не нужно делать."
+        },
+        {
+          "text": "Создать такую же issue",
+          "correct": false,
+          "explanation": "Обсуждение раздвоится."
+        }
+      ]
+    },
+    {
+      "key": "saved-scope",
+      "type": "quiz",
+      "title": "Кому видны шаблоны",
+      "question": "Вы создали saved reply. Кто сможет им пользоваться?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Все пользователи GitHub",
+          "correct": false,
+          "explanation": "Шаблоны не публикуются."
+        },
+        {
+          "text": "Все участники репозитория",
+          "correct": false,
+          "explanation": "Для общих заготовок используют шаблоны issue и pull request в самом репозитории."
+        },
+        {
+          "text": "Только вы, в любых репозиториях",
+          "correct": true,
+          "explanation": "Шаблоны хранятся в вашей учётной записи."
+        },
+        {
+          "text": "Только владелец организации",
+          "correct": false,
+          "explanation": "Они привязаны к личной учётной записи."
+        }
+      ]
+    }
+  ]
+}

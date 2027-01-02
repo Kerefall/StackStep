@@ -1,0 +1,77 @@
+{
+  "title": "Ведите задачи и PR из терминала",
+  "summary": "gh issue, gh pr и отбор.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "issues",
+      "type": "theory",
+      "title": "Задачи",
+      "file": "issues.md"
+    },
+    {
+      "key": "prs",
+      "type": "theory",
+      "title": "Pull request",
+      "file": "prs.md"
+    },
+    {
+      "key": "check-pr",
+      "type": "quiz",
+      "title": "Запустить чужой PR",
+      "question": "Вы хотите запустить у себя код из PR №57, который пришёл из форка. Что быстрее?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Скопировать изменения со страницы",
+          "correct": false,
+          "explanation": "Долго и легко ошибиться."
+        },
+        {
+          "text": "`gh pr checkout 57`",
+          "correct": true,
+          "explanation": "Найдёт нужный форк и ветку сама."
+        },
+        {
+          "text": "`gh pr merge 57`",
+          "correct": false,
+          "explanation": "Сольёт непроверенный код."
+        },
+        {
+          "text": "Сделать форк форка",
+          "correct": false,
+          "explanation": "Лишняя копия ничего не упростит."
+        }
+      ]
+    },
+    {
+      "key": "my-bugs",
+      "type": "quiz",
+      "title": "Найти свои ошибки",
+      "question": "Какая команда покажет открытые ошибки, назначенные вам?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`gh pr list --label bug`",
+          "correct": false,
+          "explanation": "Выводит pull request."
+        },
+        {
+          "text": "`gh issue list --label bug --assignee @me`",
+          "correct": true,
+          "explanation": "По умолчанию выводятся открытые."
+        },
+        {
+          "text": "`git log --author=@me`",
+          "correct": false,
+          "explanation": "Показывает коммиты."
+        },
+        {
+          "text": "`gh issue create --label bug`",
+          "correct": false,
+          "explanation": "Создаёт новую задачу."
+        }
+      ]
+    }
+  ]
+}

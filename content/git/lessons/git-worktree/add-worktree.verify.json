@@ -1,0 +1,6 @@
+[
+  {"type":"worktree","path":"../hotfix","branch":"fix-phone","name":"Папка ../hotfix подключена на ветке fix-phone"},
+  {"type":"commit","ref":"fix-phone","message":"Исправить телефон","files":["phone.txt"],"name":"Исправление сохранено"},
+  {"type":"head","branch":"feature","name":"Исходная папка осталась на feature"},
+  {"type":"file","path":"draft.txt","content":"черновик","name":"Черновик не тронут"}
+]

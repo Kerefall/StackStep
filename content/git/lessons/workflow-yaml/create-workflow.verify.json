@@ -1,0 +1,8 @@
+[
+  {"type":"file","path":".github/workflows/ci.yml","in":"HEAD","matches":"^[\"']?on[\"']?:\\s*(\\[?\\s*push|\\n\\s+(- )?push)","name":"Процесс запускается при push"},
+  {"type":"file","path":".github/workflows/ci.yml","in":"HEAD","matches":"^jobs:\\s*\\n {2,}[\\w-]+:\\s*\\n","name":"В jobs описано задание"},
+  {"type":"file","path":".github/workflows/ci.yml","in":"HEAD","matches":"^\\s+runs-on:\\s*\\[?[\"']?ubuntu-latest","name":"Задание идёт на ubuntu-latest"},
+  {"type":"file","path":".github/workflows/ci.yml","in":"HEAD","matches":"uses:\\s*[\"']?actions/checkout@v6[\\s\\S]*run:\\s*(\\|\\s*)?npm (run )?test","name":"Сначала checkout, затем npm test"},
+  {"type":"file","path":".github/workflows/ci.yml","in":"HEAD","matches":"\\t","not":true,"name":"В отступах нет табуляции"},
+  {"type":"commit","message":"Добавить CI","files":[".github/workflows/ci.yml"],"name":"Файл сохранён коммитом"}
+]

@@ -1,0 +1,7 @@
+[
+  {"type":"file","path":"price.txt","in":"main","content":"кофе 200","name":"Цена взята из main"},
+  {"type":"file","path":"staff.txt","in":"main","content":"Анна\nБорис\nВера","name":"В списке все три сотрудника"},
+  {"type":"file","path":"plan.txt","in":"main","name":"Файл plan.txt пришёл из ветки"},
+  {"type":"commit","ref":"main","parents":2,"name":"Слияние завершено"},
+  {"type":"operation","is":"none","name":"Незавершённых операций нет"}
+]

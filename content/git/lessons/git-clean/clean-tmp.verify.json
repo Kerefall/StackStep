@@ -1,0 +1,6 @@
+[
+  {"type":"file","path":"tmp.txt","not":true,"name":"tmp.txt удалён"},
+  {"type":"file","path":"out/a.txt","not":true,"name":"Папка out удалена"},
+  {"type":"file","path":".env","content":"KEY=1","name":".env на месте"},
+  {"type":"file","path":"app.js","name":"app.js на месте"}
+]

@@ -1,0 +1,65 @@
+{
+  "title": "Найдите нужный коммит",
+  "summary": "Отбор истории по автору, дате, тексту и файлу.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "filters",
+      "type": "theory",
+      "title": "Фильтры git log",
+      "file": "filters.md"
+    },
+    {
+      "key": "format",
+      "type": "theory",
+      "title": "Свой формат",
+      "file": "format.md"
+    },
+    {
+      "key": "pick-filter",
+      "type": "quiz",
+      "title": "Кто убрал функцию",
+      "question": "Функция `calcTax` исчезла из кода. Какая команда быстрее найдёт коммит, где её удалили?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git log --author=\"calcTax\"`",
+          "correct": false,
+          "explanation": "Ищет по имени автора."
+        },
+        {
+          "text": "`git log --grep=\"calcTax\"`",
+          "correct": false,
+          "explanation": "Ищет в сообщениях, а автор мог функцию не упомянуть."
+        },
+        {
+          "text": "`git log -- calcTax`",
+          "correct": false,
+          "explanation": "Ищет файл с таким именем."
+        },
+        {
+          "text": "`git log -S \"calcTax\"`",
+          "correct": true,
+          "explanation": "Находит коммиты, где изменилось число вхождений строки в файлах."
+        }
+      ]
+    },
+    {
+      "key": "find-by-grep",
+      "type": "code",
+      "title": "Кто менял цены",
+      "file": "find-by-grep.md",
+      "starter": "find-by-grep.start.sh",
+      "solution": "find-by-grep.solution.sh",
+      "hints": [
+        "Фильтры можно сочетать: автор и файл.",
+        "`git log --author=Boris -- price.txt`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "find-by-grep.setup.sh",
+        "verify": "find-by-grep.verify.json"
+      }
+    }
+  ]
+}

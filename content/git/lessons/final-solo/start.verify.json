@@ -1,0 +1,6 @@
+[
+  {"type":"commit","message":"Создать сайт пекарни","files":[".gitignore","index.html","style.css"],"name":"В коммите нужные файлы без .env"},
+  {"type":"ignored","path":".env","name":".env игнорируется"},
+  {"type":"commit","repo":"/remotes/github.com/student/bakery.git","ref":"main","message":"Создать сайт пекарни","name":"main есть на сервере"},
+  {"type":"upstream","branch":"main","upstream":"origin/main","name":"Отслеживание настроено"}
+]

@@ -1,0 +1,4 @@
+[
+  {"type":"file","path":"old-shop.txt","content":"name=Кафе Лист\nsale=10","name":"В old-shop.txt нужная версия"},
+  {"type":"file","path":"shop.txt","contains":"phone=22","name":"shop.txt не изменён"}
+]

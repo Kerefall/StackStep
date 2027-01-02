@@ -1,0 +1,77 @@
+{
+  "title": "Ведите работу на доске",
+  "summary": "GitHub Projects и метод канбан.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "projects",
+      "type": "theory",
+      "title": "Одна база, разные виды",
+      "file": "projects.md"
+    },
+    {
+      "key": "kanban",
+      "type": "theory",
+      "title": "Канбан",
+      "file": "kanban.md"
+    },
+    {
+      "key": "wip",
+      "type": "quiz",
+      "title": "Колонка переполнена",
+      "question": "В «In review» предел 2, там уже две карточки. Вы закончили писать код. Что предлагает канбан?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Увеличить предел",
+          "correct": false,
+          "explanation": "Очередь станет длиннее, причина останется."
+        },
+        {
+          "text": "Взять следующую задачу из Ready",
+          "correct": false,
+          "explanation": "Незавершённой работы станет больше."
+        },
+        {
+          "text": "Перенести свою карточку сразу в Done",
+          "correct": false,
+          "explanation": "Код ещё никто не проверил."
+        },
+        {
+          "text": "Помочь проверить один из ожидающих PR",
+          "correct": true,
+          "explanation": "Освободится место, и работа дойдёт до конца."
+        }
+      ]
+    },
+    {
+      "key": "view",
+      "type": "quiz",
+      "title": "Какой вид",
+      "question": "Нужно заполнить приоритет у сорока задач. Какой вид удобнее?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вкладка Actions",
+          "correct": false,
+          "explanation": "К планированию она не относится."
+        },
+        {
+          "text": "Таблица",
+          "correct": true,
+          "explanation": "Поля редактируются как в электронной таблице, в том числе сразу у нескольких строк."
+        },
+        {
+          "text": "Доска",
+          "correct": false,
+          "explanation": "Хороша для состояния, но сорок карточек править долго."
+        },
+        {
+          "text": "Дорожная карта",
+          "correct": false,
+          "explanation": "Она показывает сроки."
+        }
+      ]
+    }
+  ]
+}

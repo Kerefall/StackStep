@@ -1,0 +1,77 @@
+{
+  "title": "Чем Git отличается от других систем",
+  "summary": "Где хранится история и почему Git работает без сети.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "distributed",
+      "type": "theory",
+      "title": "Вся история у каждого",
+      "file": "distributed.md"
+    },
+    {
+      "key": "git-github",
+      "type": "theory",
+      "title": "Git и GitHub — разные вещи",
+      "file": "git-github.md"
+    },
+    {
+      "key": "offline",
+      "type": "quiz",
+      "title": "Без интернета",
+      "question": "Вы в поезде без связи. Что **нельзя** сделать в Git?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Создать коммит",
+          "correct": false,
+          "explanation": "Коммит записывается в локальный репозиторий, сеть не нужна."
+        },
+        {
+          "text": "Получить сегодняшние коммиты коллеги",
+          "correct": true,
+          "explanation": "Их ещё нет на вашем компьютере, для обмена нужна связь."
+        },
+        {
+          "text": "Посмотреть историю за прошлый год",
+          "correct": false,
+          "explanation": "Полная история лежит у вас на диске."
+        },
+        {
+          "text": "Создать новую ветку",
+          "correct": false,
+          "explanation": "Ветка тоже создаётся локально."
+        }
+      ]
+    },
+    {
+      "key": "git-or-github",
+      "type": "quiz",
+      "title": "Кто за что отвечает",
+      "question": "Что умеет GitHub, но не умеет сам Git?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Объединять ветки",
+          "correct": false,
+          "explanation": "Ветки объединяет Git. GitHub лишь даёт для этого кнопку."
+        },
+        {
+          "text": "Вести обсуждение задач",
+          "correct": true,
+          "explanation": "Задачи, обсуждения и права доступа — часть GitHub, в Git их нет."
+        },
+        {
+          "text": "Показывать автора каждой строки",
+          "correct": false,
+          "explanation": "Это делает команда `git blame`."
+        },
+        {
+          "text": "Хранить историю файлов",
+          "correct": false,
+          "explanation": "Это работа Git."
+        }
+      ]
+    }
+  ]
+}

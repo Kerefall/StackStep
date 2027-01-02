@@ -1,0 +1,65 @@
+{
+  "title": "Остановите плохой коммит",
+  "summary": "Хук pre-commit для быстрых проверок.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "pre-commit",
+      "type": "theory",
+      "title": "Проверка перед записью",
+      "file": "pre-commit.md"
+    },
+    {
+      "key": "share",
+      "type": "theory",
+      "title": "Один набор на команду",
+      "file": "share.md"
+    },
+    {
+      "key": "no-verify",
+      "type": "quiz",
+      "title": "Срочный коммит",
+      "question": "Что делает `git commit --no-verify`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отправляет коммит без подтверждения",
+          "correct": false,
+          "explanation": "Отправкой занимается `push`."
+        },
+        {
+          "text": "Отключает хуки для всей команды",
+          "correct": false,
+          "explanation": "Действует только на одну команду."
+        },
+        {
+          "text": "Удаляет хук",
+          "correct": false,
+          "explanation": "Файл останется, в следующий раз он сработает."
+        },
+        {
+          "text": "Пропускает проверки для этого коммита",
+          "correct": true,
+          "explanation": "Поэтому важные проверки повторяют на сервере."
+        }
+      ]
+    },
+    {
+      "key": "write-hook",
+      "type": "code",
+      "title": "Запретите TODO",
+      "file": "write-hook.md",
+      "starter": "write-hook.start.sh",
+      "solution": "write-hook.solution.sh",
+      "hints": [
+        "Возьмите хук из теории и замените слово. Открыть файл: `nano .git/hooks/pre-commit`.",
+        "Не забудьте `chmod +x .git/hooks/pre-commit`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "write-hook.setup.sh",
+        "verify": "write-hook.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Что такое хуки Git",
+  "summary": "Программы, которые Git запускает сам.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "what",
+      "type": "theory",
+      "title": "Сигнализация на событие",
+      "file": "what.md"
+    },
+    {
+      "key": "kinds",
+      "type": "theory",
+      "title": "Клиентские и серверные",
+      "file": "kinds.md"
+    },
+    {
+      "key": "bypass",
+      "type": "quiz",
+      "title": "Надёжное правило",
+      "question": "Нужно **гарантировать**, что в `main` не попадёт код с упавшими тестами. Чего недостаточно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Правил ветки GitHub с обязательной проверкой",
+          "correct": false,
+          "explanation": "Слияние будет закрыто, пока проверка не пройдёт."
+        },
+        {
+          "text": "Клиентского хука `pre-push`",
+          "correct": true,
+          "explanation": "Его можно не установить или пропустить через `--no-verify`."
+        },
+        {
+          "text": "Проверки на сервере перед слиянием",
+          "correct": false,
+          "explanation": "Это как раз надёжный способ."
+        },
+        {
+          "text": "Серверного хука `pre-receive` на своём сервере",
+          "correct": false,
+          "explanation": "Он выполняется для каждой отправки, обойти его нельзя."
+        }
+      ]
+    },
+    {
+      "key": "not-running",
+      "type": "quiz",
+      "title": "Хук молчит",
+      "question": "Вы создали `.git/hooks/pre-commit`, но при коммите он не запускается. Git пишет, что файл проигнорирован. Что проверить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Есть ли у файла право на выполнение",
+          "correct": true,
+          "explanation": "Его даёт `chmod +x`."
+        },
+        {
+          "text": "Есть ли он в `.gitignore`",
+          "correct": false,
+          "explanation": "Содержимое `.git` к этому отношения не имеет."
+        },
+        {
+          "text": "Написан ли он на Python",
+          "correct": false,
+          "explanation": "Язык может быть любым."
+        },
+        {
+          "text": "Отправлен ли файл на сервер",
+          "correct": false,
+          "explanation": "Клиентский хук работает локально."
+        }
+      ]
+    }
+  ]
+}

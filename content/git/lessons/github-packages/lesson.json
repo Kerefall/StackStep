@@ -1,0 +1,77 @@
+{
+  "title": "Храните пакеты рядом с кодом",
+  "summary": "GitHub Packages и контейнеры.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "packages",
+      "type": "theory",
+      "title": "Реестр при репозитории",
+      "file": "packages.md"
+    },
+    {
+      "key": "publish",
+      "type": "theory",
+      "title": "Кто публикует",
+      "file": "publish.md"
+    },
+    {
+      "key": "package-or-release",
+      "type": "quiz",
+      "title": "Куда положить",
+      "question": "Ваша команда подключает внутреннюю библиотеку через `npm install`. Где её публиковать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Во вложении к Release",
+          "correct": false,
+          "explanation": "`npm` не сможет искать в нём версии."
+        },
+        {
+          "text": "В Gist",
+          "correct": false,
+          "explanation": "Он рассчитан на отдельные фрагменты."
+        },
+        {
+          "text": "В Wiki",
+          "correct": false,
+          "explanation": "Это страницы с текстом."
+        },
+        {
+          "text": "В GitHub Packages, реестр npm",
+          "correct": true,
+          "explanation": "Он понимает команды `npm` и права доступа."
+        }
+      ]
+    },
+    {
+      "key": "token-in-actions",
+      "type": "quiz",
+      "title": "Чем подтвердить права",
+      "question": "Рабочий процесс публикует пакет своего репозитория. Какой способ входа лучше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Пароль от GitHub в файле YAML",
+          "correct": false,
+          "explanation": "Пароли в файлах не хранят, да и для этого они не подходят."
+        },
+        {
+          "text": "Без входа: репозиторий же публичный",
+          "correct": false,
+          "explanation": "Публикация всегда требует прав."
+        },
+        {
+          "text": "Временный `GITHUB_TOKEN` с `packages: write`",
+          "correct": true,
+          "explanation": "Он выдаётся на время запуска и ограничен репозиторием."
+        },
+        {
+          "text": "Личный токен коллеги",
+          "correct": false,
+          "explanation": "Сломается, когда коллега уйдёт, и даёт лишние права."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Что такое HEAD",
+  "summary": "Ветка и HEAD — это маленькие указатели на коммиты.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "refs",
+      "type": "theory",
+      "title": "Указатели",
+      "file": "refs.md"
+    },
+    {
+      "key": "commit-moves",
+      "type": "theory",
+      "title": "Что делает коммит",
+      "file": "commit-moves.md"
+    },
+    {
+      "key": "head-moves",
+      "type": "quiz",
+      "title": "После коммита",
+      "question": "Вы на `main` и делаете коммит. Что изменится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "HEAD станет указывать прямо на коммит, а не на `main`",
+          "correct": false,
+          "explanation": "HEAD остаётся привязан к ветке."
+        },
+        {
+          "text": "Ветка `main` передвинется на новый коммит, HEAD останется на `main`",
+          "correct": true,
+          "explanation": "Поэтому новый коммит сразу становится «последним»."
+        },
+        {
+          "text": "Изменится предыдущий коммит: в нём появится ссылка на новый",
+          "correct": false,
+          "explanation": "Коммиты неизменны, ссылка идёт от нового к старому."
+        },
+        {
+          "text": "Все ветки репозитория передвинутся на новый коммит",
+          "correct": false,
+          "explanation": "Двигается только текущая."
+        }
+      ]
+    },
+    {
+      "key": "see-head",
+      "type": "code",
+      "title": "Где сейчас HEAD",
+      "file": "see-head.md",
+      "starter": "see-head.start.sh",
+      "solution": "see-head.solution.sh",
+      "hints": [
+        "Ссылку в хеш превращает `git rev-parse`.",
+        "`git rev-parse HEAD > head.txt`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "see-head.setup.sh",
+        "verify": "see-head.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Посмотрите, что вы изменили",
+  "summary": "git diff показывает правки, которых ещё нет в индексе.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "diff",
+      "type": "theory",
+      "title": "Строки с плюсом и минусом",
+      "file": "diff.md"
+    },
+    {
+      "key": "read-diff",
+      "type": "quiz",
+      "title": "Прочитайте diff",
+      "question": "```text\n чай 90\n-какао 170\n+какао 190\n```\n\nЧто произошло?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Добавлена строка с какао, старая осталась",
+          "correct": false,
+          "explanation": "Строка с минусом удалена."
+        },
+        {
+          "text": "Удалён чай",
+          "correct": false,
+          "explanation": "Строка без знака не менялась."
+        },
+        {
+          "text": "Цена какао изменилась со 170 на 190",
+          "correct": true,
+          "explanation": "Замена строки показывается парой «минус, плюс»."
+        },
+        {
+          "text": "Две строки поменялись местами",
+          "correct": false,
+          "explanation": "Здесь одна строка заменена другой."
+        }
+      ]
+    },
+    {
+      "key": "find-change",
+      "type": "code",
+      "title": "Найдите новую цену",
+      "file": "find-change.md",
+      "starter": "find-change.start.sh",
+      "solution": "find-change.solution.sh",
+      "hints": [
+        "`git diff` покажет строку с минусом (было) и с плюсом (стало).",
+        "Запишите число: `echo ЧИСЛО > answer.txt`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "find-change.setup.sh",
+        "verify": "find-change.verify.json"
+      }
+    }
+  ]
+}

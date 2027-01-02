@@ -1,0 +1,5 @@
+[
+  {"type":"branches","equals":["feature-login","main"],"name":"Есть только ветки main и feature-login"},
+  {"type":"commit","ref":"feature-login","message":"Добавить вход","name":"Коммит ветки на месте"},
+  {"type":"head","branch":"main","name":"Вы на main"}
+]

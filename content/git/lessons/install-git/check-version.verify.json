@@ -1,0 +1,3 @@
+[
+  {"type":"command","matches":"^\\s*git\\s+(--version|-v|version)\\b","ok":true,"name":"Вы узнали версию Git"}
+]

@@ -1,0 +1,5 @@
+[
+  {"type":"submodule","path":"lib","url":"https://github.com/team/lib.git","name":"Подмодуль lib записан"},
+  {"type":"commit","message":"Подключить библиотеку","files":[".gitmodules","lib"],"name":"Подключение сохранено коммитом"},
+  {"type":"status","clean":true,"name":"Рабочая папка чистая"}
+]

@@ -1,0 +1,6 @@
+[
+  {"type":"commit","ref":"main","message":"Исправить телефон","files":["phone.txt"],"name":"Исправление сохранено в main"},
+  {"type":"file","path":"phone.txt","in":"main","content":"22-22","name":"В main новый номер"},
+  {"type":"commits","ref":"redesign","count":2,"name":"Ветка redesign не изменилась"},
+  {"type":"head","branch":"redesign","name":"Вы вернулись в redesign"}
+]

@@ -1,0 +1,4 @@
+[
+  {"type":"status","staged":["index.html","style.css"],"name":"В индексе ровно index.html и style.css"},
+  {"type":"status","untracked":["draft.txt"],"name":"draft.txt остался неотслеживаемым"}
+]

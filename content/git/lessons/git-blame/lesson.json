@@ -1,0 +1,59 @@
+{
+  "title": "Узнайте историю строки",
+  "summary": "git blame показывает, какой коммит последним изменил каждую строку.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "blame",
+      "type": "theory",
+      "title": "Кто и зачем",
+      "file": "blame.md"
+    },
+    {
+      "key": "blame-limits",
+      "type": "quiz",
+      "title": "Что скажет blame",
+      "question": "`git blame` показал у строки коммит «Форматирование кода» от Анны. Значит ли это, что логику строки придумала Анна?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, `blame` показывает создателя строки",
+          "correct": false,
+          "explanation": "Он показывает последнее изменение, а не первое."
+        },
+        {
+          "text": "Нет, `blame` показывает случайного автора",
+          "correct": false,
+          "explanation": "Автор точный, но относится к последней правке."
+        },
+        {
+          "text": "Нет, Анна могла изменить лишь отступы",
+          "correct": true,
+          "explanation": "Поможет `git blame хеш~1 -- файл` или `git log -S`."
+        },
+        {
+          "text": "Да, если строка не длиннее 80 символов",
+          "correct": false,
+          "explanation": "Длина не имеет значения."
+        }
+      ]
+    },
+    {
+      "key": "who-changed",
+      "type": "code",
+      "title": "Почему лимит такой",
+      "file": "who-changed.md",
+      "starter": "who-changed.start.sh",
+      "solution": "who-changed.solution.sh",
+      "hints": [
+        "`git blame config.txt` покажет хеш рядом со строкой `limit=50`.",
+        "Передайте этот хеш в `git show` или найдите его в `git log --oneline`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "who-changed.setup.sh",
+        "verify": "who-changed.verify.json"
+      }
+    }
+  ]
+}

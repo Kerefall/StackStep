@@ -1,0 +1,71 @@
+{
+  "title": "Покажите план на дорожной карте",
+  "summary": "Вид roadmap и честные сроки.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "roadmap",
+      "type": "theory",
+      "title": "Полосы во времени",
+      "file": "roadmap.md"
+    },
+    {
+      "key": "roadmap-level",
+      "type": "quiz",
+      "title": "Что показать",
+      "question": "Вы готовите дорожную карту для клиентов. Что в неё поместить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Личные имена и отпуска",
+          "correct": false,
+          "explanation": "Это внутренние сведения."
+        },
+        {
+          "text": "Несколько крупных результатов",
+          "correct": true,
+          "explanation": "Видно, куда движется продукт."
+        },
+        {
+          "text": "Исправления опечаток",
+          "correct": false,
+          "explanation": "Клиенту это не поможет понять план."
+        },
+        {
+          "text": "Все 140 открытых issue",
+          "correct": false,
+          "explanation": "За мелочами не будет видно направления."
+        }
+      ]
+    },
+    {
+      "key": "roadmap-fields",
+      "type": "quiz",
+      "title": "Пустая карта",
+      "question": "Вы включили вид Roadmap, но полос нет. Чего не хватает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Платного тарифа",
+          "correct": false,
+          "explanation": "Вид доступен и без него."
+        },
+        {
+          "text": "Меток `roadmap`",
+          "correct": false,
+          "explanation": "Метки на этот вид не влияют."
+        },
+        {
+          "text": "Дат у задач",
+          "correct": true,
+          "explanation": "Полосы строятся по полям с датами или по итерации."
+        },
+        {
+          "text": "Файла `ROADMAP.md`",
+          "correct": false,
+          "explanation": "Он с Projects не связан."
+        }
+      ]
+    }
+  ]
+}

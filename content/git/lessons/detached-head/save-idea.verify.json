@@ -1,0 +1,5 @@
+[
+  {"type":"commit","ref":"fast-search","message":"Ускорить поиск","name":"Коммит доступен в ветке fast-search"},
+  {"type":"head","branch":"main","name":"Вы на main"},
+  {"type":"commits","ref":"main","count":2,"name":"main не изменилась"}
+]

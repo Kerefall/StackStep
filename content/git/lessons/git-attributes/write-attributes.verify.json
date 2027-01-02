@@ -1,0 +1,7 @@
+[
+  {"type":"file","path":".gitattributes","in":"HEAD","matches":"^\\*\\s+text=auto\\s*$","name":"Общее правило text=auto"},
+  {"type":"file","path":".gitattributes","in":"HEAD","matches":"^\\*\\.sh\\s+(text\\s+)?eol=lf\\s*$","name":"Для .sh задан LF"},
+  {"type":"file","path":".gitattributes","in":"HEAD","matches":"^\\*\\.png\\s+binary\\s*$","name":"PNG отмечен двоичным"},
+  {"type":"file","path":".gitattributes","in":"HEAD","matches":"^\\*\\s+text=auto[\\s\\S]*^\\*\\.sh","name":"Общее правило стоит раньше частных"},
+  {"type":"commit","message":"Настроить концы строк","files":[".gitattributes"],"name":"Правила сохранены"}
+]

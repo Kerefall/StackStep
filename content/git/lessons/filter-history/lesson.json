@@ -1,0 +1,77 @@
+{
+  "title": "Уберите файл из всей истории",
+  "summary": "git filter-branch и его замена git filter-repo.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "tools",
+      "type": "theory",
+      "title": "Когда обычных средств мало",
+      "file": "tools.md"
+    },
+    {
+      "key": "filter-repo",
+      "type": "theory",
+      "title": "Современный способ",
+      "file": "filter-repo.md"
+    },
+    {
+      "key": "filter-effect",
+      "type": "quiz",
+      "title": "Что станет с хешами",
+      "question": "Файл был добавлен в десятом коммите из ста и удалён из истории. Какие коммиты изменились?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Десятый и все после него",
+          "correct": true,
+          "explanation": "Меняется содержимое или родитель каждого."
+        },
+        {
+          "text": "Только десятый",
+          "correct": false,
+          "explanation": "Потомки ссылаются на него по хешу."
+        },
+        {
+          "text": "Ни один: удалён файл, а не коммит",
+          "correct": false,
+          "explanation": "Содержимое снимков другое."
+        },
+        {
+          "text": "Первые десять",
+          "correct": false,
+          "explanation": "До десятого коммита истории файл не касался."
+        }
+      ]
+    },
+    {
+      "key": "which-tool",
+      "type": "quiz",
+      "title": "Инструмент сегодня",
+      "question": "Нужно убрать большой файл из истории. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git rm` и коммит",
+          "correct": false,
+          "explanation": "Из прежних коммитов файл не исчезнет."
+        },
+        {
+          "text": "`git revert`",
+          "correct": false,
+          "explanation": "Добавит новый коммит, старые останутся."
+        },
+        {
+          "text": "`git filter-repo` в свежем клоне",
+          "correct": true,
+          "explanation": "Его рекомендует и документация Git."
+        },
+        {
+          "text": "`.gitignore`",
+          "correct": false,
+          "explanation": "На историю не действует."
+        }
+      ]
+    }
+  ]
+}

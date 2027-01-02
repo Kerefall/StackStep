@@ -1,0 +1,77 @@
+{
+  "title": "Выберите способ слияния PR",
+  "summary": "Три кнопки GitHub и что остаётся в истории.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "buttons",
+      "type": "theory",
+      "title": "Три варианта",
+      "file": "buttons.md"
+    },
+    {
+      "key": "choose",
+      "type": "theory",
+      "title": "Как выбрать",
+      "file": "choose.md"
+    },
+    {
+      "key": "method",
+      "type": "quiz",
+      "title": "Семь «wip»",
+      "question": "В PR семь коммитов «wip», задача одна и маленькая. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Create a merge commit",
+          "correct": false,
+          "explanation": "В историю попадут все семь черновиков."
+        },
+        {
+          "text": "Squash and merge",
+          "correct": true,
+          "explanation": "Останется один коммит с нормальным сообщением."
+        },
+        {
+          "text": "Rebase and merge",
+          "correct": false,
+          "explanation": "Семь черновиков лягут в `main` подряд."
+        },
+        {
+          "text": "Закрыть PR и переписать код",
+          "correct": false,
+          "explanation": "Код хороший, дело только в истории."
+        }
+      ]
+    },
+    {
+      "key": "keep-hash",
+      "type": "quiz",
+      "title": "Хеши важны",
+      "question": "Тестировщики проверили конкретный коммит ветки и записали его хеш. При каком способе он окажется в `main` без изменений?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Rebase and merge",
+          "correct": false,
+          "explanation": "GitHub пересоздаёт коммиты, хеши меняются."
+        },
+        {
+          "text": "При любом",
+          "correct": false,
+          "explanation": "Два способа из трёх создают новые коммиты."
+        },
+        {
+          "text": "Squash and merge",
+          "correct": false,
+          "explanation": "Создаётся новый коммит."
+        },
+        {
+          "text": "Create a merge commit",
+          "correct": true,
+          "explanation": "Исходные коммиты входят в историю как есть."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Отправьте коммиты на сервер",
+  "summary": "git push и связь веток.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "push",
+      "type": "theory",
+      "title": "Отправка",
+      "file": "push.md"
+    },
+    {
+      "key": "new-branch",
+      "type": "theory",
+      "title": "Новая ветка",
+      "file": "new-branch.md"
+    },
+    {
+      "key": "what-goes",
+      "type": "quiz",
+      "title": "Что отправится",
+      "question": "У вас два новых коммита и изменённый, но не сохранённый файл. Что окажется на сервере после `git push`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Два коммита",
+          "correct": true,
+          "explanation": "Правка останется в рабочей папке."
+        },
+        {
+          "text": "Ничего, пока есть несохранённые правки",
+          "correct": false,
+          "explanation": "Они отправке не мешают."
+        },
+        {
+          "text": "Всё, включая несохранённый файл",
+          "correct": false,
+          "explanation": "Git отправляет только коммиты."
+        },
+        {
+          "text": "Только последний коммит",
+          "correct": false,
+          "explanation": "Отправляются все недостающие коммиты ветки."
+        }
+      ]
+    },
+    {
+      "key": "push-branch",
+      "type": "code",
+      "title": "Отправьте две ветки",
+      "file": "push-branch.md",
+      "starter": "push-branch.start.sh",
+      "solution": "push-branch.solution.sh",
+      "hints": [
+        "`git push -u origin имя-ветки` можно выполнить из любой ветки.",
+        "Понадобятся две команды."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "push-branch.setup.sh",
+        "verify": "push-branch.verify.json"
+      }
+    }
+  ]
+}

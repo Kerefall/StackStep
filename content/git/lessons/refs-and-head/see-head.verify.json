@@ -1,0 +1,5 @@
+[
+  {"type":"file","path":"head.txt","matches":"^[0-9a-f]{40}$","name":"В head.txt полный хеш из 40 символов"},
+  {"type":"command","matches":"rev-parse|git\\s+log|git\\s+show|cat .*\\.git","name":"Вы узнали хеш у Git"},
+  {"type":"commits","count":2,"name":"История не изменилась"}
+]

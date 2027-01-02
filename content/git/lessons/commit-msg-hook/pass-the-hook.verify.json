@@ -1,0 +1,5 @@
+[
+  {"type":"commit","matches":"^#[0-9]+ \\S","files":["app.js"],"name":"Сообщение начинается с номера задачи"},
+  {"type":"hook","hook":"commit-msg","name":"Хук на месте"},
+  {"type":"command","matches":"--no-verify|commit.*\\s-n\\b","not":true,"name":"Проверка не обойдена"}
+]

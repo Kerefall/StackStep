@@ -1,0 +1,65 @@
+{
+  "title": "Отправьте теги на сервер",
+  "summary": "Обычный push их не берёт.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "push",
+      "type": "theory",
+      "title": "Отдельная отправка",
+      "file": "push.md"
+    },
+    {
+      "key": "move",
+      "type": "theory",
+      "title": "Не передвигайте выпущенное",
+      "file": "move.md"
+    },
+    {
+      "key": "tag-not-visible",
+      "type": "quiz",
+      "title": "Где тег",
+      "question": "Вы создали `v2.0.0`, выполнили `git push`, на GitHub тега нет. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Теги видны только владельцу",
+          "correct": false,
+          "explanation": "Они видны всем, у кого есть доступ."
+        },
+        {
+          "text": "GitHub показывает только лёгкие теги",
+          "correct": false,
+          "explanation": "Он показывает оба вида."
+        },
+        {
+          "text": "Тег нужно было создать до коммита",
+          "correct": false,
+          "explanation": "Порядок здесь ни при чём."
+        },
+        {
+          "text": "Теги отправляются отдельно",
+          "correct": true,
+          "explanation": "Например, `git push origin v2.0.0`."
+        }
+      ]
+    },
+    {
+      "key": "push-one-tag",
+      "type": "code",
+      "title": "Отправьте только выпуск",
+      "file": "push-one-tag.md",
+      "starter": "push-one-tag.start.sh",
+      "solution": "push-one-tag.solution.sh",
+      "hints": [
+        "Имя тега указывают как имя ветки: `git push origin v1.0.0`.",
+        "Удалить локально: `git tag -d temp`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "push-one-tag.setup.sh",
+        "verify": "push-one-tag.verify.json"
+      }
+    }
+  ]
+}

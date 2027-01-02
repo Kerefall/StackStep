@@ -1,0 +1,5 @@
+[
+  {"type":"file","path":"lock.txt","in":"main","content":"lib 2.0\nhash ccc","name":"В lock.txt версия из deps"},
+  {"type":"commit","ref":"main","parents":2,"name":"Слияние завершено merge-коммитом"},
+  {"type":"operation","is":"none","name":"Незавершённых операций нет"}
+]

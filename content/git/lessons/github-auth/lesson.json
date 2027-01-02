@@ -1,0 +1,77 @@
+{
+  "title": "Подключитесь к GitHub безопасно",
+  "summary": "HTTPS с токеном или SSH-ключ.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "ways",
+      "type": "theory",
+      "title": "Два вида адресов",
+      "file": "ways.md"
+    },
+    {
+      "key": "ssh",
+      "type": "theory",
+      "title": "SSH-ключ",
+      "file": "ssh.md"
+    },
+    {
+      "key": "which-half",
+      "type": "quiz",
+      "title": "Что отправить на GitHub",
+      "question": "Какой файл копируют в настройки GitHub?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`id_ed25519.pub`",
+          "correct": true,
+          "explanation": "Публичная часть. По ней GitHub проверит, что приватная у вас."
+        },
+        {
+          "text": "Оба файла",
+          "correct": false,
+          "explanation": "Приватный раскрывать нельзя."
+        },
+        {
+          "text": "`known_hosts`",
+          "correct": false,
+          "explanation": "Там отпечатки серверов, а не ваш ключ."
+        },
+        {
+          "text": "`id_ed25519`",
+          "correct": false,
+          "explanation": "Это приватный ключ, он никому не передаётся."
+        }
+      ]
+    },
+    {
+      "key": "token-leak",
+      "type": "quiz",
+      "title": "Токен в переписке",
+      "question": "Вы случайно отправили токен в общий чат. Что делать первым?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Подождать, пока истечёт срок",
+          "correct": false,
+          "explanation": "До этого им смогут пользоваться."
+        },
+        {
+          "text": "Отозвать токен и создать новый",
+          "correct": true,
+          "explanation": "Старый сразу перестанет действовать."
+        },
+        {
+          "text": "Удалить сообщение и успокоиться",
+          "correct": false,
+          "explanation": "Его могли прочитать и скопировать."
+        },
+        {
+          "text": "Сменить имя пользователя",
+          "correct": false,
+          "explanation": "Токен продолжит работать."
+        }
+      ]
+    }
+  ]
+}

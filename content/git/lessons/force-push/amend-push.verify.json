@@ -1,0 +1,5 @@
+[
+  {"type":"log","repo":"/remotes/github.com/team/app.git","ref":"feature","subjects":["Добавить поиск","Начало"],"name":"На сервере исправленный коммит, лишних нет"},
+  {"type":"same","a":"feature","b":"origin/feature","name":"Ветка синхронизирована"},
+  {"type":"command","matches":"push.*(--force(?!-with-lease)|\\s-f\\b)","not":true,"name":"Не использован опасный --force"}
+]

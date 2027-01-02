@@ -1,0 +1,59 @@
+{
+  "title": "Сравните два коммита",
+  "summary": "Что изменилось между двумя точками истории.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "between",
+      "type": "theory",
+      "title": "git diff старый новый",
+      "file": "between.md"
+    },
+    {
+      "key": "direction",
+      "type": "quiz",
+      "title": "Порядок аргументов",
+      "question": "В старом коммите `A` в файле 10 строк, в новом `B` к ним добавили ещё 5. Что покажет `git diff B A`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего: порядок задом наперёд недопустим",
+          "correct": false,
+          "explanation": "Порядок может быть любым, меняется только смысл."
+        },
+        {
+          "text": "15 строк с плюсом",
+          "correct": false,
+          "explanation": "Совпадающие строки изменениями не считаются."
+        },
+        {
+          "text": "5 строк с минусом",
+          "correct": true,
+          "explanation": "Сравнение идёт от `B` к `A`: чтобы вернуться к `A`, строки надо убрать."
+        },
+        {
+          "text": "5 строк с плюсом",
+          "correct": false,
+          "explanation": "Так было бы при `git diff A B`."
+        }
+      ]
+    },
+    {
+      "key": "changed-files",
+      "type": "code",
+      "title": "Что изменилось за релиз",
+      "file": "changed-files.md",
+      "starter": "changed-files.start.sh",
+      "solution": "changed-files.solution.sh",
+      "hints": [
+        "Имена без содержимого выводит `--name-only`.",
+        "Вывод любой команды можно направить в файл через `>`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "changed-files.setup.sh",
+        "verify": "changed-files.verify.json"
+      }
+    }
+  ]
+}

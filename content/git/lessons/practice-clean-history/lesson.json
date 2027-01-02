@@ -1,0 +1,54 @@
+{
+  "title": "Практика: ветка перед проверкой",
+  "summary": "Сжать, перенести, отправить.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "polish-branch",
+      "type": "code",
+      "title": "Подготовьте ветку",
+      "file": "polish-branch.md",
+      "starter": "polish-branch.start.sh",
+      "solution": "polish-branch.solution.sh",
+      "hints": [
+        "Начните с `git fetch`.",
+        "В плане `git rebase -i HEAD~3` отметьте второй коммит как `fixup`.",
+        "Затем `git rebase origin/main` и `git push --force-with-lease`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "polish-branch.setup.sh",
+        "verify": "polish-branch.verify.json"
+      }
+    },
+    {
+      "key": "public-branch",
+      "type": "quiz",
+      "title": "Можно ли здесь",
+      "question": "В ветке `release` работают четыре человека. Вы хотите сжать в ней последние десять коммитов. Что правильно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Удалить ветку и создать с тем же именем",
+          "correct": false,
+          "explanation": "Это то же переписывание."
+        },
+        {
+          "text": "Не переписывать общую ветку",
+          "correct": true,
+          "explanation": "Черновики сжимают до того, как работа попала в общую ветку."
+        },
+        {
+          "text": "Сделать rebase и отправить с `--force-with-lease`",
+          "correct": false,
+          "explanation": "Проверка пройдёт, но история у коллег разойдётся с сервером."
+        },
+        {
+          "text": "Сделать rebase ночью",
+          "correct": false,
+          "explanation": "Копии у коллег никуда не денутся."
+        }
+      ]
+    }
+  ]
+}

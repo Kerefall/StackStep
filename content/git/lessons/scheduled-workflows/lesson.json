@@ -1,0 +1,77 @@
+{
+  "title": "Запускайте по расписанию",
+  "summary": "schedule, cron и его особенности.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "cron",
+      "type": "theory",
+      "title": "Пять полей",
+      "file": "cron.md"
+    },
+    {
+      "key": "quirks",
+      "type": "theory",
+      "title": "Что удивляет",
+      "file": "quirks.md"
+    },
+    {
+      "key": "read-cron",
+      "type": "quiz",
+      "title": "Прочитайте расписание",
+      "question": "Когда сработает `45 2 * * 0`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Каждые 45 минут во втором часу",
+          "correct": false,
+          "explanation": "Для интервала нужна запись `*/45`."
+        },
+        {
+          "text": "По воскресеньям в 2:45 UTC",
+          "correct": true,
+          "explanation": "45 — минута, 2 — час, 0 — воскресенье."
+        },
+        {
+          "text": "Каждый день в 2:45",
+          "correct": false,
+          "explanation": "Последнее поле ограничивает день недели."
+        },
+        {
+          "text": "В 45-й день года",
+          "correct": false,
+          "explanation": "Такого поля нет."
+        }
+      ]
+    },
+    {
+      "key": "no-schedule",
+      "type": "quiz",
+      "title": "Расписание не работает",
+      "question": "Вы добавили `schedule` в ветке `nightly`, прошло два дня, запусков нет. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Cron работает только в приватных репозиториях",
+          "correct": false,
+          "explanation": "В публичных тоже."
+        },
+        {
+          "text": "В ветке должен быть открыт PR",
+          "correct": false,
+          "explanation": "Расписание от PR не зависит."
+        },
+        {
+          "text": "Файл не в основной ветке",
+          "correct": true,
+          "explanation": "После слияния расписание заработает."
+        },
+        {
+          "text": "Нужно включить Discussions",
+          "correct": false,
+          "explanation": "Это другая возможность."
+        }
+      ]
+    }
+  ]
+}

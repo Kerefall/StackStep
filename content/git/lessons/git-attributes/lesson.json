@@ -1,0 +1,65 @@
+{
+  "title": "Настройте обращение с файлами",
+  "summary": ".gitattributes: концы строк, diff и слияние.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "eol",
+      "type": "theory",
+      "title": "Одинаковые концы строк",
+      "file": "eol.md"
+    },
+    {
+      "key": "more",
+      "type": "theory",
+      "title": "Другие применения",
+      "file": "more.md"
+    },
+    {
+      "key": "whole-file",
+      "type": "quiz",
+      "title": "Изменён весь файл",
+      "question": "Коллега с Windows поправил одну строку, а в PR изменены все 300. Вероятная причина?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Редактор сменил концы строк",
+          "correct": true,
+          "explanation": "Поможет `* text=auto` в `.gitattributes`."
+        },
+        {
+          "text": "Слишком старая версия GitHub",
+          "correct": false,
+          "explanation": "У сайта одна версия для всех."
+        },
+        {
+          "text": "Повреждён репозиторий",
+          "correct": false,
+          "explanation": "Данные в порядке."
+        },
+        {
+          "text": "Коллега не сделал `git pull`",
+          "correct": false,
+          "explanation": "Это дало бы конфликт или отставание, а не 300 строк."
+        }
+      ]
+    },
+    {
+      "key": "write-attributes",
+      "type": "code",
+      "title": "Правила для команды",
+      "file": "write-attributes.md",
+      "starter": "write-attributes.start.sh",
+      "solution": "write-attributes.solution.sh",
+      "hints": [
+        "Три строки: общее правило первым, частные ниже.",
+        "`*.sh text eol=lf`, `*.png binary`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "write-attributes.setup.sh",
+        "verify": "write-attributes.verify.json"
+      }
+    }
+  ]
+}

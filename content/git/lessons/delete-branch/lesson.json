@@ -1,0 +1,59 @@
+{
+  "title": "Удалите ненужную ветку",
+  "summary": "Безопасное -d, опасное -D и восстановление.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "delete",
+      "type": "theory",
+      "title": "Ветка отработала",
+      "file": "delete.md"
+    },
+    {
+      "key": "d-vs-d",
+      "type": "quiz",
+      "title": "Отказ при удалении",
+      "question": "`git branch -d search` отвечает `not fully merged`. Что это значит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В ветке есть конфликт",
+          "correct": false,
+          "explanation": "Конфликты появляются при слиянии, не при удалении."
+        },
+        {
+          "text": "Нужны права администратора",
+          "correct": false,
+          "explanation": "Локальные ветки прав не требуют."
+        },
+        {
+          "text": "В ветке есть невлитые коммиты",
+          "correct": true,
+          "explanation": "Проверьте их: `git log main..search`."
+        },
+        {
+          "text": "Ветка повреждена",
+          "correct": false,
+          "explanation": "С веткой всё в порядке."
+        }
+      ]
+    },
+    {
+      "key": "clean-branches",
+      "type": "code",
+      "title": "Уборка",
+      "file": "clean-branches.md",
+      "starter": "clean-branches.start.sh",
+      "solution": "clean-branches.solution.sh",
+      "hints": [
+        "Ветку, на которой вы стоите, удалить нельзя. Перейдите на `main`.",
+        "Для невлитой ветки понадобится `-D`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "clean-branches.setup.sh",
+        "verify": "clean-branches.verify.json"
+      }
+    }
+  ]
+}

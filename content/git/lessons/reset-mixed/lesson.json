@@ -1,0 +1,59 @@
+{
+  "title": "Разделите коммит на части",
+  "summary": "git reset --mixed освобождает индекс.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "mixed",
+      "type": "theory",
+      "title": "Режим по умолчанию",
+      "file": "mixed.md"
+    },
+    {
+      "key": "soft-or-mixed",
+      "type": "quiz",
+      "title": "Чем отличаются режимы",
+      "question": "Вы хотите снять последний коммит и разложить его файлы по двум новым. Почему `--mixed` удобнее, чем `--soft`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "После `--mixed` индекс очищен",
+          "correct": true,
+          "explanation": "После `--soft` всё уже в индексе, лишнее пришлось бы убирать."
+        },
+        {
+          "text": "`--mixed` сам создаст два коммита",
+          "correct": false,
+          "explanation": "Коммиты вы делаете сами."
+        },
+        {
+          "text": "`--soft` удалит файлы",
+          "correct": false,
+          "explanation": "Ни один из этих режимов рабочую папку не трогает."
+        },
+        {
+          "text": "Разницы нет",
+          "correct": false,
+          "explanation": "Состояние индекса разное."
+        }
+      ]
+    },
+    {
+      "key": "split-commit",
+      "type": "code",
+      "title": "Один коммит на два",
+      "file": "split-commit.md",
+      "starter": "split-commit.start.sh",
+      "solution": "split-commit.solution.sh",
+      "hints": [
+        "`git reset HEAD~1` снимет коммит, но оставит файлы.",
+        "Дальше обычный цикл: add и commit для каждого файла."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "split-commit.setup.sh",
+        "verify": "split-commit.verify.json"
+      }
+    }
+  ]
+}

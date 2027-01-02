@@ -1,0 +1,5 @@
+[
+  {"type":"commit","ref":"blog","message":"Добавить блог","name":"Коммит есть в ветке blog"},
+  {"type":"same","a":"blog","b":"main","name":"blog начинается с последнего коммита main"},
+  {"type":"head","branch":"blog","name":"Вы на ветке blog"}
+]

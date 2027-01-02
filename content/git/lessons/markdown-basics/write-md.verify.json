@@ -1,0 +1,6 @@
+[
+  {"type":"file","path":"notes.md","in":"HEAD","matches":"^## Планы\\s*$","name":"Есть заголовок «Планы»"},
+  {"type":"file","path":"notes.md","in":"HEAD","matches":"^- .+\\n(.*\\n)*?- .+","name":"В списке не меньше двух пунктов"},
+  {"type":"file","path":"notes.md","in":"HEAD","matches":"\\[Git\\]\\(https://git-scm\\.com/?\\)","name":"Есть ссылка на Git"},
+  {"type":"commit","message":"Добавить заметки","name":"Файл сохранён коммитом"}
+]

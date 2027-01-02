@@ -1,0 +1,5 @@
+[
+  {"type":"log","ref":"main","subjects":["Добавить поиск","Начало"],"name":"В main добавлен один коммит"},
+  {"type":"file","path":"search.js","in":"main","content":"поиск","name":"Работа ветки внесена целиком"},
+  {"type":"commit","ref":"main","parents":1,"name":"Это обычный коммит, не слияние"}
+]

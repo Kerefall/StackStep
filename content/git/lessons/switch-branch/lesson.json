@@ -1,0 +1,71 @@
+{
+  "title": "Переключайтесь между ветками",
+  "summary": "Что происходит с файлами, и при чём здесь checkout.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "switch",
+      "type": "theory",
+      "title": "Файлы меняются на глазах",
+      "file": "switch.md"
+    },
+    {
+      "key": "dirty",
+      "type": "theory",
+      "title": "Если есть несохранённые правки",
+      "file": "dirty.md"
+    },
+    {
+      "key": "checkout",
+      "type": "theory",
+      "title": "Старая команда checkout",
+      "file": "checkout.md"
+    },
+    {
+      "key": "checkout-b",
+      "type": "quiz",
+      "title": "Переведите на новый язык",
+      "question": "В инструкции написано `git checkout -b fix-login`. Что это делает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Удаляет ветку `fix-login`",
+          "correct": false,
+          "explanation": "Удаляет `git branch -d`."
+        },
+        {
+          "text": "Переходит в уже существующую ветку `fix-login`",
+          "correct": false,
+          "explanation": "`-b` создаёт новую; для существующей он не нужен."
+        },
+        {
+          "text": "Создаёт ветку `fix-login` и переходит в неё",
+          "correct": true,
+          "explanation": "То же самое, что `git switch -c fix-login`."
+        },
+        {
+          "text": "Восстанавливает файл `fix-login`",
+          "correct": false,
+          "explanation": "Для файла был бы другой вид команды, с `--`."
+        }
+      ]
+    },
+    {
+      "key": "urgent-fix",
+      "type": "code",
+      "title": "Срочная правка",
+      "file": "urgent-fix.md",
+      "starter": "urgent-fix.start.sh",
+      "solution": "urgent-fix.solution.sh",
+      "hints": [
+        "Сначала `git switch main`, потом правка и коммит.",
+        "Вернуться поможет `git switch redesign` или `git switch -`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "urgent-fix.setup.sh",
+        "verify": "urgent-fix.verify.json"
+      }
+    }
+  ]
+}

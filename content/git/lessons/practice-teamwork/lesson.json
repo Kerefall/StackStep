@@ -1,0 +1,53 @@
+{
+  "title": "Практика: от задачи до слияния",
+  "summary": "Ветка, конфликт с main и отправка на проверку.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "pr-conflict",
+      "type": "code",
+      "title": "PR с конфликтом",
+      "file": "pr-conflict.md",
+      "starter": "pr-conflict.start.sh",
+      "solution": "pr-conflict.solution.sh",
+      "hints": [
+        "`git fetch`, затем `git merge origin/main` в своей ветке.",
+        "Исправьте файл, `git add`, `git commit`, `git push`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "pr-conflict.setup.sh",
+        "verify": "pr-conflict.verify.json"
+      }
+    },
+    {
+      "key": "who-merges",
+      "type": "quiz",
+      "title": "Перед слиянием",
+      "question": "Проверки прошли, коллега одобрил PR, но час назад вы отправили ещё один коммит с новой логикой. Что разумно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Попросить посмотреть новый коммит",
+          "correct": true,
+          "explanation": "Одобрение относилось к прежнему состоянию."
+        },
+        {
+          "text": "Слить сразу: одобрение уже есть",
+          "correct": false,
+          "explanation": "Новую логику никто не смотрел."
+        },
+        {
+          "text": "Отменить новый коммит принудительной отправкой",
+          "correct": false,
+          "explanation": "Это сотрёт нужную работу."
+        },
+        {
+          "text": "Закрыть PR",
+          "correct": false,
+          "explanation": "Достаточно повторной проверки."
+        }
+      ]
+    }
+  ]
+}

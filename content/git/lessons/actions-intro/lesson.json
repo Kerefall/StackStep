@@ -1,0 +1,77 @@
+{
+  "title": "Поручите рутину роботу",
+  "summary": "Что такое GitHub Actions и для чего его используют.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "idea",
+      "type": "theory",
+      "title": "Событие запускает команды",
+      "file": "idea.md"
+    },
+    {
+      "key": "terms",
+      "type": "theory",
+      "title": "Четыре слова",
+      "file": "terms.md"
+    },
+    {
+      "key": "shared-files",
+      "type": "quiz",
+      "title": "Куда делись файлы",
+      "question": "Задание `build` создало папку `dist`, задание `deploy` её не видит. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "У каждого задания своя чистая машина",
+          "correct": true,
+          "explanation": "Файлы передают через артефакты."
+        },
+        {
+          "text": "Задания не могут создавать файлы",
+          "correct": false,
+          "explanation": "Могут, в пределах своей машины."
+        },
+        {
+          "text": "Папка попала в `.gitignore`",
+          "correct": false,
+          "explanation": "На файлы внутри машины это не влияет."
+        },
+        {
+          "text": "Нужно подождать минуту",
+          "correct": false,
+          "explanation": "Файлы сами между машинами не переходят."
+        }
+      ]
+    },
+    {
+      "key": "use-case",
+      "type": "quiz",
+      "title": "Подходящая работа",
+      "question": "Что стоит поручить GitHub Actions?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Постоянную работу веб-сервера",
+          "correct": false,
+          "explanation": "Задания ограничены по времени, для сервера нужен хостинг."
+        },
+        {
+          "text": "Хранение базы данных сайта",
+          "correct": false,
+          "explanation": "Машина удаляется после задания."
+        },
+        {
+          "text": "Решение, нужна ли проекту новая функция",
+          "correct": false,
+          "explanation": "Это обсуждение людей."
+        },
+        {
+          "text": "Прогон тестов для каждого pull request",
+          "correct": true,
+          "explanation": "Повторяется, выполняется одинаково, результат нужен всем."
+        }
+      ]
+    }
+  ]
+}

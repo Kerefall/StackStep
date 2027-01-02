@@ -1,0 +1,77 @@
+{
+  "title": "Вход через GitHub",
+  "summary": "OAuth Apps: как приложение действует от имени человека.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "oauth",
+      "type": "theory",
+      "title": "«Войти через GitHub»",
+      "file": "oauth.md"
+    },
+    {
+      "key": "scopes",
+      "type": "theory",
+      "title": "Права и безопасность",
+      "file": "scopes.md"
+    },
+    {
+      "key": "least-scope",
+      "type": "quiz",
+      "title": "Какие права просить",
+      "question": "Сайту нужно лишь узнать, кто вошёл. Какой запрос уместен?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`admin:org`",
+          "correct": false,
+          "explanation": "Управление организациями ко входу не относится."
+        },
+        {
+          "text": "`repo` на всякий случай",
+          "correct": false,
+          "explanation": "Это доступ ко всему приватному коду."
+        },
+        {
+          "text": "Без scopes или `user:email`",
+          "correct": true,
+          "explanation": "Имя пользователя доступно и так, почта — по отдельному праву."
+        },
+        {
+          "text": "`delete_repo`",
+          "correct": false,
+          "explanation": "Для входа удалять репозитории не нужно."
+        }
+      ]
+    },
+    {
+      "key": "client-secret",
+      "type": "quiz",
+      "title": "Где хранить секрет",
+      "question": "Приложение — одностраничный сайт. Куда поместить client secret?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В адрес страницы",
+          "correct": false,
+          "explanation": "Адреса попадают в журналы и историю."
+        },
+        {
+          "text": "В код JavaScript",
+          "correct": false,
+          "explanation": "Его увидит любой посетитель."
+        },
+        {
+          "text": "На свой сервер",
+          "correct": true,
+          "explanation": "Секрет не покидает сервера."
+        },
+        {
+          "text": "В публичный репозиторий",
+          "correct": false,
+          "explanation": "Это мгновенная утечка."
+        }
+      ]
+    }
+  ]
+}

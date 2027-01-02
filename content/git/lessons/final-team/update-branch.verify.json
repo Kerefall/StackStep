@@ -1,0 +1,7 @@
+[
+  {"type":"operation","is":"none","name":"Перенос завершён"},
+  {"type":"log","ref":"delivery","subjects":["Добавить доставку","Сменить телефон","Создать сайт"],"name":"Один коммит ветки поверх свежей main"},
+  {"type":"file","path":"info.txt","in":"delivery","content":"телефон 33-33\nдоставка до 3 км","name":"В info.txt обе правки"},
+  {"type":"same","a":"delivery","b":"origin/delivery","name":"Ветка на сервере обновлена"},
+  {"type":"commit","repo":"/remotes/github.com/team/bakery.git","ref":"main","message":"Сменить телефон","name":"Серверная main не тронута"}
+]

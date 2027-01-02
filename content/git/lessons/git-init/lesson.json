@@ -1,0 +1,65 @@
+{
+  "title": "Создайте первый репозиторий",
+  "summary": "Чем репозиторий отличается от обычной папки и что делает git init.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "repository",
+      "type": "theory",
+      "title": "Папка с памятью",
+      "file": "repository.md"
+    },
+    {
+      "key": "where",
+      "type": "theory",
+      "title": "Одна команда — один проект",
+      "file": "where.md"
+    },
+    {
+      "key": "delete-dot-git",
+      "type": "quiz",
+      "title": "Если удалить .git",
+      "question": "В проекте двадцать коммитов. Кто-то удалил папку `.git`. Что осталось?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Все файлы и вся история",
+          "correct": false,
+          "explanation": "История хранилась именно в `.git`."
+        },
+        {
+          "text": "Ничего, файлы тоже удалены",
+          "correct": false,
+          "explanation": "Рабочие файлы лежат рядом с `.git`, а не в ней."
+        },
+        {
+          "text": "Текущие файлы без истории",
+          "correct": true,
+          "explanation": "Папка проекта на месте, но репозиторием она быть перестала."
+        },
+        {
+          "text": "Файлы из первого коммита",
+          "correct": false,
+          "explanation": "Рабочие файлы остаются такими, какими были в момент удаления."
+        }
+      ]
+    },
+    {
+      "key": "init-project",
+      "type": "code",
+      "title": "Репозиторий для блога",
+      "file": "init-project.md",
+      "starter": "init-project.start.sh",
+      "solution": "init-project.solution.sh",
+      "hints": [
+        "Создайте папку и перейдите в неё до `git init`.",
+        "Можно и одной командой: `git init blog` создаст папку сама."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "init-project.setup.sh",
+        "verify": "init-project.verify.json"
+      }
+    }
+  ]
+}

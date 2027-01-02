@@ -1,0 +1,71 @@
+{
+  "title": "Практика: задача от начала до конца",
+  "summary": "Ветка, коммиты, слияние, уборка.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "full-cycle",
+      "type": "code",
+      "title": "Полный цикл",
+      "file": "full-cycle.md",
+      "starter": "full-cycle.start.sh",
+      "solution": "full-cycle.solution.sh",
+      "hints": [
+        "В `main` ничего нового нет, поэтому обычное слияние будет перемоткой.",
+        "Merge-коммит создаст параметр `--no-ff`.",
+        "Удалить ветку можно после перехода на `main`: `git branch -d reviews`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "full-cycle.setup.sh",
+        "verify": "full-cycle.verify.json"
+      }
+    },
+    {
+      "key": "wrong-branch",
+      "type": "code",
+      "title": "Коммит не в той ветке",
+      "file": "wrong-branch.md",
+      "starter": "wrong-branch.start.sh",
+      "solution": "wrong-branch.solution.sh",
+      "hints": [
+        "Новая ветка начинается с текущего коммита.",
+        "Хватит одной команды."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "wrong-branch.setup.sh",
+        "verify": "wrong-branch.verify.json"
+      }
+    },
+    {
+      "key": "order",
+      "type": "quiz",
+      "title": "Порядок действий",
+      "question": "Какой порядок правильный для новой задачи?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Слияние, затем создание ветки",
+          "correct": false,
+          "explanation": "Сливать пока нечего."
+        },
+        {
+          "text": "Ветка, слияние, затем коммиты",
+          "correct": false,
+          "explanation": "Коммиты нужны до слияния, иначе переносить нечего."
+        },
+        {
+          "text": "Ветка от свежей `main`, коммиты, слияние, удаление ветки",
+          "correct": true,
+          "explanation": "Основная ветка всё время остаётся рабочей."
+        },
+        {
+          "text": "Коммит в `main`, потом ветка, потом слияние",
+          "correct": false,
+          "explanation": "Незаконченная работа попадёт в основную ветку."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+[
+  {"type":"config","key":"user.name","value":"Мария Орлова","scope":"global","name":"Имя автора задано глобально"},
+  {"type":"config","key":"user.email","value":"maria@example.com","scope":"global","name":"Почта задана глобально"}
+]

@@ -1,0 +1,71 @@
+{
+  "title": "Поддержите открытый проект",
+  "summary": "GitHub Sponsors и FUNDING.yml.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "sponsors",
+      "type": "theory",
+      "title": "Деньги для тех, кто пишет",
+      "file": "sponsors.md"
+    },
+    {
+      "key": "funding-file",
+      "type": "quiz",
+      "title": "Кнопка Sponsor",
+      "question": "Как добавить кнопку поддержки в репозиторий?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Создать `.github/FUNDING.yml`",
+          "correct": true,
+          "explanation": "GitHub прочитает его и покажет кнопку."
+        },
+        {
+          "text": "Написать адрес в сообщении коммита",
+          "correct": false,
+          "explanation": "Кнопка из него не появится."
+        },
+        {
+          "text": "Сделать репозиторий приватным",
+          "correct": false,
+          "explanation": "Поддержка рассчитана на открытые проекты."
+        },
+        {
+          "text": "Поставить метку `sponsor` на issue",
+          "correct": false,
+          "explanation": "Метки на страницу проекта не влияют."
+        }
+      ]
+    },
+    {
+      "key": "sponsor-rights",
+      "type": "quiz",
+      "title": "Права спонсора",
+      "question": "Компания спонсирует проект. Получает ли она право решать, что в него войдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет, и автор обязан вернуть деньги, если отказал",
+          "correct": false,
+          "explanation": "Поддержка не покупает конкретную работу."
+        },
+        {
+          "text": "Да, пропорционально сумме",
+          "correct": false,
+          "explanation": "Такого механизма нет."
+        },
+        {
+          "text": "Да, ей дают роль Admin",
+          "correct": false,
+          "explanation": "Доступ от поддержки не зависит."
+        },
+        {
+          "text": "Нет, если автор сам не пообещал что-то в описании уровня",
+          "correct": true,
+          "explanation": "Решения остаются за авторами проекта."
+        }
+      ]
+    }
+  ]
+}

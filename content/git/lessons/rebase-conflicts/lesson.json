@@ -1,0 +1,65 @@
+{
+  "title": "Разрешите конфликт при rebase",
+  "summary": "Продолжить, пропустить или вернуться.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "stop",
+      "type": "theory",
+      "title": "Остановка на коммите",
+      "file": "stop.md"
+    },
+    {
+      "key": "exits",
+      "type": "theory",
+      "title": "Три выхода",
+      "file": "exits.md"
+    },
+    {
+      "key": "after-fix",
+      "type": "quiz",
+      "title": "Следующий шаг",
+      "question": "Во время rebase вы исправили файл и выполнили `git add`. Что дальше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git rebase --continue`",
+          "correct": true,
+          "explanation": "Git создаст коммит и перейдёт к следующему."
+        },
+        {
+          "text": "`git merge --continue`",
+          "correct": false,
+          "explanation": "Это продолжение слияния, а не переноса."
+        },
+        {
+          "text": "`git commit --amend`",
+          "correct": false,
+          "explanation": "Он изменит не тот коммит: текущий ещё не создан."
+        },
+        {
+          "text": "`git push`",
+          "correct": false,
+          "explanation": "Перенос ещё не закончен."
+        }
+      ]
+    },
+    {
+      "key": "finish-rebase",
+      "type": "code",
+      "title": "Доведите перенос до конца",
+      "file": "finish-rebase.md",
+      "starter": "finish-rebase.start.sh",
+      "solution": "finish-rebase.solution.sh",
+      "hints": [
+        "После остановки исправьте `menu.txt` и выполните `git add menu.txt`.",
+        "Затем `git rebase --continue`, а не `git commit`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "finish-rebase.setup.sh",
+        "verify": "finish-rebase.verify.json"
+      }
+    }
+  ]
+}

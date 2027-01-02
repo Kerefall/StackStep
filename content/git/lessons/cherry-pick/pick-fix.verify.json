@@ -1,0 +1,6 @@
+[
+  {"type":"commit","ref":"main","message":"Закрыть уязвимость","files":["auth.conf"],"name":"Исправление есть в main"},
+  {"type":"file","path":"auth.conf","in":"main","content":"check=on","name":"Проверка включена"},
+  {"type":"file","path":"style.css","in":"main","content":"старый","name":"Редизайн в main не попал"},
+  {"type":"commits","ref":"main","count":2,"name":"Добавлен один коммит"}
+]

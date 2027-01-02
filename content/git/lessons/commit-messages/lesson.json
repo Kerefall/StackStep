@@ -1,0 +1,65 @@
+{
+  "title": "Пишите понятные сообщения коммитов",
+  "summary": "Заголовок, тело и договорённости о стиле.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "format",
+      "type": "theory",
+      "title": "Заголовок и причина",
+      "file": "format.md"
+    },
+    {
+      "key": "conventional",
+      "type": "theory",
+      "title": "Conventional Commits",
+      "file": "conventional.md"
+    },
+    {
+      "key": "best-message",
+      "type": "quiz",
+      "title": "Лучший заголовок",
+      "question": "Какой заголовок полезнее всего?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`Исправить выход из учётной записи в Safari`",
+          "correct": true,
+          "explanation": "Видны действие, место и условие."
+        },
+        {
+          "text": "`Правки по замечаниям, обновил стили, починил вход и ещё немного.`",
+          "correct": false,
+          "explanation": "Здесь несколько изменений в одном коммите."
+        },
+        {
+          "text": "`Изменил app.js`",
+          "correct": false,
+          "explanation": "Имя файла и так видно в коммите."
+        },
+        {
+          "text": "`fix`",
+          "correct": false,
+          "explanation": "Непонятно, что исправлено."
+        }
+      ]
+    },
+    {
+      "key": "with-body",
+      "type": "code",
+      "title": "Коммит с объяснением",
+      "file": "with-body.md",
+      "starter": "with-body.start.sh",
+      "solution": "with-body.solution.sh",
+      "hints": [
+        "Второй параметр `-m` добавляет абзац тела.",
+        "`git commit -m \"Заголовок\" -m \"Тело\"`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "with-body.setup.sh",
+        "verify": "with-body.verify.json"
+      }
+    }
+  ]
+}

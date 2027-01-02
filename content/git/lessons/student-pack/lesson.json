@@ -1,0 +1,71 @@
+{
+  "title": "Получите инструменты как студент",
+  "summary": "GitHub Education и Student Developer Pack.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "education",
+      "type": "theory",
+      "title": "Программа для учёбы",
+      "file": "education.md"
+    },
+    {
+      "key": "eligibility",
+      "type": "quiz",
+      "title": "Кто может подать",
+      "question": "Кому подойдёт Student Developer Pack?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ребёнку 11 лет",
+          "correct": false,
+          "explanation": "Минимальный возраст — 13."
+        },
+        {
+          "text": "Компании для стажёров",
+          "correct": false,
+          "explanation": "Набор выдаётся студентам лично."
+        },
+        {
+          "text": "Студентке колледжа 17 лет со справкой об учёбе",
+          "correct": true,
+          "explanation": "Возраст и подтверждение подходят."
+        },
+        {
+          "text": "Любому, кто проходит бесплатный курс в интернете",
+          "correct": false,
+          "explanation": "Нужно учебное заведение с дипломом или аттестатом."
+        }
+      ]
+    },
+    {
+      "key": "pack-list",
+      "type": "quiz",
+      "title": "Список предложений",
+      "question": "В статье двухлетней давности обещан сервис из набора. Как проверить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Спросить в issue проекта `git/git`",
+          "correct": false,
+          "explanation": "Git к этой программе не относится."
+        },
+        {
+          "text": "Посмотреть список на `education.github.com`",
+          "correct": true,
+          "explanation": "Там актуальный состав."
+        },
+        {
+          "text": "Поверить: набор не меняется",
+          "correct": false,
+          "explanation": "Партнёры приходят и уходят."
+        },
+        {
+          "text": "Выполнить `git config --list`",
+          "correct": false,
+          "explanation": "Настройки Git предложений не содержат."
+        }
+      ]
+    }
+  ]
+}

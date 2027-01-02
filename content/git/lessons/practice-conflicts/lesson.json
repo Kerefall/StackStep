@@ -1,0 +1,54 @@
+{
+  "title": "Практика: два конфликта сразу",
+  "summary": "Слияние, где спорят несколько файлов.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "two-files",
+      "type": "code",
+      "title": "Соберите общий результат",
+      "file": "two-files.md",
+      "starter": "two-files.start.sh",
+      "solution": "two-files.solution.sh",
+      "hints": [
+        "После `git merge team` спорные файлы перечислит `git status`.",
+        "Для `price.txt` хватит `git restore --ours price.txt`.",
+        "`staff.txt` исправьте вручную: уберите маркеры, оставьте три имени."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "two-files.setup.sh",
+        "verify": "two-files.verify.json"
+      }
+    },
+    {
+      "key": "finish",
+      "type": "quiz",
+      "title": "Забытый шаг",
+      "question": "Вы убрали маркеры из файла, сохранили его, но `git commit` отвечает, что есть неслитые пути. Чего не хватает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git add` для исправленного файла",
+          "correct": true,
+          "explanation": "Так вы сообщаете Git, что конфликт решён."
+        },
+        {
+          "text": "`git push`",
+          "correct": false,
+          "explanation": "Отправка к завершению слияния не относится."
+        },
+        {
+          "text": "Нового слияния той же ветки",
+          "correct": false,
+          "explanation": "Текущее ещё не закончено."
+        },
+        {
+          "text": "`git merge --abort`",
+          "correct": false,
+          "explanation": "Это выбросит вашу работу."
+        }
+      ]
+    }
+  ]
+}

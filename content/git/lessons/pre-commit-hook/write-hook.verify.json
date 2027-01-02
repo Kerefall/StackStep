@@ -1,0 +1,6 @@
+[
+  {"type":"hook","hook":"pre-commit","name":"Хук есть и может выполняться"},
+  {"type":"file","path":".git/hooks/pre-commit","contains":["TODO","exit 1"],"name":"Хук ищет TODO и умеет отменять коммит"},
+  {"type":"file","path":".git/hooks/pre-commit","matches":"--cached|--staged|git grep","name":"Проверяется индекс"},
+  {"type":"commit","message":"Добавить приложение","files":["app.js"],"name":"Чистый коммит создан"}
+]

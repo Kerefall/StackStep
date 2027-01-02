@@ -1,0 +1,66 @@
+{
+  "title": "Проверьте коммит до его создания",
+  "summary": "git diff --staged показывает, что лежит в индексе.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "staged",
+      "type": "theory",
+      "title": "Последний взгляд",
+      "file": "staged.md"
+    },
+    {
+      "key": "part",
+      "type": "theory",
+      "title": "Часть файла",
+      "file": "part.md"
+    },
+    {
+      "key": "which-diff",
+      "type": "quiz",
+      "title": "Какая команда нужна",
+      "question": "Вы добавили в индекс часть правок и хотите увидеть только то, что войдёт в коммит. Что выполнить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git diff --staged`",
+          "correct": true,
+          "explanation": "Сравнивает индекс с последним коммитом."
+        },
+        {
+          "text": "`git diff HEAD`",
+          "correct": false,
+          "explanation": "Покажет все правки вместе, добавленные и нет."
+        },
+        {
+          "text": "`git diff`",
+          "correct": false,
+          "explanation": "Покажет, наоборот, ещё не добавленное."
+        },
+        {
+          "text": "`git status`",
+          "correct": false,
+          "explanation": "Назовёт файлы, но не строки."
+        }
+      ]
+    },
+    {
+      "key": "staged-only",
+      "type": "code",
+      "title": "Уберите отладку до коммита",
+      "file": "staged-only.md",
+      "starter": "staged-only.start.sh",
+      "solution": "staged-only.solution.sh",
+      "hints": [
+        "Исправьте файл: `nano app.js` откроет редактор.",
+        "После правки индекс хранит старое содержимое. Нужен ещё один `git add app.js`.",
+        "Проверьте `git diff --staged` и только потом делайте коммит."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "staged-only.setup.sh",
+        "verify": "staged-only.verify.json"
+      }
+    }
+  ]
+}

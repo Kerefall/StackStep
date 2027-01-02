@@ -1,0 +1,77 @@
+{
+  "title": "Обсуждения и короткие заметки",
+  "summary": "Discussions для разговоров, Gist для фрагментов.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "discussions",
+      "type": "theory",
+      "title": "Разговор, а не задача",
+      "file": "discussions.md"
+    },
+    {
+      "key": "gists",
+      "type": "theory",
+      "title": "Один файл по ссылке",
+      "file": "gists.md"
+    },
+    {
+      "key": "where-talk",
+      "type": "quiz",
+      "title": "Куда написать",
+      "question": "Пользователь спрашивает: «Как лучше подключить вашу библиотеку к Vue?» Где место такому вопросу?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Projects",
+          "correct": false,
+          "explanation": "Это доска планирования."
+        },
+        {
+          "text": "Pull request",
+          "correct": false,
+          "explanation": "Он нужен, чтобы предложить изменение."
+        },
+        {
+          "text": "Issue: любой вопрос — это задача",
+          "correct": false,
+          "explanation": "Список задач зарастёт вопросами без результата."
+        },
+        {
+          "text": "Discussions, категория вопросов и ответов",
+          "correct": true,
+          "explanation": "Ответ можно отметить, и он поможет другим."
+        }
+      ]
+    },
+    {
+      "key": "secret-gist",
+      "type": "quiz",
+      "title": "Секретный gist",
+      "question": "Можно ли хранить в секретном gist ключ доступа к серверу?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, если удалить его через час",
+          "correct": false,
+          "explanation": "За час ссылку могли открыть и сохранить."
+        },
+        {
+          "text": "Нет: любой со ссылкой его прочитает",
+          "correct": true,
+          "explanation": "«Секретный» значит лишь «не показан в списках»."
+        },
+        {
+          "text": "Да, он виден только автору",
+          "correct": false,
+          "explanation": "Он открывается каждому, кто знает адрес."
+        },
+        {
+          "text": "Да, gist шифруется вашим паролем",
+          "correct": false,
+          "explanation": "Такого шифрования нет."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Ускорьте сборку кешем",
+  "summary": "Кеш зависимостей и его ключ.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "cache",
+      "type": "theory",
+      "title": "Не скачивать каждый раз",
+      "file": "cache.md"
+    },
+    {
+      "key": "key",
+      "type": "theory",
+      "title": "Ключ решает всё",
+      "file": "key.md"
+    },
+    {
+      "key": "stale-cache",
+      "type": "quiz",
+      "title": "Устаревший кеш",
+      "question": "Ключ кеша — просто `deps`. Вы обновили `requirements.txt`, но кеш остался прежним. Что не так?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`actions/cache` не работает с Python",
+          "correct": false,
+          "explanation": "Ему безразлично, что за файлы."
+        },
+        {
+          "text": "Нужен другой runner",
+          "correct": false,
+          "explanation": "От машины это не зависит."
+        },
+        {
+          "text": "Ключ не зависит от списка зависимостей",
+          "correct": true,
+          "explanation": "Добавьте `hashFiles('requirements.txt')`."
+        },
+        {
+          "text": "Кеш нужно очищать перед каждым запуском",
+          "correct": false,
+          "explanation": "Тогда от него нет пользы."
+        }
+      ]
+    },
+    {
+      "key": "cache-miss",
+      "type": "quiz",
+      "title": "Кеша нет",
+      "question": "Что должно случиться, если кеш удалён?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Процесс завершится ошибкой",
+          "correct": false,
+          "explanation": "Тогда сборка зависит от временного хранилища."
+        },
+        {
+          "text": "Сборка пройдёт дольше и создаст кеш заново",
+          "correct": true,
+          "explanation": "Кеш — ускорение, а не единственная копия."
+        },
+        {
+          "text": "Код придётся отправить заново",
+          "correct": false,
+          "explanation": "На код кеш не влияет."
+        },
+        {
+          "text": "GitHub восстановит его из Releases",
+          "correct": false,
+          "explanation": "Такой связи нет."
+        }
+      ]
+    }
+  ]
+}

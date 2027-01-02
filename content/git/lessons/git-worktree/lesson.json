@@ -1,0 +1,65 @@
+{
+  "title": "Держите открытыми две ветки сразу",
+  "summary": "git worktree вместо второго клона.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "worktree",
+      "type": "theory",
+      "title": "Вторая рабочая папка",
+      "file": "worktree.md"
+    },
+    {
+      "key": "limits",
+      "type": "theory",
+      "title": "Что учесть",
+      "file": "limits.md"
+    },
+    {
+      "key": "worktree-vs-clone",
+      "type": "quiz",
+      "title": "Чем лучше клона",
+      "question": "В чём преимущество `git worktree` перед вторым клоном?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Не нужен Git",
+          "correct": false,
+          "explanation": "Это команда Git."
+        },
+        {
+          "text": "Ветка может быть открыта в обеих папках",
+          "correct": false,
+          "explanation": "Как раз этого Git не позволяет."
+        },
+        {
+          "text": "Изменения файлов появляются в обеих папках",
+          "correct": false,
+          "explanation": "Рабочие файлы у папок свои."
+        },
+        {
+          "text": "Общая история без обмена через сервер",
+          "correct": true,
+          "explanation": "Коммиты и ветки видны сразу, и объекты не хранятся дважды."
+        }
+      ]
+    },
+    {
+      "key": "add-worktree",
+      "type": "code",
+      "title": "Папка для срочной правки",
+      "file": "add-worktree.md",
+      "starter": "add-worktree.start.sh",
+      "solution": "add-worktree.solution.sh",
+      "hints": [
+        "`git worktree add ПАПКА -b ВЕТКА ОТКУДА`",
+        "Перейдите в папку: `cd ../hotfix`, там обычные правка и коммит."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "add-worktree.setup.sh",
+        "verify": "add-worktree.verify.json"
+      }
+    }
+  ]
+}

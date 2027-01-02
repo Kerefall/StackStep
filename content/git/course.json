@@ -1,0 +1,267 @@
+{
+  "slug": "git",
+  "title": "Git и GitHub с нуля",
+  "description": "От первого коммита до командной работы: ветки, конфликты, отмена изменений, чистая история, pull request и автоматизация на GitHub. Команды вы вводите в терминале прямо в браузере. Опыт не нужен.",
+  "language": "git",
+  "level": "С нуля до уверенной командной работы",
+  "modules": [
+    {
+      "slug": "start",
+      "title": "Первые шаги",
+      "lessons": [
+        "what-is-vcs",
+        "git-vs-others",
+        "terminal-basics",
+        "install-git",
+        "git-config",
+        "config-levels",
+        "git-init"
+      ]
+    },
+    {
+      "slug": "commits",
+      "title": "Сохраняем изменения",
+      "lessons": [
+        "three-areas",
+        "git-status-add",
+        "first-commit",
+        "next-commits",
+        "unstaged-diff",
+        "staged-diff",
+        "gitignore",
+        "stop-tracking",
+        "practice-commits"
+      ]
+    },
+    {
+      "slug": "history",
+      "title": "Читаем историю",
+      "lessons": [
+        "git-log",
+        "git-log-filters",
+        "git-show",
+        "diff-commits",
+        "git-blame",
+        "git-objects",
+        "refs-and-head",
+        "practice-history"
+      ]
+    },
+    {
+      "slug": "branches",
+      "title": "Ветки",
+      "lessons": [
+        "what-is-branch",
+        "create-branch",
+        "switch-branch",
+        "rename-branch",
+        "fast-forward-merge",
+        "merge-commit",
+        "delete-branch",
+        "compare-branches",
+        "detached-head",
+        "practice-branches"
+      ]
+    },
+    {
+      "slug": "conflicts",
+      "title": "Конфликты слияния",
+      "lessons": [
+        "why-conflict",
+        "resolve-conflict",
+        "abort-merge",
+        "choose-side",
+        "fewer-conflicts",
+        "practice-conflicts"
+      ]
+    },
+    {
+      "slug": "undo",
+      "title": "Отмена и восстановление",
+      "lessons": [
+        "restore-file",
+        "unstage-file",
+        "git-clean",
+        "amend-commit",
+        "reset-soft",
+        "reset-mixed",
+        "reset-hard",
+        "git-revert",
+        "revert-merge",
+        "stash-basics",
+        "stash-manage",
+        "git-reflog",
+        "practice-undo"
+      ]
+    },
+    {
+      "slug": "github-start",
+      "title": "Знакомимся с GitHub",
+      "lessons": [
+        "github-account",
+        "github-interface",
+        "github-profile",
+        "create-repository",
+        "private-public"
+      ]
+    },
+    {
+      "slug": "remotes",
+      "title": "Удалённые репозитории",
+      "lessons": [
+        "git-remote",
+        "clone-repository",
+        "github-auth",
+        "first-push",
+        "git-fetch",
+        "git-pull",
+        "rejected-push",
+        "remote-branches",
+        "practice-remotes"
+      ]
+    },
+    {
+      "slug": "teamwork",
+      "title": "Совместная работа на GitHub",
+      "lessons": [
+        "github-issues",
+        "github-labels",
+        "mentions-replies",
+        "pull-request",
+        "good-pull-request",
+        "code-review",
+        "fork-vs-clone",
+        "pr-from-fork",
+        "branch-naming",
+        "practice-teamwork"
+      ]
+    },
+    {
+      "slug": "documentation",
+      "title": "Документация проекта",
+      "lessons": [
+        "markdown-basics",
+        "project-readme",
+        "contributing-guide",
+        "github-wiki",
+        "discussions-gists"
+      ]
+    },
+    {
+      "slug": "planning",
+      "title": "Команда и планирование",
+      "lessons": [
+        "repository-access",
+        "github-organizations",
+        "github-teams",
+        "protected-branches",
+        "project-planning",
+        "kanban-board",
+        "project-roadmap",
+        "project-automation"
+      ]
+    },
+    {
+      "slug": "clean-history",
+      "title": "Чистая история",
+      "lessons": [
+        "commit-messages",
+        "linear-history",
+        "rebase-basics",
+        "rebase-conflicts",
+        "interactive-rebase",
+        "squash-commits",
+        "cherry-pick",
+        "merge-methods",
+        "force-push",
+        "filter-history",
+        "leaked-secret",
+        "practice-clean-history"
+      ]
+    },
+    {
+      "slug": "tags-releases",
+      "title": "Версии и выпуски",
+      "lessons": [
+        "create-tag",
+        "push-tags",
+        "checkout-tag",
+        "github-releases",
+        "github-packages"
+      ]
+    },
+    {
+      "slug": "hooks",
+      "title": "Хуки: проверки при событиях",
+      "lessons": [
+        "hooks-intro",
+        "pre-commit-hook",
+        "commit-msg-hook",
+        "push-checkout-hooks",
+        "server-hooks"
+      ]
+    },
+    {
+      "slug": "tools",
+      "title": "Инструменты для сложных случаев",
+      "lessons": [
+        "submodules-intro",
+        "submodules-update",
+        "git-bisect",
+        "git-worktree",
+        "git-patch",
+        "git-attributes",
+        "git-lfs"
+      ]
+    },
+    {
+      "slug": "actions",
+      "title": "GitHub Actions: автоматизация",
+      "lessons": [
+        "actions-intro",
+        "workflow-yaml",
+        "workflow-triggers",
+        "scheduled-workflows",
+        "workflow-runners",
+        "workflow-contexts",
+        "workflow-expressions",
+        "actions-secrets",
+        "actions-cache",
+        "actions-artifacts",
+        "marketplace-actions",
+        "workflow-status"
+      ]
+    },
+    {
+      "slug": "platform",
+      "title": "Возможности GitHub",
+      "lessons": [
+        "gh-install",
+        "gh-repositories",
+        "gh-issues",
+        "github-pages",
+        "static-site-generators",
+        "pages-custom-domain",
+        "github-rest-api",
+        "github-graphql-api",
+        "github-webhooks",
+        "github-oauth-apps",
+        "github-apps",
+        "github-security",
+        "github-copilot",
+        "github-codespaces",
+        "github-sponsors",
+        "student-pack",
+        "education-programs"
+      ]
+    },
+    {
+      "slug": "final",
+      "title": "Итоговый проект",
+      "lessons": [
+        "final-solo",
+        "final-team"
+      ]
+    }
+  ]
+}

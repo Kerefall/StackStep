@@ -1,0 +1,77 @@
+{
+  "title": "Добавьте условия",
+  "summary": "Выражения, if и порядок заданий.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "expressions",
+      "type": "theory",
+      "title": "Вычисления в ${{ }}",
+      "file": "expressions.md"
+    },
+    {
+      "key": "order",
+      "type": "theory",
+      "title": "Порядок заданий",
+      "file": "order.md"
+    },
+    {
+      "key": "on-failure",
+      "type": "quiz",
+      "title": "Журнал при ошибке",
+      "question": "Шаг с тестами упал. Следующий шаг без `if` должен сохранить журнал. Что произойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он будет пропущен, нужно `if: failure()`",
+          "correct": true,
+          "explanation": "Или `always()`, чтобы журнал сохранялся в любом случае."
+        },
+        {
+          "text": "Он выполнится: шаги независимы",
+          "correct": false,
+          "explanation": "По умолчанию у шага условие `success()`."
+        },
+        {
+          "text": "Задание начнётся сначала",
+          "correct": false,
+          "explanation": "Автоматического повтора нет."
+        },
+        {
+          "text": "Выполнится, но в другом задании",
+          "correct": false,
+          "explanation": "Шаги между заданиями не переходят."
+        }
+      ]
+    },
+    {
+      "key": "needs",
+      "type": "quiz",
+      "title": "Сначала тесты",
+      "question": "Как сделать, чтобы публикация шла только после успешных тестов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Добавить `sleep 300` в начало `deploy`",
+          "correct": false,
+          "explanation": "Время тестов неизвестно, и неудачу это не учтёт."
+        },
+        {
+          "text": "Написать `needs: test` в задании `deploy`",
+          "correct": true,
+          "explanation": "Зависимость задаёт и порядок, и условие."
+        },
+        {
+          "text": "Поставить `deploy` ниже `test` в файле",
+          "correct": false,
+          "explanation": "Порядок записи не влияет, задания параллельны."
+        },
+        {
+          "text": "Назвать задания по алфавиту",
+          "correct": false,
+          "explanation": "Имена порядок не задают."
+        }
+      ]
+    }
+  ]
+}

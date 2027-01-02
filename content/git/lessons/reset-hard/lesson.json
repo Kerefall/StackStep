@@ -1,0 +1,65 @@
+{
+  "title": "Вернитесь к прошлому состоянию",
+  "summary": "git reset --hard: сильное средство и его риски.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "hard",
+      "type": "theory",
+      "title": "Стереть и ветку, и файлы",
+      "file": "hard.md"
+    },
+    {
+      "key": "safe",
+      "type": "theory",
+      "title": "Как не пожалеть",
+      "file": "safe.md"
+    },
+    {
+      "key": "recoverable",
+      "type": "quiz",
+      "title": "Что ещё можно спасти",
+      "question": "После `git reset --hard HEAD~3` вы поняли, что ошиблись. Что можно вернуть?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Три снятых коммита без остальных правок",
+          "correct": true,
+          "explanation": "Правок, которых не было в коммитах, Git не хранил. Коммиты найдёт `git reflog`."
+        },
+        {
+          "text": "Только последний из трёх",
+          "correct": false,
+          "explanation": "Если вернуть ветку на последний, вернутся и его предки."
+        },
+        {
+          "text": "Ничего",
+          "correct": false,
+          "explanation": "Снятые коммиты какое-то время остаются в хранилище."
+        },
+        {
+          "text": "Всё, включая несохранённые правки",
+          "correct": false,
+          "explanation": "Несохранённых правок Git не хранил."
+        }
+      ]
+    },
+    {
+      "key": "drop-commits",
+      "type": "code",
+      "title": "Откажитесь от эксперимента",
+      "file": "drop-commits.md",
+      "starter": "drop-commits.start.sh",
+      "solution": "drop-commits.solution.sh",
+      "hints": [
+        "Создайте ветку командой `git branch backup`, не переходя в неё.",
+        "Отступите на два коммита: `git reset --hard HEAD~2`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "drop-commits.setup.sh",
+        "verify": "drop-commits.verify.json"
+      }
+    }
+  ]
+}

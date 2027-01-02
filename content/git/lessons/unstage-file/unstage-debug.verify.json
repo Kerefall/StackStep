@@ -1,0 +1,5 @@
+[
+  {"type":"commit","message":"Исправить расчёт","files":["app.js"],"name":"В коммите только app.js"},
+  {"type":"file","path":"debug.txt","content":"проверка","name":"debug.txt остался на диске"},
+  {"type":"tracked","path":"debug.txt","not":true,"name":"debug.txt не отслеживается"}
+]

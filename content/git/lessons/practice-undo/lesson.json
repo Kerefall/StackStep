@@ -1,0 +1,76 @@
+{
+  "title": "Практика: выберите способ отмены",
+  "summary": "Три ситуации, три разные команды.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "map",
+      "type": "theory",
+      "title": "Шпаргалка",
+      "file": "map.md"
+    },
+    {
+      "key": "move-commit",
+      "type": "code",
+      "title": "Коммит в чужой ветке",
+      "file": "move-commit.md",
+      "starter": "move-commit.start.sh",
+      "solution": "move-commit.solution.sh",
+      "hints": [
+        "Сначала поставьте ветку на текущий коммит: `git branch blog`.",
+        "Затем сдвиньте `main`: `git reset --hard HEAD~1`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "move-commit.setup.sh",
+        "verify": "move-commit.verify.json"
+      }
+    },
+    {
+      "key": "public-undo",
+      "type": "code",
+      "title": "Уже опубликовано",
+      "file": "public-undo.md",
+      "starter": "public-undo.start.sh",
+      "solution": "public-undo.solution.sh",
+      "hints": [
+        "Ошибочный коммит — `HEAD~1`.",
+        "`git revert` создаст коммит, который вернёт файл."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "public-undo.setup.sh",
+        "verify": "public-undo.verify.json"
+      }
+    },
+    {
+      "key": "final-choice",
+      "type": "quiz",
+      "title": "Последняя проверка",
+      "question": "Вы сделали коммит пять минут назад, не отправляли его и заметили лишнюю строку в файле. Какой способ самый аккуратный?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Правка и `git commit --amend`",
+          "correct": true,
+          "explanation": "Коммит ещё только ваш, его можно заменить."
+        },
+        {
+          "text": "`git stash`",
+          "correct": false,
+          "explanation": "Прячет несохранённые правки, коммит не меняет."
+        },
+        {
+          "text": "`git reset --hard HEAD~1`",
+          "correct": false,
+          "explanation": "Сотрёт всю работу коммита, а не одну строку."
+        },
+        {
+          "text": "`git revert`, затем новый коммит",
+          "correct": false,
+          "explanation": "Сработает, но оставит в истории два лишних коммита без нужды."
+        }
+      ]
+    }
+  ]
+}

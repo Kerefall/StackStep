@@ -1,0 +1,65 @@
+{
+  "title": "Склонируйте проект",
+  "summary": "Одна команда вместо пяти.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "clone",
+      "type": "theory",
+      "title": "Копия с историей",
+      "file": "clone.md"
+    },
+    {
+      "key": "zip",
+      "type": "theory",
+      "title": "Чем это лучше архива",
+      "file": "zip.md"
+    },
+    {
+      "key": "clone-gives",
+      "type": "quiz",
+      "title": "Что внутри клона",
+      "question": "Чего **нет** в свежем клоне?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Старых коммитов",
+          "correct": false,
+          "explanation": "Обычный клон содержит всю историю."
+        },
+        {
+          "text": "Чужих настроек и stash",
+          "correct": true,
+          "explanation": "Локальная конфигурация, stash и reflog не передаются."
+        },
+        {
+          "text": "Возможности работать без сети",
+          "correct": false,
+          "explanation": "Всё нужное уже на диске."
+        },
+        {
+          "text": "Настроенного `origin`",
+          "correct": false,
+          "explanation": "Он создаётся автоматически."
+        }
+      ]
+    },
+    {
+      "key": "clone-it",
+      "type": "code",
+      "title": "Начните работу с проектом",
+      "file": "clone-it.md",
+      "starter": "clone-it.start.sh",
+      "solution": "clone-it.solution.sh",
+      "hints": [
+        "`git clone адрес` создаст папку `weather`.",
+        "После `cd weather` создайте ветку: `git switch -c my-task`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "clone-it.setup.sh",
+        "verify": "clone-it.verify.json"
+      }
+    }
+  ]
+}

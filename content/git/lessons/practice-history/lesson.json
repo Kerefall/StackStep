@@ -1,0 +1,71 @@
+{
+  "title": "Практика: расследование",
+  "summary": "Находим причину поломки по истории.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "find-bug",
+      "type": "code",
+      "title": "Когда сломалась скидка",
+      "file": "find-bug.md",
+      "starter": "find-bug.start.sh",
+      "solution": "find-bug.solution.sh",
+      "hints": [
+        "`git log -p -- shop.txt` покажет историю файла с изменениями.",
+        "Короче: `git blame shop.txt` или `git log -S \"sale=10\"`.",
+        "Нужен коммит, где строка `sale=10` отмечена минусом."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "find-bug.setup.sh",
+        "verify": "find-bug.verify.json"
+      }
+    },
+    {
+      "key": "restore-text",
+      "type": "code",
+      "title": "Достаньте старое значение",
+      "file": "restore-text.md",
+      "starter": "restore-text.start.sh",
+      "solution": "restore-text.solution.sh",
+      "hints": [
+        "Найдите в `git log --oneline` коммит перед «Почистить настройки».",
+        "`git show КОММИТ:shop.txt > old-shop.txt`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "restore-text.setup.sh",
+        "verify": "restore-text.verify.json"
+      }
+    },
+    {
+      "key": "tool-choice",
+      "type": "quiz",
+      "title": "Выберите инструмент",
+      "question": "Какая команда ответит на вопрос «какие файлы изменил вчерашний коммит `a1b2c3d`»?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git show --stat a1b2c3d`",
+          "correct": true,
+          "explanation": "Показывает коммит и список его файлов."
+        },
+        {
+          "text": "`git status`",
+          "correct": false,
+          "explanation": "Говорит о текущем состоянии, а не о прошлом коммите."
+        },
+        {
+          "text": "`git blame a1b2c3d`",
+          "correct": false,
+          "explanation": "`blame` работает с одним файлом и показывает авторов строк."
+        },
+        {
+          "text": "`git diff --staged`",
+          "correct": false,
+          "explanation": "Сравнивает индекс с последним коммитом."
+        }
+      ]
+    }
+  ]
+}

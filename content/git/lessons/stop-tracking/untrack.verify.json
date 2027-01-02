@@ -1,0 +1,7 @@
+[
+  {"type":"file","path":"local.db","content":"данные","name":"Файл остался на диске"},
+  {"type":"tracked","path":"local.db","not":true,"name":"Git его больше не отслеживает"},
+  {"type":"ignored","path":"local.db","name":"Файл игнорируется"},
+  {"type":"commits","count":2,"name":"Добавлен один коммит"},
+  {"type":"status","clean":true,"name":"Рабочая папка чистая"}
+]

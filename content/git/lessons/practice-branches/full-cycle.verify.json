@@ -1,0 +1,5 @@
+[
+  {"type":"commit","ref":"main","parents":2,"name":"main заканчивается merge-коммитом"},
+  {"type":"commit","ref":"main^2","message":"Добавить отзывы","files":["reviews.html"],"name":"Влит коммит «Добавить отзывы»"},
+  {"type":"branches","equals":["main"],"name":"Ветка reviews удалена"}
+]

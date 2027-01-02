@@ -1,0 +1,5 @@
+[
+  {"type":"commit","repo":"/remotes/github.com/team/site.git","ref":"search","message":"Добавить поиск","name":"Ветка search на сервере содержит коммит"},
+  {"type":"same","a":"main","b":"origin/main","name":"Локальная main совпадает с серверной"},
+  {"type":"commits","repo":"/remotes/github.com/team/site.git","ref":"main","count":1,"name":"Серверная main не изменилась"}
+]

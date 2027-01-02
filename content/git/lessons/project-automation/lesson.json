@@ -1,0 +1,77 @@
+{
+  "title": "Пусть доска обновляется сама",
+  "summary": "Встроенные правила Projects и GitHub Actions.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "builtin",
+      "type": "theory",
+      "title": "Готовые правила",
+      "file": "builtin.md"
+    },
+    {
+      "key": "custom",
+      "type": "theory",
+      "title": "Когда встроенных мало",
+      "file": "custom.md"
+    },
+    {
+      "key": "chain",
+      "type": "quiz",
+      "title": "Цепочка событий",
+      "question": "В PR написано `Closes #42`, в проекте включено правило «закрыто → Done». Что случится после слияния в основную ветку?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "PR будет удалён",
+          "correct": false,
+          "explanation": "Слитый PR остаётся в истории."
+        },
+        {
+          "text": "Issue #42 закроется, и её карточка перейдёт в Done",
+          "correct": true,
+          "explanation": "Два автоматических шага подряд."
+        },
+        {
+          "text": "Issue закроется, но карточка останется на месте",
+          "correct": false,
+          "explanation": "Закрытие и запускает правило."
+        },
+        {
+          "text": "Ничего, карточку нужно перетащить",
+          "correct": false,
+          "explanation": "Правило сработает само."
+        }
+      ]
+    },
+    {
+      "key": "what-to-automate",
+      "type": "quiz",
+      "title": "Что не стоит поручать роботу",
+      "question": "Какое действие лучше оставить человеку?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Добавление новой issue в проект",
+          "correct": false,
+          "explanation": "Повторяется, решения не требует."
+        },
+        {
+          "text": "Отказ от предложенной идеи",
+          "correct": true,
+          "explanation": "Здесь нужны суждение и объяснение."
+        },
+        {
+          "text": "Перевод слитого PR в Done",
+          "correct": false,
+          "explanation": "Состояние следует из события."
+        },
+        {
+          "text": "Метку `docs` для изменений в папке `docs/`",
+          "correct": false,
+          "explanation": "Правило однозначно."
+        }
+      ]
+    }
+  ]
+}

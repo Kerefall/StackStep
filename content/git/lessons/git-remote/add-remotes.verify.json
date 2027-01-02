@@ -1,0 +1,5 @@
+[
+  {"type":"remote","remote":"origin","url":"https://github.com/student/shop.git","name":"origin указывает на ваш репозиторий"},
+  {"type":"remote","remote":"upstream","url":"https://github.com/team/shop.git","name":"upstream указывает на исходный"},
+  {"type":"remote","remote":"old","not":true,"name":"Записи old больше нет"}
+]

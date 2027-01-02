@@ -1,0 +1,6 @@
+[
+  {"type":"ignored","path":"dist/app.js","name":"Папка dist игнорируется"},
+  {"type":"ignored","path":".env","name":".env игнорируется"},
+  {"type":"ignored","path":"logs/error.log","name":"Журналы игнорируются и во вложенных папках"},
+  {"type":"commit","files":[".gitignore","index.js"],"name":"В коммите только .gitignore и index.js"}
+]

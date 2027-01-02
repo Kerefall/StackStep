@@ -1,0 +1,77 @@
+{
+  "title": "Создайте робота для репозиториев",
+  "summary": "GitHub Apps, их права и Marketplace.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "apps",
+      "type": "theory",
+      "title": "Приложение с собственным лицом",
+      "file": "apps.md"
+    },
+    {
+      "key": "create",
+      "type": "theory",
+      "title": "Как устроено создание",
+      "file": "create.md"
+    },
+    {
+      "key": "bot-choice",
+      "type": "quiz",
+      "title": "Робот для организации",
+      "question": "Нужен робот, который отвечает на issue в пяти репозиториях организации и не зависит от конкретного сотрудника. Что выбрать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Личный токен руководителя",
+          "correct": false,
+          "explanation": "Перестанет работать, когда руководитель уйдёт, и даёт лишнее."
+        },
+        {
+          "text": "GitHub App в пяти репозиториях",
+          "correct": true,
+          "explanation": "Собственная личность и точные права."
+        },
+        {
+          "text": "OAuth App",
+          "correct": false,
+          "explanation": "Токен привязан к человеку."
+        },
+        {
+          "text": "SSH-ключ",
+          "correct": false,
+          "explanation": "Он для Git, а не для API issue."
+        }
+      ]
+    },
+    {
+      "key": "install-app",
+      "type": "quiz",
+      "title": "Чужое приложение",
+      "question": "Приложение из Marketplace для проверки орфографии просит запись в код всех репозиториев. Что делать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Установить: оно же из Marketplace",
+          "correct": false,
+          "explanation": "Наличие в каталоге не оправдывает лишних прав."
+        },
+        {
+          "text": "Дать доступ и отозвать через год",
+          "correct": false,
+          "explanation": "За год многое может случиться."
+        },
+        {
+          "text": "Не давать: для проверки хватает чтения",
+          "correct": true,
+          "explanation": "Права должны соответствовать задаче, а доступ можно дать к одному репозиторию."
+        },
+        {
+          "text": "Передать ему свой токен вместо установки",
+          "correct": false,
+          "explanation": "Это ещё более широкий доступ."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"type":"file","repo":"/remotes/github.com/student/cafe.git","in":"main","path":"docs/.nojekyll","name":"Файл .nojekyll есть на сервере"},
+  {"type":"commit","message":"Отключить Jekyll","files":["docs/.nojekyll"],"name":"Коммит содержит только его"},
+  {"type":"same","a":"main","b":"origin/main","name":"main отправлена"}
+]

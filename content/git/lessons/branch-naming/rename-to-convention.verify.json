@@ -1,0 +1,5 @@
+[
+  {"type":"branches","equals":["feature/menu","fix/phone","main"],"name":"Ветки названы по правилам"},
+  {"type":"commit","ref":"feature/menu","message":"Добавить меню","name":"Меню в feature/menu"},
+  {"type":"commit","ref":"fix/phone","message":"Исправить телефон","name":"Исправление в fix/phone"}
+]

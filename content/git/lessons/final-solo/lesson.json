@@ -1,0 +1,41 @@
+{
+  "title": "Итог: выпустите первую версию",
+  "summary": "Репозиторий, ветка, слияние, тег, отправка.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "start",
+      "type": "code",
+      "title": "Начните проект",
+      "file": "start.md",
+      "starter": "start.start.sh",
+      "solution": "start.solution.sh",
+      "hints": [
+        "Сначала `.gitignore`, потом `git add .`.",
+        "`git remote add origin АДРЕС`, затем `git push -u origin main`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "start.setup.sh",
+        "verify": "start.verify.json"
+      }
+    },
+    {
+      "key": "release",
+      "type": "code",
+      "title": "Функция и выпуск",
+      "file": "release.md",
+      "starter": "release.start.sh",
+      "solution": "release.solution.sh",
+      "hints": [
+        "Один коммит из ветки: `git merge --squash orders` на `main`.",
+        "Тег отправляется отдельно: `git push origin v1.0.0`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "release.setup.sh",
+        "verify": "release.verify.json"
+      }
+    }
+  ]
+}

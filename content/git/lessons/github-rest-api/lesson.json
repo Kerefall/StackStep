@@ -1,0 +1,77 @@
+{
+  "title": "Обратитесь к GitHub из программы",
+  "summary": "REST API: адреса, токен и страницы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "rest",
+      "type": "theory",
+      "title": "Данные по адресу",
+      "file": "rest.md"
+    },
+    {
+      "key": "limits",
+      "type": "theory",
+      "title": "Токен, пределы, страницы",
+      "file": "limits.md"
+    },
+    {
+      "key": "only-thirty",
+      "type": "quiz",
+      "title": "Ровно тридцать",
+      "question": "Программа показывает 30 issue, а в проекте их 200. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "API отдаёт не больше 30 за сутки",
+          "correct": false,
+          "explanation": "Ограничение относится к странице."
+        },
+        {
+          "text": "Остальные закрыты и удалены",
+          "correct": false,
+          "explanation": "Возможно, часть закрыта, но ровно 30 — подозрительный признак."
+        },
+        {
+          "text": "Это первая страница ответа",
+          "correct": true,
+          "explanation": "Увеличьте `per_page` и переходите по ссылкам из `link`."
+        },
+        {
+          "text": "Нужен GraphQL",
+          "correct": false,
+          "explanation": "REST тоже отдаёт все, но по частям."
+        }
+      ]
+    },
+    {
+      "key": "method",
+      "type": "quiz",
+      "title": "Создать issue",
+      "question": "Каким запросом создают issue?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`GET /repos/cafe-team/site/issues`",
+          "correct": false,
+          "explanation": "Вернёт список."
+        },
+        {
+          "text": "`POST /issues/create` без токена",
+          "correct": false,
+          "explanation": "Такого адреса нет, и запись требует прав."
+        },
+        {
+          "text": "`DELETE /repos/cafe-team/site/issues`",
+          "correct": false,
+          "explanation": "Удаление списка не предусмотрено."
+        },
+        {
+          "text": "`POST /repos/cafe-team/site/issues` с токеном",
+          "correct": true,
+          "explanation": "Метод `POST` создаёт запись, токен подтверждает права."
+        }
+      ]
+    }
+  ]
+}

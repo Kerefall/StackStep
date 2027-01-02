@@ -1,0 +1,58 @@
+{
+  "title": "Договоритесь об именах веток",
+  "summary": "Имя, по которому понятна задача.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "names",
+      "type": "theory",
+      "title": "Тип и суть",
+      "file": "names.md"
+    },
+    {
+      "key": "good-name",
+      "type": "quiz",
+      "title": "Лучшее имя",
+      "question": "Задача №57: не отправляется письмо после заказа. Какое имя удачнее?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`fix`",
+          "correct": false,
+          "explanation": "Таких исправлений в проекте будут десятки."
+        },
+        {
+          "text": "`anna-new-2`",
+          "correct": false,
+          "explanation": "Говорит об авторе, но не о задаче."
+        },
+        {
+          "text": "`fix/Не уходит письмо после заказа`",
+          "correct": false,
+          "explanation": "Пробелы в имени ветки запрещены."
+        },
+        {
+          "text": "`fix/57-order-email`",
+          "correct": true,
+          "explanation": "Видны тип, номер и суть."
+        }
+      ]
+    },
+    {
+      "key": "rename-to-convention",
+      "type": "code",
+      "title": "Приведите имена к правилам",
+      "file": "rename-to-convention.md",
+      "starter": "rename-to-convention.start.sh",
+      "solution": "rename-to-convention.solution.sh",
+      "hints": [
+        "`git branch -m старое новое`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "rename-to-convention.setup.sh",
+        "verify": "rename-to-convention.verify.json"
+      }
+    }
+  ]
+}

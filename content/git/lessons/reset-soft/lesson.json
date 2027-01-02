@@ -1,0 +1,59 @@
+{
+  "title": "Разберите последний коммит",
+  "summary": "git reset --soft двигает ветку и ничего не теряет.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "move",
+      "type": "theory",
+      "title": "reset двигает ветку",
+      "file": "move.md"
+    },
+    {
+      "key": "soft-state",
+      "type": "quiz",
+      "title": "После мягкого сброса",
+      "question": "Что будет после `git reset --soft HEAD~1`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Изменения последнего коммита исчезнут",
+          "correct": false,
+          "explanation": "Их стёр бы `--hard`."
+        },
+        {
+          "text": "Изменения последнего коммита останутся в индексе",
+          "correct": true,
+          "explanation": "Можно сразу сделать новый коммит."
+        },
+        {
+          "text": "Появится новый коммит, отменяющий последний",
+          "correct": false,
+          "explanation": "Так работает `git revert`."
+        },
+        {
+          "text": "Ветка останется на месте, сбросится только индекс",
+          "correct": false,
+          "explanation": "Наоборот: двигается ветка, индекс не меняется."
+        }
+      ]
+    },
+    {
+      "key": "squash-soft",
+      "type": "code",
+      "title": "Три черновика в один коммит",
+      "file": "squash-soft.md",
+      "starter": "squash-soft.start.sh",
+      "solution": "squash-soft.solution.sh",
+      "hints": [
+        "Отступите на три коммита: `HEAD~3`.",
+        "Режим `--soft` оставит все изменения в индексе."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "squash-soft.setup.sh",
+        "verify": "squash-soft.verify.json"
+      }
+    }
+  ]
+}

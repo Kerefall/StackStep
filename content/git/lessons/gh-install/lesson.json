@@ -1,0 +1,71 @@
+{
+  "title": "Управляйте GitHub из терминала",
+  "summary": "Установка GitHub CLI и вход.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "install",
+      "type": "theory",
+      "title": "Команда gh",
+      "file": "install.md"
+    },
+    {
+      "key": "git-or-gh",
+      "type": "quiz",
+      "title": "git или gh",
+      "question": "Какое действие требует `gh` (или сайта), а не `git`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Посмотреть историю",
+          "correct": false,
+          "explanation": "Это `git log`."
+        },
+        {
+          "text": "Отправить ветку",
+          "correct": false,
+          "explanation": "Это `git push`."
+        },
+        {
+          "text": "Создать коммит",
+          "correct": false,
+          "explanation": "Это `git commit`."
+        },
+        {
+          "text": "Открыть pull request",
+          "correct": true,
+          "explanation": "PR — понятие GitHub, в Git его нет."
+        }
+      ]
+    },
+    {
+      "key": "gh-login",
+      "type": "quiz",
+      "title": "Как войти",
+      "question": "Чем `gh auth login` удобен для новичка?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вход подтверждается в браузере",
+          "correct": true,
+          "explanation": "Git сможет пользоваться им для HTTPS. Не нужно вручную создавать и хранить токен."
+        },
+        {
+          "text": "Отключает двухфакторную защиту",
+          "correct": false,
+          "explanation": "Защита продолжает работать."
+        },
+        {
+          "text": "Создаёт новую учётную запись",
+          "correct": false,
+          "explanation": "Она должна уже быть."
+        },
+        {
+          "text": "Сохраняет пароль в репозитории",
+          "correct": false,
+          "explanation": "Пароль туда не попадает."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Передайте пароль безопасно",
+  "summary": "Переменные окружения, secrets и GITHUB_TOKEN.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "env",
+      "type": "theory",
+      "title": "Переменные и секреты",
+      "file": "env.md"
+    },
+    {
+      "key": "care",
+      "type": "theory",
+      "title": "Как не раскрыть",
+      "file": "care.md"
+    },
+    {
+      "key": "secret-or-var",
+      "type": "quiz",
+      "title": "Куда положить",
+      "question": "Адрес тестового сервера `https://test.example.com` не секретен. Где его хранить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В названии ветки",
+          "correct": false,
+          "explanation": "Имя ветки для настроек не годится."
+        },
+        {
+          "text": "В `GITHUB_TOKEN`",
+          "correct": false,
+          "explanation": "Это токен доступа, его выдаёт GitHub."
+        },
+        {
+          "text": "В variables репозитория",
+          "correct": true,
+          "explanation": "Значение видно и легко меняется без правки кода."
+        },
+        {
+          "text": "В secrets: так надёжнее",
+          "correct": false,
+          "explanation": "Он станет `***` в журналах, и отладка усложнится."
+        }
+      ]
+    },
+    {
+      "key": "fork-secret",
+      "type": "quiz",
+      "title": "Секрет пуст",
+      "question": "В PR из форка шаг с `secrets.API_KEY` получает пустую строку. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Форки не поддерживают Actions",
+          "correct": false,
+          "explanation": "Поддерживают, но с ограничениями."
+        },
+        {
+          "text": "Секрет устарел",
+          "correct": false,
+          "explanation": "У секретов GitHub нет срока."
+        },
+        {
+          "text": "Ошибка в имени: нужны строчные буквы",
+          "correct": false,
+          "explanation": "Регистр в имени не важен."
+        },
+        {
+          "text": "Форкам секреты не передаются",
+          "correct": true,
+          "explanation": "Так задумано: иначе автор PR мог бы их украсть."
+        }
+      ]
+    }
+  ]
+}

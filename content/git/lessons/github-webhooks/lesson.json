@@ -1,0 +1,77 @@
+{
+  "title": "Узнавайте о событиях сразу",
+  "summary": "Webhooks и проверка подписи.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "webhook",
+      "type": "theory",
+      "title": "GitHub звонит вам",
+      "file": "webhook.md"
+    },
+    {
+      "key": "handler",
+      "type": "theory",
+      "title": "Как принимать",
+      "file": "handler.md"
+    },
+    {
+      "key": "signature",
+      "type": "quiz",
+      "title": "Зачем подпись",
+      "question": "Что случится, если не проверять `X-Hub-Signature-256`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "GitHub перестанет отправлять события",
+          "correct": false,
+          "explanation": "Он не знает, проверяете ли вы подпись."
+        },
+        {
+          "text": "Тело придёт зашифрованным",
+          "correct": false,
+          "explanation": "Подпись не шифрует данные."
+        },
+        {
+          "text": "События будут приходить дважды",
+          "correct": false,
+          "explanation": "С повторами это не связано."
+        },
+        {
+          "text": "Кто угодно пришлёт поддельное событие",
+          "correct": true,
+          "explanation": "Например, «слит PR» и запуск публикации."
+        }
+      ]
+    },
+    {
+      "key": "slow-handler",
+      "type": "quiz",
+      "title": "Долгая обработка",
+      "question": "Обработчик собирает проект три минуты и только потом отвечает. Что не так?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нужно выбрать все события",
+          "correct": false,
+          "explanation": "Нагрузка только вырастет."
+        },
+        {
+          "text": "Ничего, GitHub подождёт",
+          "correct": false,
+          "explanation": "Соединение закроется через 10 секунд."
+        },
+        {
+          "text": "Ответить нужно сразу, собирать в фоне",
+          "correct": true,
+          "explanation": "Для этого и нужна очередь."
+        },
+        {
+          "text": "Нужно отвечать кодом 500",
+          "correct": false,
+          "explanation": "Это сообщение об ошибке."
+        }
+      ]
+    }
+  ]
+}

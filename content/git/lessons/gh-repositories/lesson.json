@@ -1,0 +1,71 @@
+{
+  "title": "Создавайте репозитории командой",
+  "summary": "gh repo: создать, клонировать, сделать форк.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "repo",
+      "type": "theory",
+      "title": "Без единого щелчка",
+      "file": "repo.md"
+    },
+    {
+      "key": "existing-project",
+      "type": "quiz",
+      "title": "Готовый проект",
+      "question": "В папке проект с историей, на GitHub его нет. Какая команда всё сделает?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`gh repo create cafe-site --private --source=. --push`",
+          "correct": true,
+          "explanation": "Создаёт, подключает и отправляет."
+        },
+        {
+          "text": "`gh repo clone .`",
+          "correct": false,
+          "explanation": "Клонирует существующий репозиторий, а его ещё нет."
+        },
+        {
+          "text": "`git init`",
+          "correct": false,
+          "explanation": "Репозиторий Git уже есть, не хватает GitHub."
+        },
+        {
+          "text": "`gh repo fork`",
+          "correct": false,
+          "explanation": "Форк делают с чужого проекта на GitHub."
+        }
+      ]
+    },
+    {
+      "key": "fork-remotes",
+      "type": "quiz",
+      "title": "Имена после форка",
+      "question": "Вы выполнили `gh repo fork cafe-team/site --clone`. На что указывает `upstream`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "На исходный `cafe-team/site`",
+          "correct": true,
+          "explanation": "Оттуда берут обновления."
+        },
+        {
+          "text": "На папку на компьютере",
+          "correct": false,
+          "explanation": "Это адрес на GitHub."
+        },
+        {
+          "text": "Такого имени не будет",
+          "correct": false,
+          "explanation": "`gh` добавляет его сам."
+        },
+        {
+          "text": "На ваш форк",
+          "correct": false,
+          "explanation": "Ваш форк — это `origin`."
+        }
+      ]
+    }
+  ]
+}

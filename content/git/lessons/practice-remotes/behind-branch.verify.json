@@ -1,0 +1,7 @@
+[
+  {"type":"file","path":"pay.js","in":"cart","name":"В cart есть оплата"},
+  {"type":"file","path":"cart.js","in":"cart","name":"Корзина на месте"},
+  {"type":"same","a":"cart","b":"origin/cart","name":"Ветка cart отправлена"},
+  {"type":"log","ref":"cart","contains":true,"subjects":["Добавить оплату","Добавить корзину"],"name":"В истории оба коммита"},
+  {"type":"head","branch":"cart","name":"Вы в ветке cart"}
+]

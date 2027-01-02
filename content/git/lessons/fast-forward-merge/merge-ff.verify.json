@@ -1,0 +1,5 @@
+[
+  {"type":"same","a":"main","b":"menu","name":"main указывает туда же, куда menu"},
+  {"type":"commits","ref":"main","count":3,"name":"В main три коммита"},
+  {"type":"head","branch":"main","name":"Вы на main"}
+]

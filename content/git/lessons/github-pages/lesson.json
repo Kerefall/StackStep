@@ -1,0 +1,77 @@
+{
+  "title": "Опубликуйте сайт бесплатно",
+  "summary": "GitHub Pages для статических страниц.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "pages",
+      "type": "theory",
+      "title": "Сайт из репозитория",
+      "file": "pages.md"
+    },
+    {
+      "key": "action",
+      "type": "theory",
+      "title": "Публикация через Actions",
+      "file": "action.md"
+    },
+    {
+      "key": "broken-css",
+      "type": "quiz",
+      "title": "Пропали стили",
+      "question": "Сайт проекта `cafe` открылся по адресу `https://anna-dev.github.io/cafe/`, но без стилей. В HTML написано `href=\"/style.css\"`. В чём дело?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нужно сделать репозиторий приватным",
+          "correct": false,
+          "explanation": "На пути это не влияет."
+        },
+        {
+          "text": "Путь с `/` ведёт в корень домена",
+          "correct": true,
+          "explanation": "А сайт лежит в `/cafe/`. Помогут относительный путь `style.css` или настройка базового пути сборщика."
+        },
+        {
+          "text": "Pages не поддерживает CSS",
+          "correct": false,
+          "explanation": "Поддерживает."
+        },
+        {
+          "text": "Файл стилей слишком новый",
+          "correct": false,
+          "explanation": "Дата файла ни при чём."
+        }
+      ]
+    },
+    {
+      "key": "what-fits",
+      "type": "quiz",
+      "title": "Что подойдёт",
+      "question": "Какой проект можно разместить на GitHub Pages целиком?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сценарий на PHP",
+          "correct": false,
+          "explanation": "Код на стороне сервера не выполняется."
+        },
+        {
+          "text": "Чат с собственным сервером на Go",
+          "correct": false,
+          "explanation": "Сервер там не запустить."
+        },
+        {
+          "text": "Магазин с базой PostgreSQL",
+          "correct": false,
+          "explanation": "База данных не поддерживается."
+        },
+        {
+          "text": "Собранное приложение на React",
+          "correct": true,
+          "explanation": "Это статические файлы, код работает в браузере посетителя."
+        }
+      ]
+    }
+  ]
+}

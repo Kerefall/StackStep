@@ -1,0 +1,9 @@
+[
+  {"type":"commits","count":3,"name":"Всего три коммита"},
+  {"type":"log","contains":true,"subjects":["Добавить вход","Добавить подвал","Начало"],"name":"Коммит «Разное» заменён двумя новыми"},
+  {"type":"commit","ref":"HEAD","files":["footer.html","login.js"],"not":true,"name":"Последний коммит содержит не оба файла сразу"},
+  {"type":"commit","ref":"HEAD~1","files":["footer.html","login.js"],"not":true,"name":"Предыдущий коммит содержит не оба файла сразу"},
+  {"type":"commit","ref":"HEAD","message":"Добавить вход","files":["footer.html"],"not":true,"name":"В «Добавить вход» нет подвала"},
+  {"type":"commit","ref":"HEAD","message":"Добавить подвал","files":["login.js"],"not":true,"name":"В «Добавить подвал» нет входа"},
+  {"type":"status","clean":true,"name":"Рабочая папка чистая"}
+]

@@ -1,0 +1,48 @@
+{
+  "title": "Создайте репозиторий на GitHub",
+  "summary": "Поля формы и два сценария начала работы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "form",
+      "type": "theory",
+      "title": "Форма создания",
+      "file": "form.md"
+    },
+    {
+      "key": "two-ways",
+      "type": "theory",
+      "title": "С чего вы начинаете",
+      "file": "two-ways.md"
+    },
+    {
+      "key": "empty-repo",
+      "type": "quiz",
+      "title": "Существующий проект",
+      "question": "На компьютере проект с двадцатью коммитами. Как создать для него репозиторий на GitHub?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "С README, чтобы страница не была пустой",
+          "correct": false,
+          "explanation": "Появится посторонний коммит, и истории разойдутся. README лучше добавить потом."
+        },
+        {
+          "text": "Пустым, без README, `.gitignore` и лицензии",
+          "correct": true,
+          "explanation": "Тогда первая отправка просто загрузит вашу историю."
+        },
+        {
+          "text": "Загрузить файлы через сайт",
+          "correct": false,
+          "explanation": "Двадцать коммитов истории пропадут."
+        },
+        {
+          "text": "Сначала удалить папку `.git`",
+          "correct": false,
+          "explanation": "Вместе с ней исчезнет история."
+        }
+      ]
+    }
+  ]
+}

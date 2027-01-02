@@ -1,0 +1,6 @@
+[
+  {"type":"log","subjects":["Добавить письмо","Добавить форму","Начало"],"name":"В истории три коммита с верными сообщениями"},
+  {"type":"file","path":"debug.js","in":"HEAD","not":true,"name":"Отладка удалена"},
+  {"type":"file","path":"mail.js","in":"HEAD","name":"Письмо на месте"},
+  {"type":"operation","is":"none","name":"Перенос завершён"}
+]

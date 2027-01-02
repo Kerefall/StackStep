@@ -1,0 +1,6 @@
+[
+  {"type":"file","path":"auth.conf","in":"HEAD","content":"check=on","name":"Проверка пароля снова включена"},
+  {"type":"file","path":"menu.html","in":"HEAD","name":"Меню на месте"},
+  {"type":"log","contains":true,"subjects":["Отключить проверку пароля","Добавить меню"],"name":"Прежняя история не переписана"},
+  {"type":"commits","count":4,"name":"Добавлен один коммит"}
+]

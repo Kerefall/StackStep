@@ -1,0 +1,77 @@
+{
+  "title": "Откройте проект в облаке",
+  "summary": "Codespaces и dev container.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "codespace",
+      "type": "theory",
+      "title": "Компьютер в браузере",
+      "file": "codespace.md"
+    },
+    {
+      "key": "devcontainer",
+      "type": "theory",
+      "title": "Одинаковая среда у всех",
+      "file": "devcontainer.md"
+    },
+    {
+      "key": "delete-codespace",
+      "type": "quiz",
+      "title": "Перед удалением",
+      "question": "Что проверить перед удалением codespace?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Что репозиторий публичный",
+          "correct": false,
+          "explanation": "Видимость на сохранность не влияет."
+        },
+        {
+          "text": "Что проект открыт в двух вкладках",
+          "correct": false,
+          "explanation": "Число вкладок не важно."
+        },
+        {
+          "text": "Что все нужные коммиты отправлены",
+          "correct": true,
+          "explanation": "Неотправленное исчезнет вместе с машиной."
+        },
+        {
+          "text": "Что включены Discussions",
+          "correct": false,
+          "explanation": "Они с codespace не связаны."
+        }
+      ]
+    },
+    {
+      "key": "devcontainer-why",
+      "type": "quiz",
+      "title": "Зачем файл",
+      "question": "Что даёт `devcontainer.json` в репозитории?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ускоряет `git clone`",
+          "correct": false,
+          "explanation": "На клонирование он не влияет."
+        },
+        {
+          "text": "Публикует сайт",
+          "correct": false,
+          "explanation": "Этим занимается Pages."
+        },
+        {
+          "text": "Запрещает работать на своём компьютере",
+          "correct": false,
+          "explanation": "Локальная работа остаётся доступной."
+        },
+        {
+          "text": "Одинаковые инструменты и настройки у всех участников",
+          "correct": true,
+          "explanation": "Меньше проблем «у меня работает»."
+        }
+      ]
+    }
+  ]
+}

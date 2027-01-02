@@ -1,0 +1,77 @@
+{
+  "title": "Подключите свой домен",
+  "summary": "DNS-записи, HTTPS и защита от захвата.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "dns",
+      "type": "theory",
+      "title": "Связать имя и сайт",
+      "file": "dns.md"
+    },
+    {
+      "key": "safety",
+      "type": "theory",
+      "title": "Домен без хозяина",
+      "file": "safety.md"
+    },
+    {
+      "key": "cname-value",
+      "type": "quiz",
+      "title": "Что написать в CNAME",
+      "question": "Сайт в репозитории `anna-dev/cafe`, домен `www.cafe.example`. Куда указывает запись CNAME?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`github.com/anna-dev/cafe`",
+          "correct": false,
+          "explanation": "Это страница репозитория, а не хостинг."
+        },
+        {
+          "text": "`anna-dev.github.io/cafe`",
+          "correct": false,
+          "explanation": "В DNS не бывает путей."
+        },
+        {
+          "text": "`www.cafe.example`",
+          "correct": false,
+          "explanation": "Запись указывала бы сама на себя."
+        },
+        {
+          "text": "`anna-dev.github.io`",
+          "correct": true,
+          "explanation": "Нужный репозиторий GitHub найдёт по настройке домена."
+        }
+      ]
+    },
+    {
+      "key": "takeover",
+      "type": "quiz",
+      "title": "Закрыли сайт",
+      "question": "Вы выключили Pages, домен остался у вас, DNS указывает на GitHub. Чем это грозит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "GitHub заблокирует учётную запись",
+          "correct": false,
+          "explanation": "Такого правила нет."
+        },
+        {
+          "text": "Домен автоматически удалится",
+          "correct": false,
+          "explanation": "Регистрация от Pages не зависит."
+        },
+        {
+          "text": "На вашем домене покажут чужой сайт",
+          "correct": true,
+          "explanation": "Удалите записи и подтвердите домен."
+        },
+        {
+          "text": "Ничем: сайт же выключен",
+          "correct": false,
+          "explanation": "Адрес ведёт на общий хостинг."
+        }
+      ]
+    }
+  ]
+}

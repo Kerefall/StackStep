@@ -1,0 +1,6 @@
+[
+  {"type":"tag","repo":"/remotes/github.com/team/app.git","tag":"v1.0.0","annotated":true,"name":"v1.0.0 есть на сервере"},
+  {"type":"tag","repo":"/remotes/github.com/team/app.git","tag":"temp","not":true,"name":"temp на сервер не попал"},
+  {"type":"tag","tag":"temp","not":true,"name":"temp удалён локально"},
+  {"type":"tag","tag":"v1.0.0","name":"v1.0.0 остался у вас"}
+]

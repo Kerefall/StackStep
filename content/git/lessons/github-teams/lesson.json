@@ -1,0 +1,77 @@
+{
+  "title": "Управляйте доступом через команды",
+  "summary": "Teams, вложенность и CODEOWNERS.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "teams",
+      "type": "theory",
+      "title": "Права группе, а не человеку",
+      "file": "teams.md"
+    },
+    {
+      "key": "owners",
+      "type": "theory",
+      "title": "CODEOWNERS",
+      "file": "owners.md"
+    },
+    {
+      "key": "new-dev",
+      "type": "quiz",
+      "title": "Новый сотрудник",
+      "question": "Новому разработчику нужен доступ к восьми репозиториям, как у остальных в `backend`. Что сделать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Дать роль владельца организации",
+          "correct": false,
+          "explanation": "Прав окажется гораздо больше нужного."
+        },
+        {
+          "text": "Добавить его в команду `backend`",
+          "correct": true,
+          "explanation": "Права придут вместе с участием."
+        },
+        {
+          "text": "Сделать форки восьми репозиториев",
+          "correct": false,
+          "explanation": "Форки не заменяют права в общей работе."
+        },
+        {
+          "text": "Добавить его в каждый репозиторий соавтором",
+          "correct": false,
+          "explanation": "Восемь действий, и столько же при уходе."
+        }
+      ]
+    },
+    {
+      "key": "last-rule",
+      "type": "quiz",
+      "title": "Кто владелец",
+      "question": "По правилам из урока: кто владелец файла `docs/theme.css`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`engineering`: первое правило подходит всем",
+          "correct": false,
+          "explanation": "Ниже есть более поздние совпадения."
+        },
+        {
+          "text": "Все три команды",
+          "correct": false,
+          "explanation": "Правила не складываются."
+        },
+        {
+          "text": "`writers`: путь точнее",
+          "correct": false,
+          "explanation": "Побеждает не точность, а порядок."
+        },
+        {
+          "text": "`frontend`: правило `*.css` стоит последним",
+          "correct": true,
+          "explanation": "Учитывается последнее подходящее."
+        }
+      ]
+    }
+  ]
+}

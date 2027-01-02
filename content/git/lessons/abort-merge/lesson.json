@@ -1,0 +1,59 @@
+{
+  "title": "Отмените слияние",
+  "summary": "Если конфликт застал врасплох, можно вернуться назад.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "abort",
+      "type": "theory",
+      "title": "Кнопка «назад»",
+      "file": "abort.md"
+    },
+    {
+      "key": "after-abort",
+      "type": "quiz",
+      "title": "После отмены",
+      "question": "Что потеряется после `git merge --abort`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только начатое разрешение конфликта",
+          "correct": true,
+          "explanation": "Коммиты обеих веток на месте, слияние можно повторить."
+        },
+        {
+          "text": "Ветка, которую вливали",
+          "correct": false,
+          "explanation": "Она не меняется при слиянии."
+        },
+        {
+          "text": "Последний коммит текущей ветки",
+          "correct": false,
+          "explanation": "Ветка остаётся там, где была."
+        },
+        {
+          "text": "Ничего, включая наполовину исправленный файл",
+          "correct": false,
+          "explanation": "Правки, сделанные при разборе конфликта, отбрасываются."
+        }
+      ]
+    },
+    {
+      "key": "abort-it",
+      "type": "code",
+      "title": "Не та ветка",
+      "file": "abort-it.md",
+      "starter": "abort-it.start.sh",
+      "solution": "abort-it.solution.sh",
+      "hints": [
+        "`git status` покажет, что слияние не завершено.",
+        "Сначала `git merge --abort`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "abort-it.setup.sh",
+        "verify": "abort-it.verify.json"
+      }
+    }
+  ]
+}

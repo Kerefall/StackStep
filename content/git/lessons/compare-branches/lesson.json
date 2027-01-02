@@ -1,0 +1,65 @@
+{
+  "title": "Сравните ветки перед слиянием",
+  "summary": "Две точки и три точки: чем они отличаются.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "log-range",
+      "type": "theory",
+      "title": "Каких коммитов не хватает",
+      "file": "log-range.md"
+    },
+    {
+      "key": "three-dots",
+      "type": "theory",
+      "title": "Что изменила ветка",
+      "file": "three-dots.md"
+    },
+    {
+      "key": "dots",
+      "type": "quiz",
+      "title": "Две или три",
+      "question": "Коллега просит посмотреть, что он сделал в ветке `search`. В `main` с тех пор многое изменилось. Какая команда покажет только его работу?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git diff search`",
+          "correct": false,
+          "explanation": "Сравнит рабочую папку с веткой."
+        },
+        {
+          "text": "`git diff main..search`",
+          "correct": false,
+          "explanation": "К его правкам примешаются отличия, возникшие в `main`."
+        },
+        {
+          "text": "`git diff search...main`",
+          "correct": false,
+          "explanation": "Покажет, что сделано в `main` после общего предка."
+        },
+        {
+          "text": "`git diff main...search`",
+          "correct": true,
+          "explanation": "Сравнивает ветку с общим предком."
+        }
+      ]
+    },
+    {
+      "key": "incoming",
+      "type": "code",
+      "title": "Что придёт из ветки",
+      "file": "incoming.md",
+      "starter": "incoming.start.sh",
+      "solution": "incoming.solution.sh",
+      "hints": [
+        "Нужно сравнение с общим предком, то есть три точки.",
+        "Имена выводит `--name-only`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "incoming.setup.sh",
+        "verify": "incoming.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+[
+  {"type":"config","key":"user.email","value":"student@work.example","scope":"local","name":"В репозитории действует рабочая почта"},
+  {"type":"config","key":"user.email","value":"student@example.com","scope":"global","name":"Глобальная почта не изменилась"}
+]

@@ -1,0 +1,71 @@
+{
+  "title": "Наведите порядок метками",
+  "summary": "Labels для issue и pull request.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "labels",
+      "type": "theory",
+      "title": "Цветные ярлыки",
+      "file": "labels.md"
+    },
+    {
+      "key": "label-search",
+      "type": "quiz",
+      "title": "Постройте запрос",
+      "question": "Нужны открытые pull request с меткой `docs`. Какой запрос подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`label:docs is:issue is:open`",
+          "correct": false,
+          "explanation": "Найдёт issue, а не pull request."
+        },
+        {
+          "text": "`docs open pr`",
+          "correct": false,
+          "explanation": "Это поиск слов в тексте, а не по признакам."
+        },
+        {
+          "text": "`is:pr is:merged label:docs`",
+          "correct": false,
+          "explanation": "Найдёт уже слитые."
+        },
+        {
+          "text": "`is:pr is:open label:docs`",
+          "correct": true,
+          "explanation": "Тип, состояние и метка указаны."
+        }
+      ]
+    },
+    {
+      "key": "first-issue",
+      "type": "quiz",
+      "title": "Для новичка",
+      "question": "Какую задачу стоит пометить `good first issue`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Задачу без описания: пусть разберётся сам",
+          "correct": false,
+          "explanation": "Новичку нужен контекст."
+        },
+        {
+          "text": "Секретную уязвимость",
+          "correct": false,
+          "explanation": "О ней вообще не пишут в публичной issue."
+        },
+        {
+          "text": "«Исправить текст ошибки в `login.js`»",
+          "correct": true,
+          "explanation": "Маленькая, понятная, с указанием места."
+        },
+        {
+          "text": "«Переписать хранение данных»",
+          "correct": false,
+          "explanation": "Слишком крупно и требует знания всего проекта."
+        }
+      ]
+    }
+  ]
+}

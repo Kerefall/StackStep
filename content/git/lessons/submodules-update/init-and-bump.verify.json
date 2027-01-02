@@ -1,0 +1,5 @@
+[
+  {"type":"file","path":"lib/lib.js","content":"lib 2","name":"В папке lib вторая версия"},
+  {"type":"commit","message":"Обновить библиотеку","files":["lib"],"name":"Новая версия закреплена коммитом"},
+  {"type":"commit","repo":"lib","message":"Версия 2","name":"Подмодуль стоит на «Версия 2»"}
+]

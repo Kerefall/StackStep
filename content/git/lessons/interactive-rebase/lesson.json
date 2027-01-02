@@ -1,0 +1,65 @@
+{
+  "title": "Перепишите свои коммиты",
+  "summary": "git rebase -i: порядок, сообщения, удаление.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "plan",
+      "type": "theory",
+      "title": "План работ",
+      "file": "plan.md"
+    },
+    {
+      "key": "care",
+      "type": "theory",
+      "title": "Осторожность",
+      "file": "care.md"
+    },
+    {
+      "key": "order-list",
+      "type": "quiz",
+      "title": "Куда присоединится",
+      "question": "В плане сверху вниз: `pick A`, `fixup B`, `pick C`. Что получится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "B присоединится к C",
+          "correct": false,
+          "explanation": "`fixup` присоединяет к строке **выше**."
+        },
+        {
+          "text": "Один коммит из трёх",
+          "correct": false,
+          "explanation": "C остаётся отдельным."
+        },
+        {
+          "text": "B будет удалён вместе с изменениями",
+          "correct": false,
+          "explanation": "Так действует `drop`."
+        },
+        {
+          "text": "Два коммита: A вместе с B и C",
+          "correct": true,
+          "explanation": "Сообщение B отбросится."
+        }
+      ]
+    },
+    {
+      "key": "clean-three",
+      "type": "code",
+      "title": "Приведите историю в порядок",
+      "file": "clean-three.md",
+      "starter": "clean-three.start.sh",
+      "solution": "clean-three.solution.sh",
+      "hints": [
+        "Замените `pick` у второй строки на `drop`.",
+        "У третьей строки напишите `reword` и новое сообщение в конце строки."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "clean-three.setup.sh",
+        "verify": "clean-three.verify.json"
+      }
+    }
+  ]
+}

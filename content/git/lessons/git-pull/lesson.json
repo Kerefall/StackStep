@@ -1,0 +1,65 @@
+{
+  "title": "Получите изменения коллег",
+  "summary": "git pull как fetch плюс слияние.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "pull",
+      "type": "theory",
+      "title": "Две команды в одной",
+      "file": "pull.md"
+    },
+    {
+      "key": "diverged",
+      "type": "theory",
+      "title": "Если разошлись обе стороны",
+      "file": "diverged.md"
+    },
+    {
+      "key": "pull-parts",
+      "type": "quiz",
+      "title": "Из чего состоит pull",
+      "question": "Вы выполнили `git fetch`, а затем `git merge origin/main` на ветке `main`. Чем это отличается от `git pull --no-rebase`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git pull` отправляет ваши коммиты",
+          "correct": false,
+          "explanation": "Отправляет только `git push`."
+        },
+        {
+          "text": "`git pull` не скачивает новые коммиты",
+          "correct": false,
+          "explanation": "Скачивает, это его первая половина."
+        },
+        {
+          "text": "По сути ничем, но между шагами вы могли посмотреть изменения",
+          "correct": true,
+          "explanation": "Разделение удобно, когда хочется сначала оценить, что придёт."
+        },
+        {
+          "text": "После `fetch` и `merge` остаётся несвязанная история",
+          "correct": false,
+          "explanation": "История получается та же."
+        }
+      ]
+    },
+    {
+      "key": "pull-it",
+      "type": "code",
+      "title": "Обновите main",
+      "file": "pull-it.md",
+      "starter": "pull-it.start.sh",
+      "solution": "pull-it.solution.sh",
+      "hints": [
+        "`git pull` обновляет текущую ветку, поэтому сначала перейдите на `main`.",
+        "Вернуться поможет `git switch -`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "pull-it.setup.sh",
+        "verify": "pull-it.verify.json"
+      }
+    }
+  ]
+}

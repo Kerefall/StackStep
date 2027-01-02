@@ -1,0 +1,65 @@
+{
+  "title": "Отмените слияние",
+  "summary": "Почему revert просит указать родителя.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "mainline",
+      "type": "theory",
+      "title": "Какую сторону считать основной",
+      "file": "mainline.md"
+    },
+    {
+      "key": "again",
+      "type": "theory",
+      "title": "Ловушка при повторном слиянии",
+      "file": "again.md"
+    },
+    {
+      "key": "which-parent",
+      "type": "quiz",
+      "title": "Номер родителя",
+      "question": "Вы были на `main` и выполнили `git merge promo`. Что означает `-m 1` при отмене?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Удалить ветку `promo`",
+          "correct": false,
+          "explanation": "`revert` ветки не удаляет."
+        },
+        {
+          "text": "Отменить один коммит",
+          "correct": false,
+          "explanation": "Число — номер родителя, а не количество."
+        },
+        {
+          "text": "Убрать то, что пришло из `promo`",
+          "correct": true,
+          "explanation": "Первый родитель — ветка, на которой вы стояли."
+        },
+        {
+          "text": "Отменить изменения, которые были в `main`",
+          "correct": false,
+          "explanation": "Их как раз сохраняем."
+        }
+      ]
+    },
+    {
+      "key": "undo-merge",
+      "type": "code",
+      "title": "Отзовите акцию",
+      "file": "undo-merge.md",
+      "starter": "undo-merge.start.sh",
+      "solution": "undo-merge.solution.sh",
+      "hints": [
+        "Обычный `git revert HEAD` пожалуется, что это merge-коммит.",
+        "Добавьте `-m 1`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "undo-merge.setup.sh",
+        "verify": "undo-merge.verify.json"
+      }
+    }
+  ]
+}

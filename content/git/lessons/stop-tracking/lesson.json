@@ -1,0 +1,66 @@
+{
+  "title": "Уберите из Git уже сохранённый файл",
+  "summary": "Почему .gitignore не действует на отслеживаемые файлы.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "tracked",
+      "type": "theory",
+      "title": "Правило опоздало",
+      "file": "tracked.md"
+    },
+    {
+      "key": "secret",
+      "type": "theory",
+      "title": "История помнит",
+      "file": "secret.md"
+    },
+    {
+      "key": "still-there",
+      "type": "quiz",
+      "title": "Пароль в истории",
+      "question": "Вы закоммитили `.env` с ключом, отправили на GitHub, затем выполнили `git rm --cached .env` и добавили файл в `.gitignore`. Ключ в безопасности?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, правило `.gitignore` скрывает его и в прошлых коммитах",
+          "correct": false,
+          "explanation": "`.gitignore` на историю не влияет."
+        },
+        {
+          "text": "Да, если репозиторий маленький",
+          "correct": false,
+          "explanation": "Размер ни при чём."
+        },
+        {
+          "text": "Да, файла больше нет в проекте",
+          "correct": false,
+          "explanation": "В старом коммите он остался."
+        },
+        {
+          "text": "Нет, ключ доступен в старом коммите, его нужно отозвать",
+          "correct": true,
+          "explanation": "После отправки ключ считается раскрытым."
+        }
+      ]
+    },
+    {
+      "key": "untrack",
+      "type": "code",
+      "title": "Уберите базу из репозитория",
+      "file": "untrack.md",
+      "starter": "untrack.start.sh",
+      "solution": "untrack.solution.sh",
+      "hints": [
+        "Одного правила в `.gitignore` мало: файл уже отслеживается.",
+        "`git rm --cached local.db` не тронет файл на диске.",
+        "Не забудьте `git add .gitignore` перед коммитом."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "untrack.setup.sh",
+        "verify": "untrack.verify.json"
+      }
+    }
+  ]
+}

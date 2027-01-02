@@ -1,0 +1,65 @@
+{
+  "title": "Отметьте версию тегом",
+  "summary": "Лёгкие и аннотированные теги.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "tag",
+      "type": "theory",
+      "title": "Имя, которое не двигается",
+      "file": "tag.md"
+    },
+    {
+      "key": "semver",
+      "type": "theory",
+      "title": "Что означают числа",
+      "file": "semver.md"
+    },
+    {
+      "key": "next-version",
+      "type": "quiz",
+      "title": "Следующая версия",
+      "question": "Сейчас `2.3.1`. Вы добавили новый отчёт, ничего не сломав. Какой номер следующий?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2.4.0`",
+          "correct": true,
+          "explanation": "Новая совместимая возможность увеличивает среднее число и обнуляет последнее."
+        },
+        {
+          "text": "`3.0.0`",
+          "correct": false,
+          "explanation": "Так отмечают несовместимые изменения."
+        },
+        {
+          "text": "`2.4.1`",
+          "correct": false,
+          "explanation": "При росте среднего числа последнее становится нулём."
+        },
+        {
+          "text": "`2.3.2`",
+          "correct": false,
+          "explanation": "Последнее число растёт при исправлениях."
+        }
+      ]
+    },
+    {
+      "key": "tag-release",
+      "type": "code",
+      "title": "Поставьте тег на нужный коммит",
+      "file": "tag-release.md",
+      "starter": "tag-release.start.sh",
+      "solution": "tag-release.solution.sh",
+      "hints": [
+        "Коммит указывают последним: `git tag -a имя -m \"...\" КОММИТ`.",
+        "Предпоследний коммит — `HEAD~1`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "tag-release.setup.sh",
+        "verify": "tag-release.verify.json"
+      }
+    }
+  ]
+}

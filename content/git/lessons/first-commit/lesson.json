@@ -1,0 +1,59 @@
+{
+  "title": "Сделайте первый коммит",
+  "summary": "Превращаем содержимое индекса в запись истории.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "commit",
+      "type": "theory",
+      "title": "git commit -m",
+      "file": "commit.md"
+    },
+    {
+      "key": "after-commit",
+      "type": "quiz",
+      "title": "Что изменил коммит",
+      "question": "Что делает `git commit` с файлами в рабочей папке?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Блокирует от изменений",
+          "correct": false,
+          "explanation": "Продолжайте редактировать сразу после коммита."
+        },
+        {
+          "text": "Отправляет их на сервер",
+          "correct": false,
+          "explanation": "Коммит локальный, для отправки есть отдельная команда."
+        },
+        {
+          "text": "Ничего, файлы те же",
+          "correct": true,
+          "explanation": "Рабочие файлы после коммита те же."
+        },
+        {
+          "text": "Перемещает их в `.git`",
+          "correct": false,
+          "explanation": "Файлы остаются на месте, в `.git` записывается их снимок."
+        }
+      ]
+    },
+    {
+      "key": "commit-page",
+      "type": "code",
+      "title": "Первый коммит",
+      "file": "commit-page.md",
+      "starter": "commit-page.start.sh",
+      "solution": "commit-page.solution.sh",
+      "hints": [
+        "Сначала файл нужно добавить в индекс.",
+        "Сообщение возьмите в кавычки: `git commit -m \"...\"`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "commit-page.setup.sh",
+        "verify": "commit-page.verify.json"
+      }
+    }
+  ]
+}

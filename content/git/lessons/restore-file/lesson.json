@@ -1,0 +1,59 @@
+{
+  "title": "Отмените правки в файле",
+  "summary": "git restore возвращает сохранённую версию.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "restore",
+      "type": "theory",
+      "title": "Вернуть как было",
+      "file": "restore.md"
+    },
+    {
+      "key": "lost-edits",
+      "type": "quiz",
+      "title": "Что потеряется",
+      "question": "Вы час правили `app.js`, в индекс не добавляли и выполнили `git restore app.js`. Можно ли вернуть этот час средствами Git?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Да, через `git log`",
+          "correct": false,
+          "explanation": "Правки не были в коммите."
+        },
+        {
+          "text": "Нет: Git не видел этих правок",
+          "correct": true,
+          "explanation": "Может помочь только история самого редактора."
+        },
+        {
+          "text": "Да, через `git restore` ещё раз",
+          "correct": false,
+          "explanation": "Он снова запишет сохранённую версию."
+        },
+        {
+          "text": "Да, они лежат в индексе",
+          "correct": false,
+          "explanation": "В индексе была прежняя версия, её и восстановили."
+        }
+      ]
+    },
+    {
+      "key": "undo-edit",
+      "type": "code",
+      "title": "Верните стили",
+      "file": "undo-edit.md",
+      "starter": "undo-edit.start.sh",
+      "solution": "undo-edit.solution.sh",
+      "hints": [
+        "Укажите команде только один файл.",
+        "`git restore .` вернул бы всё, это не подходит."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "undo-edit.setup.sh",
+        "verify": "undo-edit.verify.json"
+      }
+    }
+  ]
+}

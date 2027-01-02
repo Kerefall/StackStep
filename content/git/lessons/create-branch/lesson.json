@@ -1,0 +1,59 @@
+{
+  "title": "Создайте ветку и перейдите в неё",
+  "summary": "git branch и git switch -c.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "create",
+      "type": "theory",
+      "title": "Создать и перейти",
+      "file": "create.md"
+    },
+    {
+      "key": "where-commit",
+      "type": "quiz",
+      "title": "В какую ветку попадёт коммит",
+      "question": "Вы на `main`. Выполнили `git branch login`, затем сделали коммит. Где он?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В обеих",
+          "correct": false,
+          "explanation": "Коммит сдвигает только текущую ветку."
+        },
+        {
+          "text": "В `login`",
+          "correct": false,
+          "explanation": "Ветка создана, но вы в неё не перешли."
+        },
+        {
+          "text": "Нигде, пока ветки не объединены",
+          "correct": false,
+          "explanation": "Коммит всегда попадает в текущую ветку."
+        },
+        {
+          "text": "В `main`",
+          "correct": true,
+          "explanation": "`git branch` только создаёт указатель, текущая ветка не меняется."
+        }
+      ]
+    },
+    {
+      "key": "make-branch",
+      "type": "code",
+      "title": "Ветка для корзины",
+      "file": "make-branch.md",
+      "starter": "make-branch.start.sh",
+      "solution": "make-branch.solution.sh",
+      "hints": [
+        "Создать ветку и перейти в неё: `git switch -c cart`.",
+        "Проверьте звёздочку в `git branch` перед коммитом."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "make-branch.setup.sh",
+        "verify": "make-branch.verify.json"
+      }
+    }
+  ]
+}

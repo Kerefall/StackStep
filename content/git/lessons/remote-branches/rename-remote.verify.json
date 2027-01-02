@@ -1,0 +1,6 @@
+[
+  {"type":"branches","equals":["main","menu"],"name":"Локально есть main и menu"},
+  {"type":"branches","repo":"/remotes/github.com/team/app.git","equals":["main","menu"],"name":"На сервере есть main и menu"},
+  {"type":"commit","repo":"/remotes/github.com/team/app.git","ref":"menu","message":"Добавить меню","name":"Коммит на месте"},
+  {"type":"upstream","branch":"menu","upstream":"origin/menu","name":"menu отслеживает origin/menu"}
+]

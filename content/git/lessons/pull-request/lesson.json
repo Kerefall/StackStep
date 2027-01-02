@@ -1,0 +1,65 @@
+{
+  "title": "Предложите изменение через pull request",
+  "summary": "Путь ветки до main.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "pr",
+      "type": "theory",
+      "title": "Просьба влить ветку",
+      "file": "pr.md"
+    },
+    {
+      "key": "draft",
+      "type": "theory",
+      "title": "Черновик и обновление",
+      "file": "draft.md"
+    },
+    {
+      "key": "pr-update",
+      "type": "quiz",
+      "title": "Замечание к PR",
+      "question": "Вас попросили исправить опечатку в открытом PR. Что делать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сделать коммит в той же ветке и отправить её",
+          "correct": true,
+          "explanation": "PR обновится сам."
+        },
+        {
+          "text": "Исправить в `main` напрямую",
+          "correct": false,
+          "explanation": "Правка обойдёт проверку."
+        },
+        {
+          "text": "Закрыть PR и открыть новый",
+          "correct": false,
+          "explanation": "Потеряется обсуждение."
+        },
+        {
+          "text": "Попросить слить, а опечатку исправить потом",
+          "correct": false,
+          "explanation": "Исправить сейчас проще и чище."
+        }
+      ]
+    },
+    {
+      "key": "ready-for-pr",
+      "type": "code",
+      "title": "Подготовьте ветку к PR",
+      "file": "ready-for-pr.md",
+      "starter": "ready-for-pr.start.sh",
+      "solution": "ready-for-pr.solution.sh",
+      "hints": [
+        "Создайте ветку на текущем коммите и отправьте её.",
+        "Затем верните `main`: `git switch main` и `git reset --hard origin/main`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "ready-for-pr.setup.sh",
+        "verify": "ready-for-pr.verify.json"
+      }
+    }
+  ]
+}

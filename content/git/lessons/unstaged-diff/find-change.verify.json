@@ -1,0 +1,4 @@
+[
+  {"type":"file","path":"answer.txt","content":"135","name":"В answer.txt новая цена"},
+  {"type":"file","path":"menu.txt","contains":"морс 135","name":"menu.txt не изменён"}
+]

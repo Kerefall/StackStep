@@ -1,0 +1,66 @@
+{
+  "title": "Скажите Git, что не отслеживать",
+  "summary": "Файл .gitignore и его шаблоны.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "why",
+      "type": "theory",
+      "title": "Не всё нужно хранить",
+      "file": "why.md"
+    },
+    {
+      "key": "patterns",
+      "type": "theory",
+      "title": "Как писать шаблоны",
+      "file": "patterns.md"
+    },
+    {
+      "key": "pattern",
+      "type": "quiz",
+      "title": "Какой шаблон подойдёт",
+      "question": "Нужно игнорировать файлы `.log` во всех папках, но хранить `audit.log`. Что написать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`*.log` и ниже `!audit.log`",
+          "correct": true,
+          "explanation": "Сначала общее правило, затем исключение."
+        },
+        {
+          "text": "`!audit.log` и ниже `*.log`",
+          "correct": false,
+          "explanation": "Побеждает последнее подходящее правило, и файл снова скрыт."
+        },
+        {
+          "text": "`/*.log` и `!audit.log`",
+          "correct": false,
+          "explanation": "Черта в начале ограничит правило корнем проекта."
+        },
+        {
+          "text": "`!*.log` и `audit.log`",
+          "correct": false,
+          "explanation": "Всё наоборот: логи разрешены, а нужный файл скрыт."
+        }
+      ]
+    },
+    {
+      "key": "write-ignore",
+      "type": "code",
+      "title": "Настройте .gitignore",
+      "file": "write-ignore.md",
+      "starter": "write-ignore.start.sh",
+      "solution": "write-ignore.solution.sh",
+      "hints": [
+        "Каждое правило пишется на своей строке: используйте `>>` или `nano .gitignore`.",
+        "Правила: `dist/`, `.env`, `*.log`.",
+        "Проверьте `git status`: должны остаться `.gitignore` и `index.js`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "write-ignore.setup.sh",
+        "verify": "write-ignore.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Разложите работу по вехам",
+  "summary": "Milestones, размер задач и порядок.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "plan",
+      "type": "theory",
+      "title": "От цели к задачам",
+      "file": "plan.md"
+    },
+    {
+      "key": "task-size",
+      "type": "quiz",
+      "title": "Хорошая задача",
+      "question": "Какая issue готова к работе?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "«Подумать о скорости»",
+          "correct": false,
+          "explanation": "Не видно, когда она закончена."
+        },
+        {
+          "text": "«Показывать цену доставки под корзиной; до 3 км бесплатно, дальше 200 рублей»",
+          "correct": true,
+          "explanation": "Понятно, что сделать и как проверить."
+        },
+        {
+          "text": "«Поправить всякое»",
+          "correct": false,
+          "explanation": "Ни результата, ни границ."
+        },
+        {
+          "text": "«Сделать доставку»",
+          "correct": false,
+          "explanation": "Это цель, внутри десяток задач."
+        }
+      ]
+    },
+    {
+      "key": "milestone-use",
+      "type": "quiz",
+      "title": "Веха или метка",
+      "question": "Нужно видеть, сколько осталось до версии 2.0. Что использовать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отдельный репозиторий",
+          "correct": false,
+          "explanation": "Разделит код и обсуждения без пользы."
+        },
+        {
+          "text": "Метку `2.0`",
+          "correct": false,
+          "explanation": "Отбирать поможет, но срок и доля готовности видны не будут."
+        },
+        {
+          "text": "Закреплённое обсуждение",
+          "correct": false,
+          "explanation": "Придётся обновлять вручную."
+        },
+        {
+          "text": "Milestone «2.0» с датой",
+          "correct": true,
+          "explanation": "Он считает закрытые и открытые задачи."
+        }
+      ]
+    }
+  ]
+}

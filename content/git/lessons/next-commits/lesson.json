@@ -1,0 +1,65 @@
+{
+  "title": "Меняем и сохраняем дальше",
+  "summary": "Рабочий цикл: правка, add, commit, и короткий путь -a.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "cycle",
+      "type": "theory",
+      "title": "Цикл из трёх шагов",
+      "file": "cycle.md"
+    },
+    {
+      "key": "commit-all",
+      "type": "theory",
+      "title": "Короткий путь",
+      "file": "commit-all.md"
+    },
+    {
+      "key": "minus-a",
+      "type": "quiz",
+      "title": "Что возьмёт -a",
+      "question": "Вы изменили `app.js`, который есть в истории, и создали `util.js`. Что сохранит `git commit -am \"Обновить расчёт\"`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего без `git add`",
+          "correct": false,
+          "explanation": "Для `app.js` отдельный `git add` как раз не нужен."
+        },
+        {
+          "text": "Только `util.js`",
+          "correct": false,
+          "explanation": "Наоборот, новый файл нужно добавить через `git add`."
+        },
+        {
+          "text": "Только изменения в `app.js`",
+          "correct": true,
+          "explanation": "`-a` берёт правки и удаления отслеживаемых файлов."
+        },
+        {
+          "text": "Оба файла",
+          "correct": false,
+          "explanation": "`util.js` ещё не отслеживается, `-a` его пропустит."
+        }
+      ]
+    },
+    {
+      "key": "two-commits",
+      "type": "code",
+      "title": "Два отдельных коммита",
+      "file": "two-commits.md",
+      "starter": "two-commits.start.sh",
+      "solution": "two-commits.solution.sh",
+      "hints": [
+        "Добавляйте файлы по одному и делайте коммит после каждого.",
+        "Не используйте `-a` и `git add .`: они возьмут оба файла."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "two-commits.setup.sh",
+        "verify": "two-commits.verify.json"
+      }
+    }
+  ]
+}

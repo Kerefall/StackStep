@@ -1,0 +1,77 @@
+{
+  "title": "Запросите ровно нужные данные",
+  "summary": "GraphQL API и его отличие от REST.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "graphql",
+      "type": "theory",
+      "title": "Один адрес, свой набор полей",
+      "file": "graphql.md"
+    },
+    {
+      "key": "choose",
+      "type": "theory",
+      "title": "Что выбрать",
+      "file": "choose.md"
+    },
+    {
+      "key": "when-graphql",
+      "type": "quiz",
+      "title": "Где выгоднее GraphQL",
+      "question": "Нужны 20 последних PR, у каждого — метки и последние отзывы. Что лучше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "REST: один запрос вернёт всё",
+          "correct": false,
+          "explanation": "Отзывы придётся запрашивать для каждого PR."
+        },
+        {
+          "text": "Разбор HTML страницы",
+          "correct": false,
+          "explanation": "Сломается при изменении сайта."
+        },
+        {
+          "text": "`git log`",
+          "correct": false,
+          "explanation": "О метках и отзывах Git не знает."
+        },
+        {
+          "text": "GraphQL: всё одним запросом",
+          "correct": true,
+          "explanation": "Связанные данные описываются вложенными полями."
+        }
+      ]
+    },
+    {
+      "key": "graphql-error",
+      "type": "quiz",
+      "title": "Код 200, данных нет",
+      "question": "GraphQL вернул HTTP 200, но `data` пуст. Куда смотреть?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Никуда: 200 означает успех",
+          "correct": false,
+          "explanation": "Для GraphQL это не так."
+        },
+        {
+          "text": "В поле `errors` ответа",
+          "correct": true,
+          "explanation": "Там описано, что пошло не так."
+        },
+        {
+          "text": "В заголовок `link`",
+          "correct": false,
+          "explanation": "Он используется в REST для страниц."
+        },
+        {
+          "text": "В журнал Git",
+          "correct": false,
+          "explanation": "Запрос шёл мимо Git."
+        }
+      ]
+    }
+  ]
+}

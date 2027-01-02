@@ -1,0 +1,6 @@
+[
+  {"type":"commit","ref":"main","message":"Готовая версия","name":"main снова на готовой версии"},
+  {"type":"file","path":"app.js","content":"v1","name":"Файл на диске восстановлен"},
+  {"type":"commit","ref":"backup","message":"Опыт 2","name":"Эксперимент сохранён в backup"},
+  {"type":"head","branch":"main","name":"Вы на main"}
+]

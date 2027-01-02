@@ -1,0 +1,7 @@
+[
+  {"type":"file","path":"hours.txt","in":"feature/hours","content":"пн-пт 8-22","name":"В hours.txt верный итог"},
+  {"type":"ancestor","ancestor":"origin/main","descendant":"feature/hours","name":"Ветка включает свежую main"},
+  {"type":"same","a":"feature/hours","b":"origin/feature/hours","name":"Результат отправлен"},
+  {"type":"operation","is":"none","name":"Незавершённых операций нет"},
+  {"type":"commit","repo":"/remotes/github.com/team/site.git","ref":"main","message":"Закрыть выходные","name":"Серверная main не тронута"}
+]

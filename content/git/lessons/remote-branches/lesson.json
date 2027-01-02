@@ -1,0 +1,65 @@
+{
+  "title": "Работайте с ветками на сервере",
+  "summary": "Чужая ветка, удаление и переименование.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "checkout-remote",
+      "type": "theory",
+      "title": "Взять чужую ветку",
+      "file": "checkout-remote.md"
+    },
+    {
+      "key": "delete-remote",
+      "type": "theory",
+      "title": "Удалить и переименовать",
+      "file": "delete-remote.md"
+    },
+    {
+      "key": "local-delete",
+      "type": "quiz",
+      "title": "Ветка вернулась",
+      "question": "Вы удалили ветку через `git branch -d menu`, но на GitHub она видна. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Удалена только локальная ветка",
+          "correct": true,
+          "explanation": "Для сервера нужна `git push origin --delete menu`."
+        },
+        {
+          "text": "GitHub обновляется раз в сутки",
+          "correct": false,
+          "explanation": "Он показывает состояние сервера сразу."
+        },
+        {
+          "text": "Ветку нельзя удалить после отправки",
+          "correct": false,
+          "explanation": "Можно, отдельной командой."
+        },
+        {
+          "text": "Нужен `git commit` после удаления",
+          "correct": false,
+          "explanation": "Удаление ветки коммитом не сохраняется."
+        }
+      ]
+    },
+    {
+      "key": "rename-remote",
+      "type": "code",
+      "title": "Переименуйте везде",
+      "file": "rename-remote.md",
+      "starter": "rename-remote.start.sh",
+      "solution": "rename-remote.solution.sh",
+      "hints": [
+        "Локально: `git branch -m menu`.",
+        "Новое имя отправьте с `-u`, старое удалите через `--delete`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "rename-remote.setup.sh",
+        "verify": "rename-remote.verify.json"
+      }
+    }
+  ]
+}

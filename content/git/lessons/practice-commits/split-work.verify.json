@@ -1,0 +1,11 @@
+[
+  {"type":"log","contains":true,"subjects":["Исправить расчёт суммы","Добавить справку","Удалить старый модуль"],"name":"Есть все три коммита"},
+  {"type":"commits","count":4,"name":"Новых коммитов ровно три"},
+  {"type":"file","path":"app.js","in":"HEAD","content":"sum = a + b","name":"Исправление сохранено"},
+  {"type":"file","path":"help.md","in":"HEAD","name":"Справка сохранена"},
+  {"type":"tracked","path":"old.js","not":true,"name":"old.js удалён из проекта"},
+  {"type":"tracked","path":".env","not":true,"name":".env не отслеживается"},
+  {"type":"commit","ref":"HEAD","empty":true,"not":true,"name":"Последний коммит не пустой"},
+  {"type":"commit","ref":"HEAD~1","empty":true,"not":true,"name":"Второй коммит не пустой"},
+  {"type":"commit","ref":"HEAD~2","empty":true,"not":true,"name":"Первый из новых коммитов не пустой"}
+]

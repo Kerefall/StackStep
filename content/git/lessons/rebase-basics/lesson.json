@@ -1,0 +1,65 @@
+{
+  "title": "Перенесите ветку на свежую main",
+  "summary": "git rebase и золотое правило.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "rebase",
+      "type": "theory",
+      "title": "Повторить коммиты на новом месте",
+      "file": "rebase.md"
+    },
+    {
+      "key": "rule",
+      "type": "theory",
+      "title": "Золотое правило",
+      "file": "rule.md"
+    },
+    {
+      "key": "rebase-who",
+      "type": "quiz",
+      "title": "Что переносится",
+      "question": "Вы на `menu`, выполнили `git rebase main`. Какая ветка изменилась?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`main`: в неё попали коммиты `menu`",
+          "correct": false,
+          "explanation": "`main` служит новым основанием и не меняется."
+        },
+        {
+          "text": "`menu`: её коммиты пересозданы поверх `main`",
+          "correct": true,
+          "explanation": "Двигается та ветка, на которой вы стоите."
+        },
+        {
+          "text": "Никакая до `git commit`",
+          "correct": false,
+          "explanation": "При отсутствии конфликтов перенос завершается сам."
+        },
+        {
+          "text": "Обе",
+          "correct": false,
+          "explanation": "Изменилась только текущая."
+        }
+      ]
+    },
+    {
+      "key": "rebase-it",
+      "type": "code",
+      "title": "Прямая история",
+      "file": "rebase-it.md",
+      "starter": "rebase-it.start.sh",
+      "solution": "rebase-it.solution.sh",
+      "hints": [
+        "Вы на `cart`. Выполните `git rebase main`.",
+        "Затем `git switch main` и `git merge cart`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "rebase-it.setup.sh",
+        "verify": "rebase-it.verify.json"
+      }
+    }
+  ]
+}

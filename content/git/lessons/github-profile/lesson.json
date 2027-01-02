@@ -1,0 +1,48 @@
+{
+  "title": "Оформите профиль",
+  "summary": "Что увидит о вас коллега или работодатель.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "profile",
+      "type": "theory",
+      "title": "Страница о вас",
+      "file": "profile.md"
+    },
+    {
+      "key": "readme",
+      "type": "theory",
+      "title": "README профиля",
+      "file": "readme.md"
+    },
+    {
+      "key": "readme-repo",
+      "type": "quiz",
+      "title": "Почему не показывается",
+      "question": "Вы создали репозиторий `profile` с файлом `README.md`, но в профиле текста нет. В чём дело?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "README профиля доступен только платным пользователям",
+          "correct": false,
+          "explanation": "Он доступен всем."
+        },
+        {
+          "text": "Файл должен называться `profile.md`",
+          "correct": false,
+          "explanation": "Имя файла — именно `README.md`."
+        },
+        {
+          "text": "Нужно подождать сутки",
+          "correct": false,
+          "explanation": "Страница обновляется сразу."
+        },
+        {
+          "text": "Имя репозитория должно совпадать с именем пользователя",
+          "correct": true,
+          "explanation": "И репозиторий должен быть публичным."
+        }
+      ]
+    }
+  ]
+}

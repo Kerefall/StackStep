@@ -1,0 +1,5 @@
+[
+  {"type":"commit","ref":"origin/main","message":"Ускорить загрузку","name":"Новый коммит скачан"},
+  {"type":"commits","ref":"main","count":1,"name":"Локальная main не изменилась"},
+  {"type":"file","path":"answer.txt","content":"Ускорить загрузку","name":"Сообщение записано"}
+]

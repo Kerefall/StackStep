@@ -1,0 +1,6 @@
+[
+  {"type":"operation","is":"none","name":"Перенос завершён"},
+  {"type":"log","ref":"promo","subjects":["Добавить плакат","Добавить акцию","Поднять цену","Добавить меню"],"name":"Оба коммита ветки стоят поверх main"},
+  {"type":"file","path":"menu.txt","in":"promo","content":"кофе 180, акция 120","name":"В menu.txt верный итог"},
+  {"type":"head","branch":"promo","name":"Вы на ветке promo"}
+]

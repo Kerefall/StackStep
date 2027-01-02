@@ -1,0 +1,65 @@
+{
+  "title": "Соберите сайт из Markdown",
+  "summary": "Генераторы статических сайтов.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "generator",
+      "type": "theory",
+      "title": "Шаблон плюс тексты",
+      "file": "generator.md"
+    },
+    {
+      "key": "flow",
+      "type": "theory",
+      "title": "Публикация одним push",
+      "file": "flow.md"
+    },
+    {
+      "key": "commit-dist",
+      "type": "quiz",
+      "title": "Нужен ли dist в истории",
+      "question": "Сайт собирается в Actions. Стоит ли сохранять `dist` в репозитории?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет, он собирается из исходников",
+          "correct": true,
+          "explanation": "Добавьте папку в `.gitignore`."
+        },
+        {
+          "text": "Да, чтобы видеть изменения в HTML",
+          "correct": false,
+          "explanation": "Сгенерированный код засорит каждый PR."
+        },
+        {
+          "text": "Нет, потому что Git не хранит HTML",
+          "correct": false,
+          "explanation": "Git хранит любые файлы."
+        },
+        {
+          "text": "Да, иначе Pages нечего публиковать",
+          "correct": false,
+          "explanation": "Результат передаётся артефактом."
+        }
+      ]
+    },
+    {
+      "key": "add-nojekyll",
+      "type": "code",
+      "title": "Подготовьте папку docs",
+      "file": "add-nojekyll.md",
+      "starter": "add-nojekyll.start.sh",
+      "solution": "add-nojekyll.solution.sh",
+      "hints": [
+        "Пустой файл создаёт `touch docs/.nojekyll`.",
+        "Дальше обычный цикл: add, commit, push."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "add-nojekyll.setup.sh",
+        "verify": "add-nojekyll.verify.json"
+      }
+    }
+  ]
+}

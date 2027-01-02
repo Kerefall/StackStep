@@ -1,0 +1,66 @@
+{
+  "title": "Получите и обновите подмодули",
+  "summary": "Клонирование, обновление версии и частые ошибки.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "clone",
+      "type": "theory",
+      "title": "Пустая папка после клонирования",
+      "file": "clone.md"
+    },
+    {
+      "key": "bump",
+      "type": "theory",
+      "title": "Перейти на новую версию",
+      "file": "bump.md"
+    },
+    {
+      "key": "empty-folder",
+      "type": "quiz",
+      "title": "Папка пуста",
+      "question": "Коллега склонировал проект, папка `theme` пустая. Что ему выполнить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git pull --force`",
+          "correct": false,
+          "explanation": "Подмодули так не загружаются."
+        },
+        {
+          "text": "`git submodule add` ещё раз",
+          "correct": false,
+          "explanation": "Он уже подключён, не хватает содержимого."
+        },
+        {
+          "text": "`git init` в папке `theme`",
+          "correct": false,
+          "explanation": "Получится посторонний репозиторий."
+        },
+        {
+          "text": "`git submodule update --init`",
+          "correct": true,
+          "explanation": "Скачает нужный коммит подмодуля."
+        }
+      ]
+    },
+    {
+      "key": "init-and-bump",
+      "type": "code",
+      "title": "Загрузите и обновите",
+      "file": "init-and-bump.md",
+      "starter": "init-and-bump.start.sh",
+      "solution": "init-and-bump.solution.sh",
+      "hints": [
+        "Сначала `git submodule update --init`.",
+        "Затем в папке `lib`: `git switch main` и `git pull`. Вернитесь через `cd ..`.",
+        "Закрепите версию: `git add lib` и коммит."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "init-and-bump.setup.sh",
+        "verify": "init-and-bump.verify.json"
+      }
+    }
+  ]
+}

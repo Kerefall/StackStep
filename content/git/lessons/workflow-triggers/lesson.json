@@ -1,0 +1,77 @@
+{
+  "title": "Выберите, когда запускать",
+  "summary": "События push, pull_request и ручной запуск.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "events",
+      "type": "theory",
+      "title": "Раздел on",
+      "file": "events.md"
+    },
+    {
+      "key": "danger",
+      "type": "theory",
+      "title": "Осторожно: pull_request_target",
+      "file": "danger.md"
+    },
+    {
+      "key": "double-run",
+      "type": "quiz",
+      "title": "Двойной запуск",
+      "question": "Тесты идут дважды для каждого коммита в PR. Как исправить, не потеряв проверку PR и `main`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Убрать оба события и запускать вручную",
+          "correct": false,
+          "explanation": "О запуске будут забывать."
+        },
+        {
+          "text": "Убрать `pull_request`",
+          "correct": false,
+          "explanation": "PR из форков останутся без проверки."
+        },
+        {
+          "text": "Добавить второй такой же файл",
+          "correct": false,
+          "explanation": "Запусков станет больше."
+        },
+        {
+          "text": "Ограничить `push` веткой `main`",
+          "correct": true,
+          "explanation": "Событие `pull_request` остаётся. Каждое изменение проверится один раз."
+        }
+      ]
+    },
+    {
+      "key": "fork-safe",
+      "type": "quiz",
+      "title": "PR от незнакомца",
+      "question": "Какое событие безопасно для запуска тестов из чужого форка?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`release`",
+          "correct": false,
+          "explanation": "Связано с выпуском версии."
+        },
+        {
+          "text": "`pull_request`",
+          "correct": true,
+          "explanation": "Секреты из форка недоступны, права токена ограничены."
+        },
+        {
+          "text": "`push` в `main`",
+          "correct": false,
+          "explanation": "До слияния оно не сработает."
+        },
+        {
+          "text": "`pull_request_target` с получением кода PR",
+          "correct": false,
+          "explanation": "Чужой код получит доступ к секретам."
+        }
+      ]
+    }
+  ]
+}

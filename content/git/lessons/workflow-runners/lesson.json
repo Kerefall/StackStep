@@ -1,0 +1,77 @@
+{
+  "title": "Выберите машину",
+  "summary": "Runners GitHub, свои серверы и матрица.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "hosted",
+      "type": "theory",
+      "title": "Машины GitHub",
+      "file": "hosted.md"
+    },
+    {
+      "key": "self",
+      "type": "theory",
+      "title": "Свои машины и матрица",
+      "file": "self.md"
+    },
+    {
+      "key": "matrix-count",
+      "type": "quiz",
+      "title": "Сколько заданий",
+      "question": "Матрица: три версии Python и две системы. Сколько заданий запустится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Пять",
+          "correct": false,
+          "explanation": "Значения перемножаются, а не складываются."
+        },
+        {
+          "text": "Одно с шестью шагами",
+          "correct": false,
+          "explanation": "Матрица создаёт задания, а не шаги."
+        },
+        {
+          "text": "Два",
+          "correct": false,
+          "explanation": "Версии тоже умножают число заданий."
+        },
+        {
+          "text": "Шесть",
+          "correct": true,
+          "explanation": "Каждое сочетание выполняется отдельно."
+        }
+      ]
+    },
+    {
+      "key": "self-hosted-risk",
+      "type": "quiz",
+      "title": "Опасная экономия",
+      "question": "Почему не стоит подключать свой сервер к публичному репозиторию?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он работает только с Windows",
+          "correct": false,
+          "explanation": "Поддерживаются разные системы."
+        },
+        {
+          "text": "GitHub берёт за это больше денег",
+          "correct": false,
+          "explanation": "Опасность не в цене."
+        },
+        {
+          "text": "На нём нельзя установить Git",
+          "correct": false,
+          "explanation": "Можно."
+        },
+        {
+          "text": "На нём выполнится чужой код из PR",
+          "correct": true,
+          "explanation": "Машины GitHub удаляются, а ваша остаётся заражённой."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Подключите чужой репозиторий внутрь своего",
+  "summary": "Что такое подмодуль и когда он нужен.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "what",
+      "type": "theory",
+      "title": "Репозиторий в репозитории",
+      "file": "what.md"
+    },
+    {
+      "key": "when",
+      "type": "theory",
+      "title": "Нужен ли он вам",
+      "file": "when.md"
+    },
+    {
+      "key": "what-stored",
+      "type": "quiz",
+      "title": "Что хранится",
+      "question": "Что попадает в коммит основного проекта при подключении подмодуля?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Архив с библиотекой",
+          "correct": false,
+          "explanation": "Архивов Git не создаёт."
+        },
+        {
+          "text": "Запись в `.gitmodules` и хеш коммита подмодуля",
+          "correct": true,
+          "explanation": "Поэтому все получают одну и ту же версию."
+        },
+        {
+          "text": "Все файлы подмодуля",
+          "correct": false,
+          "explanation": "Они остаются в его собственном репозитории."
+        },
+        {
+          "text": "Имя ветки, файлы которой всегда свежие",
+          "correct": false,
+          "explanation": "Закрепляется коммит, а не ветка."
+        }
+      ]
+    },
+    {
+      "key": "add-submodule",
+      "type": "code",
+      "title": "Подключите библиотеку",
+      "file": "add-submodule.md",
+      "starter": "add-submodule.start.sh",
+      "solution": "add-submodule.solution.sh",
+      "hints": [
+        "`git submodule add адрес папка`",
+        "Команда сама добавит файлы в индекс, останется `git commit`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "add-submodule.setup.sh",
+        "verify": "add-submodule.verify.json"
+      }
+    }
+  ]
+}

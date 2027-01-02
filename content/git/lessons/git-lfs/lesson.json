@@ -1,0 +1,77 @@
+{
+  "title": "Храните большие файлы через LFS",
+  "summary": "Указатель в репозитории, содержимое отдельно.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "why",
+      "type": "theory",
+      "title": "Почему репозиторий толстеет",
+      "file": "why.md"
+    },
+    {
+      "key": "setup",
+      "type": "theory",
+      "title": "Включить",
+      "file": "setup.md"
+    },
+    {
+      "key": "pointer",
+      "type": "quiz",
+      "title": "Вместо картинки текст",
+      "question": "Коллега открыл `design.psd`, а там три строки текста с `oid sha256`. Что случилось?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Закончилась история",
+          "correct": false,
+          "explanation": "К истории это не относится."
+        },
+        {
+          "text": "У него не установлен Git LFS",
+          "correct": true,
+          "explanation": "Скачался только указатель. Помогут `git lfs install` и `git lfs pull`."
+        },
+        {
+          "text": "Файл повреждён вирусом",
+          "correct": false,
+          "explanation": "Это обычный указатель LFS."
+        },
+        {
+          "text": "Файл зашифрован GitHub",
+          "correct": false,
+          "explanation": "GitHub файлы так не шифрует."
+        }
+      ]
+    },
+    {
+      "key": "track-late",
+      "type": "quiz",
+      "title": "Поздно включили",
+      "question": "Видео уже в десяти коммитах. Вы выполнили `git lfs track \"*.mp4\"`. Уменьшится ли репозиторий?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Нет, старые коммиты не изменятся",
+          "correct": true,
+          "explanation": "Для этого есть `git lfs migrate import`."
+        },
+        {
+          "text": "Нет, LFS не работает с видео",
+          "correct": false,
+          "explanation": "Работает с любыми файлами."
+        },
+        {
+          "text": "Да, после следующего `git push`",
+          "correct": false,
+          "explanation": "Отправка прежние коммиты не меняет."
+        },
+        {
+          "text": "Да, сразу",
+          "correct": false,
+          "explanation": "Старые версии остались в истории."
+        }
+      ]
+    }
+  ]
+}

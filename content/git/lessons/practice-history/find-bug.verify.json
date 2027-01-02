@@ -1,0 +1,4 @@
+[
+  {"type":"file","path":"report.txt","content":"Почистить настройки\nMaria","name":"Коммит и автор названы верно"},
+  {"type":"file","path":"shop.txt","contains":"sale=0","name":"shop.txt не изменён"}
+]

@@ -1,0 +1,5 @@
+[
+  {"type":"log","subjects":["Обновить телефон","Исправить цену кофе","Добавить меню и контакты"],"name":"Два новых коммита в нужном порядке"},
+  {"type":"commit","ref":"HEAD~1","files":["menu.txt"],"name":"В первом коммите только menu.txt"},
+  {"type":"commit","ref":"HEAD","files":["contacts.txt"],"name":"Во втором только contacts.txt"}
+]

@@ -1,0 +1,4 @@
+[
+  {"type":"file","path":"original.txt","content":"мука, вода, соль","name":"В original.txt первый вариант рецепта"},
+  {"type":"file","path":"recipe.txt","content":"мука, молоко, сахар","name":"recipe.txt не изменился"}
+]

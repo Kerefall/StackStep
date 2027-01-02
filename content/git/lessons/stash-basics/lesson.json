@@ -1,0 +1,59 @@
+{
+  "title": "Отложите работу на минуту",
+  "summary": "git stash прячет незаконченные правки.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "stash",
+      "type": "theory",
+      "title": "Полка для правок",
+      "file": "stash.md"
+    },
+    {
+      "key": "untracked",
+      "type": "quiz",
+      "title": "Новый файл и stash",
+      "question": "Вы изменили `app.js` и создали `util.js`, затем выполнили `git stash`. Что на полке?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, сначала нужен `git add`",
+          "correct": false,
+          "explanation": "Для отслеживаемых файлов `git add` не требуется."
+        },
+        {
+          "text": "Только `util.js`",
+          "correct": false,
+          "explanation": "Наоборот, новый файл остался в папке."
+        },
+        {
+          "text": "Только правки `app.js`",
+          "correct": true,
+          "explanation": "Для нового файла нужен `git stash -u`."
+        },
+        {
+          "text": "Оба файла",
+          "correct": false,
+          "explanation": "Неотслеживаемые файлы без `-u` не прячутся."
+        }
+      ]
+    },
+    {
+      "key": "quick-fix",
+      "type": "code",
+      "title": "Прервитесь ради исправления",
+      "file": "quick-fix.md",
+      "starter": "quick-fix.start.sh",
+      "solution": "quick-fix.solution.sh",
+      "hints": [
+        "`git stash`, затем `git switch main`.",
+        "После коммита: `git switch menu` и `git stash pop`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "quick-fix.setup.sh",
+        "verify": "quick-fix.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "title": "Разрешите первый конфликт",
+  "summary": "Читаем маркеры, правим файл, завершаем слияние.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "markers",
+      "type": "theory",
+      "title": "Что написано в файле",
+      "file": "markers.md"
+    },
+    {
+      "key": "steps",
+      "type": "theory",
+      "title": "Четыре шага",
+      "file": "steps.md"
+    },
+    {
+      "key": "sides",
+      "type": "quiz",
+      "title": "Чья это строка",
+      "question": "Вы на `main` и выполнили `git merge login`. Что находится между `=======` и `>>>>>>> login`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Вариант из `login`",
+          "correct": true,
+          "explanation": "Нижняя часть принадлежит вливаемой ветке, имя указано в маркере."
+        },
+        {
+          "text": "Вариант из `main`",
+          "correct": false,
+          "explanation": "Он выше, между `<<<<<<< HEAD` и `=======`."
+        },
+        {
+          "text": "Рекомендация Git",
+          "correct": false,
+          "explanation": "Git ничего не советует, только показывает варианты."
+        },
+        {
+          "text": "Вариант общего предка",
+          "correct": false,
+          "explanation": "По умолчанию предка в маркерах нет, его добавляет настройка `merge.conflictStyle`."
+        }
+      ]
+    },
+    {
+      "key": "first-conflict",
+      "type": "code",
+      "title": "Договоритесь о часах работы",
+      "file": "first-conflict.md",
+      "starter": "first-conflict.start.sh",
+      "solution": "first-conflict.solution.sh",
+      "hints": [
+        "Запустите `git merge summer` и посмотрите файл: `cat hours.txt`.",
+        "Замените содержимое через `nano hours.txt` или `echo \"...\" > hours.txt`.",
+        "Затем `git add hours.txt` и `git commit`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "first-conflict.setup.sh",
+        "verify": "first-conflict.verify.json"
+      }
+    }
+  ]
+}

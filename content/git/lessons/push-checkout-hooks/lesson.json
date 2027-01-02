@@ -1,0 +1,65 @@
+{
+  "title": "Хуки отправки и переключения",
+  "summary": "pre-push и post-checkout.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "pre-push",
+      "type": "theory",
+      "title": "Последний рубеж на компьютере",
+      "file": "pre-push.md"
+    },
+    {
+      "key": "post-checkout",
+      "type": "theory",
+      "title": "После переключения",
+      "file": "post-checkout.md"
+    },
+    {
+      "key": "slow-tests",
+      "type": "quiz",
+      "title": "Куда поставить тесты",
+      "question": "Полный набор тестов идёт три минуты. Где его запускать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В `commit-msg`",
+          "correct": false,
+          "explanation": "Он предназначен для сообщения."
+        },
+        {
+          "text": "В `post-checkout`",
+          "correct": false,
+          "explanation": "Тесты при каждом переключении только мешают."
+        },
+        {
+          "text": "В `pre-commit`",
+          "correct": false,
+          "explanation": "Ждать три минуты при каждом коммите никто не захочет."
+        },
+        {
+          "text": "В `pre-push` и на сервере",
+          "correct": true,
+          "explanation": "Отправок меньше, чем коммитов, а сервер проверит в любом случае."
+        }
+      ]
+    },
+    {
+      "key": "branch-hook",
+      "type": "code",
+      "title": "Напоминание о ветке",
+      "file": "branch-hook.md",
+      "starter": "branch-hook.start.sh",
+      "solution": "branch-hook.solution.sh",
+      "hints": [
+        "Файл: `.git/hooks/post-checkout`, первая строка `#!/bin/sh`.",
+        "Дайте право на выполнение **до** переключения: `chmod +x`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "branch-hook.setup.sh",
+        "verify": "branch-hook.verify.json"
+      }
+    }
+  ]
+}

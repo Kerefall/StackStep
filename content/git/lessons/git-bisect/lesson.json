@@ -1,0 +1,66 @@
+{
+  "title": "Найдите коммит с ошибкой делением пополам",
+  "summary": "git bisect вместо перебора.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "idea",
+      "type": "theory",
+      "title": "Десять проверок вместо тысячи",
+      "file": "idea.md"
+    },
+    {
+      "key": "finish",
+      "type": "theory",
+      "title": "До ответа и обратно",
+      "file": "finish.md"
+    },
+    {
+      "key": "steps-count",
+      "type": "quiz",
+      "title": "Сколько проверок",
+      "question": "Между хорошим и плохим коммитом 64 коммита. Сколько примерно проверок понадобится?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "64",
+          "correct": false,
+          "explanation": "Это полный перебор."
+        },
+        {
+          "text": "32",
+          "correct": false,
+          "explanation": "После первой же проверки отпадает половина, затем половина остатка."
+        },
+        {
+          "text": "6",
+          "correct": true,
+          "explanation": "Каждый шаг делит число кандидатов пополам: 2 в шестой степени — 64."
+        },
+        {
+          "text": "1",
+          "correct": false,
+          "explanation": "Одна проверка отбросит лишь половину."
+        }
+      ]
+    },
+    {
+      "key": "find-bad",
+      "type": "code",
+      "title": "Кто сломал сумму",
+      "file": "find-bad.md",
+      "starter": "find-bad.start.sh",
+      "solution": "find-bad.solution.sh",
+      "hints": [
+        "`git bisect start`, `git bisect bad`, `git bisect good v1`.",
+        "На каждом шаге смотрите `cat sum.txt` и отвечайте `good` или `bad`.",
+        "В конце `git bisect reset`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "find-bad.setup.sh",
+        "verify": "find-bad.verify.json"
+      }
+    }
+  ]
+}

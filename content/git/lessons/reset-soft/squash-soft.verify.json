@@ -1,0 +1,5 @@
+[
+  {"type":"log","subjects":["Добавить форму заказа","Начало"],"name":"В истории два коммита"},
+  {"type":"commit","files":["form.css","form.html"],"name":"В коммите оба файла"},
+  {"type":"file","path":"form.html","in":"HEAD","content":"поле 1\nполе 2","name":"Содержимое не потеряно"}
+]

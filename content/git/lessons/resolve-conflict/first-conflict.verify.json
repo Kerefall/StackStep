@@ -1,0 +1,5 @@
+[
+  {"type":"operation","is":"none","name":"Слияние завершено"},
+  {"type":"commit","ref":"main","parents":2,"name":"Создан merge-коммит"},
+  {"type":"file","path":"hours.txt","in":"main","content":"будни 8-20, выходные 10-23","name":"В файле обе правки и нет маркеров"}
+]

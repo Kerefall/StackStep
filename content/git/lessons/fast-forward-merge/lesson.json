@@ -1,0 +1,59 @@
+{
+  "title": "Слейте ветку перемоткой",
+  "summary": "Самый простой случай слияния: main просто догоняет.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "ff",
+      "type": "theory",
+      "title": "Указатель догоняет",
+      "file": "ff.md"
+    },
+    {
+      "key": "direction",
+      "type": "quiz",
+      "title": "Кто куда вливается",
+      "question": "Нужно перенести работу из `login` в `main`. Что выполнить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git branch -m login main`",
+          "correct": false,
+          "explanation": "Это переименование."
+        },
+        {
+          "text": "`git switch main`, затем `git merge login`",
+          "correct": true,
+          "explanation": "Меняется та ветка, на которой вы стоите."
+        },
+        {
+          "text": "`git merge main login` на любой ветке",
+          "correct": false,
+          "explanation": "Вольёт обе ветки в текущую."
+        },
+        {
+          "text": "`git switch login`, затем `git merge main`",
+          "correct": false,
+          "explanation": "Так изменится `login`, а не `main`."
+        }
+      ]
+    },
+    {
+      "key": "merge-ff",
+      "type": "code",
+      "title": "Готовое меню в main",
+      "file": "merge-ff.md",
+      "starter": "merge-ff.start.sh",
+      "solution": "merge-ff.solution.sh",
+      "hints": [
+        "Сейчас вы в `menu`. Перейдите туда, куда вливаете.",
+        "`git switch main`, затем `git merge menu`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "merge-ff.setup.sh",
+        "verify": "merge-ff.verify.json"
+      }
+    }
+  ]
+}

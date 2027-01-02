@@ -1,0 +1,65 @@
+{
+  "title": "Возьмите одну из версий целиком",
+  "summary": "ours и theirs, а также спор «изменён или удалён».",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "ours-theirs",
+      "type": "theory",
+      "title": "Наша и их",
+      "file": "ours-theirs.md"
+    },
+    {
+      "key": "modify-delete",
+      "type": "theory",
+      "title": "Один изменил, другой удалил",
+      "file": "modify-delete.md"
+    },
+    {
+      "key": "rebase-swap",
+      "type": "quiz",
+      "title": "Осторожно с именами",
+      "question": "Вы на `main`, выполнили `git merge feature` и получили конфликт в `data.json`. Какая команда возьмёт файл из `feature`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`git restore --ours data.json`",
+          "correct": false,
+          "explanation": "`ours` при слиянии — текущая ветка, то есть `main`."
+        },
+        {
+          "text": "`git merge --abort`",
+          "correct": false,
+          "explanation": "Отменит слияние целиком."
+        },
+        {
+          "text": "`git restore --theirs data.json`",
+          "correct": true,
+          "explanation": "`theirs` при слиянии — вливаемая ветка."
+        },
+        {
+          "text": "`git restore data.json`",
+          "correct": false,
+          "explanation": "Без указания стороны Git не знает, какую версию взять."
+        }
+      ]
+    },
+    {
+      "key": "take-theirs",
+      "type": "code",
+      "title": "Возьмите их версию",
+      "file": "take-theirs.md",
+      "starter": "take-theirs.start.sh",
+      "solution": "take-theirs.solution.sh",
+      "hints": [
+        "Вы на `main`, вливаете `deps`: их версия — `theirs`.",
+        "После `git restore --theirs lock.txt` нужны `git add` и `git commit`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "take-theirs.setup.sh",
+        "verify": "take-theirs.verify.json"
+      }
+    }
+  ]
+}

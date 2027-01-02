@@ -1,0 +1,59 @@
+{
+  "title": "Уберите файл из индекса",
+  "summary": "git restore --staged, если добавили лишнее.",
+  "minutes": 4,
+  "steps": [
+    {
+      "key": "unstage",
+      "type": "theory",
+      "title": "Достать из коробки",
+      "file": "unstage.md"
+    },
+    {
+      "key": "staged-effect",
+      "type": "quiz",
+      "title": "Что осталось",
+      "question": "После `git restore --staged app.js` что с вашими правками в `app.js`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Лежат в рабочей папке, но в коммит не войдут",
+          "correct": true,
+          "explanation": "Команда изменила только индекс."
+        },
+        {
+          "text": "Остались в индексе, но скрыты",
+          "correct": false,
+          "explanation": "В индексе снова версия из последнего коммита."
+        },
+        {
+          "text": "Удалены и из индекса, и с диска",
+          "correct": false,
+          "explanation": "Для диска нужен `git restore` без `--staged`."
+        },
+        {
+          "text": "Сохранены в отдельный коммит",
+          "correct": false,
+          "explanation": "Коммитов она не создаёт."
+        }
+      ]
+    },
+    {
+      "key": "unstage-debug",
+      "type": "code",
+      "title": "Лишнее в индексе",
+      "file": "unstage-debug.md",
+      "starter": "unstage-debug.start.sh",
+      "solution": "unstage-debug.solution.sh",
+      "hints": [
+        "`git restore --staged debug.txt` уберёт файл из индекса.",
+        "Затем обычный `git commit -m`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "unstage-debug.setup.sh",
+        "verify": "unstage-debug.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Объясните, как участвовать",
+  "summary": "CONTRIBUTING, лицензия, шаблоны и CITATION.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "contributing",
+      "type": "theory",
+      "title": "Правила участия",
+      "file": "contributing.md"
+    },
+    {
+      "key": "citation",
+      "type": "theory",
+      "title": "CITATION.cff",
+      "file": "citation.md"
+    },
+    {
+      "key": "which-file",
+      "type": "quiz",
+      "title": "Куда писать",
+      "question": "Исследователь спрашивает, как указать вашу программу в статье. Какой файл ответит на это?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`.gitignore`",
+          "correct": false,
+          "explanation": "Относится только к отслеживанию файлов."
+        },
+        {
+          "text": "`LICENSE`",
+          "correct": false,
+          "explanation": "Говорит о разрешениях, а не об оформлении ссылки."
+        },
+        {
+          "text": "`CITATION.cff`",
+          "correct": true,
+          "explanation": "GitHub превратит его в готовую ссылку."
+        },
+        {
+          "text": "`CONTRIBUTING.md`",
+          "correct": false,
+          "explanation": "Предназначен для тех, кто меняет проект."
+        }
+      ]
+    },
+    {
+      "key": "security-report",
+      "type": "quiz",
+      "title": "Нашли уязвимость",
+      "question": "Вы обнаружили серьёзную уязвимость в чужом проекте. Как сообщить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Закрытым способом из `SECURITY.md`",
+          "correct": true,
+          "explanation": "Авторы успеют выпустить исправление."
+        },
+        {
+          "text": "Никому не говорить",
+          "correct": false,
+          "explanation": "Тогда уязвимость останется."
+        },
+        {
+          "text": "Открыть публичную issue с примером атаки",
+          "correct": false,
+          "explanation": "О дыре узнают раньше, чем её закроют."
+        },
+        {
+          "text": "Отправить PR с подробным описанием атаки",
+          "correct": false,
+          "explanation": "PR тоже публичен."
+        }
+      ]
+    }
+  ]
+}

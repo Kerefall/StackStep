@@ -1,0 +1,71 @@
+{
+  "title": "Итог: неделя в команде",
+  "summary": "Отставшая ветка, конфликт и срочная отмена.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "update-branch",
+      "type": "code",
+      "title": "Ветка отстала и спорит",
+      "file": "update-branch.md",
+      "starter": "update-branch.start.sh",
+      "solution": "update-branch.solution.sh",
+      "hints": [
+        "`git fetch`, `git rebase origin/main`.",
+        "После исправления: `git add info.txt`, `git rebase --continue`.",
+        "История ветки переписана, нужен `git push --force-with-lease`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "update-branch.setup.sh",
+        "verify": "update-branch.verify.json"
+      }
+    },
+    {
+      "key": "emergency",
+      "type": "code",
+      "title": "Сайт сломан",
+      "file": "emergency.md",
+      "starter": "emergency.start.sh",
+      "solution": "emergency.solution.sh",
+      "hints": [
+        "Коммит уже общий, значит, `git revert`.",
+        "`git revert --no-edit HEAD~1`, затем `git push`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "emergency.setup.sh",
+        "verify": "emergency.verify.json"
+      }
+    },
+    {
+      "key": "last-rule",
+      "type": "quiz",
+      "title": "Главное правило",
+      "question": "Какой вопрос задать себе перед `reset`, `rebase` и `--amend`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Включён ли GitHub Actions",
+          "correct": false,
+          "explanation": "Автоматизация на это не влияет."
+        },
+        {
+          "text": "Сколько строк изменится",
+          "correct": false,
+          "explanation": "Размер не важен."
+        },
+        {
+          "text": "Какой сегодня день недели",
+          "correct": false,
+          "explanation": "Безопасность от него не зависит."
+        },
+        {
+          "text": "Есть ли эти коммиты у кого-то ещё",
+          "correct": true,
+          "explanation": "Общую историю не переписывают, свою — можно."
+        }
+      ]
+    }
+  ]
+}

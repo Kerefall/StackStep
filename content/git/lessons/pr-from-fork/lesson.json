@@ -1,0 +1,66 @@
+{
+  "title": "Отправьте изменение в чужой проект",
+  "summary": "Форк, ветка, upstream и pull request.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "flow",
+      "type": "theory",
+      "title": "Полный путь",
+      "file": "flow.md"
+    },
+    {
+      "key": "sync",
+      "type": "theory",
+      "title": "Держать форк свежим",
+      "file": "sync.md"
+    },
+    {
+      "key": "remotes-role",
+      "type": "quiz",
+      "title": "Кто есть кто",
+      "question": "Вы клонировали свой форк. Куда отправляется `git push origin fix-typo`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В `upstream`, если он настроен",
+          "correct": false,
+          "explanation": "Имя назначения указано явно — `origin`."
+        },
+        {
+          "text": "В ваш форк",
+          "correct": true,
+          "explanation": "`origin` — репозиторий, откуда вы клонировали."
+        },
+        {
+          "text": "В оба сразу",
+          "correct": false,
+          "explanation": "Push идёт в один указанный репозиторий."
+        },
+        {
+          "text": "В исходный проект",
+          "correct": false,
+          "explanation": "Туда у вас нет права записи, и `origin` указывает не на него."
+        }
+      ]
+    },
+    {
+      "key": "fork-sync",
+      "type": "code",
+      "title": "Обновите форк и начните задачу",
+      "file": "fork-sync.md",
+      "starter": "fork-sync.start.sh",
+      "solution": "fork-sync.solution.sh",
+      "hints": [
+        "`git remote add upstream АДРЕС`, затем `git fetch upstream`.",
+        "Обновить `main`: `git merge upstream/main`.",
+        "Ветку отправляйте в `origin`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "fork-sync.setup.sh",
+        "verify": "fork-sync.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Что значит detached HEAD",
+  "summary": "Просмотр старого коммита и как не потерять работу.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "detached",
+      "type": "theory",
+      "title": "HEAD без ветки",
+      "file": "detached.md"
+    },
+    {
+      "key": "keep",
+      "type": "theory",
+      "title": "Если вы сделали здесь коммит",
+      "file": "keep.md"
+    },
+    {
+      "key": "lost-commit",
+      "type": "quiz",
+      "title": "Коммит вне ветки",
+      "question": "Вы сделали коммит в detached HEAD и хотите его сохранить. Что сделать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Выполнить `git switch main`: коммит перейдёт в `main`",
+          "correct": false,
+          "explanation": "Переход ничего не переносит, коммит останется без имени."
+        },
+        {
+          "text": "Скопировать файлы в другую папку и начать заново",
+          "correct": false,
+          "explanation": "Коммит уже есть, ему нужно только имя."
+        },
+        {
+          "text": "Выполнить `git switch -c my-idea`",
+          "correct": true,
+          "explanation": "Новая ветка начнётся с текущего коммита."
+        },
+        {
+          "text": "Ничего: Git сам добавит его в последнюю ветку",
+          "correct": false,
+          "explanation": "Git этого не делает, коммит со временем могут вычистить."
+        }
+      ]
+    },
+    {
+      "key": "save-idea",
+      "type": "code",
+      "title": "Дайте коммиту ветку",
+      "file": "save-idea.md",
+      "starter": "save-idea.start.sh",
+      "solution": "save-idea.solution.sh",
+      "hints": [
+        "Посмотрите `git status` и `git log --oneline`.",
+        "Создайте ветку до того, как уйдёте: `git switch -c fast-search`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "save-idea.setup.sh",
+        "verify": "save-idea.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Форматируйте текст в Markdown",
+  "summary": "Заголовки, списки, ссылки и код.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "syntax",
+      "type": "theory",
+      "title": "Разметка обычным текстом",
+      "file": "syntax.md"
+    },
+    {
+      "key": "github",
+      "type": "theory",
+      "title": "Добавки GitHub",
+      "file": "github.md"
+    },
+    {
+      "key": "table-code",
+      "type": "quiz",
+      "title": "Блок кода",
+      "question": "Как показать фрагмент на Python с подсветкой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Взять в тройные обратные кавычки с `python`",
+          "correct": true,
+          "explanation": "Язык нужен для подсветки."
+        },
+        {
+          "text": "Взять строку в одинарные кавычки",
+          "correct": false,
+          "explanation": "Обычные кавычки в Markdown ничего не значат."
+        },
+        {
+          "text": "Поставить перед текстом `##`",
+          "correct": false,
+          "explanation": "Это заголовок второго уровня."
+        },
+        {
+          "text": "Начать каждую строку со знака `>`",
+          "correct": false,
+          "explanation": "Так оформляют цитату."
+        }
+      ]
+    },
+    {
+      "key": "write-md",
+      "type": "code",
+      "title": "Оформите заметку",
+      "file": "write-md.md",
+      "starter": "write-md.start.sh",
+      "solution": "write-md.solution.sh",
+      "hints": [
+        "Удобнее всего `nano notes.md`.",
+        "Ссылка: `[текст](адрес)`. Пункт списка начинается с дефиса и пробела."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "write-md.setup.sh",
+        "verify": "write-md.verify.json"
+      }
+    }
+  ]
+}

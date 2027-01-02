@@ -1,0 +1,66 @@
+{
+  "title": "Подготовьте файлы к коммиту",
+  "summary": "Читаем git status и добавляем файлы в индекс.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "status",
+      "type": "theory",
+      "title": "Главная команда новичка",
+      "file": "status.md"
+    },
+    {
+      "key": "add",
+      "type": "theory",
+      "title": "В коробку",
+      "file": "add.md"
+    },
+    {
+      "key": "read-status",
+      "type": "quiz",
+      "title": "Прочитайте вывод",
+      "question": "```text\nChanges to be committed:\n\tnew file:   app.js\n\nUntracked files:\n\tsecret.env\n```\n\nЧто попадёт в коммит, если выполнить `git commit` сейчас?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Оба файла",
+          "correct": false,
+          "explanation": "Неотслеживаемый файл сам в коммит не попадает."
+        },
+        {
+          "text": "Только `app.js`",
+          "correct": true,
+          "explanation": "Он в индексе, раздел `Changes to be committed`."
+        },
+        {
+          "text": "Ничего",
+          "correct": false,
+          "explanation": "В индексе есть `app.js`, коммит создастся."
+        },
+        {
+          "text": "Только `secret.env`",
+          "correct": false,
+          "explanation": "Он как раз не добавлен."
+        }
+      ]
+    },
+    {
+      "key": "stage-one",
+      "type": "code",
+      "title": "Добавьте только готовое",
+      "file": "stage-one.md",
+      "starter": "stage-one.start.sh",
+      "solution": "stage-one.solution.sh",
+      "hints": [
+        "Посмотрите на файлы командой `git status`.",
+        "`git add` принимает несколько имён через пробел.",
+        "`git add index.html style.css`"
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "stage-one.setup.sh",
+        "verify": "stage-one.verify.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Сохраните результат сборки",
+  "summary": "Артефакты и передача файлов между заданиями.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "artifact",
+      "type": "theory",
+      "title": "Файлы, которые переживут машину",
+      "file": "artifact.md"
+    },
+    {
+      "key": "compare",
+      "type": "theory",
+      "title": "Артефакт или кеш",
+      "file": "compare.md"
+    },
+    {
+      "key": "pick-storage",
+      "type": "quiz",
+      "title": "Отчёт о тестах",
+      "question": "Нужно, чтобы после падения тестов можно было скачать снимки экрана. Что использовать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Secrets",
+          "correct": false,
+          "explanation": "Они для паролей."
+        },
+        {
+          "text": "Коммит со снимками в `main`",
+          "correct": false,
+          "explanation": "История зарастёт временными файлами."
+        },
+        {
+          "text": "Кеш",
+          "correct": false,
+          "explanation": "Со страницы запуска его не скачать."
+        },
+        {
+          "text": "Артефакт и шаг с `if: failure()`",
+          "correct": true,
+          "explanation": "Файлы сохранятся именно при неудаче."
+        }
+      ]
+    },
+    {
+      "key": "pass-dist",
+      "type": "quiz",
+      "title": "Передать сборку",
+      "question": "Задание `deploy` должно получить папку `dist` из `build`. Что нужно?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Одинаковый `runs-on` у заданий",
+          "correct": false,
+          "explanation": "Машины всё равно разные."
+        },
+        {
+          "text": "Передать артефакт и добавить `needs: build`",
+          "correct": true,
+          "explanation": "В `build` — `upload-artifact`, в `deploy` — `download-artifact`."
+        },
+        {
+          "text": "Ничего, папка общая",
+          "correct": false,
+          "explanation": "У каждого задания своя файловая система."
+        },
+        {
+          "text": "Только `needs: build`",
+          "correct": false,
+          "explanation": "Задаёт порядок, но файлы не передаёт."
+        }
+      ]
+    }
+  ]
+}

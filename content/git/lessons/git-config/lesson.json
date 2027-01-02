@@ -1,0 +1,66 @@
+{
+  "title": "Представьтесь Git",
+  "summary": "Имя и почта, которые попадут в каждый коммит.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "identity",
+      "type": "theory",
+      "title": "Имя и почта автора",
+      "file": "identity.md"
+    },
+    {
+      "key": "useful",
+      "type": "theory",
+      "title": "Ещё две настройки",
+      "file": "useful.md"
+    },
+    {
+      "key": "email-meaning",
+      "type": "quiz",
+      "title": "Что делает user.email",
+      "question": "Что произойдёт, если указать в `user.email` чужой адрес?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Git отправит на него письмо с подтверждением",
+          "correct": false,
+          "explanation": "Git не отправляет писем и не проверяет адрес."
+        },
+        {
+          "text": "Команда завершится ошибкой",
+          "correct": false,
+          "explanation": "Git принимает любой текст."
+        },
+        {
+          "text": "Коммиты могут связать с чужим профилем",
+          "correct": true,
+          "explanation": "Автор коммита — просто текст из настроек. Поэтому адрес стоит проверить."
+        },
+        {
+          "text": "Вы получите доступ к чужим репозиториям",
+          "correct": false,
+          "explanation": "Доступ проверяется при отправке коммитов, а не по этой настройке."
+        }
+      ]
+    },
+    {
+      "key": "set-identity",
+      "type": "code",
+      "title": "Настройте автора",
+      "file": "set-identity.md",
+      "starter": "set-identity.start.sh",
+      "solution": "set-identity.solution.sh",
+      "hints": [
+        "Используйте `git config --global` и имя настройки.",
+        "Имя содержит пробел, поэтому возьмите его в кавычки.",
+        "`git config --global user.name \"Мария Орлова\"`, и так же для `user.email`."
+      ],
+      "check": {
+        "kind": "git",
+        "setup": "set-identity.setup.sh",
+        "verify": "set-identity.verify.json"
+      }
+    }
+  ]
+}
