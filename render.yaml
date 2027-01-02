@@ -7,6 +7,7 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
+    autoDeployTrigger: 'off'
     envVars:
       - key: APP_ENV
         value: production
