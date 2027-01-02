@@ -14,7 +14,11 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const GO_PKGS = new Set('fmt strings strconv errors sort math math/rand os bufio bytes time sync sync/atomic context unicode unicode/utf8 slices maps cmp encoding/json regexp io testing reflect container/heap container/list'.split(' '))
 let errors = 0, warnings = 0
 const count = { lessons: 0, theory: 0, quiz: 0, code: 0 }
-const fail = (w, m) => { errors++; console.error(`ОШИБКА ${w}: ${m}`) }
+const fail = (w, m) => {
+  errors++; console.error(`ОШИБКА ${w}: ${m}`)
+  // В отчёте GitHub Actions видны только такие строки.
+  if (process.env.GITHUB_ACTIONS && errors <= 5) console.log(`::error::${`${w}: ${m}`.slice(0, 3000).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`)
+}
 const warn = (w, m) => { warnings++; console.warn(`внимание ${w}: ${m}`) }
 const norm = s => s.replace(/\r\n/g, '\n').split('\n').map(l => l.trimEnd()).join('\n').replace(/\n+$/, '')
 const tmp = mkdtempSync(join(tmpdir(), 'stackstep-'))
