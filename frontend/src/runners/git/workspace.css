@@ -1,0 +1,28 @@
+.git-term { font-size: .9rem; line-height: 1.55 }
+.git-term pre, .git-term textarea, .git-comment, .git-prompt { font-family: var(--mono); font-variant-ligatures: none }
+.git-term pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
+.git-screen { height: clamp(18rem, 55vh, 30rem); overflow-y: auto; padding: .75rem; cursor: text }
+.git-comment { margin: 0; color: var(--syn-comment); white-space: pre-wrap; overflow-wrap: anywhere }
+.git-entry { margin-bottom: .35rem }
+.git-entry pre[data-error] { color: var(--error) }
+.git-command { color: var(--strong) }
+.git-prompt { color: var(--muted); overflow-wrap: anywhere }
+.git-dir { color: var(--syn-function) }
+.git-branch { color: var(--accent) }
+.git-input { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5rem }
+.git-input label { max-width: 100% }
+/* 16px, чтобы iOS не увеличивал страницу при вводе. */
+.git-term .git-input textarea { flex: 1 1 10rem; width: auto; min-width: 0; min-height: 0; padding: .15rem 0; border: 0; border-radius: 0; background: transparent; color: var(--strong); font-size: 1rem; line-height: 1.55; resize: none; overflow: hidden }
+.git-input:focus-within { box-shadow: 0 1px 0 var(--control) }
+.git-input textarea:focus-visible { outline: none }
+.git-editor { padding: .75rem }
+.git-editor p { margin: 0 0 .5rem }
+.git-editor-title { color: var(--strong); font-weight: 600; overflow-wrap: anywhere }
+.git-editor-hint { color: var(--muted); font-size: .875rem }
+.git-term .git-editor textarea { font-size: 1rem; white-space: pre; margin-bottom: .6rem }
+.git-editor .actions { margin: 0 }
+.git-repo { border-top: 1px solid var(--line); padding: .25rem .75rem; background: var(--surface) }
+.git-repo summary { cursor: pointer; padding: .4rem 0 }
+.git-repo p { margin: .4rem 0 .2rem; color: var(--muted); font-size: .875rem }
+.git-repo pre { max-height: 14rem; overflow: auto; white-space: pre; overflow-wrap: normal; margin-bottom: .5rem }
+.git-term > .notice { margin: .5rem }
