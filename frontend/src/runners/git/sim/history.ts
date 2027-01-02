@@ -297,7 +297,7 @@ export function checkout(x: Ctx, argv: string[]): number {
       if (remote) return switchTo(x, { ...base, create: specs[0]!, start: remote, branch: null })
     }
     const h = rev === null ? null : commitOf(x, rev)
-    const n = restorePaths(x, specs, h && s.store.files(h), h !== null, true, true)
+    const n = restorePaths(x, specs, h ? s.store.files(h) : null, h !== null, true, true)
     if (!p.has('quiet') && (!p.paths || rev !== null || n)) {
       const k = h ? [...s.store.files(h)].length && n : n
       if (!p.paths) x.err(`Updated ${k} path${k === 1 ? '' : 's'} from ${h ? s.short(s.store.commit(h).tree) : 'the index'}\n`)

@@ -104,7 +104,6 @@ export function resolve(w: Where, spec: string): string | null {
       for (let n = op.length > 1 ? Number(op.slice(1)) : 1; n > 0 && h; n--) h = s.store.commit(h).parents[0] ?? null
     } else if (op === '^{}' || op === '^{commit}') h = s.store.peel(h)
     else if (op === '^{tree}') h = s.store.commit(s.store.peel(h)).tree
-    else if (op === '^{}') h = s.store.peel(h)
     else if (op.startsWith('^{')) throw unsupported(`запись ${op}`)
     else {
       h = s.store.peel(h)

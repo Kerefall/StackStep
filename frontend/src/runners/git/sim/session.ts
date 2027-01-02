@@ -62,7 +62,7 @@ export class Session {
       } else if (e instanceof RangeError) { code = 2; put(2)('sh: слишком глубокая вложенность команд\n') } else throw e
     }
     this.last = code
-    const r: RunResult = { input, chunks, code, ...(this.clearing && { clear: true }), ...(editor && { editor }) }
+    const r: RunResult = { input, chunks, code, ...(this.clearing ? { clear: true } : {}), ...(editor ? { editor } : {}) }
     if (!editor) this.history.push({ input, output: chunks.map(c => c.text).join(''), code })
     return r
   }
@@ -513,7 +513,7 @@ export class Session {
 
   private gitCommand(argv: string[], cwd: string, io: Io): number {
     const s = this.state
-    let [cmd, ...args] = argv as [string | undefined, ...string[]]
+    const [cmd, ...args] = argv as [string | undefined, ...string[]]
     if (cmd === undefined || cmd === 'help' || cmd === '--help' || cmd === '-h') { io.out(HELP); return cmd === undefined ? 1 : 0 }
     if (cmd === 'version' || cmd === '--version' || cmd === '-v') { io.out('git version 2.50.1 (симулятор StackStep)\n'); return 0 }
     if (args.includes('--help') || (args.length === 1 && args[0] === '-h')) { io.out(`git ${cmd}: краткая справка симулятора — git help. Полная документация: https://git-scm.com/docs/git-${cmd}\n`); return 0 }

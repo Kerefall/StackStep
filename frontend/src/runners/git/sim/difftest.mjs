@@ -54,6 +54,7 @@ writeFileSync(f, out.join('\\n') + '\\n')`)
     // Симулятор работает по тем же путям, что git: адреса попадают в сообщения слияний.
     s.state.fs.mkdirp(join(root, 'home/student/project')); s.state.fs.mkdirp(join(root, 'remotes')); s.cwd = join(root, 'home/student/project')
     script = script.replace(/(^|\s)\/(remotes|home)\//g, `$1${root}/$2/`)
+// eslint-disable-next-line no-control-regex
     const fix = t => t.replaceAll(`/private${root}`, '').replaceAll(root, '').replace(/^Rebasing \(\d+\/\d+\)\r/gm, '').replace(/\r\x1b\[K|\x1b\[K/g, '').replace(/[ \t]+$/gm, '')
       .replace(/(Not Committed Yet) .*? \+0300/g, '$1').replace(/^core\.(ignorecase|precomposeunicode)=.*\n/gm, '').replace(/^\n?The most similar command[^]*$/m, '')
     let cwd = '/home/student/project'
