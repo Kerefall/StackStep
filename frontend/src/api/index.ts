@@ -12,6 +12,8 @@ export const api = {
   register: (b: { email: string; name: string; password: string }) => http.post<{ user: User }>('/auth/register', b).then(r => r.user),
   logout: () => http.post<undefined>('/auth/logout'),
   reset: (b: { token: string; password: string }) => http.post<undefined>('/auth/reset', b),
+  deleteAccount: (password: string) => http.delete('/me', { password }),
+  exportData: () => http.get<unknown>('/me/export'),
   courses: () => http.get<{ courses: CourseSummary[] }>('/courses').then(r => r.courses),
   course: (slug: string) => http.get<{ course: CourseDetail }>(`/courses/${enc(slug)}`).then(r => r.course),
   lesson: (course: string, lesson: string) => http.get<LessonPayload>(`/courses/${enc(course)}/lessons/${enc(lesson)}`),

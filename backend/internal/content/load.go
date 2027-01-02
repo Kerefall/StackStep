@@ -115,7 +115,7 @@ func loadCourse(dir string) (Course, error) {
 		modules[m.Slug] = true
 		mod := Module{Slug: m.Slug, Title: m.Title}
 		for _, slug := range m.Lessons {
-			if !ValidSlug(slug) || lessons[slug] {
+			if checkLessonSlug(slug) != nil || lessons[slug] {
 				return c, fmt.Errorf("плохой или повторный урок %q", slug)
 			}
 			lessons[slug] = true

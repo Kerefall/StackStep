@@ -9,6 +9,7 @@ import type { Report } from '../runners/types'
 import { useProgress } from '../state/progress'
 import { SNIPPETS } from '../ui/catalog'
 import { Bar, LoadError, Loading } from '../ui/common'
+import { Search } from '../ui/Search'
 
 const CodeBlock = lazy(() => import('../ui/highlight'))
 
@@ -109,6 +110,7 @@ export default function HomePage() {
       )}
       <section id="courses" aria-labelledby="courses-title">
         <h2 id="courses-title">Курсы</h2>
+        {!!data?.length && <Search courses={data} />}
         {data ? (
           data.length ? <ul className="course-list">{data.map(c => <CourseRow key={c.slug} course={c} done={counts.get(c.slug) ?? 0} />)}</ul>
             : <p>Курсы ещё не опубликованы. Загляните позже.</p>

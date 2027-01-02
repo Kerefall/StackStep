@@ -68,7 +68,11 @@ func writeJSON(w http.ResponseWriter, r *http.Request, status int, v any) error 
 	return nil
 }
 
-// okCached отвечает публичными данными с ETag: браузер переспрашивает, но не качает их заново.
+// publicCache разрешает CDN Vercel минуту отдавать ответ самому и ещё минуту — пока обновляет его;
+// браузер каждый раз переспрашивает. Правки из админки видны не позже чем через две минуты.
+const publicCache = "public, max-age=0, s-maxage=60, stale-while-revalidate=60"
+
+// okCached отвечает публичными данными с ETag. Только для ответов, одинаковых для всех: они кэшируются в CDN.
 func okCached(w http.ResponseWriter, r *http.Request, v any) error {
 	body, err := json.Marshal(v)
 	if err != nil {
@@ -79,7 +83,7 @@ func okCached(w http.ResponseWriter, r *http.Request, v any) error {
 	etag := `W/"` + hex.EncodeToString(sum[:12]) + `"`
 	h := w.Header()
 	h.Set("ETag", etag)
-	h.Set("Cache-Control", "no-cache")
+	h.Set("Cache-Control", publicCache)
 	for _, tag := range strings.Split(r.Header.Get("If-None-Match"), ",") {
 		if strings.TrimPrefix(strings.TrimSpace(tag), "W/") == strings.TrimPrefix(etag, "W/") {
 			h.Add("Vary", "Accept-Encoding")

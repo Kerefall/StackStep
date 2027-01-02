@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { isRouteErrorResponse, Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigation, useRouteError } from 'react-router'
 import { serverWaking } from '../api/client'
 import { useSession } from '../state/session'
+import { report } from '../api/report'
+import '../styles/account.css'
 
 function ThemeToggle() {
   const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light')
@@ -57,6 +59,7 @@ export function Layout() {
       </header>
       {navigation.state === 'loading' && <div className="route-progress" />}
       <main id="main" ref={main} tabIndex={-1}><Outlet /></main>
+      <footer className="site-footer"><Link to="/privacy">Личные данные</Link></footer>
       <div role="status" className="waking">{waking && <p>Сервер просыпается. Обычно это занимает до минуты, страница продолжит сама.</p>}</div>
       <ScrollRestoration />
     </>
@@ -66,6 +69,7 @@ export function Layout() {
 export function RouteError() {
   const error = useRouteError()
   const missing = isRouteErrorResponse(error) && error.status === 404
+  useEffect(() => { report(error) }, [error])
   return (
     <div className="page narrow">
       <title>Ошибка — StackStep</title>

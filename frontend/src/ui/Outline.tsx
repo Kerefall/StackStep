@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import type { CourseDetail } from '../api/types'
 import { lessonSteps, moduleLessons } from '../lib/learning'
+import { matchesLesson } from '../lib/search'
 import { useProgress } from '../state/progress'
 
 /** Содержание курса: свёрнутые модули, у каждого счётчик, открыт текущий. */
@@ -17,7 +18,7 @@ export function Outline({ course, currentLesson, openModule, onNavigate }: {
   const allOpen = course.modules.every(m => isOpen(m.slug))
   const numbers = new Map(course.modules.flatMap(m => m.lessons).map((l, i) => [l.slug, i + 1]))
   const modules = course.modules
-    .map((m, i) => ({ m, n: i + 1, lessons: q ? m.lessons.filter(l => `${l.title} ${l.summary} ${m.title}`.toLowerCase().includes(q)) : m.lessons }))
+    .map((m, i) => ({ m, n: i + 1, lessons: q ? m.lessons.filter(l => matchesLesson(l, m.title, q)) : m.lessons }))
     .filter(x => !q || x.lessons.length)
   return (
     <div className="outline" data-lang={course.language}>
@@ -59,6 +60,7 @@ export function Outline({ course, currentLesson, openModule, onNavigate }: {
                   )
                 })}
               </ol>
+              {open && <p className="module-summary"><Link to={`/courses/${course.slug}/summary/${m.slug}`} aria-label={`Конспект модуля «${m.title}»`} onClick={onNavigate}>Конспект модуля</Link></p>}
             </li>
           )
         })}

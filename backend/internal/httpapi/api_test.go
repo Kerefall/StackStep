@@ -275,6 +275,7 @@ func TestPublicCourses(t *testing.T) {
 	res = must(http.DefaultClient.Do(req))
 	res.Body.Close()
 	eq(t, res.StatusCode, 304)
+	eq(t, res.Header.Get("Cache-Control"), publicCache)
 
 	// Черновик невидим и не принимает прогресс.
 	if _, err := e.db.Exec(context.Background(), `UPDATE courses SET published = false WHERE slug = 'sample'`); err != nil {

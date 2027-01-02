@@ -15,24 +15,36 @@ type limiter struct {
 }
 
 type limits struct {
-	loginIP, loginEmail, registerIP, registerEmail, resetIP, mergeUser limiter
+	loginIP, loginEmail, registerIP, registerEmail, resetIP, mergeUser, exportUser limiter
+	errorIP, errorSite                                                             limiter
 	// Помощник: сначала короткое окно, чтобы отказ по нему не тратил суточную квоту.
 	askGuest, askUser []limiter
 	askSite           limiter
 }
 
-// Лимиты по IP щедрые: класс учеников может сидеть за одним адресом.
+// Лимиты по IP щедрые: за одним адресом может сидеть класс из 60 учеников.
 func newLimits() limits {
 	return limits{
-		loginIP:       limiter{"login_ip", 60, 10 * time.Minute},
-		loginEmail:    limiter{"login_email", 10, 15 * time.Minute},
-		registerIP:    limiter{"register_ip", 60, time.Hour},
+		// 60 учеников по 5 попыток входа с опечатками.
+		loginIP: limiter{"login_ip", 300, 10 * time.Minute},
+		// Подбор пароля к одному email: класс тут ни при чём, лимит строгий.
+		loginEmail: limiter{"login_email", 10, 15 * time.Minute},
+		// Два класса в час по три попытки на регистрацию (занятый email, короткий пароль).
+		registerIP:    limiter{"register_ip", 360, time.Hour},
 		registerEmail: limiter{"register_email", 10, 15 * time.Minute},
 		resetIP:       limiter{"reset_ip", 20, 15 * time.Minute},
 		mergeUser:     limiter{"merge_user", 60, 10 * time.Minute},
-		askGuest:      []limiter{{"ask_ip", 20, 10 * time.Minute}, {"ask_ip_day", 60, 24 * time.Hour}},
-		askUser:       []limiter{{"ask_user", 15, 10 * time.Minute}, {"ask_user_day", 60, 24 * time.Hour}},
-		askSite:       limiter{"ask_site", 600, 24 * time.Hour},
+		// Выгрузка читает весь прогресс; 10 раз за 10 минут человеку хватает.
+		exportUser: limiter{"export_user", 10, 10 * time.Minute},
+		// Гости: по два вопроса от каждого из 60 учеников за 10 минут, а в сутки не больше половины квоты сайта.
+		askGuest: []limiter{{"ask_ip", 120, 10 * time.Minute}, {"ask_ip_day", 300, 24 * time.Hour}},
+		askUser:  []limiter{{"ask_user", 15, 10 * time.Minute}, {"ask_user_day", 60, 24 * time.Hour}},
+		// Общая квота бесплатных моделей, не меняется.
+		askSite: limiter{"ask_site", 600, 24 * time.Hour},
+		// Одна поломка у всего класса: до двух сообщений от ученика.
+		errorIP: limiter{"error_ip", 120, 10 * time.Minute},
+		// Потолок для журнала со всего сайта.
+		errorSite: limiter{"error_site", 600, time.Hour},
 	}
 }
 

@@ -80,7 +80,7 @@ export const http = {
   post: <T>(path: string, body?: unknown, o?: Options) => request<T>('POST', path, body, o),
   put: <T>(path: string, body: unknown, o?: Options) => request<T>('PUT', path, body, o),
   patch: <T>(path: string, body: unknown) => request<T>('PATCH', path, body),
-  delete: (path: string) => request<undefined>('DELETE', path),
+  delete: (path: string, body?: unknown) => request<undefined>('DELETE', path, body),
 }
 
 export const errorMessage = (e: unknown): string => e instanceof ApiError ? e.message : 'Что-то пошло не так. Попробуйте ещё раз.'

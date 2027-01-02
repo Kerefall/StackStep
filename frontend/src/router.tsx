@@ -17,11 +17,13 @@ export const router = createBrowserRouter([{
       { index: true, element: <HomePage /> },
       { path: 'courses', element: <Navigate to="/#courses" replace /> },
       { path: 'courses/:course', element: <CoursePage /> },
+      { path: 'courses/:course/summary/:module', lazy: page(() => import('./pages/Summary')) },
       { path: 'courses/:course/:lesson/:step?', lazy: page(() => import('./pages/Lesson')) },
       { path: 'login', lazy: page(() => import('./pages/Login')) },
       { path: 'register', lazy: page(() => import('./pages/Register')) },
       { path: 'reset', lazy: page(() => import('./pages/Reset')) },
       { path: 'profile', lazy: page(() => import('./pages/Profile')) },
+      { path: 'privacy', lazy: page(() => import('./pages/Privacy')) },
       {
         path: 'admin', lazy: page(() => import('./admin/AdminLayout')),
         children: [

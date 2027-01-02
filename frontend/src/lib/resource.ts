@@ -41,9 +41,12 @@ export function useResource<T>(key: string | null, loader: () => Promise<T>): Re
 
 /** Несколько ресурсов сразу; ещё не загруженные пропускаются. */
 export function useResources<T>(items: { key: string; loader: () => Promise<T> }[]): T[] {
-  useSyncExternalStore(subscribe, () => items.map(i => (entries.get(i.key)?.data ? 1 : 0)).join(''))
+  useSyncExternalStore(subscribe, () => items.map(i => (entries.get(i.key)?.data ? 1 : failed(i.key) ? 2 : 0)).join(''))
   useEffect(() => { for (const i of items) if (missing(i.key)) load(i.key, i.loader) })
   return items.flatMap(i => { const d = entries.get(i.key)?.data as T | undefined; return d ? [d] : [] })
 }
+
+/** Загрузка закончилась ошибкой, и показать нечего. */
+export function failed(key: string): boolean { const e = entries.get(key); return !!e && !e.loading && !e.data }
 
 export function preload<T>(key: string, loader: () => Promise<T>) { if (missing(key)) load(key, loader) }

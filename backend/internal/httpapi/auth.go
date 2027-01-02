@@ -57,6 +57,16 @@ func (s *Server) hashPassword(ctx context.Context, password string) (string, err
 	return string(h), err
 }
 
+func (s *Server) comparePassword(ctx context.Context, hash, password string) (bool, error) {
+	release, err := s.acquireBcrypt(ctx)
+	if err != nil {
+		return false, err
+	}
+	defer release()
+	// Длинные пароли bcrypt обрезает, поэтому они заведомо неверны.
+	return bcrypt.CompareHashAndPassword([]byte(hash), []byte(password)) == nil && len(password) <= 72, nil
+}
+
 func (s *Server) cookieName() string {
 	if s.production {
 		return "__Host-stackstep_session"
@@ -196,12 +206,10 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) error {
 	if !found || len(in.Password) > 72 {
 		found, hash = false, string(s.dummyHash)
 	}
-	release, err := s.acquireBcrypt(r.Context())
+	match, err := s.comparePassword(r.Context(), hash, in.Password)
 	if err != nil {
 		return err
 	}
-	match := bcrypt.CompareHashAndPassword([]byte(hash), []byte(in.Password)) == nil
-	release()
 	if !match || !found {
 		return &apiError{http.StatusUnauthorized, "invalid_credentials", "Неверный email или пароль"}
 	}

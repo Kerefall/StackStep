@@ -1,0 +1,59 @@
+/* Поиск на главной */
+.search { margin-bottom: 1.5rem }
+.search input { max-width: 30rem }
+.search-status { margin: .4rem 0 }
+.search-status:empty { margin: 0 }
+.search-results { list-style: none; margin: 0; padding: 0 }
+.search-results li { border-top: 1px solid var(--line) }
+.search-results a { display: grid; gap: .1rem; padding: .6rem .5rem; text-decoration: none; min-width: 0 }
+.search-results a:hover { background: var(--surface) }
+.search-place { color: var(--accent); font-size: .875rem }
+.search-title { color: var(--strong); font-weight: 600 }
+.search-summary { color: var(--muted); font-size: .9375rem }
+
+/* Конспект и пропущенное */
+.module-summary { margin: 0; padding: 0 .5rem .85rem; font-size: .9375rem }
+.module-summary a { display: inline-block; padding: .4rem 0 }
+.modules .lessons:not([hidden]) + .module-summary { margin-top: -.5rem }
+.skipped { margin-bottom: 2rem; border: 1px solid var(--line); border-radius: 6px; padding: 0 1rem }
+.skipped summary { cursor: pointer; padding: .75rem 0; font-weight: 600; color: var(--strong) }
+.skipped ul { list-style: none; margin: 0; padding: 0 }
+.skipped > ul > li { border-top: 1px solid var(--line); padding: .6rem 0 }
+.skipped p { margin: 0; color: var(--muted); font-size: .9375rem }
+.skipped a { display: inline-block; padding: .35rem 0 }
+
+.summary { max-width: calc(var(--measure) + 2 * var(--gap)) }
+.summary-status:empty { margin: 0 }
+.summary-lessons { padding-left: 0; list-style-position: inside }
+.summary-lessons > li { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-bottom: 1.5rem; min-width: 0 }
+.summary-lessons h2 { display: inline; font-size: 1.25rem }
+.summary-lessons h2 + p { margin-top: .5rem }
+.summary-lessons h3 { margin: 1.5rem 0 .5rem }
+.summary-lessons .prose h2 { display: block; font-size: 1.1rem }
+
+.guest-reminder { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px }
+.guest-reminder p { margin-bottom: .5rem }
+.guest-reminder .actions { margin: 0; gap: 1rem }
+
+@media (pointer: coarse) {
+  .guest-reminder .button, .guest-reminder .link-button { min-height: 2.5rem }
+}
+
+/* Печать: всегда светлая, без шапки и кнопок. */
+@media print {
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --bg: #fff; --surface: #fff; --raised: #f0f0f0; --line: #bbb; --control: #777;
+    --text: #111; --strong: #000; --muted: #333; --code-bg: #fff; --accent: #000;
+    --syn-keyword: #a02a66; --syn-string: #35691a; --syn-number: #8a5200; --syn-comment: #555; --syn-function: #1f5ba8; --syn-type: #0d695c;
+  }
+  [data-lang] { --accent: #000 }
+  .site-header, .site-footer, .skip, .waking, .route-progress, .summary-tools, .summary-status, .code-block .copy { display: none !important }
+  main { min-height: 0 }
+  .page.summary { max-width: none; padding: 0 }
+  .summary a { text-decoration: none; color: inherit }
+  .summary .prose { font-size: 11pt; line-height: 1.5 }
+  .summary h2, .summary h3 { break-after: avoid }
+  .summary pre { white-space: pre-wrap; overflow: visible; overflow-wrap: anywhere; break-inside: avoid }
+  .summary .table-scroll { overflow: visible }
+}

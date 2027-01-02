@@ -1,5 +1,5 @@
 // Всё о прогрессе считается из записей «шаг пройден» и их времени.
-import type { CourseDetail, LessonOutline, ModuleOutline, ProgressItem } from '../api/types'
+import type { CourseDetail, LessonOutline, ModuleOutline, ProgressItem, StepRef } from '../api/types'
 
 type Items = ReadonlyMap<string, ProgressItem>
 
@@ -66,3 +66,17 @@ export function lessonsToday(items: Items, courses: CourseDetail[], now = new Da
 
 export const coursesToday = (items: Items, now = new Date()): string[] =>
   [...new Set([...items.values()].filter(i => i.completed && sameDay(i.updatedAt, now)).map(i => i.course))]
+
+export interface Skipped { module: ModuleOutline; lesson: LessonOutline; steps: StepRef[] }
+
+/** Непройденные шаги в уроках, которые начаты или остались позади. */
+export function skippedSteps(items: Items, c: CourseDetail): Skipped[] {
+  const flat = c.modules.flatMap(module => module.lessons.map(lesson => ({ module, lesson })))
+  const done = flat.map(x => lessonSteps(items, c.slug, x.lesson).done)
+  const last = done.findLastIndex(n => n > 0)
+  return flat.flatMap(({ module, lesson }, i) => {
+    if (!done[i] && i >= last) return []
+    const steps = lesson.steps.filter(s => !isDone(items, c.slug, lesson.slug, s.key))
+    return steps.length ? [{ module, lesson, steps }] : []
+  })
+}

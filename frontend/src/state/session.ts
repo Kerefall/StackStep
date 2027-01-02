@@ -41,6 +41,15 @@ export const session = {
   },
   async login(email: string, password: string) { await enter(await api.login({ email, password })); announce() },
   async register(email: string, name: string, password: string) { await enter(await api.register({ email, name, password })); announce() },
+  async deleteAccount(password: string) {
+    const user = state.user
+    if (!user) return
+    await api.deleteAccount(password)
+    progress.discard(user.id)
+    forget('admin')
+    set(null)
+    announce()
+  },
   async logout() {
     await progress.settle()
     await api.logout()

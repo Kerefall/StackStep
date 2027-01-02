@@ -171,9 +171,19 @@ func CheckModuleMeta(slug, title string) error {
 	return firstErr(CheckSlug(slug), CheckText("title", title, 200, true))
 }
 
+// reservedLessons — страницы курса, которые стоят на месте адреса урока.
+var reservedLessons = map[string]bool{"summary": true, "review": true, "exam": true}
+
+func checkLessonSlug(slug string) error {
+	if reservedLessons[slug] {
+		return errf("slug %q занят страницей курса", slug)
+	}
+	return CheckSlug(slug)
+}
+
 func CheckLessonMeta(slug, title, summary string, minutes int) error {
 	return firstErr(
-		CheckSlug(slug),
+		checkLessonSlug(slug),
 		CheckText("title", title, 200, true),
 		CheckText("summary", summary, 1000, false),
 		CheckMinutes(minutes),

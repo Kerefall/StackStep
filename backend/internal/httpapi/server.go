@@ -66,6 +66,8 @@ func (s *Server) Handler() http.Handler {
 
 	handle("GET /api/health", s.health)
 	handle("GET /api/me", s.me)
+	handle("DELETE /api/me", s.deleteAccount)
+	handle("GET /api/me/export", s.exportData)
 	handle("POST /api/auth/register", s.register)
 	handle("POST /api/auth/login", s.login)
 	handle("POST /api/auth/logout", s.logout)
@@ -78,6 +80,7 @@ func (s *Server) Handler() http.Handler {
 	handle("POST /api/progress/merge", s.mergeProgress)
 	handle("GET /api/assistant", s.assistantInfo)
 	handle("POST /api/assistant", s.askAssistant)
+	handle("POST /api/client-errors", s.clientError)
 
 	admin("GET /api/admin/stats", s.adminStats)
 	admin("GET /api/admin/users", s.adminUsers)

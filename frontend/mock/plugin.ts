@@ -109,7 +109,23 @@ export function createMock() {
     const route = `${method} ${a}`
 
     if (route === 'GET health') return { status: 'ok' }
-    if (route === 'GET me') return { user: user ? pub(user) : null }
+    if (a === 'me') {
+      if (method === 'GET' && !b) return { user: user ? pub(user) : null }
+      if (!user) return fail(401, 'unauthorized', 'Нужно войти')
+      if (b === 'export') {
+        res.setHeader('Content-Disposition', 'attachment; filename="stackstep-data.json"')
+        res.setHeader('Cache-Control', 'no-store')
+        return { email: user.email, name: user.name, createdAt: user.createdAt, progress: mine(user) }
+      }
+      if (body.password !== user.password) return fail(403, 'wrong_password', 'Неверный пароль')
+      if (user.role === 'admin' && users.filter(u => u.role === 'admin').length < 2) return fail(409, 'last_admin', 'Это единственный администратор сайта, поэтому удалить аккаунт нельзя.')
+      users.splice(users.indexOf(user), 1)
+      for (const [k, v] of sessions) if (v === user) sessions.delete(k)
+      for (const k of progress.keys()) if (k.startsWith(`${user.id}|`)) progress.delete(k)
+      res.setHeader('Set-Cookie', 'sid=; Path=/; Max-Age=0')
+      return
+    }
+    if (route === 'POST client-errors') return
     if (route === 'GET assistant') return { enabled: true, provider: 'пробный режим' }
     if (route === 'POST assistant') {
       await new Promise(r => setTimeout(r, 600))

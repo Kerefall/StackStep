@@ -1,0 +1,11 @@
+.site-footer { border-top: 1px solid var(--line); padding: .75rem var(--gap) 1.25rem; text-align: center; font-size: .9375rem }
+.site-footer a { display: inline-block; padding: .35rem .5rem; color: var(--muted) }
+.account-section { max-width: 34rem; margin-top: 2.5rem; overflow-wrap: anywhere }
+.danger-zone { border: 1px solid var(--error); border-radius: 8px; padding: 0 1rem 1rem }
+.danger-zone .field input { width: 100% }
+.confirm { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer }
+.confirm input { flex: none; width: 1.25rem; height: 1.25rem; margin: .15rem 0 0 }
+.privacy { max-width: 42rem; overflow-wrap: anywhere }
+.privacy h2 { margin-top: 2rem }
+.privacy li { margin-bottom: .4rem }
+.danger-zone h2 { padding-top: .75rem }

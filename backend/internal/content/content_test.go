@@ -93,3 +93,11 @@ func TestNormalizeSteps(t *testing.T) {
 		t.Error("повторный key принят")
 	}
 }
+
+func TestReservedLessonSlugs(t *testing.T) {
+	for slug, ok := range map[string]bool{"summary": false, "review": false, "exam": false, "exam-tips": true} {
+		if err := CheckLessonMeta(slug, "Урок", "", 5); (err == nil) != ok {
+			t.Errorf("%s: %v", slug, err)
+		}
+	}
+}

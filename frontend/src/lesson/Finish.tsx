@@ -5,6 +5,7 @@ import { courseSteps, isDone, lessonDone, lessonsToday, moduleLessons, percent }
 import { plural } from '../lib/text'
 import { useProgress } from '../state/progress'
 import { Bar } from '../ui/common'
+import { GuestNote } from './GuestNote'
 
 /** autoFocus в React не работает для ссылок. */
 function MainLink({ to, children }: { to: string; children: ReactNode }) {
@@ -58,8 +59,10 @@ export function Finish({ data, course }: { data: LessonPayload; course?: CourseD
         {nextHref ? (
           <MainLink to={nextHref}>Следующий урок</MainLink>
         ) : <MainLink to={courseDone ? '/#courses' : `/courses/${slug}`}>{courseDone ? 'Выбрать другой курс' : 'К содержанию курса'}</MainLink>}
+        {moduleDone && <Link className="button large quiet" to={`/courses/${slug}/summary/${data.module.slug}`}>Конспект модуля</Link>}
       </p>
       {next && <p className="muted">{nextModule ? `Дальше модуль «${nextModule.title}»: ` : 'Дальше: '}{next.title}</p>}
+      <GuestNote from={`/courses/${slug}/${lesson.slug}/${lesson.steps.at(-1)!.key}?finish`} />
     </section>
   )
 }

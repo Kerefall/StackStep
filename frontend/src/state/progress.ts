@@ -93,6 +93,13 @@ export class ProgressStore {
     this.failures = 0
   }
 
+  /** Аккаунт удалён: его прогресс не должен достаться гостю или уехать в следующий аккаунт. */
+  discard(user: Id) {
+    this.storage.removeItem(outboxKey(user))
+    this.storage.removeItem(GUEST_KEY)
+    this.openGuest()
+  }
+
   openGuest() {
     this.reset(null)
     this.items = this.read(GUEST_KEY)
