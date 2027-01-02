@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <Import Project="../core/references.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>StackStep.CSharp</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <!-- Без рабочей нагрузки wasm-tools: берётся готовый dotnet.native.wasm, компилятор выполняет интерпретатор. -->
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <WasmBuildNative>false</WasmBuildNative>
+    <WasmEnableThreads>false</WasmEnableThreads>
+    <OverrideHtmlAssetPlaceholders>false</OverrideHtmlAssetPlaceholders>
+    <WasmFingerprintAssets>false</WasmFingerprintAssets>
+    <WasmEnableWebcil>true</WasmEnableWebcil>
+    <CompressionEnabled>false</CompressionEnabled>
+    <DebugType>none</DebugType>
+    <!-- Обрезается только код, до которого не может дотянуться программа ученика. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>full</TrimMode>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <DebuggerSupport>true</DebuggerSupport>
+    <StackTraceSupport>true</StackTraceSupport>
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <DynamicCodeSupport>true</DynamicCodeSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <TrimmerRootAssembly Include="@(LearnerLib)" />
+    <TrimmerRootAssembly Include="System.Private.CoreLib;System.Private.Uri" />
+  </ItemGroup>
+</Project>

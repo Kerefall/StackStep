@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2024", "lib": ["ES2025", "DOM", "DOM.Iterable", "DOM.AsyncIterable"], "module": "ESNext", "moduleResolution": "bundler",
+    "jsx": "react-jsx", "strict": true, "noUncheckedIndexedAccess": true, "noUnusedLocals": true, "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true, "skipLibCheck": true, "isolatedModules": true, "verbatimModuleSyntax": true, "noEmit": true, "allowImportingTsExtensions": true,
+    "types": [], "tsBuildInfoFile": "node_modules/.tmp/app.tsbuildinfo"
+  },
+  "include": ["src"]
+}

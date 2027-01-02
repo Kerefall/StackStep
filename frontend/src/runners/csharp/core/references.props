@@ -1,0 +1,37 @@
+<Project>
+  <!-- Библиотеки, доступные ученику. Список общий для браузера и валидатора. -->
+  <PropertyGroup>
+    <CoreDir>$(MSBuildThisFileDirectory)</CoreDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <LearnerLib Include="System.Runtime;System.Runtime.Extensions;System.Runtime.InteropServices;System.Runtime.Numerics" />
+    <LearnerLib Include="System.Collections;System.Collections.Concurrent;System.Collections.Immutable;System.Collections.NonGeneric;System.Collections.Specialized" />
+    <LearnerLib Include="System.ComponentModel;System.ComponentModel.Annotations;System.ComponentModel.Primitives;System.ComponentModel.TypeConverter;System.ObjectModel" />
+    <LearnerLib Include="System.Console;System.Linq;System.Linq.AsyncEnumerable;System.Linq.Expressions;System.Linq.Queryable;System.Memory;Microsoft.CSharp" />
+    <LearnerLib Include="System.Security.Cryptography;System.Text.Encoding.Extensions;System.Text.Encodings.Web;System.Text.Json;System.Text.RegularExpressions" />
+    <LearnerLib Include="System.Threading;System.Threading.Channels;System.Threading.Tasks.Parallel;System.Threading.Thread" />
+    <EmbeddedResource Include="$(CoreDir)Check.cs" LogicalName="Check.cs" />
+    <Compile Remove="$(CoreDir)Check.cs" />
+    <Compile Include="$(CoreDir)Compiler.cs;$(CoreDir)Executor.cs;$(CoreDir)SourceMap.cs" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+  </ItemGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <Target Name="EmbedReferences" BeforeTargets="AssignTargetPaths">
+    <PropertyGroup>
+      <RefPack>$(NetCoreTargetingPackRoot)/Microsoft.NETCore.App.Ref/$(BundledNETCoreAppPackageVersion)/ref/net10.0</RefPack>
+    </PropertyGroup>
+    <ItemGroup>
+      <LearnerRef Include="@(LearnerLib->'$(RefPack)/%(Identity).dll')" />
+      <EmbeddedResource Include="@(LearnerRef)" LogicalName="ref/%(Filename)%(Extension)" />
+    </ItemGroup>
+  </Target>
+</Project>

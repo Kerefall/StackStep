@@ -1,0 +1,34 @@
+.tabs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line) }
+.tabs a { padding: .6rem 0; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px }
+.tabs a:hover { color: var(--strong) }
+.tabs .active { color: var(--strong); border-color: var(--strong) }
+.admin > h2 { margin-top: 2.5rem }
+.facts { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0 0 2rem }
+.facts dt { color: var(--muted); font-size: .9375rem }
+.facts dd { margin: 0; font-size: 1.75rem; font-weight: 600; color: var(--strong); font-variant-numeric: tabular-nums }
+.inline-form { display: flex; gap: .6rem; max-width: 30rem; margin-bottom: 1.5rem }
+.title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; margin: 0 0 1rem }
+.title-row h1, .title-row h2 { margin: 0 }
+.admin-list, .admin-modules, .step-list { list-style: none; padding: 0; margin: 0 0 1rem }
+.admin-list li { display: flex; align-items: center; gap: .75rem; padding: .5rem 0; border-top: 1px solid var(--line) }
+.admin-list li > div { flex: 1; min-width: 0 }
+.admin-list p { margin: 0 }
+.admin-module { display: flex; align-items: flex-start; gap: .75rem; border-top: 1px solid var(--line); padding: .4rem 0 }
+.admin-module > details { flex: 1; min-width: 0; order: 1 }
+.admin-module summary { cursor: pointer; padding: .5rem 0 }
+.admin-tools { display: flex; flex-wrap: wrap; gap: 0 1.5rem }
+.order { display: inline-flex; flex: none }
+.step-list > li { border-top: 1px solid var(--line); padding: .5rem 0 }
+.step-list-head { display: flex; align-items: center; gap: .75rem }
+.step-toggle { flex: 1; min-width: 0; padding: .6rem 0; background: none; border: 0; text-align: left; font-weight: 550 }
+.step-form { padding: 1rem 0 2rem }
+.step-preview { border: 1px dashed var(--control); border-radius: 6px; padding: 1.25rem }
+.step-preview .task { grid-template-columns: minmax(0, 1fr) }
+.switch { display: inline-flex; border: 1px solid var(--control); border-radius: 6px; overflow: hidden }
+.switch button { padding: .5rem 1rem; border: 0; background: none }
+.switch [aria-pressed='true'] { background: var(--strong); color: var(--bg) }
+.option-form { border: 1px solid var(--line); border-radius: 6px; padding: .5rem 1rem 1rem; margin: 0 0 1rem; min-width: 0 }
+.option-form .field { margin-bottom: .75rem }
+.hint-form { display: grid }
+.save-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .8rem 0; background: var(--bg); border-top: 1px solid var(--line); z-index: 2 }
+.save-bar p { margin: 0 }
