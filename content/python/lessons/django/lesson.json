@@ -1,0 +1,61 @@
+{
+  "title": "Django: всё включено",
+  "summary": "Узнаете, что даёт Django сразу и когда это важнее лёгкости.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "django-app",
+      "type": "theory",
+      "title": "Готовый набор",
+      "file": "django-app.md"
+    },
+    {
+      "key": "django-fit",
+      "type": "quiz",
+      "title": "Кому подойдёт Django",
+      "question": "Какой проект больше всего выиграет от Django?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Интернет-магазин с каталогом, заказами и админкой",
+          "correct": true,
+          "explanation": "База, пользователи и админка уже есть в наборе."
+        },
+        {
+          "text": "Один адрес, который возвращает текущее время",
+          "correct": false,
+          "explanation": "Почти весь набор останется без дела, хватит Flask или FastAPI."
+        },
+        {
+          "text": "Сценарий, который раз в день переименовывает файлы",
+          "correct": false,
+          "explanation": "Веб-фреймворк здесь не нужен вообще."
+        }
+      ]
+    },
+    {
+      "key": "django-migration",
+      "type": "quiz",
+      "title": "Зачем миграции",
+      "question": "В модель `Book` добавили поле. Что нужно сделать с базой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Создать миграцию и применить её",
+          "correct": true,
+          "explanation": "Команды `makemigrations` и `migrate` изменят таблицу, сохранив данные."
+        },
+        {
+          "text": "Ничего, таблица изменится сама",
+          "correct": false,
+          "explanation": "Класс и таблица связаны только через миграции."
+        },
+        {
+          "text": "Удалить базу и создать заново",
+          "correct": false,
+          "explanation": "Данные пропадут, а миграции нужны как раз для их сохранения."
+        }
+      ]
+    }
+  ]
+}

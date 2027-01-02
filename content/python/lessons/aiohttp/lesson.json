@@ -1,0 +1,61 @@
+{
+  "title": "aiohttp: клиент и сервер на asyncio",
+  "summary": "Узнаете, как отправлять много запросов одновременно.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "aiohttp-client",
+      "type": "theory",
+      "title": "Две библиотеки в одной",
+      "file": "aiohttp-client.md"
+    },
+    {
+      "key": "one-session",
+      "type": "quiz",
+      "title": "Сколько сессий",
+      "question": "Программа делает 1000 запросов. Сколько раз создавать `ClientSession`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Один",
+          "correct": true,
+          "explanation": "Сессия держит открытые соединения и использует их повторно."
+        },
+        {
+          "text": "Ни одного, `aiohttp.get` достаточно",
+          "correct": false,
+          "explanation": "В aiohttp запросы отправляют через сессию."
+        },
+        {
+          "text": "1000, по одной на запрос",
+          "correct": false,
+          "explanation": "Каждый раз придётся заново устанавливать соединение."
+        }
+      ]
+    },
+    {
+      "key": "aiohttp-requests",
+      "type": "quiz",
+      "title": "Вместо requests",
+      "question": "Почему в корутине не стоит вызывать `requests.get(url)`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Корутинам нельзя вызывать обычные функции",
+          "correct": false,
+          "explanation": "Можно, если они быстрые и не ждут."
+        },
+        {
+          "text": "Он блокирует поток, и остальные корутины останавливаются",
+          "correct": true,
+          "explanation": "Библиотека `requests` синхронная, `await` к ней неприменим."
+        },
+        {
+          "text": "`requests` не умеет HTTPS",
+          "correct": false,
+          "explanation": "Умеет, дело не в протоколе."
+        }
+      ]
+    }
+  ]
+}

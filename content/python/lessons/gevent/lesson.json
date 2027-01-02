@@ -1,0 +1,61 @@
+{
+  "title": "gevent: конкурентность без async",
+  "summary": "Узнаете, что такое гринлеты и monkey patching.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "gevent-greenlets",
+      "type": "theory",
+      "title": "Обычный код, который умеет уступать",
+      "file": "gevent-greenlets.md"
+    },
+    {
+      "key": "patch-first",
+      "type": "quiz",
+      "title": "Место подмены",
+      "question": "Почему `monkey.patch_all()` ставят в самом начале программы?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Модули, загруженные раньше, могли запомнить исходные функции",
+          "correct": true,
+          "explanation": "Они продолжат блокировать весь поток."
+        },
+        {
+          "text": "Иначе gevent не установится",
+          "correct": false,
+          "explanation": "Установка тут ни при чём, сбой проявится во время работы."
+        },
+        {
+          "text": "Так требует PEP 8",
+          "correct": false,
+          "explanation": "Наоборот, обычно импорты идут первыми, это осознанное исключение."
+        }
+      ]
+    },
+    {
+      "key": "gevent-legacy",
+      "type": "quiz",
+      "title": "Когда выбрать gevent",
+      "question": "Где gevent уместнее, чем переход на `asyncio`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Обработка видео на восьми ядрах",
+          "correct": false,
+          "explanation": "Это вычисления, нужны процессы."
+        },
+        {
+          "text": "Большое синхронное приложение, которому нужно держать больше соединений",
+          "correct": true,
+          "explanation": "Код почти не придётся менять."
+        },
+        {
+          "text": "Новый проект, где всё пишется с нуля",
+          "correct": false,
+          "explanation": "`asyncio` встроен и нагляднее, скрытая подмена не понадобится."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Практика: выбираем и применяем",
+  "summary": "Выберете подход под задачу и напишете асинхронную обработку.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "choose-approach",
+      "type": "quiz",
+      "title": "Что выбрать",
+      "question": "Чат-сервер держит 5000 открытых соединений, большую часть времени они молчат. Что подойдёт лучше?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "5000 потоков",
+          "correct": false,
+          "explanation": "Возможно, но память и переключение между ними обойдутся дороже."
+        },
+        {
+          "text": "`asyncio`",
+          "correct": true,
+          "explanation": "Ожидающая корутина почти ничего не стоит, их могут быть тысячи."
+        },
+        {
+          "text": "Обычный цикл по соединениям",
+          "correct": false,
+          "explanation": "Ожидание одного клиента остановит всех остальных."
+        },
+        {
+          "text": "5000 процессов",
+          "correct": false,
+          "explanation": "Каждый занимает десятки мегабайт памяти."
+        }
+      ]
+    },
+    {
+      "key": "blocking-call",
+      "type": "quiz",
+      "title": "Сервер замер",
+      "question": "Асинхронный сервер на пять секунд перестал отвечать всем. В одном обработчике нашли `time.sleep(5)`. Как исправить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Заменить на `await asyncio.sleep(5)`",
+          "correct": true,
+          "explanation": "Тогда цикл событий на время ожидания займётся другими клиентами."
+        },
+        {
+          "text": "Добавить `async` перед `def`",
+          "correct": false,
+          "explanation": "Функция уже асинхронная, дело в блокирующем вызове внутри."
+        },
+        {
+          "text": "Запустить второй цикл событий в том же потоке",
+          "correct": false,
+          "explanation": "Поток всё равно будет занят."
+        }
+      ]
+    },
+    {
+      "key": "first-answer",
+      "type": "code",
+      "title": "Самый быстрый ответ",
+      "file": "first-answer.md",
+      "starter": "first-answer.start.py",
+      "solution": "first-answer.solution.py",
+      "hints": [
+        "`asyncio.wait` принимает задачи, поэтому сначала оберните корутины в `create_task`.",
+        "У каждой ожидающей задачи вызовите `cancel()`.",
+        "Отмена срабатывает не мгновенно. Дождитесь её: `gather(*pending, return_exceptions=True)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "first-answer.test.py"
+      }
+    }
+  ]
+}

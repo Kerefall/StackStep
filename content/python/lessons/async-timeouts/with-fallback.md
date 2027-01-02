@@ -1,0 +1,1 @@
+Напишите корутину `fetch_or(fetch, seconds, default)`. Она возвращает результат `await fetch()`, а если тот не уложился в `seconds` или вызвал `ConnectionError` — значение `default`. Другие исключения проходят наружу.

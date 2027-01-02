@@ -1,0 +1,61 @@
+{
+  "title": "Pyramid: расти постепенно",
+  "summary": "Узнаете, как устроен Pyramid и где он встречается.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "pyramid-app",
+      "type": "theory",
+      "title": "Между Flask и Django",
+      "file": "pyramid-app.md"
+    },
+    {
+      "key": "pyramid-routes",
+      "type": "quiz",
+      "title": "Две строки вместо одной",
+      "question": "Какую пользу даёт отдельная регистрация маршрута и обработчика?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Код становится короче",
+          "correct": false,
+          "explanation": "Наоборот, строк больше, выигрыш в обзоре и гибкости."
+        },
+        {
+          "text": "Все адреса видны в одном месте, обработчик от них не зависит",
+          "correct": true,
+          "explanation": "Один обработчик можно связать с несколькими маршрутами или заменить."
+        },
+        {
+          "text": "Сайт начинает работать асинхронно",
+          "correct": false,
+          "explanation": "Pyramid синхронный независимо от способа регистрации."
+        }
+      ]
+    },
+    {
+      "key": "pyramid-when",
+      "type": "quiz",
+      "title": "Разумная причина",
+      "question": "В каком случае изучать Pyramid имеет смысл?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Это самый популярный фреймворк",
+          "correct": false,
+          "explanation": "Популярнее Django, Flask и FastAPI."
+        },
+        {
+          "text": "Только на нём можно сделать вход пользователей",
+          "correct": false,
+          "explanation": "Это умеют все крупные фреймворки."
+        },
+        {
+          "text": "Вы пришли в проект, который на нём работает",
+          "correct": true,
+          "explanation": "Переписывать рабочую систему дороже, чем разобраться."
+        }
+      ]
+    }
+  ]
+}

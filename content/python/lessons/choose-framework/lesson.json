@@ -1,0 +1,71 @@
+{
+  "title": "Какой фреймворк выбрать",
+  "summary": "Научитесь обосновывать выбор по задаче, а не по моде.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "framework-map",
+      "type": "theory",
+      "title": "Сначала вопросы",
+      "file": "framework-map.md"
+    },
+    {
+      "key": "pick-internal",
+      "type": "quiz",
+      "title": "Внутренняя система",
+      "question": "Компании нужен учёт заявок: пользователи с ролями, база, экран администратора. Срок — месяц. Что взять?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "gevent",
+          "correct": false,
+          "explanation": "Это сетевая библиотека, а не фреймворк."
+        },
+        {
+          "text": "Django",
+          "correct": true,
+          "explanation": "Роли, ORM и админка готовы, их не придётся собирать."
+        },
+        {
+          "text": "Dash",
+          "correct": false,
+          "explanation": "Он создан для графиков, а не для учёта и ролей."
+        },
+        {
+          "text": "Tornado",
+          "correct": false,
+          "explanation": "Базу, вход и админку пришлось бы писать самим."
+        }
+      ]
+    },
+    {
+      "key": "pick-mobile",
+      "type": "quiz",
+      "title": "Сервер для приложения",
+      "question": "Мобильному приложению нужен JSON API с проверкой данных и документацией для разработчиков. Что ближе всего?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Dash",
+          "correct": false,
+          "explanation": "Он выдаёт страницы с графиками."
+        },
+        {
+          "text": "Pyramid",
+          "correct": false,
+          "explanation": "Возможно, но проверку и документацию придётся добавлять отдельно."
+        },
+        {
+          "text": "Django без дополнений",
+          "correct": false,
+          "explanation": "Для удобного API к нему обычно добавляют ещё один пакет."
+        },
+        {
+          "text": "FastAPI",
+          "correct": true,
+          "explanation": "Проверка и документация получаются из аннотаций."
+        }
+      ]
+    }
+  ]
+}

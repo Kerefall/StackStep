@@ -1,0 +1,53 @@
+{
+  "title": "Таймауты и ошибки в asyncio",
+  "summary": "Научитесь не ждать вечно и не терять результаты из-за одной ошибки.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "timeout-errors",
+      "type": "theory",
+      "title": "Ограничить ожидание",
+      "file": "timeout-errors.md"
+    },
+    {
+      "key": "cancel-finally",
+      "type": "quiz",
+      "title": "Что станет с корутиной",
+      "question": "Корутина не уложилась в `asyncio.timeout`. Что с ней произойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Она продолжит работать в фоне",
+          "correct": false,
+          "explanation": "`timeout` именно отменяет ожидание, а не бросает задачу."
+        },
+        {
+          "text": "Её мгновенно уничтожат без уборки",
+          "correct": false,
+          "explanation": "Исключение проходит через `finally`, как обычно."
+        },
+        {
+          "text": "Она будет отменена на ближайшем ожидании, `finally` выполнится",
+          "correct": true,
+          "explanation": "Отмена приходит как исключение `CancelledError` в точке `await`."
+        }
+      ]
+    },
+    {
+      "key": "with-fallback",
+      "type": "code",
+      "title": "Запасной ответ",
+      "file": "with-fallback.md",
+      "starter": "with-fallback.start.py",
+      "solution": "with-fallback.solution.py",
+      "hints": [
+        "Поместите вызов в `async with asyncio.timeout(seconds):`.",
+        "`TimeoutError` появляется при выходе из блока, поэтому `try` должен быть снаружи."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "with-fallback.test.py"
+      }
+    }
+  ]
+}

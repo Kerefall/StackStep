@@ -1,0 +1,61 @@
+{
+  "title": "pyenv: несколько версий Python",
+  "summary": "Научитесь держать на компьютере разные версии Python и выбирать нужную.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "pyenv-versions",
+      "type": "theory",
+      "title": "Версия для каждой папки",
+      "file": "pyenv-versions.md"
+    },
+    {
+      "key": "pyenv-vs-venv",
+      "type": "quiz",
+      "title": "Кто за что отвечает",
+      "question": "Двум проектам нужен один и тот же Python 3.14, но разные версии Flask. Что поможет?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Отдельное виртуальное окружение для каждого",
+          "correct": true,
+          "explanation": "Различаются пакеты, а не версия Python."
+        },
+        {
+          "text": "Установить Python 3.14 дважды",
+          "correct": false,
+          "explanation": "Окружения решают это без второй установки."
+        },
+        {
+          "text": "`pyenv local`",
+          "correct": false,
+          "explanation": "Он переключает версию Python, а она здесь одинаковая."
+        }
+      ]
+    },
+    {
+      "key": "pyenv-file",
+      "type": "quiz",
+      "title": "Файл .python-version",
+      "question": "Что произойдёт, если в папке лежит `.python-version` с текстом `3.11`, а эта версия через pyenv не установлена?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Python скачается автоматически",
+          "correct": false,
+          "explanation": "Так поступает uv, а pyenv ждёт вашей команды."
+        },
+        {
+          "text": "pyenv молча возьмёт самую новую",
+          "correct": false,
+          "explanation": "Подмена версии сделала бы файл бесполезным."
+        },
+        {
+          "text": "pyenv сообщит, что версия не установлена",
+          "correct": true,
+          "explanation": "Сначала нужно выполнить `pyenv install 3.11`."
+        }
+      ]
+    }
+  ]
+}

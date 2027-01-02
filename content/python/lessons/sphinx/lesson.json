@@ -1,0 +1,61 @@
+{
+  "title": "Sphinx: сайт с документацией",
+  "summary": "Узнаете, как превратить docstring в страницы документации.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "sphinx-build",
+      "type": "theory",
+      "title": "Из текста в сайт",
+      "file": "sphinx-build.md"
+    },
+    {
+      "key": "autodoc-import",
+      "type": "quiz",
+      "title": "Побочный эффект сборки",
+      "question": "При сборке документации внезапно отправилось письмо. Почему?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Sphinx выполняет примеры из docstring",
+          "correct": false,
+          "explanation": "Сам `autodoc` примеры не запускает, он читает описания."
+        },
+        {
+          "text": "`autodoc` импортировал модуль, а отправка стояла на верхнем уровне",
+          "correct": true,
+          "explanation": "Такой код прячут под `if __name__ == \"__main__\":` или в функцию."
+        },
+        {
+          "text": "Sphinx вызывает все функции, чтобы узнать результат",
+          "correct": false,
+          "explanation": "Вызовы ему не нужны, достаточно импорта."
+        }
+      ]
+    },
+    {
+      "key": "sphinx-need",
+      "type": "quiz",
+      "title": "Нужен ли Sphinx",
+      "question": "Кому Sphinx нужнее всего?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Скрипту для личного пользования",
+          "correct": false,
+          "explanation": "Хватит комментария в начале файла."
+        },
+        {
+          "text": "Библиотеке с десятками публичных функций",
+          "correct": true,
+          "explanation": "Справочник соберётся из docstring и не отстанет от кода."
+        },
+        {
+          "text": "Проекту без единого docstring",
+          "correct": false,
+          "explanation": "Сначала нужны сами описания, собирать пока нечего."
+        }
+      ]
+    }
+  ]
+}

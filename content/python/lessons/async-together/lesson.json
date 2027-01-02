@@ -1,0 +1,54 @@
+{
+  "title": "Несколько задач сразу",
+  "summary": "Научитесь запускать корутины одновременно через gather и TaskGroup.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "gather-taskgroup",
+      "type": "theory",
+      "title": "Ждём вместе",
+      "file": "gather-taskgroup.md"
+    },
+    {
+      "key": "total-time",
+      "type": "quiz",
+      "title": "Сколько ждать",
+      "question": "Три корутины ждут 1, 2 и 3 секунды. Сколько займёт `await asyncio.gather(...)` с ними?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Около 1 секунды",
+          "correct": false,
+          "explanation": "`gather` ждёт всех, а не самого быстрого."
+        },
+        {
+          "text": "Около 6 секунд",
+          "correct": false,
+          "explanation": "Так будет при трёх `await` подряд."
+        },
+        {
+          "text": "Около 3 секунд",
+          "correct": true,
+          "explanation": "Ожидания идут одновременно, всё решает самое долгое."
+        }
+      ]
+    },
+    {
+      "key": "load-all",
+      "type": "code",
+      "title": "Загрузить всё",
+      "file": "load-all.md",
+      "starter": "load-all.start.py",
+      "solution": "load-all.solution.py",
+      "hints": [
+        "В заготовке ожидание последовательное.",
+        "`gather` принимает отдельные аргументы, разложите их звёздочкой: `gather(*(...))`.",
+        "Порядок результатов совпадает с порядком имён, поэтому подойдёт `zip`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "load-all.test.py"
+      }
+    }
+  ]
+}

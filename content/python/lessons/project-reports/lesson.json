@@ -1,0 +1,62 @@
+{
+  "title": "Учёт расходов: отчёты",
+  "summary": "Посчитаете суммы, проверите лимиты и соберёте готовую программу.",
+  "minutes": 10,
+  "steps": [
+    {
+      "key": "by-category",
+      "type": "code",
+      "title": "Суммы и лимиты",
+      "file": "by-category.md",
+      "starter": "by-category.start.py",
+      "solution": "by-category.solution.py",
+      "hints": [
+        "Словарь помнит порядок добавления, поэтому отсортируйте пары и соберите `dict` заново.",
+        "В `over_limit` используйте уже готовую `totals`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "by-category.test.py"
+      }
+    },
+    {
+      "key": "whole-program",
+      "type": "code",
+      "title": "Готовая программа",
+      "file": "whole-program.md",
+      "starter": "whole-program.start.py",
+      "solution": "whole-program.solution.py",
+      "hints": [
+        "Неудачная распаковка и неверное число дают одно и то же исключение — `ValueError`.",
+        "Ширину задаёт формат: `{category:<10}{total:>6}`.",
+        "Чтение удобно вынести в генератор, тогда `main` не зависит от `input`."
+      ],
+      "check": {
+        "kind": "stdout",
+        "tests": [
+          {
+            "name": "С ошибкой в данных",
+            "stdin": "еда 450\nдом 900\nеда много\nеда 50\nитог\n",
+            "expected": "дом          900\nеда          500\nвсего       1400\nпропущено: 1\n"
+          },
+          {
+            "name": "Без ошибок",
+            "stdin": "такси 300\nкофе 300\nитог\n",
+            "expected": "кофе         300\nтакси        300\nвсего        600\n"
+          },
+          {
+            "name": "Нет записей",
+            "stdin": "итог\n",
+            "expected": "всего          0\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "what-next",
+      "type": "theory",
+      "title": "Куда двигаться дальше",
+      "file": "what-next.md"
+    }
+  ]
+}

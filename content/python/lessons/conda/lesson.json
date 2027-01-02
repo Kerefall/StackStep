@@ -1,0 +1,61 @@
+{
+  "title": "Conda: пакеты не только для Python",
+  "summary": "Поймёте, когда нужна conda, а когда хватит pip или uv.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "conda-env",
+      "type": "theory",
+      "title": "Окружение вместе с системными библиотеками",
+      "file": "conda-env.md"
+    },
+    {
+      "key": "conda-when",
+      "type": "quiz",
+      "title": "Где conda уместна",
+      "question": "Кому conda принесёт больше всего пользы?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Тому, кто публикует библиотеку на PyPI",
+          "correct": false,
+          "explanation": "Для PyPI пакет собирают другими инструментами."
+        },
+        {
+          "text": "Исследователю, которому нужны GDAL, R и Python в одном окружении",
+          "correct": true,
+          "explanation": "Это разные языки и системные библиотеки, pip ими не управляет."
+        },
+        {
+          "text": "Автору телеграм-бота с двумя зависимостями",
+          "correct": false,
+          "explanation": "Ему хватит `venv` с pip или uv."
+        }
+      ]
+    },
+    {
+      "key": "conda-pip-order",
+      "type": "quiz",
+      "title": "Порядок установки",
+      "question": "В окружении conda нужны пять пакетов, одного нет ни в каком канале. Как лучше поступить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Сначала pip, потом conda",
+          "correct": false,
+          "explanation": "Conda может заменить или сломать то, что поставил pip."
+        },
+        {
+          "text": "Четыре через conda, затем последний через pip",
+          "correct": true,
+          "explanation": "Conda не учтёт изменения pip, поэтому pip идёт в конце."
+        },
+        {
+          "text": "Чередовать в любом порядке",
+          "correct": false,
+          "explanation": "Это самый частый путь к сломанному окружению."
+        }
+      ]
+    }
+  ]
+}

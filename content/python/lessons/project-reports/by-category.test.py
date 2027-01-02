@@ -1,0 +1,5 @@
+test("Суммы", lambda: assert_equal(totals([("еда", 450), ("дом", 900), ("еда", 50)]), {"дом": 900, "еда": 500}))
+test("Порядок", lambda: assert_equal(list(totals([("б", 5), ("а", 5), ("в", 9)])), ["в", "а", "б"]))
+test("Превышение", lambda: assert_equal(over_limit([("еда", 450), ("еда", 50)], {"еда": 400, "дом": 10}), {"еда": 100}))
+test("Ровно лимит", lambda: assert_equal(over_limit([("еда", 400)], {"еда": 400}), {}))
+test("Без лимита", lambda: assert_equal(over_limit([("кот", 9999)], {}), {}))

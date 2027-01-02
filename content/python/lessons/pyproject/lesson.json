@@ -1,0 +1,54 @@
+{
+  "title": "Паспорт проекта: pyproject.toml",
+  "summary": "Научитесь читать и составлять главный файл настроек проекта.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "pyproject-file",
+      "type": "theory",
+      "title": "Один файл вместо пяти",
+      "file": "pyproject-file.md"
+    },
+    {
+      "key": "where-pytest",
+      "type": "quiz",
+      "title": "Куда записать pytest",
+      "question": "Проект использует pytest только для разработки. Где его указать?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В `[build-system]`",
+          "correct": false,
+          "explanation": "Там то, что нужно для сборки пакета."
+        },
+        {
+          "text": "В `[dependency-groups]`, в группе `dev`",
+          "correct": true,
+          "explanation": "Пользователи программы его не получат."
+        },
+        {
+          "text": "В `dependencies`",
+          "correct": false,
+          "explanation": "Тогда его установит каждый, кто ставит вашу программу."
+        }
+      ]
+    },
+    {
+      "key": "read-toml",
+      "type": "code",
+      "title": "Прочитать зависимости",
+      "file": "read-toml.md",
+      "starter": "read-toml.start.py",
+      "solution": "read-toml.solution.py",
+      "hints": [
+        "Отсутствующие разделы читайте через `get` с пустым значением.",
+        "`dependency-groups` — словарь списков, переберите его `values()`.",
+        "Повторы уберёт множество."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "read-toml.test.py"
+      }
+    }
+  ]
+}

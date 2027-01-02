@@ -1,0 +1,54 @@
+{
+  "title": "PyPI и pip: чужие библиотеки",
+  "summary": "Научитесь находить, устанавливать и фиксировать сторонние пакеты.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "pip",
+      "type": "theory",
+      "title": "Каталог и установщик",
+      "file": "pip.md"
+    },
+    {
+      "key": "range-version",
+      "type": "quiz",
+      "title": "Диапазон версий",
+      "question": "Какая версия подойдёт под условие `>=2.31,<3`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`2.4.0`",
+          "correct": false,
+          "explanation": "Части сравниваются как числа: 4 меньше 31."
+        },
+        {
+          "text": "`3.0.0`",
+          "correct": false,
+          "explanation": "Верхняя граница строгая, третья версия исключена."
+        },
+        {
+          "text": "`2.99.0`",
+          "correct": true,
+          "explanation": "Она не ниже 2.31 и меньше 3."
+        }
+      ]
+    },
+    {
+      "key": "version-check",
+      "type": "code",
+      "title": "Сравнить версии",
+      "file": "version-check.md",
+      "starter": "version-check.start.py",
+      "solution": "version-check.solution.py",
+      "hints": [
+        "Строки сравниваются посимвольно, и `\"31\"` окажется меньше `\"4\"`. Нужны числа.",
+        "Списки чисел Python сравнивает поэлементно.",
+        "Дополните короткий список нулями."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "version-check.test.py"
+      }
+    }
+  ]
+}

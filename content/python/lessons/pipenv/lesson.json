@@ -1,0 +1,61 @@
+{
+  "title": "Pipenv и его файлы",
+  "summary": "Научитесь разбираться в проектах с Pipfile.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "pipenv-files",
+      "type": "theory",
+      "title": "Один из первых",
+      "file": "pipenv-files.md"
+    },
+    {
+      "key": "pipfile-lock",
+      "type": "quiz",
+      "title": "Установка на сервере",
+      "question": "На сервере нужен ровно тот набор версий, что проверили. Откуда Pipenv возьмёт их в проекте со старой структурой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Из `Pipfile.lock`",
+          "correct": true,
+          "explanation": "Там точные версии и контрольные суммы всех пакетов."
+        },
+        {
+          "text": "Из `requirements.txt`",
+          "correct": false,
+          "explanation": "В проекте Pipenv этот файл не главный."
+        },
+        {
+          "text": "Из `Pipfile`",
+          "correct": false,
+          "explanation": "В нём диапазоны, за месяц могли выйти новые версии."
+        }
+      ]
+    },
+    {
+      "key": "pipenv-status",
+      "type": "quiz",
+      "title": "Можно ли пользоваться",
+      "question": "В рабочем проекте используется Pipenv. Как поступить?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Продолжать, а переход планировать, если появится причина",
+          "correct": true,
+          "explanation": "Инструмент поддерживается, менять его ради моды незачем."
+        },
+        {
+          "text": "Срочно переписать, Pipenv удалён из PyPI",
+          "correct": false,
+          "explanation": "Он доступен и обновляется."
+        },
+        {
+          "text": "Перейти на pip без файла блокировки",
+          "correct": false,
+          "explanation": "Это шаг назад: пропадут точные версии."
+        }
+      ]
+    }
+  ]
+}

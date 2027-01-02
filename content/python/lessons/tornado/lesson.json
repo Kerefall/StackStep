@@ -1,0 +1,61 @@
+{
+  "title": "Tornado: долгие соединения",
+  "summary": "Узнаете, откуда взялся асинхронный веб в Python и где Tornado живёт сейчас.",
+  "minutes": 5,
+  "steps": [
+    {
+      "key": "tornado-app",
+      "type": "theory",
+      "title": "Асинхронность до asyncio",
+      "file": "tornado-app.md"
+    },
+    {
+      "key": "tornado-threads",
+      "type": "quiz",
+      "title": "Тяжёлый расчёт",
+      "question": "В обработчике Tornado идёт расчёт на 10 секунд. Что почувствуют другие клиенты?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Ничего, у каждого клиента свой поток",
+          "correct": false,
+          "explanation": "Tornado обслуживает всех в одном потоке."
+        },
+        {
+          "text": "Они получат ошибку 404",
+          "correct": false,
+          "explanation": "Адреса на месте, просто ответить некому."
+        },
+        {
+          "text": "Их запросы будут ждать",
+          "correct": true,
+          "explanation": "Поток один, и он занят. Расчёт выносят через `run_in_executor` или в другой процесс."
+        }
+      ]
+    },
+    {
+      "key": "tornado-choice",
+      "type": "quiz",
+      "title": "Новый проект",
+      "question": "Команда начинает обычный JSON API без WebSocket. Почему чаще выберут не Tornado?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Tornado не поддерживает HTTP",
+          "correct": false,
+          "explanation": "Это полноценный HTTP-сервер."
+        },
+        {
+          "text": "Tornado несовместим с `asyncio`",
+          "correct": false,
+          "explanation": "Он использует тот же цикл событий."
+        },
+        {
+          "text": "Проверку данных и документацию API пришлось бы добавлять самим",
+          "correct": true,
+          "explanation": "У FastAPI это есть сразу."
+        }
+      ]
+    }
+  ]
+}

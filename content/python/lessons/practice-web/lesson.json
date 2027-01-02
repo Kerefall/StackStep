@@ -1,0 +1,40 @@
+{
+  "title": "Практика: обработчик API",
+  "summary": "Соберёте обработку запроса на чистом Python, без фреймворка.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "parse-query",
+      "type": "code",
+      "title": "Шаг 1. Параметры адреса",
+      "file": "parse-query.md",
+      "starter": "parse-query.start.py",
+      "solution": "parse-query.solution.py",
+      "hints": [
+        "У результата `urlsplit(url)` есть поля `path` и `query`.",
+        "`parse_qsl(query)` возвращает список пар, `dict` оставит последнюю из повторных."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-query.test.py"
+      }
+    },
+    {
+      "key": "notes-api",
+      "type": "code",
+      "title": "Шаг 2. API заметок",
+      "file": "notes-api.md",
+      "starter": "notes-api.start.py",
+      "solution": "notes-api.solution.py",
+      "hints": [
+        "Сначала проверьте адрес, потом метод.",
+        "Создание заметки вынесите в отдельный метод.",
+        "`json.loads` может вернуть и список, и число. Проверьте `isinstance(data, dict)`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "notes-api.test.py"
+      }
+    }
+  ]
+}

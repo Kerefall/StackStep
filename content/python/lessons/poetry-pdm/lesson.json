@@ -1,0 +1,66 @@
+{
+  "title": "Poetry и PDM",
+  "summary": "Познакомитесь с двумя менеджерами проектов, которые встретятся в работе.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "two-managers",
+      "type": "theory",
+      "title": "Похожие задачи, разный характер",
+      "file": "two-managers.md"
+    },
+    {
+      "key": "which-lock",
+      "type": "quiz",
+      "title": "Чужой проект",
+      "question": "Вы скачали проект, в корне лежат `pyproject.toml` и `poetry.lock`. Как установить зависимости?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`poetry install`",
+          "correct": true,
+          "explanation": "Установятся точные версии, записанные в `poetry.lock`."
+        },
+        {
+          "text": "Удалить `poetry.lock` и начать заново",
+          "correct": false,
+          "explanation": "Вы потеряете проверенный набор версий."
+        },
+        {
+          "text": "`pip install poetry.lock`",
+          "correct": false,
+          "explanation": "Это не пакет и не список требований для pip."
+        },
+        {
+          "text": "`pdm install`",
+          "correct": false,
+          "explanation": "PDM не читает `poetry.lock` как свой файл блокировки, версии могут разойтись."
+        }
+      ]
+    },
+    {
+      "key": "caret",
+      "type": "quiz",
+      "title": "Знак ^",
+      "question": "В старом проекте Poetry указано `requests = \"^2.28\"`. Какая версия **не** подойдёт?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`3.0.0`",
+          "correct": true,
+          "explanation": "Знак `^` не пускает к следующему большому номеру."
+        },
+        {
+          "text": "`2.28.0`",
+          "correct": false,
+          "explanation": "Нижняя граница входит в диапазон."
+        },
+        {
+          "text": "`2.31.0`",
+          "correct": false,
+          "explanation": "Вторая версия, не ниже 2.28."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Виртуальное окружение",
+  "summary": "Научитесь держать библиотеки каждого проекта отдельно.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "venv",
+      "type": "theory",
+      "title": "Своя полка для каждого проекта",
+      "file": "venv.md"
+    },
+    {
+      "key": "venv-git",
+      "type": "quiz",
+      "title": "Что в репозитории",
+      "question": "Коллега должен запустить ваш проект. Что положить в Git?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Папку `.venv` целиком",
+          "correct": false,
+          "explanation": "В ней файлы под вашу систему и ваши пути, у коллеги она не заработает."
+        },
+        {
+          "text": "Список зависимостей, а `.venv` добавить в `.gitignore`",
+          "correct": true,
+          "explanation": "По списку окружение создаётся одной командой."
+        },
+        {
+          "text": "Ничего, он догадается по импортам",
+          "correct": false,
+          "explanation": "Имена импортов и пакетов часто различаются, версии неизвестны."
+        }
+      ]
+    },
+    {
+      "key": "virtualenv-vs",
+      "type": "quiz",
+      "title": "venv или virtualenv",
+      "question": "Вы начинаете учебный проект на Python 3.13. Чем создать окружение?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Только `virtualenv`, `venv` устарел",
+          "correct": false,
+          "explanation": "`venv` входит в Python и поддерживается."
+        },
+        {
+          "text": "Встроенным `venv`",
+          "correct": true,
+          "explanation": "Он уже установлен и делает всё необходимое."
+        },
+        {
+          "text": "Ничем, ставить всё глобально",
+          "correct": false,
+          "explanation": "Со вторым проектом начнутся конфликты версий."
+        }
+      ]
+    }
+  ]
+}

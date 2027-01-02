@@ -1,0 +1,61 @@
+{
+  "title": "FastAPI: API на аннотациях",
+  "summary": "Узнаете, как типы превращаются в проверку данных и документацию.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "fastapi-app",
+      "type": "theory",
+      "title": "Типы работают",
+      "file": "fastapi-app.md"
+    },
+    {
+      "key": "fastapi-422",
+      "type": "quiz",
+      "title": "Неверный запрос",
+      "question": "Клиент отправил `{\"title\": \"Мы\", \"year\": \"давно\"}`. Что увидит функция `add_book`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Объект с `year=\"давно\"`",
+          "correct": false,
+          "explanation": "Поле объявлено как `int`, строка без числа не пройдёт."
+        },
+        {
+          "text": "Объект с `year=0`",
+          "correct": false,
+          "explanation": "Pydantic не подставляет значения вместо ошибочных."
+        },
+        {
+          "text": "Ничего: FastAPI сам ответит кодом 422",
+          "correct": true,
+          "explanation": "Данные не прошли проверку ещё до вызова."
+        }
+      ]
+    },
+    {
+      "key": "fastapi-blocking",
+      "type": "quiz",
+      "title": "Опасный async",
+      "question": "В обработчике `async def` вызвана медленная синхронная функция на 3 секунды. Чем это грозит?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Остальные запросы этого процесса будут ждать",
+          "correct": true,
+          "explanation": "Цикл событий занят. Объявите обработчик обычным `def` или вызовите функцию через `asyncio.to_thread`."
+        },
+        {
+          "text": "FastAPI сам перенесёт вызов в поток",
+          "correct": false,
+          "explanation": "Он делает это для обработчиков `def`, но не для `async def`."
+        },
+        {
+          "text": "Ничем, `async` всё ускоряет",
+          "correct": false,
+          "explanation": "`async` помогает, только если внутри есть `await`."
+        }
+      ]
+    }
+  ]
+}

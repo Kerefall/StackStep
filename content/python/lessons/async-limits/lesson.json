@@ -1,0 +1,53 @@
+{
+  "title": "Не больше трёх сразу: семафор и очередь",
+  "summary": "Научитесь ограничивать число одновременных задач.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "semaphore-queue",
+      "type": "theory",
+      "title": "Вежливая нагрузка",
+      "file": "semaphore-queue.md"
+    },
+    {
+      "key": "why-limit",
+      "type": "quiz",
+      "title": "Зачем ограничивать",
+      "question": "Почему не стоит запускать 10 000 загрузок одним `gather` без ограничений?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Можно исчерпать соединения и перегрузить сервер",
+          "correct": true,
+          "explanation": "Ограничение даёт почти ту же скорость без отказов."
+        },
+        {
+          "text": "Загрузки выполнятся по очереди",
+          "correct": false,
+          "explanation": "Они как раз начнутся почти одновременно."
+        },
+        {
+          "text": "`gather` принимает не больше 100 корутин",
+          "correct": false,
+          "explanation": "Такого предела нет."
+        }
+      ]
+    },
+    {
+      "key": "limited-map",
+      "type": "code",
+      "title": "Ограниченная загрузка",
+      "file": "limited-map.md",
+      "starter": "limited-map.start.py",
+      "solution": "limited-map.solution.py",
+      "hints": [
+        "Создайте один семафор на весь вызов.",
+        "Оберните вызов во вложенную корутину, которая сначала входит в `async with semaphore`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "limited-map.test.py"
+      }
+    }
+  ]
+}

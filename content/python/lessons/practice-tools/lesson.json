@@ -1,0 +1,69 @@
+{
+  "title": "Практика: собираем проект",
+  "summary": "Примените знания об окружениях и версиях.",
+  "minutes": 8,
+  "steps": [
+    {
+      "key": "tool-roles",
+      "type": "quiz",
+      "title": "Кто что делает",
+      "question": "Какие пары верны?",
+      "multiple": true,
+      "options": [
+        {
+          "text": "Sphinx — проверка типов",
+          "correct": false,
+          "explanation": "Sphinx собирает документацию, типы проверяют mypy и pyright."
+        },
+        {
+          "text": "ruff — линтер и форматтер",
+          "correct": true,
+          "explanation": "Команды `ruff check` и `ruff format`."
+        },
+        {
+          "text": "venv — отдельные пакеты для проекта",
+          "correct": true,
+          "explanation": "Окружение изолирует библиотеки."
+        },
+        {
+          "text": "pyenv — версии Python",
+          "correct": true,
+          "explanation": "Он ставит и переключает интерпретаторы."
+        }
+      ]
+    },
+    {
+      "key": "parse-requirements",
+      "type": "code",
+      "title": "Разобрать requirements.txt",
+      "file": "parse-requirements.md",
+      "starter": "parse-requirements.start.py",
+      "solution": "parse-requirements.solution.py",
+      "hints": [
+        "Сначала отрежьте комментарий: `line.split(\"#\")[0].strip()`.",
+        "Имя состоит из букв, цифр, `_`, точки и дефиса. Остаток строки — условие."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "parse-requirements.test.py"
+      }
+    },
+    {
+      "key": "satisfies",
+      "type": "code",
+      "title": "Подходит ли версия",
+      "file": "satisfies.md",
+      "starter": "satisfies.start.py",
+      "solution": "satisfies.solution.py",
+      "hints": [
+        "Превратите версии в кортежи чисел, их можно сравнивать напрямую.",
+        "Двухсимвольные знаки проверяйте раньше: `>=` тоже начинается с `>`.",
+        "Модуль `operator` содержит сравнения в виде функций, но хватит и цепочки `if`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "satisfies.test.py"
+      }
+    }
+  ]
+}

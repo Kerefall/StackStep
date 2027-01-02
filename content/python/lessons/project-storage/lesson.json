@@ -1,0 +1,31 @@
+{
+  "title": "Учёт расходов: чтение с ошибками",
+  "summary": "Научите программу читать файл, не падая на плохих строках.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "collect-errors",
+      "type": "theory",
+      "title": "Не останавливаться на первой ошибке",
+      "file": "collect-errors.md"
+    },
+    {
+      "key": "read-expenses",
+      "type": "code",
+      "title": "Чтение и сохранение",
+      "file": "read-expenses.md",
+      "starter": "read-expenses.start.py",
+      "solution": "read-expenses.solution.py",
+      "hints": [
+        "Номер даёт `enumerate(lines, start=1)`, считайте его до пропуска строк.",
+        "`try` ставьте внутри цикла вокруг одного вызова `parse`.",
+        "Сортировка Python устойчива: равные даты сохранят порядок сами.",
+        "Дата в f-строке выводится как `2025-03-01`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "read-expenses.test.py"
+      }
+    }
+  ]
+}

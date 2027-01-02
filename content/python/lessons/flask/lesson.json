@@ -1,0 +1,54 @@
+{
+  "title": "Flask: маленькое ядро",
+  "summary": "Узнаете, как выглядит приложение на Flask и где он удобен.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "flask-app",
+      "type": "theory",
+      "title": "Функция на каждый адрес",
+      "file": "flask-app.md"
+    },
+    {
+      "key": "flask-debug",
+      "type": "quiz",
+      "title": "Режим отладки",
+      "question": "Почему `--debug` нельзя оставлять на рабочем сервере?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Он отключает маршруты",
+          "correct": false,
+          "explanation": "Маршруты работают как обычно."
+        },
+        {
+          "text": "Он платный",
+          "correct": false,
+          "explanation": "Режим входит в сам Flask."
+        },
+        {
+          "text": "Через страницу ошибки можно выполнить произвольный код",
+          "correct": true,
+          "explanation": "Отладчик защищён только коротким PIN-кодом."
+        }
+      ]
+    },
+    {
+      "key": "mini-flask",
+      "type": "code",
+      "title": "Свой @app.get",
+      "file": "mini-flask.md",
+      "starter": "mini-flask.start.py",
+      "solution": "mini-flask.solution.py",
+      "hints": [
+        "Превратите путь в регулярное выражение: замените `<имя>` на группу `([^/]+)`.",
+        "В `handle` переберите маршруты и проверьте путь через `re.fullmatch`.",
+        "`fn(*m.groups())` передаст найденные части аргументами."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "mini-flask.test.py"
+      }
+    }
+  ]
+}

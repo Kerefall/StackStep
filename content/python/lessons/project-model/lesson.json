@@ -1,0 +1,30 @@
+{
+  "title": "Учёт расходов: модель данных",
+  "summary": "Начнёте итоговый проект: опишете запись о расходе и научитесь её разбирать.",
+  "minutes": 9,
+  "steps": [
+    {
+      "key": "project-plan",
+      "type": "theory",
+      "title": "Что мы строим",
+      "file": "project-plan.md"
+    },
+    {
+      "key": "expense",
+      "type": "code",
+      "title": "Разбор строки",
+      "file": "expense.md",
+      "starter": "expense.start.py",
+      "solution": "expense.solution.py",
+      "hints": [
+        "`line.split(\";\", 3)` сделает не больше трёх разрезов, остальное останется в примечании.",
+        "`date.fromisoformat` и `int` сами вызывают `ValueError` на плохих данных.",
+        "`cls(day, category, amount, *parts[3:])` передаст примечание, только если оно есть."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "expense.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+test("В диапазоне", lambda: assert_equal(satisfies("2.31.0", ">=2.28.0,<3.0.0"), True))
+test("Выше предела", lambda: assert_equal(satisfies("3.0.0", ">=2.28.0,<3.0.0"), False))
+test("Числа, а не строки", lambda: assert_equal(satisfies("2.4.0", ">=2.28.0"), False))
+test("Точная", lambda: assert_equal(satisfies("1.0.0", "==1.0.0"), True))
+test("Строго больше", lambda: assert_equal(satisfies("1.0.0", ">1.0.0"), False))
+test("Без условия", lambda: assert_equal(satisfies("0.0.1", ""), True))

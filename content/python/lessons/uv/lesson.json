@@ -1,0 +1,61 @@
+{
+  "title": "uv: один быстрый инструмент",
+  "summary": "Узнаете, как вести проект через uv и почему его часто выбирают.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "uv-workflow",
+      "type": "theory",
+      "title": "Проект за пять команд",
+      "file": "uv-workflow.md"
+    },
+    {
+      "key": "uv-lock-git",
+      "type": "quiz",
+      "title": "Что делает uv.lock",
+      "question": "Зачем добавлять `uv.lock` в Git, если зависимости уже есть в `pyproject.toml`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "В `pyproject.toml` диапазоны, а в `uv.lock` точные версии",
+          "correct": true,
+          "explanation": "С ним у всех, включая сервер, одинаковый набор пакетов."
+        },
+        {
+          "text": "Без него `uv run` не запустится",
+          "correct": false,
+          "explanation": "uv создаст файл сам, но версии могут оказаться другими."
+        },
+        {
+          "text": "Он содержит сами пакеты",
+          "correct": false,
+          "explanation": "Только версии и контрольные суммы."
+        }
+      ]
+    },
+    {
+      "key": "uv-activate",
+      "type": "quiz",
+      "title": "Запуск без активации",
+      "question": "Вы выполнили `uv add httpx`. Как запустить `main.py` с этой библиотекой?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`uv main.py`",
+          "correct": false,
+          "explanation": "Такой команды нет, нужен `run`."
+        },
+        {
+          "text": "Просто `python main.py`",
+          "correct": false,
+          "explanation": "Без активации `.venv` запустится общий Python, где пакета нет."
+        },
+        {
+          "text": "`uv run main.py`",
+          "correct": true,
+          "explanation": "Команда сама использует окружение проекта."
+        }
+      ]
+    }
+  ]
+}

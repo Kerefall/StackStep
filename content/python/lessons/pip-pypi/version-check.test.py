@@ -1,0 +1,5 @@
+test("31 больше 4", lambda: assert_equal(is_newer("2.31.0", "2.4.9"), True))
+test("Равные разной длины", lambda: assert_equal(is_newer("1.2", "1.2.0"), False))
+test("И наоборот", lambda: assert_equal(is_newer("1.2.0", "1.2"), False))
+test("Старая", lambda: assert_equal(is_newer("1.9", "1.10"), False))
+test("Лишняя часть", lambda: assert_equal(is_newer("1.0.1", "1"), True))

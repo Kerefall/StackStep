@@ -1,0 +1,53 @@
+{
+  "title": "Как сайт отвечает на запрос",
+  "summary": "Поймёте, что происходит между браузером и программой на Python.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "wsgi-asgi",
+      "type": "theory",
+      "title": "Запрос, ответ и договорённость",
+      "file": "wsgi-asgi.md"
+    },
+    {
+      "key": "wsgi-role",
+      "type": "quiz",
+      "title": "Зачем стандарт",
+      "question": "Что даёт WSGI авторам фреймворков и серверов?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "Заменяет базу данных",
+          "correct": false,
+          "explanation": "Хранение данных сюда не относится."
+        },
+        {
+          "text": "Ускоряет сеть",
+          "correct": false,
+          "explanation": "Это только правило вызова, на скорость сети оно не влияет."
+        },
+        {
+          "text": "Любой WSGI-сервер может запустить любое WSGI-приложение",
+          "correct": true,
+          "explanation": "Flask и Django работают с одним и тем же Gunicorn."
+        }
+      ]
+    },
+    {
+      "key": "wsgi-router",
+      "type": "code",
+      "title": "Мини-приложение",
+      "file": "wsgi-router.md",
+      "starter": "wsgi-router.start.py",
+      "solution": "wsgi-router.solution.py",
+      "hints": [
+        "Адреса и тексты удобно хранить в словаре.",
+        "`get` вернёт `None` для неизвестного пути, тогда меняем код и текст."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "wsgi-router.test.py"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Линтер ruff: ошибки до запуска",
+  "summary": "Научитесь находить подозрительные места без запуска программы.",
+  "minutes": 6,
+  "steps": [
+    {
+      "key": "ruff-check",
+      "type": "theory",
+      "title": "Внимательный читатель",
+      "file": "ruff-check.md"
+    },
+    {
+      "key": "unused-imports",
+      "type": "code",
+      "title": "Мини-линтер",
+      "file": "unused-imports.md",
+      "starter": "unused-imports.start.py",
+      "solution": "unused-imports.solution.py",
+      "hints": [
+        "Соберите второе множество — импортированные имена — тем же обходом `ast.walk`.",
+        "Ответ — разность двух множеств."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "unused-imports.test.py"
+      }
+    },
+    {
+      "key": "noqa-code",
+      "type": "quiz",
+      "title": "Отключить замечание",
+      "question": "Почему `# noqa: F401` лучше, чем просто `# noqa`?",
+      "multiple": false,
+      "options": [
+        {
+          "text": "С кодом ruff исправит строку сам",
+          "correct": false,
+          "explanation": "Исправлением занимается `--fix`."
+        },
+        {
+          "text": "Без кода комментарий не действует",
+          "correct": false,
+          "explanation": "Действует, и отключает сразу всё."
+        },
+        {
+          "text": "Отключается одно правило, остальные продолжают работать",
+          "correct": true,
+          "explanation": "Новая ошибка в этой строке не останется незамеченной."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Первая корутина: async и await",
+  "summary": "Научитесь писать асинхронные функции и запускать их.",
+  "minutes": 7,
+  "steps": [
+    {
+      "key": "async-await",
+      "type": "theory",
+      "title": "Функция, которая умеет ждать",
+      "file": "async-await.md"
+    },
+    {
+      "key": "no-await",
+      "type": "quiz",
+      "title": "Забытый await",
+      "question": "Что напечатает программа?\n\n```python\nimport asyncio\n\nasync def price():\n    return 100\n\nasync def main():\n    x = price()\n    print(type(x).__name__)\n    x.close()\n\nasyncio.run(main())\n```",
+      "multiple": false,
+      "options": [
+        {
+          "text": "`int`",
+          "correct": false,
+          "explanation": "Для этого нужно `x = await price()`."
+        },
+        {
+          "text": "`function`",
+          "correct": false,
+          "explanation": "`price` без скобок — функция, а её вызов создаёт корутину."
+        },
+        {
+          "text": "`coroutine`",
+          "correct": true,
+          "explanation": "Без `await` получаем объект корутины, а не число."
+        }
+      ]
+    },
+    {
+      "key": "async-order",
+      "type": "code",
+      "title": "Завтрак по шагам",
+      "file": "async-order.md",
+      "starter": "async-order.start.py",
+      "solution": "async-order.solution.py",
+      "hints": [
+        "Ждать нужно с `await`: `await asyncio.sleep(delay)`.",
+        "В `breakfast` перед каждым вызовом `order` тоже нужен `await`."
+      ],
+      "check": {
+        "kind": "harness",
+        "file": "async-order.test.py"
+      }
+    }
+  ]
+}

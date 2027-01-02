@@ -1,0 +1,13 @@
+def flow():
+    api = NotesApi()
+    assert_equal(api.handle("GET", "/notes"), (200, []))
+    assert_equal(api.handle("POST", "/notes", '{"text": "хлеб"}'), (201, {"id": 1, "text": "хлеб"}))
+    assert_equal(api.handle("POST", "/notes", '{"text": "чай"}')[1]["id"], 2)
+    assert_equal(len(api.handle("GET", "/notes")[1]), 2)
+test("Создание и список", flow)
+test("Не JSON", lambda: assert_equal(NotesApi().handle("POST", "/notes", "{"), (400, {"error": "нужен text"})))
+test("Нет тела", lambda: assert_equal(NotesApi().handle("POST", "/notes"), (400, {"error": "нужен text"})))
+test("Список вместо словаря", lambda: assert_equal(NotesApi().handle("POST", "/notes", "[1]"), (400, {"error": "нужен text"})))
+test("Пустой текст", lambda: assert_equal(NotesApi().handle("POST", "/notes", '{"text": ""}'), (400, {"error": "нужен text"})))
+test("Чужой адрес", lambda: assert_equal(NotesApi().handle("GET", "/users"), (404, {"error": "не найдено"})))
+test("Чужой метод", lambda: assert_equal(NotesApi().handle("DELETE", "/notes"), (405, {"error": "метод не поддерживается"})))

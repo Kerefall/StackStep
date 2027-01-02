@@ -191,6 +191,120 @@
         "regex-sub",
         "practice-regex"
       ]
+    },
+    {
+      "slug": "data-structures",
+      "title": "Структуры данных",
+      "lessons": [
+        "big-o",
+        "arrays",
+        "linked-list",
+        "stacks",
+        "queues",
+        "heaps",
+        "hash-maps",
+        "practice-structures"
+      ]
+    },
+    {
+      "slug": "algorithms",
+      "title": "Рекурсия, поиск и сортировка",
+      "lessons": [
+        "recursion",
+        "recursive-data",
+        "binary-search",
+        "simple-sorts",
+        "merge-sort",
+        "binary-search-tree",
+        "practice-algorithms"
+      ]
+    },
+    {
+      "slug": "typing-and-style",
+      "title": "Парадигмы и типы",
+      "lessons": [
+        "paradigms",
+        "type-annotations",
+        "collection-types",
+        "typing-module",
+        "type-checkers",
+        "pydantic",
+        "practice-typing"
+      ]
+    },
+    {
+      "slug": "testing",
+      "title": "Тестирование",
+      "lessons": [
+        "first-test",
+        "unittest-basics",
+        "doctest",
+        "pytest-basics",
+        "test-doubles",
+        "tox",
+        "practice-testing"
+      ]
+    },
+    {
+      "slug": "concurrency",
+      "title": "Асинхронность и параллельность",
+      "lessons": [
+        "concurrency-models",
+        "gil",
+        "threads",
+        "processes",
+        "coroutines",
+        "async-together",
+        "async-timeouts",
+        "async-limits",
+        "practice-concurrency"
+      ]
+    },
+    {
+      "slug": "tools",
+      "title": "Пакеты и инструменты",
+      "lessons": [
+        "pip-pypi",
+        "virtual-environments",
+        "pyproject",
+        "uv",
+        "poetry-pdm",
+        "pipenv",
+        "conda",
+        "pyenv",
+        "code-formatting",
+        "linting",
+        "sphinx",
+        "popular-packages",
+        "practice-tools"
+      ]
+    },
+    {
+      "slug": "web-frameworks",
+      "title": "Веб и фреймворки",
+      "lessons": [
+        "how-web-works",
+        "flask",
+        "django",
+        "fastapi",
+        "aiohttp",
+        "tornado",
+        "sanic",
+        "pyramid",
+        "dash",
+        "gevent",
+        "choose-framework",
+        "practice-web"
+      ]
+    },
+    {
+      "slug": "final-project",
+      "title": "Итоговый проект",
+      "lessons": [
+        "project-model",
+        "project-storage",
+        "project-reports"
+      ]
     }
   ]
 }
