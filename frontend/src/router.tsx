@@ -18,6 +18,8 @@ export const router = createBrowserRouter([{
       { path: 'courses', element: <Navigate to="/#courses" replace /> },
       { path: 'courses/:course', element: <CoursePage /> },
       { path: 'courses/:course/summary/:module', lazy: page(() => import('./pages/Summary')) },
+      { path: 'courses/:course/review', lazy: page(() => import('./pages/Review')) },
+      { path: 'courses/:course/exam', lazy: page(() => import('./pages/Exam')) },
       { path: 'courses/:course/:lesson/:step?', lazy: page(() => import('./pages/Lesson')) },
       { path: 'login', lazy: page(() => import('./pages/Login')) },
       { path: 'register', lazy: page(() => import('./pages/Register')) },

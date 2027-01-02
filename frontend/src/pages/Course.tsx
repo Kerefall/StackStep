@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { api } from '../api'
 import { courseSteps, lessonsToday, moduleLessons, nextStep, percent, skippedSteps } from '../lib/learning'
+import { reviewPool } from '../lib/practice'
 import { useResource } from '../lib/resource'
 import { LANGUAGE_NAMES, plural, STEP_NAMES } from '../lib/text'
 import { useProgress } from '../state/progress'
@@ -42,6 +43,12 @@ export default function CoursePage() {
         </section>
       )}
       {user === null && steps.done > 0 && <p className="muted guest-note">Прогресс хранится в этом браузере. <Link to="/register" state={{ from: `/courses/${course.slug}` }}>Создайте аккаунт</Link>, чтобы заниматься на разных устройствах.</p>}
+      {total > 0 && ready && (
+        <p className="actions">
+          {reviewPool(items, course).length > 0 && <Link className="button quiet" to={`/courses/${course.slug}/review`}>Повторить пройденное</Link>}
+          <Link className="button quiet" to={`/courses/${course.slug}/exam`}>Тренажёр к зачёту</Link>
+        </p>
+      )}
       {unsolved > 0 && (
         <details className="skipped">
           <summary>Остались без решения ({unsolved})</summary>

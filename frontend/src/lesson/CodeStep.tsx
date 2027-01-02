@@ -23,6 +23,9 @@ interface Props {
   onPass: () => void
   /** Открывает помощника. Не задан, если помощник выключен. */
   onHelp?: (snapshot: { code: string; report?: Report; explainError?: boolean }) => void
+  /** Без подсказок и решения: для тренажёра к зачёту. */
+  bare?: boolean
+  onChecked?: (code: string, report: Report) => void
 }
 
 function Hints({ hints }: { hints: string[] }) {
@@ -57,7 +60,7 @@ function Solution({ code, lang }: { code: string; lang: string }) {
   return <button type="button" className="link-button" onClick={() => { setState('ask') }}>Показать решение</button>
 }
 
-export function CodeStep({ data, draft, completed, onDraft, onPass, onHelp }: Props) {
+export function CodeStep({ data, draft, completed, onDraft, onPass, onHelp, bare, onChecked }: Props) {
   const { language, check, starter } = data
   const [code, setCode] = useState(draft || starter)
   const inputs = check.kind === 'stdout' ? check.tests.map(t => t.stdin ?? '').filter(Boolean) : []
@@ -94,6 +97,7 @@ export function CodeStep({ data, draft, completed, onDraft, onPass, onHelp }: Pr
     flush()
     const report = await run.start({ mode, task, code, stdin })
     if (report?.passed) onPass()
+    if (report && mode === 'check') onChecked?.(code, report)
     if (report && mode === 'check') setFailed(report.passed ? undefined : report)
     if (report) requestAnimationFrame(() => { results.current?.scrollIntoView({ block: 'nearest' }) })
   }
@@ -105,8 +109,7 @@ export function CodeStep({ data, draft, completed, onDraft, onPass, onHelp }: Pr
     <div className="task" data-lang={language}>
       <div className="task-text">
         <Markdown text={data.statement} />
-        <Hints hints={data.hints} />
-        <Solution code={data.solution} lang={FENCE[language]} />
+        {!bare && <><Hints hints={data.hints} /><Solution code={data.solution} lang={FENCE[language]} /></>}
         {onHelp && <p className="ask-help"><button type="button" className="button small quiet" onClick={() => { onHelp({ code, report: failed }) }}>Спросить помощника</button></p>}
       </div>
       <div className="task-work">

@@ -3,7 +3,9 @@ import type { QuizData } from '../api/types'
 import { gradeQuiz } from '../lib/quiz'
 import { Markdown } from '../ui/Markdown'
 
-export function QuizStep({ data, completed, onPass }: { data: QuizData; completed: boolean; onPass: () => void }) {
+interface Props { data: QuizData; completed: boolean; onPass: () => void; onAnswer?: (right: boolean) => void }
+
+export function QuizStep({ data, completed, onPass, onAnswer }: Props) {
   const name = useId()
   const [chosen, setChosen] = useState<ReadonlySet<number>>(new Set())
   const [result, setResult] = useState<boolean | null>(null)
@@ -17,6 +19,7 @@ export function QuizStep({ data, completed, onPass }: { data: QuizData; complete
   const check = () => {
     const ok = gradeQuiz(data, chosen)
     setResult(ok)
+    onAnswer?.(ok)
     if (ok) onPass()
   }
   return (

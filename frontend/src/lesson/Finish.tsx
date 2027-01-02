@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { CourseDetail, LessonPayload } from '../api/types'
 import { courseSteps, isDone, lessonDone, lessonsToday, moduleLessons, percent } from '../lib/learning'
+import { reviewPool } from '../lib/practice'
 import { plural } from '../lib/text'
 import { useProgress } from '../state/progress'
 import { Bar } from '../ui/common'
@@ -60,6 +61,7 @@ export function Finish({ data, course }: { data: LessonPayload; course?: CourseD
           <MainLink to={nextHref}>Следующий урок</MainLink>
         ) : <MainLink to={courseDone ? '/#courses' : `/courses/${slug}`}>{courseDone ? 'Выбрать другой курс' : 'К содержанию курса'}</MainLink>}
         {moduleDone && <Link className="button large quiet" to={`/courses/${slug}/summary/${data.module.slug}`}>Конспект модуля</Link>}
+        {moduleDone && course && reviewPool(items, course).length > 0 && <Link className="button large quiet" to={`/courses/${slug}/review`}>Повторить вопросы</Link>}
       </p>
       {next && <p className="muted">{nextModule ? `Дальше модуль «${nextModule.title}»: ` : 'Дальше: '}{next.title}</p>}
       <GuestNote from={`/courses/${slug}/${lesson.slug}/${lesson.steps.at(-1)!.key}?finish`} />
