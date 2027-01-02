@@ -15,3 +15,7 @@ obj/
 .build/
 *.tsbuildinfo
 /.work/
+
+# Имена уроков не должны совпадать с правилами выше.
+!/content/**
+.DS_Store
